@@ -42,6 +42,8 @@ interface Props {
   /** Show only routes the user has started or completed. */
   onlyCompleted?: boolean;
   fitPadding?: Pad;
+  /** Start / end markers for a single-route map. A loop shows one shared start–finish point. */
+  endpoints?: { start?: [number, number] | null; end?: [number, number] | null } | null;
 }
 
 /** Summer palette on the vector basemap; only big place names stay, so trails read clearly. */
@@ -76,7 +78,7 @@ function summerStyle(map: MLMap) {
   }
 }
 
-const statusColour: maplibregl.ExpressionSpecification = ["match", ["get", "status"], "done", STATUS_COLOUR.done, "progress", STATUS_COLOUR.progress, STATUS_COLOUR.todo];
+const statusColour: maplibregl.ExpressionSpecification = ["match", ["get", "status"], "done", STATUS_COLOUR.done, STATUS_COLOUR.todo];
 
 export default function TrailMap(props: Props) {
   const [mode, setMode] = useState<"probe" | "vector" | "fallback">("probe");
@@ -106,6 +108,7 @@ export default function TrailMap(props: Props) {
           focus={props.focus}
           onlyMine={props.onlyCompleted}
           showPoints={props.showPoints}
+          endpoints={props.endpoints}
           reason={reason}
           onRetry={() => (hasWebGL2() ? setMode("vector") : setReason("המכשיר עדיין לא תומך במפה המלאה — מוצגת מפה בסיסית"))}
         />
@@ -122,6 +125,13 @@ export default function TrailMap(props: Props) {
   );
 }
 
+function endsGeo(e?: { start?: [number, number] | null; end?: [number, number] | null } | null): GeoJSON.FeatureCollection {
+  const f: GeoJSON.Feature[] = [];
+  if (e?.start) f.push({ type: "Feature", properties: { k: "start", l: e.end ? "התחלה" : "התחלה וסיום" }, geometry: { type: "Point", coordinates: e.start } });
+  if (e?.end) f.push({ type: "Feature", properties: { k: "end", l: "סיום" }, geometry: { type: "Point", coordinates: e.end } });
+  return { type: "FeatureCollection", features: f };
+}
+
 function VectorMap({
   trails,
   completed,
@@ -131,11 +141,12 @@ function VectorMap({
   focus,
   track,
   interactive = true,
-  showControls = true,
+  showControls = false,
   showPoints = true,
   className = "",
   onlyCompleted = false,
   fitPadding = { top: 40, bottom: 40, left: 40, right: 40 },
+  endpoints,
   onFail,
 }: Props & { onFail: (reason: string) => void }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -188,21 +199,48 @@ function VectorMap({
       map.addSource("trails", { type: "geojson", data: lines });
       const width = (thin: number, thick: number): maplibregl.ExpressionSpecification => ["interpolate", ["linear"], ["zoom"], 7, thin, 13, thick];
       const visible: maplibregl.FilterSpecification = ["any", ["==", ["get", "outline"], 0], [">=", ["zoom"], 9]];
-      map.addLayer({ id: "trails-casing", type: "line", source: "trails", filter: visible, layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#FFFFFF", "line-width": width(3.4, 8) } });
-      map.addLayer({ id: "trails-line", type: "line", source: "trails", filter: visible, layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": statusColour, "line-width": width(1.8, 4.5) } });
+      map.addLayer({ id: "trails-casing", type: "line", source: "trails", filter: visible, layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#FFFFFF", "line-opacity": 0.85, "line-width": width(2.6, 7) } });
+      map.addLayer({ id: "trails-line", type: "line", source: "trails", filter: visible, layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": statusColour, "line-opacity": ["interpolate", ["linear"], ["zoom"], 6, 0.75, 11, 1], "line-width": width(1.4, 4) } });
       map.addLayer({ id: "trails-glow", type: "line", source: "trails", filter: ["==", ["get", "segId"], "__none__"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": SELECTED_COLOUR, "line-width": width(10, 18), "line-opacity": 0.18, "line-blur": 4 } });
       map.addLayer({ id: "trails-selected", type: "line", source: "trails", filter: ["==", ["get", "segId"], "__none__"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": SELECTED_COLOUR, "line-width": width(3.6, 7) } });
       map.addLayer({ id: "trails-hit", type: "line", source: "trails", paint: { "line-color": "#000", "line-opacity": 0, "line-width": 20 } });
 
-      map.addSource("points", { type: "geojson", data: points, cluster: true, clusterRadius: 42, clusterMaxZoom: 10 });
+      map.addSource("points", {
+        type: "geojson",
+        data: points,
+        cluster: true,
+        clusterRadius: 38,
+        clusterMaxZoom: 10,
+        clusterProperties: { done: ["+", ["case", ["==", ["get", "status"], "done"], 1, 0]] },
+      });
       map.addLayer({
         id: "clusters",
         type: "circle",
         source: "points",
         filter: ["has", "point_count"],
-        paint: { "circle-color": "#DA525D", "circle-radius": ["step", ["get", "point_count"], 14, 20, 18, 100, 23, 400, 28], "circle-stroke-color": "#FFFFFF", "circle-stroke-width": 2.5 },
+        paint: {
+          // Green when every route inside is complete; otherwise red.
+          "circle-color": ["case", ["==", ["get", "done"], ["get", "point_count"]], STATUS_COLOUR.done, STATUS_COLOUR.todo],
+          "circle-radius": ["step", ["get", "point_count"], 11, 10, 13, 50, 16, 200, 19],
+          "circle-stroke-color": "#FFFFFF",
+          "circle-stroke-width": 2,
+          "circle-opacity": 0.92,
+        },
       });
-      map.addLayer({ id: "cluster-count", type: "symbol", source: "points", filter: ["has", "point_count"], layout: { "text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-allow-overlap": true }, paint: { "text-color": "#FFFFFF" } });
+      // Mixed clusters: a green core in proportion to how much is done — partial, without a legend.
+      map.addLayer({
+        id: "cluster-done",
+        type: "circle",
+        source: "points",
+        filter: ["all", ["has", "point_count"], [">", ["get", "done"], 0], ["<", ["get", "done"], ["get", "point_count"]]],
+        paint: {
+          "circle-color": STATUS_COLOUR.done,
+          "circle-radius": ["*", ["step", ["get", "point_count"], 11, 10, 13, 50, 16, 200, 19], ["max", 0.35, ["sqrt", ["/", ["get", "done"], ["get", "point_count"]]]]],
+          "circle-stroke-color": "#FFFFFF",
+          "circle-stroke-width": 1,
+        },
+      });
+      map.addLayer({ id: "cluster-count", type: "symbol", source: "points", filter: ["has", "point_count"], layout: { "text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Bold"], "text-size": 11.5, "text-allow-overlap": true }, paint: { "text-color": "#FFFFFF", "text-halo-color": "rgba(0,0,0,.15)", "text-halo-width": 0.6 } });
       map.addLayer({
         id: "point",
         type: "circle",
@@ -210,12 +248,16 @@ function VectorMap({
         filter: ["!", ["has", "point_count"]],
         paint: {
           "circle-color": statusColour,
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 7, ["case", ["==", ["get", "major"], 1], 7, 5], 14, ["case", ["==", ["get", "major"], 1], 10, 8]],
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 7, ["case", ["==", ["get", "major"], 1], 5.5, 4], 14, ["case", ["==", ["get", "major"], 1], 8, 6.5]],
           "circle-stroke-color": "#FFFFFF",
-          "circle-stroke-width": 2.5,
+          "circle-stroke-width": 2,
         },
       });
-      map.addLayer({ id: "point-selected", type: "circle", source: "points", filter: ["==", ["get", "trailId"], "__none__"], paint: { "circle-color": SELECTED_COLOUR, "circle-radius": 11, "circle-stroke-color": "#FFFFFF", "circle-stroke-width": 3.5 } });
+      map.addLayer({ id: "point-selected", type: "circle", source: "points", filter: ["==", ["get", "trailId"], "__none__"], paint: { "circle-color": SELECTED_COLOUR, "circle-radius": 9, "circle-stroke-color": "#FFFFFF", "circle-stroke-width": 3 } });
+
+      map.addSource("ends", { type: "geojson", data: endsGeo(endpoints) });
+      map.addLayer({ id: "ends", type: "circle", source: "ends", paint: { "circle-radius": 7, "circle-color": ["match", ["get", "k"], "end", "#293E43", "#FAF8F4"], "circle-stroke-color": "#293E43", "circle-stroke-width": 3 } });
+      map.addLayer({ id: "ends-label", type: "symbol", source: "ends", layout: { "text-field": ["get", "l"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-offset": [0, 1.4], "text-anchor": "top" }, paint: { "text-color": "#293E43", "text-halo-color": "#FAF8F4", "text-halo-width": 1.6 } });
 
       map.addSource("track", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       map.addLayer({ id: "track", type: "line", source: "track", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": SELECTED_COLOUR, "line-width": 3.5, "line-dasharray": [1, 1.6] } });
@@ -230,16 +272,16 @@ function VectorMap({
           const p = e.features?.[0]?.properties as { trailId: string } | undefined;
           if (p) pick(p.trailId, null);
         });
-        map.on("click", "clusters", async (e) => {
+        map.on("click", ["clusters", "cluster-done"], async (e) => {
           const f = e.features?.[0];
           if (!f) return;
           const zoom = await (map.getSource("points") as GeoJSONSource).getClusterExpansionZoom(f.properties!.cluster_id);
           map.easeTo({ center: (f.geometry as GeoJSON.Point).coordinates as [number, number], zoom: zoom + 0.3, duration: 600 });
         });
         map.on("click", (e) => {
-          if (!map.queryRenderedFeatures(e.point, { layers: ["trails-hit", "point", "clusters"] }).length) cb.current.onSelect?.({ trailId: null, segmentId: null });
+          if (!map.queryRenderedFeatures(e.point, { layers: ["trails-hit", "point", "clusters", "cluster-done"] }).length) cb.current.onSelect?.({ trailId: null, segmentId: null });
         });
-        for (const layer of ["trails-hit", "point", "clusters"]) {
+        for (const layer of ["trails-hit", "point", "clusters", "cluster-done"]) {
           map.on("mouseenter", layer, () => (map.getCanvas().style.cursor = "pointer"));
           map.on("mouseleave", layer, () => (map.getCanvas().style.cursor = ""));
         }
@@ -288,7 +330,7 @@ function VectorMap({
           [focus[0], focus[1]],
           [focus[2], focus[3]],
         ],
-        { padding: padRef.current, maxZoom: 14, duration: 800 },
+        { padding: padRef.current, maxZoom: 14, duration: 900, essential: false },
       );
   }, [focus, ready]);
 

@@ -136,7 +136,7 @@ export function RouteGlyph({ lines, stroke = "#DA525D", className = "" }: { line
  * A vetted real photograph (credited). Without one: the route's real outline and
  * its trail blaze — never a stand-in photo of somewhere else.
  */
-export function TrailArt({ t, className = "", credit = false, rounded = "", sizes = "100vw", blaze = true }: { t: Trail; className?: string; credit?: boolean; rounded?: string; sizes?: string; blaze?: boolean }) {
+export function TrailArt({ t, className = "", credit = false, rounded = "", sizes = "100vw", blaze = true, tone }: { t: Trail; className?: string; credit?: boolean; rounded?: string; sizes?: string; blaze?: boolean; tone?: { bg: string; fg: string } }) {
   const [broken, setBroken] = useState(false);
   const pos = /\babsolute\b/.test(className) ? "" : "relative";
   if (t.photo && !broken)
@@ -158,11 +158,11 @@ export function TrailArt({ t, className = "", credit = false, rounded = "", size
     );
   const outline = t.lines.length ? t.lines : t.shape ?? [];
   return (
-    <div className={`${pos} overflow-hidden bg-sand ${rounded} ${className}`} aria-hidden="true">
+    <div className={`${pos} overflow-hidden ${tone ? "" : "bg-sand"} ${rounded} ${className}`} style={tone ? { background: tone.bg } : undefined} aria-hidden="true">
       {outline.length ? (
         <>
-          <RouteGlyph lines={outline} className="absolute inset-0 h-full w-full" />
-          {blaze && <Blaze t={t} className="absolute bottom-[10%] right-[8%] h-[14%] max-h-6 min-h-3 aspect-[3/2]" />}
+          <RouteGlyph lines={outline} stroke={tone?.fg} className={tone ? "absolute inset-x-[12%] top-[8%] h-[52%] w-[76%]" : "absolute inset-0 h-full w-full"} />
+          {blaze && !tone && <Blaze t={t} className="absolute bottom-[10%] right-[8%] h-[14%] max-h-6 min-h-3 aspect-[3/2]" />}
         </>
       ) : (
         <div className="absolute inset-0 grid place-items-center">
@@ -173,12 +173,17 @@ export function TrailArt({ t, className = "", credit = false, rounded = "", size
   );
 }
 
-export function BackpackCount({ points, className = "" }: { points: number; className?: string }) {
+/** The backpack total. Compact on the map (icon + number), labelled elsewhere. Never clips: no fixed widths. */
+export function BackpackCount({ points, className = "", compact = false }: { points: number; className?: string; compact?: boolean }) {
   return (
-    <Link href="/profile" className={`glass inline-flex items-center gap-2 rounded-full ps-2.5 pe-4 py-1.5 ${className}`} aria-label={`${points} מוצ׳ילות`}>
-      <Backpack size={24} />
-      <span className="num text-[1.15rem] leading-none text-slate">{points.toLocaleString("he-IL")}</span>
-      <span className="text-[12px] font-bold text-mute">מוצ׳ילות</span>
+    <Link
+      href="/profile"
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/90 shadow-[0_2px_12px_rgba(41,62,67,.12)] ps-2 pe-3.5 min-h-[48px] ${className}`}
+      aria-label={`${points.toLocaleString("he-IL")} מוצ׳ילות`}
+    >
+      <Backpack size={compact ? 28 : 26} />
+      <span className="num text-[1.15rem] leading-none text-slate whitespace-nowrap">{points.toLocaleString("he-IL")}</span>
+      {!compact && <span className="text-[12px] font-bold text-mute whitespace-nowrap">מוצ׳ילות</span>}
     </Link>
   );
 }

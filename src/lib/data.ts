@@ -73,6 +73,9 @@ export function localToTrail(l: LocalRoute): Trail {
     verifiedAt: "",
     start: l.sk ? l.c : null,
     startKind: l.sk ?? null,
+    end: l.e ?? null,
+    description: l.d ?? null,
+    wiki: l.w ?? null,
     center: l.c,
     // Legacy (v1) images carried no licence or author and were not vetted — not shown.
     photo: l.photo ?? null,

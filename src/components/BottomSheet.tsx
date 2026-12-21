@@ -1,60 +1,117 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-type Snap = "peek" | "half" | "full";
+export type Snap = "peek" | "half" | "full";
 
-/** Mobile glass bottom sheet with three resting heights. Sits behind the floating tab bar. */
-export default function BottomSheet({ children, snap, onSnap, label, header, contentKey }: { children: React.ReactNode; snap: Snap; onSnap: (s: Snap) => void; label: string; header?: React.ReactNode; contentKey?: string }) {
+/**
+ * Native-feeling map sheet. It docks on top of the bottom navigation (never underneath it),
+ * rests at three heights, follows the finger, snaps by position and flick velocity, and
+ * settles with a soft spring. Content scrolls inside; the header is the drag handle.
+ */
+export default function BottomSheet({
+  children,
+  snap,
+  onSnap,
+  label,
+  header,
+  contentKey,
+}: {
+  children: React.ReactNode;
+  snap: Snap;
+  onSnap: (s: Snap) => void;
+  label: string;
+  header?: React.ReactNode;
+  contentKey?: string;
+}) {
+  const [avail, setAvail] = useState(700);
   const [drag, setDrag] = useState<number | null>(null);
-  const start = useRef<{ y: number; h: number } | null>(null);
-  const [vh, setVh] = useState(800);
+  const g = useRef<{ y: number; h: number; t: number; lastY: number; lastT: number } | null>(null);
+
   useEffect(() => {
-    const f = () => setVh(window.innerHeight);
-    f();
-    window.addEventListener("resize", f);
-    return () => window.removeEventListener("resize", f);
+    // Available height = viewport above the navigation bar (measured, so it follows iOS browser chrome).
+    const measure = () => {
+      const nav = document.querySelector<HTMLElement>("nav[aria-label='ניווט ראשי']");
+      const vv = window.visualViewport?.height ?? window.innerHeight;
+      setAvail(Math.round(vv - (nav?.offsetHeight ?? 58)));
+    };
+    measure();
+    window.visualViewport?.addEventListener("resize", measure);
+    window.addEventListener("resize", measure);
+    return () => {
+      window.visualViewport?.removeEventListener("resize", measure);
+      window.removeEventListener("resize", measure);
+    };
   }, []);
 
-  const navSpace = 84; // floating tab bar + breathing room
-  const heights: Record<Snap, number> = { peek: 64 + navSpace, half: Math.round(vh * 0.5), full: Math.round(vh * 0.9) };
+  const heights: Record<Snap, number> = { peek: 72, half: Math.round(avail * 0.46), full: Math.max(300, avail - 84) };
   const h = drag ?? heights[snap];
 
-  function onDown(e: React.PointerEvent) {
-    (e.target as HTMLElement).setPointerCapture(e.pointerId);
-    start.current = { y: e.clientY, h: heights[snap] };
+  function down(e: React.PointerEvent) {
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    const now = performance.now();
+    g.current = { y: e.clientY, h: heights[snap], t: now, lastY: e.clientY, lastT: now };
     setDrag(heights[snap]);
   }
-  function onMove(e: React.PointerEvent) {
-    if (!start.current) return;
-    setDrag(Math.max(heights.peek - 30, Math.min(heights.full, start.current.h + (start.current.y - e.clientY))));
+  function move(e: React.PointerEvent) {
+    const s = g.current;
+    if (!s) return;
+    const raw = s.h + (s.y - e.clientY);
+    // rubber-band past the ends
+    const lo = heights.peek,
+      hi = heights.full;
+    const v = raw < lo ? lo - (lo - raw) * 0.3 : raw > hi ? hi + (raw - hi) * 0.3 : raw;
+    s.lastY = e.clientY;
+    s.lastT = performance.now();
+    setDrag(v);
   }
-  function onUp() {
-    if (drag == null) return;
-    const moved = start.current ? Math.abs(drag - start.current.h) : 0;
-    const nearest = (Object.keys(heights) as Snap[]).reduce((a, b) => (Math.abs(heights[b] - drag) < Math.abs(heights[a] - drag) ? b : a));
-    start.current = null;
+  function up(e: React.PointerEvent) {
+    const s = g.current;
+    g.current = null;
+    if (!s || drag == null) return setDrag(null);
+    const moved = Math.abs(drag - s.h);
+    const dt = Math.max(1, performance.now() - s.lastT);
+    const vel = (s.lastY - e.clientY) / dt; // px/ms, positive = upward flick (recent)
+    const total = (s.y - e.clientY) / Math.max(1, performance.now() - s.t);
     setDrag(null);
-    if (moved < 6) onSnap(snap === "peek" ? "half" : snap === "half" ? "full" : "half");
-    else onSnap(nearest);
+    if (moved < 6) return onSnap(snap === "peek" ? "half" : snap === "half" ? "full" : "half");
+    const order: Snap[] = ["peek", "half", "full"];
+    const i = order.indexOf(snap);
+    if (Math.abs(total) > 0.6 || Math.abs(vel) > 0.6) return onSnap(order[Math.min(2, Math.max(0, i + (total > 0 ? 1 : -1)))]);
+    onSnap(order.reduce((a, b) => (Math.abs(heights[b] - drag) < Math.abs(heights[a] - drag) ? b : a)));
   }
 
   return (
     <section
       aria-label={label}
-      className="lg:hidden fixed inset-x-0 bottom-0 z-30 glass-sheet rounded-t-[30px] shadow-[0_-10px_40px_rgba(31,42,46,0.16)] flex flex-col"
-      style={{ height: h, transition: drag == null ? "height .42s cubic-bezier(.22,1,.36,1)" : undefined }}
+      className="lg:hidden fixed inset-x-0 z-sheet flex flex-col rounded-t-[26px] bg-paper shadow-[0_-8px_30px_rgba(41,62,67,0.14)]"
+      style={{
+        bottom: "var(--nav-total)",
+        height: h,
+        transition: drag == null ? "height .5s cubic-bezier(.32,1.18,.5,1)" : undefined,
+      }}
     >
-      <div className="shrink-0 touch-none cursor-grab" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} role="button" tabIndex={0} aria-label="שינוי גובה החלונית"
+      <div
+        className="shrink-0 touch-none cursor-grab select-none"
+        onPointerDown={down}
+        onPointerMove={move}
+        onPointerUp={up}
+        onPointerCancel={up}
+        role="button"
+        tabIndex={0}
+        aria-label={`${label} — שינוי גובה`}
+        aria-expanded={snap !== "peek"}
         onKeyDown={(e) => {
           if (e.key === "ArrowUp") onSnap(snap === "peek" ? "half" : "full");
           if (e.key === "ArrowDown") onSnap(snap === "full" ? "half" : "peek");
-        }}>
-        <div className="h-6 grid place-items-center">
-          <span className="h-[5px] w-10 rounded-full bg-slate/20" />
+          if (e.key === "Enter" || e.key === " ") onSnap(snap === "peek" ? "half" : "peek");
+        }}
+      >
+        <div className="h-5 grid place-items-center">
+          <span className="h-[5px] w-9 rounded-full bg-slate/20" />
         </div>
         {header}
       </div>
-      <div key={contentKey} className={`flex-1 overflow-y-auto overscroll-contain transition-opacity duration-300 ${snap === "peek" && drag == null ? "opacity-0 pointer-events-none" : ""}`} style={{ paddingBottom: navSpace }}>
+      <div key={contentKey} className={`flex-1 min-h-0 overflow-y-auto overscroll-contain transition-opacity duration-200 ${snap === "peek" && drag == null ? "opacity-0 pointer-events-none" : ""}`}>
         {children}
       </div>
     </section>

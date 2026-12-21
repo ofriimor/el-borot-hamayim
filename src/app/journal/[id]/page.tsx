@@ -7,13 +7,15 @@ import { EmptyState, Stat, TrailMap } from "@/components/bits";
 import { Backpack } from "@/components/brand";
 import PhotoThumb from "@/components/PhotoThumb";
 import ShareStudio from "@/components/ShareStudio";
-import { buildIndex, useProgress, useTrailData } from "@/lib/data";
+import { buildIndex, computeProgress, useProgress, useTrailData } from "@/lib/data";
+import { computeAchievements } from "@/lib/achievements";
 import { bboxOf, formatDuration, formatKm, trackDistanceKm } from "@/lib/geo";
 import { deletePhoto } from "@/lib/photos";
 import { segmentElevationGain, segmentKm } from "@/lib/rewards";
+import { labelActivity } from "@/lib/journal";
+import ShareWithFriends from "@/components/ShareWithFriends";
 import { heDate, type CardData } from "@/lib/shareCard";
 import { actions, useAppState } from "@/lib/store";
-import { deleteRemoteActivity } from "@/lib/supabase";
 import type { BBox } from "@/lib/types";
 
 function ActivityView() {
@@ -26,6 +28,13 @@ function ActivityView() {
   const progress = useProgress(trails, activities);
   const index = useMemo(() => buildIndex(trails), [trails]);
   const a = activities.find((x) => x.id === id);
+  // The achievement this hike unlocked, if any (compare with the journal without it).
+  const unlocked = useMemo(() => {
+    if (!trails.length || !a) return null;
+    const before = computeAchievements(trails, activities, computeProgress(trails, activities.filter((x) => x.id !== a.id)));
+    const after = computeAchievements(trails, activities, progress);
+    return after.find((x) => x.earned && !before.find((b) => b.id === x.id)?.earned)?.title ?? null;
+  }, [trails, activities, progress, a]);
   const [mode, setMode] = useState<"view" | "edit">(() => (sp.get("details") === "1" ? "edit" : "view"));
   const wantsShare = sp.get("share") === "1";
   useEffect(() => {
@@ -55,12 +64,10 @@ function ActivityView() {
 
   const card: CardData | null = useMemo(() => {
     if (!a) return null;
-    const trailNames = [...new Set(segs.map((s) => s.trail.nameHe))];
-    const multi = segs.filter((s) => s.trail.segments.length > 1);
-    const nums = multi.map((s) => s.seg.n).sort((x, y) => x - y);
+    const L = labelActivity(a, index, trails);
     return {
-      trailName: a.title || trailNames.join(" · ") || "טיול",
-      segmentsLine: multi.length === 1 ? `מקטע ${multi[0].seg.n} · ${multi[0].seg.nameHe}` : multi.length > 1 ? `מקטעים ${nums.join(", ")}` : null,
+      trailName: L.title,
+      segmentsLine: L.sub,
       date: a.date,
       distanceKm: distance,
       durationMin: a.durationMin,
@@ -70,8 +77,9 @@ function ActivityView() {
       routeIsTrack: !!trackLL,
       totalPoints: progress.totalPoints,
       trailsDone: progress.completedTrails.length,
+      achievement: unlocked,
     };
-  }, [a, segs, distance, elev, points, trackLL, segLines, progress.totalPoints, progress.completedTrails.length]);
+  }, [a, index, trails, distance, elev, points, trackLL, segLines, progress.totalPoints, progress.completedTrails.length, unlocked]);
 
   if (!a)
     return (
@@ -109,6 +117,7 @@ function ActivityView() {
         </Link>
         <div className="mt-3 eyebrow">{heDate(a.date)}</div>
         <h1 className="mt-1 text-[2.2rem] leading-tight text-slate">{card!.trailName}</h1>
+        {card!.segmentsLine && <p className="mt-1 text-[16px] font-bold text-red-ink">{card!.segmentsLine}</p>}
         {isNew && points > 0 && (
           <div className="mt-5 flex items-center gap-4 rounded-[22px] bg-sand px-5 py-4 rise">
             <Backpack size={44} />
@@ -126,7 +135,7 @@ function ActivityView() {
         <Stat label="מרחק" value={formatKm(distance)} unit="ק״מ" hint={a.distanceKm == null && distance != null ? (a.track ? "מההקלטה" : "סכום המקטעים") : undefined} />
         <Stat label="משך" value={<span className="text-xl">{formatDuration(a.durationMin)}</span>} />
         <Stat label="מוצ׳ילות" value={points} hint={repeated.length ? `${repeated.length} מקטעים כבר הושלמו בעבר` : undefined} />
-        <Stat label="דירוג" value={a.rating ?? "—"} unit={a.rating ? "/ 5" : undefined} />
+        <Stat label="עלייה" value={elev != null ? elev.toLocaleString("he-IL") : "—"} unit={elev != null ? "מ׳" : undefined} />
       </div>
 
       {(trackLL || segLines.length > 0) && (
@@ -188,6 +197,9 @@ function ActivityView() {
       {card && (segs.length > 0 || trackLL) && (
         <section id="share" className="mt-12 px-5 lg:px-0 scroll-mt-6">
           <h2 className="text-2xl text-slate mb-5">כרטיס שיתוף</h2>
+          <div className="mb-5">
+            <ShareWithFriends a={{ local_id: a.id, title: card!.trailName, sub: card!.segmentsLine, date: a.date, km: distance != null ? +distance.toFixed(1) : null, points: points || null }} />
+          </div>
           <ShareStudio data={card} photoIds={a.photoIds} trailPhoto={segs.find((x) => x.trail.photo)?.trail.photo ?? null} fileBase={`el-borot-hamayim-${a.date}`} />
         </section>
       )}
@@ -208,7 +220,6 @@ function ActivityView() {
               onClick={() => {
                 a.photoIds.forEach((p) => deletePhoto(p));
                 actions.deleteActivity(a.id);
-                deleteRemoteActivity(a.id).catch(() => {});
                 router.replace("/journal");
               }}
             >

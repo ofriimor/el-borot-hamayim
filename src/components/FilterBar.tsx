@@ -41,26 +41,32 @@ export default function FilterBar({
 
   return (
     <div>
-      <div className="flex items-center gap-2">
+      {/* Search and filters are one control: the filter switch lives inside the search field. */}
+      <div className={`flex items-center rounded-full ${compact ? "bg-white/90 shadow-[0_2px_12px_rgba(41,62,67,.12)]" : "bg-white shadow-[inset_0_0_0_1px_rgba(41,62,67,.1)]"} ps-4 pe-1.5 min-h-[48px]`}>
         <label className="sr-only" htmlFor={compact ? "q-map" : "q-list"}>
           חיפוש שביל
         </label>
         <input
           id={compact ? "q-map" : "q-list"}
           type="search"
-          className="field flex-1"
-          placeholder="שביל, מקטע או אזור"
+          className="min-w-0 flex-1 bg-transparent text-[16px] text-ink placeholder:text-faint outline-none"
+          placeholder="חיפוש שביל, מקטע או אזור"
           value={value.q}
           onChange={(e) => set("q", e.target.value)}
           enterKeyHint="search"
         />
-        <button type="button" className="btn btn-quiet bg-white/60 shrink-0 px-4" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <button
+          type="button"
+          className={`shrink-0 rounded-full px-3.5 min-h-[38px] text-[13px] font-bold transition-colors ${open || n ? "bg-slate text-white" : "text-slate/70"}`}
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+        >
           סינון{n ? ` · ${n}` : ""}
         </button>
       </div>
 
       {open && (
-        <div className="mt-4 grid gap-5 rise">
+        <div className={`mt-2 grid gap-5 rise ${compact ? "rounded-[22px] bg-paper/95 p-4 shadow-[0_8px_30px_rgba(41,62,67,.16)] max-h-[60dvh] overflow-y-auto" : "mt-4"}`}>
           <Group
             title="אזור"
             value={value.region}

@@ -20,17 +20,17 @@ const act = (date: string, segmentIds: string[], extra: Partial<Activity> = {}):
 describe("expected vs earned backpacks", () => {
   const t = trail("r", [{ km: 10, d: "moderate" }, { km: 5 }]);
   it("shows the full potential before any mark (Ramon showed 0 before)", () => {
-    expect(trailValue(t)).toBe(130 + 50);
-    expect(potentialPoints(t, new Set())).toBe(180);
+    expect(trailValue(t)).toBe(75 + 33);
+    expect(potentialPoints(t, new Set())).toBe(108);
   });
   it("earned + remaining potential = value", () => {
     const p = computeProgress([t], [act("2026-01-01", ["r-1"])]);
-    expect(p.totalPoints).toBe(130);
-    expect(potentialPoints(t, p.completedSegments)).toBe(50);
+    expect(p.totalPoints).toBe(75);
+    expect(potentialPoints(t, p.completedSegments)).toBe(33);
   });
   it("never scores a segment twice; repeats earn nothing", () => {
     const p = computeProgress([t], [act("2026-01-01", ["r-1"]), act("2026-02-01", ["r-1", "r-2"])]);
-    expect(p.totalPoints).toBe(180);
+    expect(p.totalPoints).toBe(108);
     expect(p.ledger.filter((x) => x.segmentId === "r-1")).toHaveLength(1);
   });
   it("un-completing moves the first completion to the next hike, keeping other achievements", () => {
@@ -40,14 +40,14 @@ describe("expected vs earned backpacks", () => {
     expect(before.firstCompletion.get("r-1")?.activityId).toBe(a1.id);
     const after = computeProgress([t], [a2]);
     expect(after.firstCompletion.get("r-1")?.activityId).toBe(a2.id);
-    expect(after.totalPoints).toBe(130);
+    expect(after.totalPoints).toBe(75);
     expect(computeProgress([t], []).totalPoints).toBe(0);
   });
   it("is stable when data updates add a segment length", () => {
     const t2 = trail("r", [{ km: 10, d: "moderate" }, { km: 6 }]);
     const acts = [act("2026-01-01", ["r-2"])];
-    expect(computeProgress([t], acts).totalPoints).toBe(50);
-    expect(computeProgress([t2], acts).totalPoints).toBe(60);
+    expect(computeProgress([t], acts).totalPoints).toBe(33);
+    expect(computeProgress([t2], acts).totalPoints).toBe(39);
   });
 });
 
@@ -62,7 +62,7 @@ describe("segment length quality", () => {
     const t = trail("x", [{ km: null }]);
     t.segments[0].computedKm = 3.4;
     expect(segmentKm(t.segments[0], t)).toBe(3.4);
-    expect(scoreFor(t.segments[0], t).total).toBe(34);
+    expect(scoreFor(t.segments[0], t).total).toBe(22);
   });
 });
 
@@ -106,14 +106,14 @@ describe("search and tabs", () => {
 
 describe("map features", () => {
   const t = trail("m", [{ km: 1 }, { km: 1 }], { start: [35, 32], lines: [[[35, 32], [35.01, 32]]] });
-  it("status: todo / progress / done", () => {
+  it("two states: done only when every segment is done", () => {
     expect(trailStatus(t, new Set())).toBe("todo");
-    expect(trailStatus(t, new Set(["m-1"]))).toBe("progress");
+    expect(trailStatus(t, new Set(["m-1"]))).toBe("todo");
     expect(trailStatus(t, new Set(["m-1", "m-2"]))).toBe("done");
   });
   it("progress-only mode hides untouched routes", () => {
     expect(pointFeatures([t], new Set(), true).features).toHaveLength(0);
-    expect(pointFeatures([t], new Set(["m-1"]), true).features).toHaveLength(1);
+    expect(pointFeatures([t], new Set(["m-1", "m-2"]), true).features).toHaveLength(1);
     expect(lineFeatures([t], new Set(), false).features).toHaveLength(1);
   });
 });
@@ -122,5 +122,35 @@ describe("walking time", () => {
   it("4 km/h plus 10 min per 100 m", () => {
     expect(walkingMinutes(8, 300)).toBe(150);
     expect(walkingMinutes(null, 300)).toBeNull();
+  });
+});
+
+describe("stored awards", () => {
+  it("honours the award recorded on the activity even after the model or data changes", async () => {
+    const { scoreSegment } = await import("../src/lib/rewards");
+    const t = trail("s", [{ km: 10 }]);
+    const recorded = { ...scoreSegment(10, null, 0), total: 999 };
+    const p = computeProgress([t], [act("2026-01-01", ["s-1"], { awards: [{ segmentId: "s-1", breakdown: recorded }] })]);
+    expect(p.totalPoints).toBe(999);
+  });
+});
+
+describe("journal naming", () => {
+  it("names one segment as that segment, never as the whole trail", async () => {
+    const { labelActivity } = await import("../src/lib/journal");
+    const { buildIndex } = await import("../src/lib/data");
+    const g = trail("golan", [{ km: 9 }, { km: 8 }, { km: 7 }, { km: 10 }]);
+    g.segments[3].nameHe = "מג׳דל שמס – מסעדה";
+    const idx = buildIndex([g]);
+    expect(labelActivity(act("2026-12-21", ["golan-4"]), idx, [g])).toMatchObject({ title: "golan", sub: "מקטע 4 · מג׳דל שמס – מסעדה" });
+    expect(labelActivity(act("2026-12-21", ["golan-1", "golan-3"]), idx, [g]).sub).toBe("מקטעים 1, 3");
+    expect(labelActivity(act("2026-12-21", g.segments.map((s) => s.id), { wholeTrailId: "golan" }), idx, [g]).sub).toBe("כל השביל");
+  });
+  it("whole-trail completion does not re-award segments already completed", async () => {
+    const { awardsFor } = await import("../src/lib/rewards");
+    const { buildIndex } = await import("../src/lib/data");
+    const g = trail("golan", [{ km: 9 }, { km: 8 }]);
+    const w = awardsFor(["golan-1", "golan-2"], new Set(["golan-1"]), buildIndex([g]));
+    expect(w.map((x) => x.segmentId)).toEqual(["golan-2"]);
   });
 });

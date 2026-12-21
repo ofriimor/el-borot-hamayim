@@ -1,22 +1,22 @@
 import type { CSSProperties } from "react";
 
 /**
- * Brand mark: the round mouth of an ancient cistern (בור מים) seen from above,
- * its water rings read as topographic contour lines, crossed by a single trail.
+ * Brand mark — "הסימון שמוביל אל המים".
+ * The Israeli three-stripe trail marking, painted slightly askew as on a rock:
+ * white, the trail colour, and a third stripe that has become water.
+ * The marking you follow, and where it leads. See docs/brand.md for the concepts considered.
  */
-export function LogoMark({ size = 40, animated = false, className = "" }: { size?: number; animated?: boolean; className?: string }) {
-  const draw = (delay: number, len = 260): CSSProperties | undefined =>
-    animated
-      ? { strokeDasharray: len, strokeDashoffset: len, animation: `draw 1.6s ${delay}s cubic-bezier(.22,1,.36,1) forwards` }
-      : undefined;
+export function LogoMark({ size = 40, animated = false, className = "", tile = true, onLight = false }: { size?: number; animated?: boolean; className?: string; tile?: boolean; onLight?: boolean }) {
+  const paint = (i: number): CSSProperties | undefined =>
+    animated ? { clipPath: "inset(0 100% 0 0)", animation: `paint .34s ${0.12 + i * 0.16}s cubic-bezier(.65,0,.35,1) forwards` } : undefined;
   return (
-    <svg viewBox="0 0 64 64" width={size} height={size} className={className} aria-hidden="true">
-      <circle cx="32" cy="32" r="31" fill="#293E43" />
-      <path d="M32 6.5c13.6 0 25 10.9 25 25.3 0 14.2-11 25.7-25 25.7S7 46.3 7 32.1C7 17.7 18.4 6.5 32 6.5Z" fill="none" stroke="#DBC39D" strokeOpacity=".35" strokeWidth="1.3" style={draw(0.1)} />
-      <path d="M32.6 13c10.5.3 18.4 8.6 18.2 19.1-.2 10.4-8.6 18.7-19 18.5-10.2-.2-17.9-8.9-17.6-19.1.3-10.3 8.2-18.8 18.4-18.5Z" fill="none" stroke="#DBC39D" strokeOpacity=".55" strokeWidth="1.3" style={draw(0.25)} />
-      <path d="M31.6 19.6c7.2-.3 12.9 5.3 12.8 12.6 0 7-5.6 12.3-12.6 12.2-6.9-.1-12.2-5.7-12-12.5.2-6.6 5.3-12 11.8-12.3Z" fill="none" stroke="#DBC39D" strokeOpacity=".8" strokeWidth="1.3" style={draw(0.4)} />
-      <ellipse cx="32" cy="32.2" rx="6.2" ry="5.8" fill="#DBC39D" />
-      <path d="M14 58c4-6 4.5-10.5 9.5-13.5 4.5-2.7 6.8-6.2 8.5-12.3" fill="none" stroke="#DA525D" strokeWidth="3.2" strokeLinecap="round" style={draw(0.7, 60)} />
+    <svg viewBox="0 0 120 120" width={size} height={size} className={className} aria-hidden="true">
+      {tile && <rect width="120" height="120" rx="27" fill={onLight ? "#FAF8F4" : "#293E43"} />}
+      <g transform="rotate(-8 60 60)">
+        <path d="M40 28 H80 a10 10 0 0 1 10 10 V49.3 H30 V38 a10 10 0 0 1 10 -10Z" fill="#FAF8F4" stroke={onLight ? "#293E43" : "none"} strokeWidth={onLight ? 3 : 0} style={paint(0)} />
+        <rect x="30" y="49.3" width="60" height="21.4" fill="#DA525D" style={paint(1)} />
+        <path d="M30 70.7 H90 V82 a10 10 0 0 1 -10 10 H40 a10 10 0 0 1 -10 -10Z" fill="#9BD5D4" style={paint(2)} />
+      </g>
     </svg>
   );
 }
@@ -25,9 +25,7 @@ export function Wordmark({ className = "", size = "text-xl" }: { className?: str
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <LogoMark size={30} />
-      <span className={`font-display ${size} leading-none text-slate`}>
-        אל בורות <span className="text-sienna">המים</span>
-      </span>
+      <span className={`font-display ${size} leading-none text-slate`}>אל בורות המים</span>
     </span>
   );
 }
