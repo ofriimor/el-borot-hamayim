@@ -24,7 +24,7 @@ const REJECT =
 const REJECT_NAME =
   /(hospital|conference|plenar|airstrip|airport|subaru|toyota|forester|at_night|roads_system|kikar|square|market|police|kibbutz|ulpana|group|church|kirche|temple_mount|mosque|factory|amfert|industr|water_plant|calendar|\bgate|highway|route_\d|road_\d|scorpion|ibex|deer|onager|gazelle|female|\bmale|fishermen|alma_mater|visit|entrance|_hot_|street|downtown|neighborhood|campus|stadium|\bmall\b|cycleway|pavement|vegetarian|integrated|winery|synagogue|monastery|studio|rehabilitation|center|centre|club|dorms|technion|spectrum|iss\d|view_of_earth|herzl|pubs|_sole|batch|meeting|ישיבת|19\d\d\.jpe?g$|city_center|barn|menorah)/i;
 // "Genus_species…" (case-sensitive) and long numeric suffixes are species photos (iNaturalist).
-const ORGANISM = /^[A-Z][a-z]+_[a-z]{5,}(\.|_\d|_kz\d)|_\d{9}\.jpe?g$|buthus|orthochirus/;
+const ORGANISM = /^[A-Z][a-z]+_[a-z]{5,}(\.|_\d|_kz\d)|_\d{9}\.jpe?g$|[Bb]uthus|[Oo]rthochirus|_kz\d/;
 export const badName = (file) => {
   const f = String(file).replace(/^File:/, "").replace(/ /g, "_"); // API titles use spaces, file pages underscores
   return REJECT_NAME.test(f) || ORGANISM.test(f);
