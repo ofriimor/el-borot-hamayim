@@ -51,26 +51,21 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         <Onboarding />
       ) : (
         <div className="min-h-dvh">
-          {/* Desktop: floating glass bar */}
-          <header className="hidden lg:flex fixed top-4 inset-x-0 z-40 justify-center pointer-events-none">
-            <div className="glass pointer-events-auto flex items-center gap-2 rounded-full ps-3 pe-2 py-2">
-              <Link href="/" aria-label="אל בורות המים" className="flex items-center gap-2 pe-3">
-                <LogoMark size={30} />
-                <span className="font-display text-lg text-slate">
-                  אל בורות <span className="text-red">המים</span>
-                </span>
-              </Link>
-              <NavPills path={path} />
-            </div>
+          {/* Desktop: a slim top bar */}
+          <header className="hidden lg:flex fixed top-0 inset-x-0 z-nav items-center justify-between px-8 h-16 nav-surface-top">
+            <Link href="/" aria-label="אל בורות המים" className="flex items-center gap-2.5">
+              <LogoMark size={32} />
+              <span className="font-display text-[1.2rem] text-slate">אל בורות המים</span>
+            </Link>
+            <NavTabs path={path} />
           </header>
 
-          <main className="pb-[calc(var(--nav-h)+var(--safe-bottom)+1rem)] lg:pb-0">{children}</main>
+          {/* Every scrolling screen clears the bottom bar so its last item stays reachable; the map docks to it itself. */}
+          <main className={path === "/" ? "" : "page-bottom lg:pt-16"}>{children}</main>
 
-          {/* Mobile: floating glass tab bar, words not icons */}
-          <nav aria-label="ניווט ראשי" className="lg:hidden fixed inset-x-0 z-40 flex justify-center pointer-events-none" style={{ bottom: "calc(var(--safe-bottom) + 10px)" }}>
-            <div className="glass pointer-events-auto rounded-full p-1.5">
-              <NavPills path={path} />
-            </div>
+          {/* Mobile: a full-width bar docked to the bottom edge, above the home indicator */}
+          <nav aria-label="ניווט ראשי" className="lg:hidden fixed inset-x-0 bottom-0 z-nav nav-surface" style={{ paddingBottom: "var(--safe-bottom)" }}>
+            <NavTabs path={path} />
           </nav>
           <AchievementToast />
         </div>
@@ -80,23 +75,23 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   );
 }
 
-function NavPills({ path }: { path: string }) {
+/** Four text tabs; the selected state is a single indicator that glides between them. */
+function NavTabs({ path }: { path: string }) {
+  const active = Math.max(0, NAV.findIndex((n) => n.match(path)));
   return (
-    <ul className="flex items-center">
-      {NAV.map((n) => {
-        const active = n.match(path);
-        return (
-          <li key={n.href}>
-            <Link
-              href={n.href}
-              aria-current={active ? "page" : undefined}
-              className={`block rounded-full px-4 py-2.5 text-[14px] font-bold transition-all duration-300 ${active ? "bg-white text-red shadow-[0_2px_10px_rgba(31,42,46,.12)]" : "text-slate/70 hover:text-slate"}`}
-            >
-              {n.label}
-            </Link>
-          </li>
-        );
-      })}
+    <ul className="relative grid grid-cols-4 h-[var(--nav-h)] lg:h-11 lg:w-[420px] lg:rounded-full lg:bg-slate/[.06]">
+      <li aria-hidden="true" className="nav-indicator" style={{ insetInlineStart: `calc(${active} * 25%)` }} />
+      {NAV.map((n, i) => (
+        <li key={n.href} className="relative">
+          <Link
+            href={n.href}
+            aria-current={i === active ? "page" : undefined}
+            className={`flex h-full items-center justify-center text-[15px] font-bold transition-colors duration-300 ${i === active ? "text-slate" : "text-slate/55 hover:text-slate"}`}
+          >
+            {n.label}
+          </Link>
+        </li>
+      ))}
     </ul>
   );
 }

@@ -109,3 +109,22 @@ export function fileFromTags(t = {}) {
   if (t.image && /upload\.wikimedia\.org\/wikipedia\/commons\//.test(t.image)) return fileFromUrl(t.image);
   return null;
 }
+
+/**
+ * Short Hebrew/English summary of the route's own Wikipedia article (CC BY-SA 4.0).
+ * Shown with attribution and a link; nothing is rewritten or invented.
+ */
+export async function wikiSummary(getJson, titles) {
+  for (const raw of titles) {
+    const [lang, ...rest] = raw.includes(":") ? raw.split(":") : ["he", raw];
+    if (lang !== "he") continue; // the app is Hebrew; English articles are not shown
+    const title = rest.join(":");
+    try {
+      const sum = await politeJson(getJson, `https://he.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, "_"))}`);
+      if (sum?.type === "standard" && sum.extract) return { t: sum.extract.slice(0, 600), src: `https://he.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}` };
+    } catch {
+      /* missing article */
+    }
+  }
+  return null;
+}

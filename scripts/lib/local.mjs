@@ -41,6 +41,26 @@ export function startPoint({ chains, firstWay, access, circular, dist }) {
   return { p: dist(a, firstWay[0]) <= dist(b, firstWay[0]) ? a : b, kind: "start" };
 }
 
+/** The far end of a linear route (the main chain's end that is not the start). Loops have none. */
+export function endPoint({ chains, start, circular, dist }) {
+  if (circular || !chains.length) return null;
+  const main = chains.reduce((a, b) => (b.length > a.length ? b : a), chains[0]);
+  const a = main[0],
+    b = main[main.length - 1];
+  return dist(a, start) >= dist(b, start) ? a : b;
+}
+
+/**
+ * A record that is only a short piece of something larger is not a hike on its own.
+ * Routes under 300 m, or whose mapped geometry has large gaps relative to its length,
+ * are excluded and reported.
+ */
+export function isFragment({ km, gaps }) {
+  if (km == null) return false;
+  if (km < 0.3) return true;
+  return (gaps ?? 0) >= 4 && km < 2;
+}
+
 export function altNames(tags) {
   const out = new Set();
   for (const k of ALT_KEYS) if (tags[k]) String(tags[k]).split(";").forEach((s) => s.trim() && out.add(s.trim()));

@@ -1,18 +1,16 @@
 import type { Trail } from "./types";
 
-export type Status = "done" | "progress" | "todo";
+/** Two map states only. Partial progress on long trails lives on the trail page, not on the map. */
+export type Status = "done" | "todo";
 
 export const STATUS_COLOUR: Record<Status, string> = {
   todo: "#DA525D", // Eugenia Red
-  progress: "#C9A672", // Desert Sand, deepened for contrast on the map
-  done: "#788D65", // Galilee Green
+  done: "#5E7A4A", // Galilee Green, one step deeper so it reads on light terrain
 };
 export const SELECTED_COLOUR = "#293E43"; // Deep Water
 
 export function trailStatus(t: Trail, completed: Set<string>): Status {
-  const n = t.segments.filter((s) => completed.has(s.id)).length;
-  if (!n) return "todo";
-  return n === t.segments.length ? "done" : "progress";
+  return t.segments.length > 0 && t.segments.every((s) => completed.has(s.id)) ? "done" : "todo";
 }
 
 /** Line features: per-segment when every segment has geometry, else the whole trail, else its light outline. */

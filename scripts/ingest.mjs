@@ -21,9 +21,9 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { XMLParser } from "fast-xml-parser";
 import { fromNames, parseMarking } from "./lib/marking.mjs";
-import { fileFromTags, photoFromWikipedia, rejections as photoRejections } from "./lib/photos.mjs";
+import { fileFromTags, photoFromWikipedia, rejections as photoRejections, wikiSummary } from "./lib/photos.mjs";
 import { makeElevation } from "./lib/elevation.mjs";
-import { altNames, decodeFull, dedupe, NOT_WALKING, startPoint } from "./lib/local.mjs";
+import { altNames, decodeFull, dedupe, endPoint, isFragment, NOT_WALKING, startPoint } from "./lib/local.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const OUT_DIR = path.join(ROOT, "public", "data");
@@ -296,7 +296,7 @@ area["ISO3166-1"="IL"][admin_level=2]->.il;
 rel(area.il)["type"="route"]["route"~"^(hiking|foot)$"]["name"];
 out tags center;`;
 
-const KEEP_TAGS = ["wikipedia", "wikidata", "image", "wikimedia_commons", "osmc:symbol", "colour", "alt_name", "old_name", "name:en"];
+const KEEP_TAGS = ["wikipedia", "wikidata", "image", "wikimedia_commons", "osmc:symbol", "colour", "alt_name", "old_name", "name:en", "description", "description:he", "surface", "roundtrip"];
 function photoTags(t = {}) {
   const o = {};
   for (const k of KEEP_TAGS) if (t[k]) o[k] = t[k];
@@ -316,6 +316,7 @@ async function processLocal(e, elevation) {
   const main = chains.reduce((a, b) => (lineKm(b) > lineKm(a) ? b : a), chains[0]);
   const circular = d.tags.roundtrip === "yes" || (chains.length === 1 && hav(main[0], main[main.length - 1]) < 0.15);
   const st = startPoint({ chains, firstWay: d.wayLines[0], access: d.access, circular, dist: kmDist });
+  const end = endPoint({ chains, start: st.p, circular, dist: kmDist });
   const lines = chains.map((l) => simplify(l, 0.00008)).filter((l) => l.length > 1);
   const shape = chains.map((l) => simplify(l, 0.0006)).filter((l) => l.length > 1);
   const bb = bbox(lines);
@@ -327,6 +328,7 @@ async function processLocal(e, elevation) {
     circular,
     start: st.p.map((v) => +v.toFixed(5)),
     sk: st.kind,
+    end,
     lines,
     shape,
     bbox: bb,
@@ -561,6 +563,7 @@ async function main() {
       (first && last && kmDist(first, last) < 0.15);
     t.start = t.official?.start && Array.isArray(t.official.start) ? t.official.start : first;
     t.startKind = first ? (loop ? "onroute" : "start") : null;
+    t.end = !loop && main ? (kmDist(main[0], t.start ?? first) >= kmDist(main[main.length - 1], t.start ?? first) ? main[0] : main[main.length - 1]) : null;
     // Never expose raw OSM values in "official" fields.
     if (t.official && typeof t.official.marking === "string" && /[a-z_]+:/.test(t.official.marking)) {
       t.osmSymbol = t.official.marking;
@@ -616,12 +619,21 @@ async function main() {
         if (photo) quality.photos++;
         else quality.photosRejected++;
       } else if (fileFromTags(t)) quality.photosSkippedOsmTag = (quality.photosSkippedOsmTag || 0) + 1;
+      if (isFragment(g)) {
+        (quality.fragments ||= []).push({ id: e.id, name, km: g.km });
+        continue;
+      }
+      const desc = String(t["description:he"] || t.description || "").trim();
+      const wiki = t.wikipedia ? await wikiSummary(getJson, [t.wikipedia]) : null;
       out.push({
         id: e.id,
         n: name.slice(0, 80),
         alt: altNames(t),
         c: g.start,
         sk: g.sk,
+        e: g.end ? [+g.end[0].toFixed(5), +g.end[1].toFixed(5)] : null,
+        d: desc && /[\u0590-\u05FF]/.test(desc) ? desc.slice(0, 400) : null,
+        w: wiki,
         km: g.km,
         gaps: g.gaps,
         rt: g.circular ? 1 : 0,
@@ -655,6 +667,7 @@ async function main() {
     if (t.osm?.tags?.wikipedia) titles.unshift(t.osm.tags.wikipedia);
     let photo = await photoFromWikipedia(getJson, titles);
     t.photo = photo;
+    t.wiki = await wikiSummary(getJson, titles);
     const cat = CATALOG.trails.find((c) => c.id === t.id);
     t.marking = cat?.marking ? fromNames(cat.marking) : parseMarking(t.osm?.tags ?? (t.osmSymbol ? { "osmc:symbol": t.osmSymbol } : {}));
     delete t.osmSymbol;

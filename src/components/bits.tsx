@@ -173,12 +173,17 @@ export function TrailArt({ t, className = "", credit = false, rounded = "", size
   );
 }
 
-export function BackpackCount({ points, className = "" }: { points: number; className?: string }) {
+/** The backpack total. Compact on the map (icon + number), labelled elsewhere. Never clips: no fixed widths. */
+export function BackpackCount({ points, className = "", compact = false }: { points: number; className?: string; compact?: boolean }) {
   return (
-    <Link href="/profile" className={`glass inline-flex items-center gap-2 rounded-full ps-2.5 pe-4 py-1.5 ${className}`} aria-label={`${points} מוצ׳ילות`}>
-      <Backpack size={24} />
-      <span className="num text-[1.15rem] leading-none text-slate">{points.toLocaleString("he-IL")}</span>
-      <span className="text-[12px] font-bold text-mute">מוצ׳ילות</span>
+    <Link
+      href="/profile"
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/90 shadow-[0_2px_12px_rgba(41,62,67,.12)] ps-2 pe-3.5 min-h-[48px] ${className}`}
+      aria-label={`${points.toLocaleString("he-IL")} מוצ׳ילות`}
+    >
+      <Backpack size={compact ? 28 : 26} />
+      <span className="num text-[1.15rem] leading-none text-slate whitespace-nowrap">{points.toLocaleString("he-IL")}</span>
+      {!compact && <span className="text-[12px] font-bold text-mute whitespace-nowrap">מוצ׳ילות</span>}
     </Link>
   );
 }

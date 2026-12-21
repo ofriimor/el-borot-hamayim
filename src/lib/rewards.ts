@@ -1,39 +1,46 @@
 import type { Activity, Difficulty, Segment, Trail } from "./types";
 
 /**
- * מוצ׳ילות — scoring system, version 2.
+ * מוצ׳ילות — scoring system, version 3.
  *
- * Deterministic and transparent:
- *   base       = segment km × 10
- *   multiplier = by official difficulty (unknown → 1.0)
- *   elevation  = +5 per 100 m gain, capped at +50 — official gain, else the SRTM
- *                estimate computed at build time (0 when neither exists)
- *   total      = round(base × multiplier + elevation)
+ *   hours      = walking-time estimate, the same for everyone:
+ *                km / 4 km/h + 10 min per 100 m of climb
+ *   base       = km × 5 + hours × 6 + gain_m / 50
+ *   multiplier = terrain/difficulty: קל 1.00 · בינוני 1.15 · קשה 1.35 · מאתגר 1.55
+ *   total      = round(base × multiplier)
  *
- * Distance uses the official segment length when published, otherwise the
- * length measured on the imported OSM geometry. Rewards are granted once per
- * segment — on its first completion — and never depend on speed, pace or
- * conditions, so nothing about how fast or in what weather you walked can
- * earn more. Re-hiking a segment is recorded in the journal without reward.
+ * Why these weights: distance, time and climb are correlated, so each term is kept
+ * small. On flat ground a km is worth 5 + 1.5 = 6.5; every 100 m of climb adds
+ * 2 (direct) + 1 (through time) = 3, so a steep 20 km day outscores a flat 20 km
+ * walk by the climb, and the difficulty multiplier separates technical terrain.
+ * The time term uses the estimate, never the user's recorded time, so walking
+ * slower earns nothing. Nothing rewards speed, weather or risk.
+ *
+ * Missing data is scored conservatively (difficulty unknown → 1.00, climb unknown
+ * → 0) and the result is flagged `provisional`. Each award stores its inputs and
+ * the model version; an award recorded on an activity is honoured as recorded.
+ * Only the first completion of a segment earns backpacks; repeats are journal-only.
  */
-export const SCORING_VERSION = 2;
+export const SCORING_VERSION = 3;
 
 export const DIFFICULTY_MULTIPLIER: Record<Difficulty, number> = {
   easy: 1.0,
-  moderate: 1.3,
-  difficult: 1.6,
-  "very-difficult": 2.0,
+  moderate: 1.15,
+  difficult: 1.35,
+  "very-difficult": 1.55,
 };
 
 export const DIFFICULTY_LABEL: Record<Difficulty, string> = {
   easy: "קל",
   moderate: "בינוני",
   difficult: "קשה",
-  "very-difficult": "קשה מאוד",
+  "very-difficult": "מאתגר",
 };
 
-export const ELEVATION_POINTS_PER_100M = 5;
-export const ELEVATION_CAP = 50;
+/** Consistent walking-time estimate used for scoring and display. */
+export function estimateHours(km: number, gainM: number | null): number {
+  return km / 4 + (gainM && gainM > 0 ? gainM / 600 : 0);
+}
 
 /**
  * Segment length: official, else measured on its geometry, else (when only the
@@ -77,18 +84,34 @@ export function trailValue(trail: Trail): number {
 
 export interface RewardBreakdown {
   km: number;
+  gainM: number;
+  hours: number;
+  difficulty: Difficulty | null;
   base: number;
   multiplier: number;
-  elevationBonus: number;
   total: number;
+  /** true when difficulty or climb was unknown and a conservative value was used */
+  provisional: boolean;
+  version: number;
 }
 
 export function scoreSegment(km: number | null, difficulty: Difficulty | null, gainM: number | null): RewardBreakdown {
   const k = Math.max(0, km ?? 0);
-  const base = k * 10;
+  const g = gainM && gainM > 0 ? gainM : 0;
+  const hours = estimateHours(k, g);
+  const base = k * 5 + hours * 6 + g / 50;
   const multiplier = difficulty ? DIFFICULTY_MULTIPLIER[difficulty] : 1.0;
-  const elevationBonus = gainM && gainM > 0 ? Math.min(ELEVATION_CAP, (gainM / 100) * ELEVATION_POINTS_PER_100M) : 0;
-  return { km: k, base, multiplier, elevationBonus, total: Math.round(base * multiplier + elevationBonus) };
+  return {
+    km: +k.toFixed(2),
+    gainM: Math.round(g),
+    hours: +hours.toFixed(2),
+    difficulty,
+    base: +base.toFixed(2),
+    multiplier,
+    total: k > 0 ? Math.round(base * multiplier) : 0,
+    provisional: k > 0 && (!difficulty || gainM == null),
+    version: SCORING_VERSION,
+  };
 }
 
 export interface RewardTx {
@@ -125,11 +148,10 @@ export function buildLedger(acts: Activity[], index: Map<string, SegmentIndexEnt
       const sid = entry.seg.id; // merged duplicates resolve to one canonical segment
       if (seen.has(sid)) continue;
       seen.add(sid);
-      const br = scoreSegment(
-        segmentKm(entry.seg, entry.trail),
-        segmentDifficulty(entry.seg, entry.trail),
-        segmentElevationGain(entry.seg, entry.trail),
-      );
+      // An award recorded when the hike was saved is honoured as recorded (auditable history);
+      // otherwise the current model scores it.
+      const stored = a.awards?.find((w) => w.segmentId === sid || w.segmentId === raw);
+      const br = stored?.breakdown ?? scoreFor(entry.seg, entry.trail);
       ledger.push({
         segmentId: sid,
         trailId: entry.trail.id,
@@ -137,9 +159,20 @@ export function buildLedger(acts: Activity[], index: Map<string, SegmentIndexEnt
         date: a.date,
         points: br.total,
         breakdown: br,
-        version: SCORING_VERSION,
+        version: br.version,
       });
     }
   }
   return ledger;
+}
+
+/** Awards for the segments this activity completes for the first time (stored on save). */
+export function awardsFor(segmentIds: string[], completed: Set<string>, index: Map<string, SegmentIndexEntry>): { segmentId: string; breakdown: RewardBreakdown }[] {
+  const out: { segmentId: string; breakdown: RewardBreakdown }[] = [];
+  for (const raw of segmentIds) {
+    const e = index.get(raw);
+    if (!e || completed.has(e.seg.id) || out.some((o) => o.segmentId === e.seg.id)) continue;
+    out.push({ segmentId: e.seg.id, breakdown: scoreFor(e.seg, e.trail) });
+  }
+  return out;
 }

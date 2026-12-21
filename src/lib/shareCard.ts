@@ -1,8 +1,8 @@
 "use client";
-import { trimEnds } from "./geo";
 
-export type CardFormat = "story" | "square";
-export type CardTemplate = "landscape" | "route" | "passport";
+export type CardFormat = "story" | "portrait" | "square";
+export type CardTemplate = "landscape" | "cartographic" | "achievement";
+export const CARD_SIZE: Record<CardFormat, [number, number]> = { story: [1080, 1920], portrait: [1080, 1350], square: [1080, 1080] };
 
 export interface CardData {
   trailName: string;
@@ -18,6 +18,8 @@ export interface CardData {
   /** Passport template: running totals (optional). */
   totalPoints?: number | null;
   trailsDone?: number | null;
+  /** A newly unlocked achievement, when this hike unlocked one. */
+  achievement?: string | null;
 }
 
 export interface CardOptions {
@@ -137,8 +139,7 @@ function fitText(ctx: CanvasRenderingContext2D, text: string, font: (px: number)
 
 export async function renderCard(data: CardData, o: CardOptions, backpackSvg: string): Promise<HTMLCanvasElement> {
   await ensureFonts();
-  const W = 1080,
-    H = o.format === "story" ? 1920 : 1080;
+  const [W, H] = CARD_SIZE[o.format] ?? CARD_SIZE.story;
   const c = document.createElement("canvas");
   c.width = W;
   c.height = H;
@@ -146,201 +147,183 @@ export async function renderCard(data: CardData, o: CardOptions, backpackSvg: st
   ctx.direction = "rtl";
   ctx.textAlign = "right";
   ctx.textBaseline = "alphabetic";
-
+  // Instagram Story keeps ~250 px clear at top and bottom for its own UI.
+  const safeTop = o.format === "story" ? 250 : 80;
+  const safeBottom = o.format === "story" ? 250 : 80;
   const M = 84;
-  const template = o.template ?? (o.photo ? "landscape" : "route");
-  if (template === "passport") return drawPassport(c, ctx, data, o, backpackSvg);
-  if (template === "route") o = { ...o, photo: null };
-  const dark = !!o.photo;
+  const template: CardTemplate = o.template ?? (o.photo ? "landscape" : "cartographic");
+  const pack = await loadImage("data:image/svg+xml;charset=utf-8," + encodeURIComponent(backpackSvg)).catch(() => null);
+  const lines = data.route.filter((l) => l.length > 1);
 
-  // Background
-  if (o.photo) {
-    const url = URL.createObjectURL(o.photo);
+  if (template === "achievement") {
+    // Deep Water, concentric rings like a stamp; the backpack is the hero.
+    ctx.fillStyle = P.slate;
+    ctx.fillRect(0, 0, W, H);
+    const cy = safeTop + (H - safeTop - safeBottom) * 0.36;
+    ctx.save();
+    for (let i = 1; i < 14; i++) {
+      ctx.strokeStyle = `rgba(155,213,212,${0.2 - i * 0.012})`;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(W / 2, cy, 90 + i * 46, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+    const ps = Math.min(380, (H - safeTop - safeBottom) * 0.32);
+    if (pack) ctx.drawImage(pack, (W - ps) / 2, cy - ps * 0.6, ps, ps * 1.16);
+    ctx.textAlign = "center";
+    let y = cy + ps * 0.75;
+    if (data.points) {
+      ctx.fillStyle = P.paper;
+      ctx.font = `400 ${Math.round(ps * 0.42)}px "Secular One"`;
+      ctx.fillText(`${data.points.toLocaleString("he-IL")}+`, W / 2, y);
+      y += 64;
+      ctx.font = '700 42px "Assistant"';
+      ctx.fillStyle = P.spring;
+      ctx.fillText("מוצ׳ילות", W / 2, y);
+      y += 34;
+    }
+    if (data.achievement) {
+      y += 50;
+      ctx.font = '700 34px "Assistant"';
+      ctx.fillStyle = P.ivory;
+      ctx.fillText("הישג חדש", W / 2, y);
+      y += 62;
+      ctx.fillStyle = P.paper;
+      fitText(ctx, data.achievement, (px) => `400 ${px}px "Secular One"`, W - 2 * M, 64, 40);
+      ctx.fillText(data.achievement, W / 2, y);
+    }
+    footer(ctx, data, W, H, M, safeBottom, true, true);
+    brand(ctx, W, M, safeTop, true);
+    return c;
+  }
+
+  const dark = template === "landscape" && !!o.photo;
+  if (dark) {
+    const url = URL.createObjectURL(o.photo!);
     try {
       const img = await loadImage(url);
-      const s = Math.max(W / img.width, H / img.height);
-      ctx.drawImage(img, (W - img.width * s) / 2, (H - img.height * s) / 2, img.width * s, img.height * s);
+      const s2 = Math.max(W / img.width, H / img.height);
+      ctx.drawImage(img, (W - img.width * s2) / 2, (H - img.height * s2) / 2, img.width * s2, img.height * s2);
     } finally {
       URL.revokeObjectURL(url);
     }
-    // legibility scrim: a calm slate wash, heavier where the text sits
-    ctx.fillStyle = "rgba(31,42,46,0.28)";
-    ctx.fillRect(0, 0, W, H);
-    const g = ctx.createLinearGradient(0, H * 0.45, 0, H);
-    g.addColorStop(0, "rgba(31,42,46,0)");
-    g.addColorStop(1, "rgba(31,42,46,0.78)");
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "rgba(20,26,29,0.45)");
+    g.addColorStop(0.22, "rgba(20,26,29,0.05)");
+    g.addColorStop(0.5, "rgba(20,26,29,0.1)");
+    g.addColorStop(1, "rgba(20,26,29,0.86)");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
   } else {
+    // Cartographic: limestone with contour bands in sand, the route in Eugenia Red on top.
     ctx.fillStyle = P.paper;
     ctx.fillRect(0, 0, W, H);
-    // faint topographic rings behind the route
     ctx.save();
-    ctx.strokeStyle = "#EFE5D3";
-    ctx.lineWidth = 2;
-    for (let i = 1; i < 14; i++) {
+    const cx = W * 0.58,
+      cy = H * 0.42;
+    for (let i = 18; i >= 1; i--) {
+      ctx.fillStyle = i % 2 ? "#F4EEE3" : P.paper;
       ctx.beginPath();
-      ctx.ellipse(W * 0.62, H * 0.38, i * 46, i * 38, -0.35, 0, Math.PI * 2);
-      ctx.stroke();
+      for (let k = 0; k <= 72; k++) {
+        const t = (k / 72) * Math.PI * 2;
+        const wob = 1 + 0.08 * Math.sin(3 * t + i * 0.7) + 0.05 * Math.cos(5 * t - i);
+        const x = cx + Math.cos(t) * i * 44 * wob * 1.15,
+          y = cy + Math.sin(t) * i * 40 * wob;
+        if (k) ctx.lineTo(x, y);
+        else ctx.moveTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fill();
     }
     ctx.restore();
   }
 
-  const fg = dark ? P.paper : P.slate;
-  const sub = dark ? "rgba(250,246,238,0.82)" : P.mute;
-
-  // Header: brand
-  drawMark(ctx, W - M - 30, M + 30, 30, dark);
-  ctx.fillStyle = fg;
-  ctx.font = '400 38px "Secular One"';
-  ctx.fillText("אל בורות המים", W - M - 78, M + 44);
-  ctx.textAlign = "left";
-  ctx.font = '700 30px "Assistant"';
-  ctx.fillStyle = sub;
-  ctx.fillText(heDate(data.date), M, M + 42);
-  ctx.textAlign = "right";
-
   // Route
-  const routeBox = o.format === "story" ? { x: M + 40, y: 300, w: W - 2 * M - 80, h: 820 } : { x: M + 330, y: 190, w: W - 2 * M - 330, h: 420 };
-  if (o.showRoute && data.route.length) {
-    const lines = o.hideEndpoints && data.routeIsTrack ? data.route.map((l) => trimEnds(l, 0.1)) : data.route;
-    drawRoute(ctx, lines, routeBox, dark ? "rgba(31,42,46,0.35)" : P.paper, o.format === "story" ? 24 : 18);
-    drawRoute(ctx, lines, routeBox, dark ? P.ivory : P.sienna, o.format === "story" ? 11 : 9);
+  const textBlock = o.format === "square" ? 420 : 520;
+  const box = { x: M + 20, y: safeTop + 90, w: W - 2 * M - 40, h: H - safeTop - safeBottom - textBlock - 90 };
+  if (lines.length && box.h > 160) {
+    drawRoute(ctx, lines, box, dark ? "rgba(20,26,29,0.35)" : P.paper, 24);
+    drawRoute(ctx, lines, box, dark ? P.paper : P.sienna, 10);
   }
 
   // Title block
-  const titleY = o.format === "story" ? 1290 : 700;
-  const tpx = fitText(ctx, data.trailName, (px) => `400 ${px}px "Secular One"`, W - 2 * M, o.format === "story" ? 104 : 84, 52);
-  ctx.fillStyle = fg;
-  ctx.fillText(data.trailName, W - M, titleY);
-  let y = titleY + 18;
+  const fg = dark ? P.paper : P.slate;
+  let y = H - safeBottom - textBlock + 70;
   if (data.segmentsLine) {
-    ctx.fillStyle = dark ? P.ivory : P.sienna;
-    const spx = fitText(ctx, data.segmentsLine, (px) => `700 ${px}px "Assistant"`, W - 2 * M, 40, 26);
-    y += spx + 14;
+    ctx.fillStyle = dark ? P.spring : P.sienna;
+    fitText(ctx, data.segmentsLine, (px) => `700 ${px}px "Assistant"`, W - 2 * M, 40, 26);
     ctx.fillText(data.segmentsLine, W - M, y);
-  }
-  void tpx;
+    y += 92;
+  } else y += 40;
+  ctx.fillStyle = fg;
+  const tpx = fitText(ctx, data.trailName, (px) => `400 ${px}px "Secular One"`, W - 2 * M, 100, 52);
+  ctx.fillText(data.trailName, W - M, y);
+  y += Math.round(tpx * 0.5);
 
-  // Stats
-  const stats: { label: string; value: string; unit: string; pack?: boolean }[] = [];
-  if (o.showDistance && data.distanceKm != null) stats.push({ label: "מרחק", value: data.distanceKm >= 100 ? String(Math.round(data.distanceKm)) : data.distanceKm.toFixed(1), unit: "ק״מ" });
-  if (o.showDuration && data.durationMin != null) stats.push({ label: "משך", value: fmtDuration(data.durationMin), unit: data.durationMin >= 60 ? "שעות" : "דק׳" });
-  if (o.showElevation && data.elevationM != null) stats.push({ label: "עלייה", value: data.elevationM.toLocaleString("he-IL"), unit: "מ׳" });
-  if (o.showPoints && data.points != null) stats.push({ label: "מוצ׳ילות", value: String(data.points), unit: "", pack: true });
+  // Stats row
+  const stats: { v: string; l: string; pack?: boolean }[] = [];
+  if (data.distanceKm != null) stats.push({ v: data.distanceKm < 20 ? data.distanceKm.toFixed(1) : String(Math.round(data.distanceKm)), l: "ק״מ" });
+  if (o.showDuration && data.durationMin) stats.push({ v: fmtDuration(data.durationMin), l: "משך" });
+  if (data.elevationM) stats.push({ v: data.elevationM.toLocaleString("he-IL"), l: "מ׳ עלייה" });
+  if (o.showPoints && data.points) stats.push({ v: `${data.points}+`, l: "מוצ׳ילות", pack: true });
+  const sy = H - safeBottom - 110;
+  const colW = (W - 2 * M) / Math.max(1, stats.length);
+  stats.forEach((st, i) => {
+    const xr = W - M - i * colW;
+    ctx.textAlign = "right";
+    ctx.fillStyle = st.pack ? (dark ? P.paper : P.sienna) : fg;
+    ctx.font = '400 76px "Secular One"';
+    ctx.fillText(st.v, xr, sy);
+    const vw = ctx.measureText(st.v).width;
+    if (st.pack && pack) ctx.drawImage(pack, xr - vw - 66, sy - 62, 54, 63);
+    ctx.font = '700 28px "Assistant"';
+    ctx.fillStyle = dark ? "rgba(250,248,244,0.78)" : P.mute;
+    ctx.fillText(st.l, xr, sy + 46);
+  });
 
-  const statsY = o.format === "story" ? 1640 : 930;
-  if (stats.length) {
-    ctx.fillStyle = dark ? "rgba(250,246,238,0.28)" : "#E3D8C4";
-    ctx.fillRect(M, statsY - 130, W - 2 * M, 2);
-    const colW = (W - 2 * M) / stats.length;
-    let pack: HTMLImageElement | null = null;
-    if (stats.some((s) => s.pack)) pack = await loadImage("data:image/svg+xml;charset=utf-8," + encodeURIComponent(backpackSvg)).catch(() => null);
-    stats.forEach((s, i) => {
-      const xr = W - M - i * colW;
-      ctx.fillStyle = sub;
-      ctx.font = '700 28px "Assistant"';
-      ctx.fillText(s.label, xr, statsY - 70);
-      ctx.fillStyle = fg;
-      ctx.font = `400 ${o.format === "story" ? 84 : 72}px "Secular One"`;
-      ctx.fillText(s.value, xr, statsY + 14);
-      const vw = ctx.measureText(s.value).width;
-      if (s.unit) {
-        ctx.fillStyle = sub;
-        ctx.font = '700 28px "Assistant"';
-        ctx.fillText(s.unit, xr - vw - 12, statsY + 14);
-      }
-      if (s.pack && pack) ctx.drawImage(pack, xr - vw - 64, statsY - 46, 50, 58);
-    });
-  }
-  if (o.photo && o.photoCredit) drawCredit(ctx, o.photoCredit, W, H);
-
+  brand(ctx, W, M, safeTop, dark);
+  ctx.textAlign = "left";
+  ctx.font = '700 30px "Assistant"';
+  ctx.fillStyle = dark ? "rgba(250,248,244,0.85)" : P.mute;
+  ctx.fillText(heDate(data.date), M, safeTop + 42);
+  if (dark && o.photoCredit) drawCredit(ctx, o.photoCredit, H, safeBottom);
   return c;
 }
 
-function drawCredit(ctx: CanvasRenderingContext2D, credit: string, W: number, H: number) {
+function brand(ctx: CanvasRenderingContext2D, W: number, M: number, top: number, dark: boolean) {
+  ctx.save();
+  ctx.textAlign = "right";
+  drawMark(ctx, W - M - 26, top + 30, 26, dark);
+  ctx.fillStyle = dark ? P.paper : P.slate;
+  ctx.font = '400 36px "Secular One"';
+  ctx.fillText("אל בורות המים", W - M - 70, top + 43);
+  ctx.restore();
+}
+
+function footer(ctx: CanvasRenderingContext2D, data: CardData, W: number, H: number, M: number, safeBottom: number, dark: boolean, center: boolean) {
+  ctx.save();
+  ctx.textAlign = center ? "center" : "right";
+  ctx.fillStyle = dark ? P.paper : P.slate;
+  fitText(ctx, data.trailName, (px) => `400 ${px}px "Secular One"`, W - 2 * M, 64, 38);
+  const y = H - safeBottom - 120;
+  ctx.fillText(data.trailName, center ? W / 2 : W - M, y);
+  ctx.font = '700 30px "Assistant"';
+  ctx.fillStyle = dark ? "rgba(250,248,244,0.75)" : P.mute;
+  const line = [data.segmentsLine, data.distanceKm != null ? `${data.distanceKm < 20 ? data.distanceKm.toFixed(1) : Math.round(data.distanceKm)} ק״מ` : null, heDate(data.date)].filter(Boolean).join(" · ");
+  fitText(ctx, line, (px) => `700 ${px}px "Assistant"`, W - 2 * M, 32, 22);
+  ctx.fillText(line, center ? W / 2 : W - M, y + 56);
+  ctx.restore();
+}
+
+function drawCredit(ctx: CanvasRenderingContext2D, credit: string, H: number, safeBottom: number) {
   ctx.save();
   ctx.textAlign = "left";
   ctx.direction = "ltr";
   ctx.font = '400 20px "Assistant"';
   ctx.fillStyle = "rgba(250,248,244,0.7)";
-  ctx.fillText(`Photo: ${credit}`.slice(0, 90), 40, H - 30);
+  ctx.fillText(`Photo: ${credit}`.slice(0, 90), 40, H - Math.max(30, safeBottom - 40));
   ctx.restore();
-  void W;
-}
-
-/** Achievement card: deep-water background, a big backpack, the gain and the date. */
-async function drawPassport(c: HTMLCanvasElement, ctx: CanvasRenderingContext2D, data: CardData, o: CardOptions, backpackSvg: string) {
-  const W = c.width,
-    H = c.height,
-    M = 84,
-    story = o.format === "story";
-  ctx.fillStyle = P.slate;
-  ctx.fillRect(0, 0, W, H);
-  ctx.save();
-  ctx.strokeStyle = "rgba(155,213,212,0.16)";
-  ctx.lineWidth = 3;
-  for (let i = 1; i < 12; i++) {
-    ctx.beginPath();
-    ctx.arc(W / 2, story ? 640 : 380, i * 62, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-  ctx.restore();
-  drawMark(ctx, W - M - 30, M + 30, 30, true);
-  ctx.fillStyle = P.paper;
-  ctx.font = '400 38px "Secular One"';
-  ctx.fillText("אל בורות המים", W - M - 78, M + 44);
-  ctx.textAlign = "left";
-  ctx.font = '700 30px "Assistant"';
-  ctx.fillStyle = "rgba(250,248,244,0.75)";
-  ctx.fillText(heDate(data.date), M, M + 42);
-
-  const pack = await loadImage("data:image/svg+xml;charset=utf-8," + encodeURIComponent(backpackSvg)).catch(() => null);
-  const ps = story ? 440 : 300;
-  if (pack) ctx.drawImage(pack, (W - ps) / 2, (story ? 640 : 380) - ps * 0.58, ps, ps * 1.16);
-
-  ctx.textAlign = "center";
-  ctx.direction = "rtl";
-  const gainY = story ? 1120 : 720;
-  if (o.showPoints && data.points) {
-    ctx.fillStyle = P.paper;
-    ctx.font = `400 ${story ? 150 : 110}px "Secular One"`;
-    ctx.fillText(`+${data.points.toLocaleString("he-IL")}`, W / 2, gainY);
-    ctx.font = `700 ${story ? 44 : 36}px "Assistant"`;
-    ctx.fillStyle = P.spring;
-    ctx.fillText("מוצ׳ילות", W / 2, gainY + (story ? 70 : 54));
-  }
-  ctx.fillStyle = P.paper;
-  fitText(ctx, data.trailName, (px) => `400 ${px}px "Secular One"`, W - 2 * M, story ? 84 : 64, 44);
-  ctx.fillText(data.trailName, W / 2, story ? 1380 : 900);
-  if (data.segmentsLine) {
-    ctx.fillStyle = "rgba(250,248,244,0.75)";
-    fitText(ctx, data.segmentsLine, (px) => `700 ${px}px "Assistant"`, W - 2 * M, 38, 24);
-    ctx.fillText(data.segmentsLine, W / 2, story ? 1446 : 958);
-  }
-  if (story && data.totalPoints != null) {
-    ctx.fillStyle = "rgba(155,213,212,0.18)";
-    roundRect(ctx, M, 1600, W - 2 * M, 170, 40);
-    ctx.fill();
-    ctx.fillStyle = P.paper;
-    ctx.font = '400 64px "Secular One"';
-    const parts = [`${data.totalPoints.toLocaleString("he-IL")} מוצ׳ילות בדרכון`];
-    if (data.trailsDone) parts.push(`${data.trailsDone} מסלולים`);
-    fitText(ctx, parts.join(" · "), (px) => `400 ${px}px "Secular One"`, W - 2 * M - 60, 56, 34);
-    ctx.fillText(parts.join(" · "), W / 2, 1705);
-  }
-  ctx.textAlign = "right";
-  return c;
-}
-
-function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
 }
 
 export function canvasToBlob(c: HTMLCanvasElement): Promise<Blob> {
