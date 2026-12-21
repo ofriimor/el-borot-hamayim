@@ -7,12 +7,15 @@ import { LogoMark } from "./brand";
 import AchievementToast from "./AchievementToast";
 import Onboarding from "./Onboarding";
 import Splash from "./Splash";
+import dynamic from "next/dynamic";
+
+const Sync = dynamic(() => import("./Sync"), { ssr: false });
 
 const NAV = [
   { href: "/", label: "המפה", match: (p: string) => p === "/" },
   { href: "/trails", label: "השבילים", match: (p: string) => p.startsWith("/trails") },
   { href: "/journal", label: "היומן", match: (p: string) => p.startsWith("/journal") },
-  { href: "/profile", label: "הדרכון", match: (p: string) => p.startsWith("/profile") || p.startsWith("/social") },
+  { href: "/profile", label: "הדרכון", match: (p: string) => p.startsWith("/profile") || p.startsWith("/social") || p.startsWith("/credits") },
 ];
 
 const SPLASH_KEY = "ebh:splash-seen";
@@ -61,13 +64,16 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           </header>
 
           {/* Every scrolling screen clears the bottom bar so its last item stays reachable; the map docks to it itself. */}
-          <main className={path === "/" ? "" : "page-bottom lg:pt-16"}>{children}</main>
+          <main key={path} className={`page-in ${path === "/" ? "" : "page-bottom lg:pt-16"}`}>
+            {children}
+          </main>
 
           {/* Mobile: a full-width bar docked to the bottom edge, above the home indicator */}
           <nav aria-label="ניווט ראשי" className="lg:hidden tabbar glass z-nav">
             <NavTabs path={path} />
           </nav>
           <AchievementToast />
+          <Sync />
         </div>
       )}
       {splash && <Splash onDone={endSplash} />}

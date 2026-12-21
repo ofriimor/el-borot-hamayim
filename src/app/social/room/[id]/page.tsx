@@ -15,7 +15,7 @@ export default function RoomPage() {
     return (
       <div className="max-w-2xl mx-auto px-[var(--page-x)] pt-[calc(var(--safe-top)+2rem)]">
         <p className="text-mute">כדי לראות חדר צריך להתחבר.</p>
-        <Link className="btn btn-accent mt-4" href="/social">
+        <Link className="btn btn-primary mt-4" href="/social">
           התחברות
         </Link>
       </div>
@@ -27,7 +27,7 @@ export default function RoomPage() {
   const invite = d ? `${location.origin}/social?join=${d.room.code}` : "";
   return (
     <div className="max-w-2xl mx-auto">
-      <header className="tile-sky text-slate rounded-b-[32px] px-[var(--page-x)] pt-[calc(var(--safe-top)+1.25rem)] lg:pt-8 pb-6 lg:rounded-b-[28px]">
+      <header className="tile-sky text-slate rounded-b-[34px] px-[var(--page-x)] pt-[calc(var(--safe-top)+1.25rem)] lg:pt-8 pb-6 lg:rounded-b-[28px]">
         <Link href="/social" className="text-[14px] font-bold text-slate/65 min-h-[44px] inline-flex items-center">
           חברים וחדרים
         </Link>
@@ -39,19 +39,19 @@ export default function RoomPage() {
           <>
             <h1 className="text-[2.2rem] leading-tight">{d.room.name}</h1>
             <div className="mt-4 flex items-center gap-4">
-              <Backpack size={46} tone="water" />
+              <Backpack size={60} />
               <div>
                 <div className="num text-[2rem] leading-none">{total.toLocaleString("he-IL")}</div>
-                <div className="text-[12px] font-bold text-slate/65">מוצ׳ילות של כל החדר · {Math.round(km)} ק״מ</div>
+                <div className="text-[14px] text-slate/75">מוצ׳ילות של כל החדר · {Math.round(km)} ק״מ</div>
               </div>
             </div>
-            <div className="mt-5 flex items-center gap-2 rounded-2xl bg-white/60 px-4 py-2.5">
+            <div className="mt-5 flex items-center gap-2 rounded-full bg-white/60 ps-5 pe-1.5 py-1.5">
               <span className="text-[13px] text-slate/70">קוד הזמנה</span>
               <span className="num flex-1 text-[1.15rem] tracking-widest" dir="ltr">
                 {d.room.code}
               </span>
               <button
-                className="rounded-full bg-paper px-3.5 min-h-[40px] text-[13px] font-bold text-slate"
+                className="btn btn-primary min-h-[46px]"
                 onClick={() => (navigator.share ? navigator.share({ title: d.room.name, url: invite }).catch(() => {}) : navigator.clipboard.writeText(invite))}
               >
                 הזמנה
@@ -64,12 +64,12 @@ export default function RoomPage() {
       {d && (
         <div className="px-[var(--page-x)] lg:px-8">
           <section className="mt-6">
-            <h2 className="text-[1.3rem] text-slate">חברי החדר ({d.members.length})</h2>
+            <h2 className="text-[1.45rem] text-slate">חברי החדר ({d.members.length})</h2>
             <ul className="mt-3 grid gap-2">
               {[...d.members]
                 .sort((a, b) => (b.stats?.total_points ?? -1) - (a.stats?.total_points ?? -1))
                 .map((m) => (
-                  <li key={m.user_id} className="flex items-center gap-3 rounded-[18px] bg-white px-3.5 py-2.5 shadow-[inset_0_0_0_1px_rgba(41,62,67,.06)]">
+                  <li key={m.user_id} className="flex items-center gap-3 min-h-[72px] rounded-[24px] bg-cream px-4 py-3">
                     <Avatar name={m.profile?.display_name || "?"} url={m.profile?.avatar_url ?? null} />
                     <div className="min-w-0 flex-1">
                       <div className="truncate font-bold text-slate">
@@ -80,18 +80,18 @@ export default function RoomPage() {
                     </div>
                     {m.stats && (
                       <span className="flex items-center gap-1">
-                        <span className="num text-[15px] text-slate">{m.stats.total_points.toLocaleString("he-IL")}</span>
-                        <Backpack size={22} />
+                        <span className="num text-[1.2rem] text-slate">{m.stats.total_points.toLocaleString("he-IL")}</span>
+                        <Backpack size={26} />
                       </span>
                     )}
                   </li>
                 ))}
             </ul>
-            <p className="mt-2 text-[12px] text-mute">חברים שהפרופיל שלהם פרטי מופיעים בלי נתונים. כדי שחברי החדר יראו אתכם, בחרו ״חברים״ בהגדרות הפרופיל.</p>
+            <p className="mt-2 text-[13px] text-mute">מי שהדרכון שלו פרטי מופיע בלי מספרים.</p>
           </section>
 
           <section className="mt-8">
-            <h2 className="text-[1.3rem] text-slate">טיולים אחרונים</h2>
+            <h2 className="text-[1.45rem] text-slate">טיולים אחרונים</h2>
             <div className="mt-3">
               <ActivityList items={d.activities} />
             </div>

@@ -3,14 +3,15 @@ import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import ActivityForm from "@/components/ActivityForm";
-import { EmptyState, TrailArt, TrailMap } from "@/components/bits";
+import { EmptyState, Star, TrailArt, TrailMap } from "@/components/bits";
 import { usePhotoTone } from "@/lib/photoTone";
 import { Backpack } from "@/components/brand";
 import PhotoThumb from "@/components/PhotoThumb";
 import ShareStudio from "@/components/ShareStudio";
 import { buildIndex, computeProgress, useProgress, useTrailData } from "@/lib/data";
 import { computeAchievements } from "@/lib/achievements";
-import { bboxOf, formatDuration, formatKm, trackDistanceKm } from "@/lib/geo";
+import { bboxOf, formatKm, trackDistanceKm } from "@/lib/geo";
+import { loadGeometry } from "@/lib/geometry";
 import { deletePhoto } from "@/lib/photos";
 import { segmentElevationGain, segmentKm } from "@/lib/rewards";
 import { labelActivity } from "@/lib/journal";
@@ -45,6 +46,10 @@ function ActivityView() {
   const isNew = sp.get("new") === "1";
 
   const segs = useMemo(() => (a ? a.segmentIds.map((s) => index.get(s)).filter((x): x is NonNullable<typeof x> => !!x) : []), [a, index]);
+  // Day routes carry only a rough outline until their exact line is needed: for the map and the share card.
+  useEffect(() => {
+    for (const { trail } of segs) if (trail.lazy && !trail.lines.length && trail.osm) loadGeometry(trail.osm.id).catch(() => {});
+  }, [segs]);
   const tx = progress.ledger.filter((t) => t.activityId === id);
   const points = tx.reduce((s, t) => s + t.points, 0);
 
@@ -118,6 +123,13 @@ function ActivityView() {
         <div className="text-[13px] font-semibold text-white/80">{heDate(a.date)}</div>
         <h1 className="mt-1 text-[2.1rem] leading-[1.05] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,.35)]">{card!.trailName}</h1>
         {card!.segmentsLine && <p className="mt-1 text-[15px] font-semibold text-white/85">{card!.segmentsLine}</p>}
+        {!!a.rating && (
+          <div className="mt-2 flex gap-1 text-cream" role="img" aria-label={`דירוג ${a.rating} מתוך 5`}>
+            {Array.from({ length: a.rating }, (_, i) => (
+              <Star key={i} />
+            ))}
+          </div>
+        )}
       </JournalHero>
 
       <div className="relative z-[1] px-4 lg:px-6 -mt-3 grid gap-3">
@@ -133,16 +145,17 @@ function ActivityView() {
           </div>
         )}
 
-        <dl className="grid grid-cols-4 rounded-[24px] bg-white py-4 text-center shadow-[0_10px_30px_-16px_rgba(37,60,64,.35)]">
-          <JStat label="מרחק" value={distance != null ? formatKm(distance) : "—"} unit={distance != null ? "ק״מ" : undefined} />
-          <JStat label="משך" value={a.durationMin ? formatDuration(a.durationMin) : "—"} />
-          <JStat label="עלייה" value={elev != null ? elev.toLocaleString("he-IL") : "—"} unit={elev != null ? "מ׳" : undefined} />
-          <JStat label="מוצ׳ילות" value={points ? `+${points}` : "0"} accent />
+        {/* Only what is known gets a tile */}
+        <dl className="grid auto-cols-fr grid-flow-col gap-2">
+          {distance != null && <JStat label="ק״מ" value={formatKm(distance)} tone="bg-slate" />}
+          {!!a.durationMin && <JStat label="שעות" value={`${Math.floor(a.durationMin / 60)}:${String(Math.round(a.durationMin % 60)).padStart(2, "0")}`} tone="bg-[#7d5432]" />}
+          {elev != null && <JStat label="מ׳ עלייה" value={elev.toLocaleString("he-IL")} tone="bg-olive-ink" />}
+          {(points > 0 || segs.length > 0) && <JStat label={points ? "מוצ׳ילות" : "ביקור חוזר"} value={points ? `+${points}` : "שוב"} tone="bg-red" />}
         </dl>
 
         {(trackLL || segLines.length > 0) && (
-          <section className="rounded-[24px] bg-white p-2 shadow-[0_10px_30px_-16px_rgba(37,60,64,.35)]" aria-label="המסלול במפה">
-            <div className="relative h-64 overflow-hidden rounded-[18px] bg-cream">
+          <section className="rounded-[26px] bg-cream p-2" aria-label="המסלול במפה">
+            <div className="relative h-64 overflow-hidden rounded-[20px] bg-white">
               <TrailMap className="absolute inset-0" trails={mapTrails} completed={new Set(a.segmentIds)} track={trackLL} focus={focus} showControls={false} />
             </div>
             {segs.length > 0 && (
@@ -166,7 +179,7 @@ function ActivityView() {
         )}
 
         {(a.notes || a.companions) && (
-          <section className="rounded-[24px] bg-white px-5 py-4 shadow-[0_10px_30px_-16px_rgba(37,60,64,.35)]">
+          <section className="rounded-[26px] bg-cream px-5 py-4">
             {a.companions && <p className="text-[14px] text-mute">עם {a.companions}</p>}
             {a.notes && <p className="mt-1 whitespace-pre-wrap text-[16px] leading-relaxed text-ink">{a.notes}</p>}
           </section>
@@ -191,7 +204,7 @@ function ActivityView() {
         )}
 
         {/* Manage */}
-        <section className="mt-6 overflow-hidden rounded-[24px] bg-white shadow-[0_10px_30px_-16px_rgba(37,60,64,.35)]">
+        <section className="mt-6 overflow-hidden rounded-[26px] bg-cream">
           <button className="flex min-h-[56px] w-full items-center gap-3 px-5 text-start text-[15.5px] font-semibold text-slate" onClick={() => setMode("edit")}>
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z" /></svg>
             עריכת הטיול
@@ -227,14 +240,11 @@ function ActivityView() {
   );
 }
 
-function JStat({ label, value, unit, accent }: { label: string; value: string; unit?: string; accent?: boolean }) {
+function JStat({ label, value, tone }: { label: string; value: string; tone: string }) {
   return (
-    <div className="min-w-0 border-s border-rule first:border-0 px-1">
-      <dt className="text-[11.5px] font-medium text-mute">{label}</dt>
-      <dd className="mt-1">
-        <span className={`num signed text-[1.15rem] leading-none ${accent ? "text-red" : "text-slate"}`}>{value}</span>
-        {unit && <span className="text-[11.5px] text-mute"> {unit}</span>}
-      </dd>
+    <div className={`flex min-w-0 flex-col-reverse rounded-[22px] px-2 py-3.5 text-center text-white ${tone}`}>
+      <dt className="mt-1.5 text-[12.5px] text-white/85">{label}</dt>
+      <dd className="num signed text-[1.4rem] leading-none">{value}</dd>
     </div>
   );
 }
@@ -242,7 +252,7 @@ function JStat({ label, value, unit, accent }: { label: string; value: string; u
 function JournalHero({ trail, onBack, children }: { trail: import("@/lib/types").Trail | null; onBack: () => void; children: React.ReactNode }) {
   const tone = usePhotoTone(trail?.photo?.small ?? trail?.photo?.url);
   return (
-    <header className="relative h-[42vh] min-h-[280px] max-h-[440px] lg:-mt-16" style={{ background: tone }}>
+    <header className="relative h-[42vh] min-h-[280px] max-h-[440px] overflow-hidden rounded-b-[36px] lg:-mt-16" style={{ background: tone }}>
       {trail?.photo && <TrailArt t={trail} className="absolute inset-0" blaze={false} />}
       <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, rgba(0,0,0,.25) 0%, transparent 25%, color-mix(in srgb, ${tone} 35%, transparent) 55%, ${tone} 100%)` }} />
       <button onClick={onBack} className="glass-dark absolute top-[calc(var(--safe-top)+0.75rem)] right-4 z-[2] grid h-11 w-11 place-items-center rounded-full lg:top-20" aria-label="ליומן">

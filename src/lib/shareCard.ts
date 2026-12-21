@@ -25,8 +25,6 @@ export interface CardData {
 export interface CardOptions {
   format: CardFormat;
   template?: CardTemplate;
-  /** Required credit line when the background is a licensed photo. */
-  photoCredit?: string | null;
   showDistance: boolean;
   showDuration: boolean;
   showElevation: boolean;
@@ -52,9 +50,9 @@ function fmtDuration(min: number) {
 async function ensureFonts() {
   if (typeof document === "undefined" || !document.fonts) return;
   await Promise.all([
-    document.fonts.load('700 80px "Rubik"', "אבג"),
-    document.fonts.load('600 40px "Rubik"', "אבג"),
-    document.fonts.load('400 40px "Rubik"', "אבג"),
+    document.fonts.load('700 80px "Borot"', "אבג"),
+    document.fonts.load('600 40px "Borot"', "אבג"),
+    document.fonts.load('400 40px "Borot"', "אבג"),
   ]).catch(() => {});
 }
 
@@ -108,7 +106,7 @@ function fitText(ctx: CanvasRenderingContext2D, text: string, font: (px: number)
   return px;
 }
 
-export async function renderCard(data: CardData, o: CardOptions, backpackSvg: string): Promise<HTMLCanvasElement> {
+export async function renderCard(data: CardData, o: CardOptions, backpackSvg?: string): Promise<HTMLCanvasElement> {
   await ensureFonts();
   const [W, H] = CARD_SIZE[o.format] ?? CARD_SIZE.story;
   const c = document.createElement("canvas");
@@ -125,7 +123,7 @@ export async function renderCard(data: CardData, o: CardOptions, backpackSvg: st
   const template: CardTemplate = o.template ?? (o.photo ? "landscape" : "cartographic");
   void backpackSvg;
   const pack = await loadImage("/brand/pack-256.png").catch(() => null);
-  const lines = data.route.filter((l) => l.length > 1);
+  const lines = o.showRoute ? data.route.filter((l) => l.length > 1) : [];
 
   if (template === "achievement") {
     // Deep Water, concentric rings like a stamp; the backpack is the hero.
@@ -147,22 +145,22 @@ export async function renderCard(data: CardData, o: CardOptions, backpackSvg: st
     let y = cy + ps * 0.75;
     if (data.points) {
       ctx.fillStyle = P.paper;
-      ctx.font = `700 ${Math.round(ps * 0.42)}px "Rubik"`;
+      ctx.font = `700 ${Math.round(ps * 0.42)}px "Borot"`;
       ctx.fillText(`${data.points.toLocaleString("he-IL")}+`, W / 2, y);
       y += 64;
-      ctx.font = '600 42px "Rubik"';
+      ctx.font = '600 42px "Borot"';
       ctx.fillStyle = P.spring;
       ctx.fillText("מוצ׳ילות", W / 2, y);
       y += 34;
     }
     if (data.achievement) {
       y += 50;
-      ctx.font = '600 34px "Rubik"';
+      ctx.font = '600 34px "Borot"';
       ctx.fillStyle = P.ivory;
       ctx.fillText("הישג חדש", W / 2, y);
       y += 62;
       ctx.fillStyle = P.paper;
-      fitText(ctx, data.achievement, (px) => `700 ${px}px "Rubik"`, W - 2 * M, 64, 40);
+      fitText(ctx, data.achievement, (px) => `700 ${px}px "Borot"`, W - 2 * M, 64, 40);
       ctx.fillText(data.achievement, W / 2, y);
     }
     footer(ctx, data, W, H, M, safeBottom, true, true);
@@ -212,8 +210,8 @@ export async function renderCard(data: CardData, o: CardOptions, backpackSvg: st
   }
 
   // Route
-  const textBlock = o.format === "square" ? 420 : 520;
-  const box = { x: M + 20, y: safeTop + 90, w: W - 2 * M - 40, h: H - safeTop - safeBottom - textBlock - 90 };
+  const textBlock = o.format === "square" ? 440 : 560;
+  const box = { x: M + 20, y: safeTop + 130, w: W - 2 * M - 40, h: H - safeTop - safeBottom - textBlock - 130 };
   if (lines.length && box.h > 160) {
     drawRoute(ctx, lines, box, dark ? "rgba(20,26,29,0.35)" : P.paper, 24);
     drawRoute(ctx, lines, box, dark ? P.paper : P.sienna, 10);
@@ -224,52 +222,53 @@ export async function renderCard(data: CardData, o: CardOptions, backpackSvg: st
   let y = H - safeBottom - textBlock + 70;
   if (data.segmentsLine) {
     ctx.fillStyle = dark ? P.spring : P.sienna;
-    fitText(ctx, data.segmentsLine, (px) => `600 ${px}px "Rubik"`, W - 2 * M, 40, 26);
+    fitText(ctx, data.segmentsLine, (px) => `600 ${px}px "Borot"`, W - 2 * M, 46, 28);
     ctx.fillText(data.segmentsLine, W - M, y);
-    y += 92;
-  } else y += 40;
+    y += 118;
+  } else y += 60;
   ctx.fillStyle = fg;
-  const tpx = fitText(ctx, data.trailName, (px) => `700 ${px}px "Rubik"`, W - 2 * M, 100, 52);
+  const tpx = fitText(ctx, data.trailName, (px) => `700 ${px}px "Borot"`, W - 2 * M, 136, 56);
   ctx.fillText(data.trailName, W - M, y);
   y += Math.round(tpx * 0.5);
 
   // Stats row
   const stats: { v: string; l: string; pack?: boolean }[] = [];
-  if (data.distanceKm != null) stats.push({ v: data.distanceKm < 20 ? data.distanceKm.toFixed(1) : String(Math.round(data.distanceKm)), l: "ק״מ" });
+  if (o.showDistance && data.distanceKm != null) stats.push({ v: data.distanceKm < 20 ? data.distanceKm.toFixed(1) : String(Math.round(data.distanceKm)), l: "ק״מ" });
   if (o.showDuration && data.durationMin) stats.push({ v: fmtDuration(data.durationMin), l: "משך" });
-  if (data.elevationM) stats.push({ v: data.elevationM.toLocaleString("he-IL"), l: "מ׳ עלייה" });
+  if (o.showElevation && data.elevationM) stats.push({ v: data.elevationM.toLocaleString("he-IL"), l: "מ׳ עלייה" });
   if (o.showPoints && data.points) stats.push({ v: `${data.points}+`, l: "מוצ׳ילות", pack: true });
-  const sy = H - safeBottom - 110;
+  const sy = H - safeBottom - 76;
   const colW = (W - 2 * M) / Math.max(1, stats.length);
   stats.forEach((st, i) => {
     const xr = W - M - i * colW;
     ctx.textAlign = "right";
     ctx.fillStyle = st.pack ? (dark ? P.paper : P.sienna) : fg;
-    ctx.font = '700 76px "Rubik"';
+    // With up to three numbers there is room for the pack beside the points.
+    const withPack = st.pack && pack && stats.length < 4;
+    fitText(ctx, st.v, (px) => `700 ${px}px "Borot"`, colW - (withPack ? 116 : 44), 104, 56);
     ctx.fillText(st.v, xr, sy);
     const vw = ctx.measureText(st.v).width;
-    if (st.pack && pack) ctx.drawImage(pack, xr - vw - 74, sy - 64, 66, 66);
-    ctx.font = '600 28px "Rubik"';
+    if (withPack) ctx.drawImage(pack!, xr - vw - 98, sy - 80, 88, 88);
+    ctx.font = '600 38px "Borot"';
     ctx.fillStyle = dark ? "rgba(250,248,244,0.78)" : P.mute;
-    ctx.fillText(st.l, xr, sy + 46);
+    ctx.fillText(st.l, xr, sy + 60);
   });
 
   brand(ctx, W, M, safeTop, dark, pack);
   ctx.textAlign = "left";
-  ctx.font = '600 30px "Rubik"';
-  ctx.fillStyle = dark ? "rgba(250,248,244,0.85)" : P.mute;
-  ctx.fillText(heDate(data.date), M, safeTop + 42);
-  if (dark && o.photoCredit) drawCredit(ctx, o.photoCredit, H);
+  ctx.font = '600 38px "Borot"';
+  ctx.fillStyle = dark ? "rgba(250,248,244,0.9)" : P.mute;
+  ctx.fillText(heDate(data.date), M, safeTop + 48);
   return c;
 }
 
 function brand(ctx: CanvasRenderingContext2D, W: number, M: number, top: number, dark: boolean, pack: HTMLImageElement | null) {
   ctx.save();
   ctx.textAlign = "right";
-  if (pack) ctx.drawImage(pack, W - M - 64, top - 6, 64, 64);
+  if (pack) ctx.drawImage(pack, W - M - 92, top - 14, 92, 92);
   ctx.fillStyle = dark ? P.paper : P.slate;
-  ctx.font = '700 34px "Rubik"';
-  ctx.fillText("אל בורות המים", W - M - (pack ? 76 : 0), top + 39);
+  ctx.font = '700 52px "Borot"';
+  ctx.fillText("אל בורות המים", W - M - (pack ? 108 : 0), top + 50);
   ctx.restore();
 }
 
@@ -277,24 +276,14 @@ function footer(ctx: CanvasRenderingContext2D, data: CardData, W: number, H: num
   ctx.save();
   ctx.textAlign = center ? "center" : "right";
   ctx.fillStyle = dark ? P.paper : P.slate;
-  fitText(ctx, data.trailName, (px) => `700 ${px}px "Rubik"`, W - 2 * M, 64, 38);
+  fitText(ctx, data.trailName, (px) => `700 ${px}px "Borot"`, W - 2 * M, 64, 38);
   const y = H - safeBottom - 120;
   ctx.fillText(data.trailName, center ? W / 2 : W - M, y);
-  ctx.font = '600 30px "Rubik"';
+  ctx.font = '600 30px "Borot"';
   ctx.fillStyle = dark ? "rgba(250,248,244,0.75)" : P.mute;
   const line = [data.segmentsLine, data.distanceKm != null ? `${data.distanceKm < 20 ? data.distanceKm.toFixed(1) : Math.round(data.distanceKm)} ק״מ` : null, heDate(data.date)].filter(Boolean).join(" · ");
-  fitText(ctx, line, (px) => `600 ${px}px "Rubik"`, W - 2 * M, 32, 22);
+  fitText(ctx, line, (px) => `600 ${px}px "Borot"`, W - 2 * M, 32, 22);
   ctx.fillText(line, center ? W / 2 : W - M, y + 56);
-  ctx.restore();
-}
-
-function drawCredit(ctx: CanvasRenderingContext2D, credit: string, H: number) {
-  ctx.save();
-  ctx.textAlign = "left";
-  ctx.direction = "ltr";
-  ctx.font = '400 17px "Rubik"';
-  ctx.fillStyle = "rgba(244,240,230,0.5)";
-  ctx.fillText(credit.slice(0, 70), 40, H - 34);
   ctx.restore();
 }
 

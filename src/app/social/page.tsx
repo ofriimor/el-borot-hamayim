@@ -2,10 +2,12 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
+import AuthCard, { NewPassword } from "@/components/AuthCard";
+import AvatarPicker from "@/components/AvatarPicker";
 import { Backpack } from "@/components/brand";
 import { Avatar } from "@/components/SocialBits";
-import { computeAchievements } from "@/lib/achievements";
 import { useProgress, useTrailData } from "@/lib/data";
+import { formatKm } from "@/lib/geo";
 import {
   acceptFriend,
   createRoom,
@@ -14,15 +16,13 @@ import {
   myRooms,
   removeFriend,
   requestFriend,
+  REQUEST_TEXT,
   saveProfile,
-  authErrorText,
-  signIn,
-  signUp,
   signOut,
   socialConfigured,
-  syncStats,
   useAsync,
   useSession,
+  type FriendCard,
   type Visibility,
 } from "@/lib/social";
 import { useAppState } from "@/lib/store";
@@ -37,20 +37,25 @@ export default function SocialPage() {
 
 function Social() {
   const s = useSession();
+  const invited = !!useSearchParams().get("add");
   return (
-    <div className="max-w-2xl mx-auto px-[var(--page-x)] lg:px-8">
-      <header className="pt-[calc(var(--safe-top)+1.25rem)] lg:pt-8 pb-2">
-        <Link href="/profile" className="text-[14px] font-bold text-mute min-h-[44px] inline-flex items-center">
-          הדרכון
+    <div className="mx-auto max-w-2xl px-[var(--page-x)] lg:px-8">
+      <header className="flex items-center gap-3 pt-[calc(var(--safe-top)+1.25rem)] lg:pt-8">
+        <Link href="/profile" aria-label="חזרה לדרכון" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-cream text-slate">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M9 5l7 7-7 7" />
+          </svg>
         </Link>
-        <h1 className="text-[2.2rem] leading-none text-slate">חברים וחדרים</h1>
+        <h1 className="text-[2.2rem] leading-none text-slate">החברים</h1>
       </header>
       {!socialConfigured ? (
         <p className="mt-6 text-mute">החלק החברתי עוד לא מחובר בסביבה הזו.</p>
+      ) : s.recovery && s.user ? (
+        <NewPassword />
       ) : s.loading ? (
-        <div className="mt-6 skeleton h-40 rounded-[22px]" />
+        <div className="skeleton mt-5 h-[380px] rounded-[34px]" />
       ) : !s.user ? (
-        <SignIn />
+        <AuthCard invited={invited} />
       ) : (
         <SignedIn />
       )}
@@ -58,284 +63,272 @@ function Social() {
   );
 }
 
-function SignIn() {
-  const [mode, setMode] = useState<"in" | "up">("in");
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [state, setState] = useState<"idle" | "busy" | "confirm">("idle");
-  const [err, setErr] = useState<string | null>(null);
-  return (
-    <section className="mt-6 overflow-hidden rounded-[30px] tile-sky p-6">
-      <div className="flex items-center gap-3">
-        <Backpack size={54} />
-        <div>
-          <h2 className="text-[1.45rem] leading-tight text-slate">הדרכון שלך, עם חברים</h2>
-          <p className="mt-1 text-[14px] leading-snug text-slate/70">חברים, חדרים לקבוצת טיולים והתקדמות משותפת. הפרופיל פרטי עד שתבחרו אחרת.</p>
-        </div>
-      </div>
-
-      <div role="tablist" className="relative mt-5 grid grid-cols-2 rounded-full bg-white/50 p-1">
-        <span aria-hidden="true" className="absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-white shadow-sm transition-[inset-inline-start] duration-300" style={{ insetInlineStart: mode === "in" ? 4 : "50%" }} />
-        {(
-          [
-            ["in", "התחברות"],
-            ["up", "הרשמה"],
-          ] as const
-        ).map(([v, l]) => (
-          <button key={v} role="tab" aria-selected={mode === v} type="button" className={`relative min-h-[42px] rounded-full text-[14.5px] font-semibold ${mode === v ? "text-slate" : "text-slate/55"}`} onClick={() => (setMode(v), setErr(null))}>
-            {l}
-          </button>
-        ))}
-      </div>
-
-      {state === "confirm" ? (
-        <p className="mt-5 rounded-2xl bg-white/70 px-4 py-3 text-[15px] text-slate">נשלח מייל אימות ל־{email}. אחרי האישור חזרו לכאן והתחברו עם הסיסמה.</p>
-      ) : (
-        <form
-          className="mt-4 grid gap-3"
-          onSubmit={async (e) => {
-            e.preventDefault();
-            setErr(null);
-            setState("busy");
-            try {
-              if (mode === "up") setState((await signUp(name, email, password)) === "confirm" ? "confirm" : "idle");
-              else {
-                await signIn(email, password);
-                setState("idle");
-              }
-            } catch (x) {
-              setErr(authErrorText(x));
-              setState("idle");
-            }
-          }}
-        >
-          {mode === "up" && (
-            <>
-              <label className="sr-only" htmlFor="name">
-                שם
-              </label>
-              <input id="name" required maxLength={40} autoComplete="nickname" className="field" placeholder="איך לקרוא לך" value={name} onChange={(e) => setName(e.target.value)} />
-            </>
-          )}
-          <label className="sr-only" htmlFor="email">
-            אימייל
-          </label>
-          <input id="email" type="email" required autoComplete="email" dir="ltr" className="field text-start" placeholder="אימייל" value={email} onChange={(e) => setEmail(e.target.value)} />
-          <label className="sr-only" htmlFor="password">
-            סיסמה
-          </label>
-          <input id="password" type="password" required minLength={8} autoComplete={mode === "up" ? "new-password" : "current-password"} dir="ltr" className="field text-start" placeholder={mode === "up" ? "סיסמה (8 תווים לפחות)" : "סיסמה"} value={password} onChange={(e) => setPassword(e.target.value)} />
-          <button className="btn btn-primary min-h-[52px]" disabled={state === "busy"}>
-            {state === "busy" ? "רגע…" : mode === "up" ? "יצירת חשבון" : "כניסה"}
-          </button>
-          {err && (
-            <p className="text-[14px] font-medium text-danger" role="alert">
-              {err}
-            </p>
-          )}
-        </form>
-      )}
-    </section>
-  );
-}
-
 function SignedIn() {
   const s = useSession();
   const sp = useSearchParams();
   const router = useRouter();
-  const { data } = useTrailData();
-  const { activities } = useAppState();
-  const trails = useMemo(() => data?.trails ?? [], [data]);
-  const p = useProgress(trails, activities);
-
-  // Publish aggregate numbers only (backpacks, counts, km, achievement ids).
-  useEffect(() => {
-    if (!trails.length) return;
-    const ach = computeAchievements(trails, activities, p).filter((a) => a.earned).map((a) => a.id);
-    syncStats({ total_points: p.totalPoints, trails_done: p.completedTrails.length, segments_done: p.completedSegments.size, km: +p.completedKm.toFixed(1), achievements: ach }).catch(() => {});
-  }, [trails, activities, p]);
-
-  // Invitation links: /social?add=<handle> · /social?join=<CODE>
+  const friends = useAsync(friendCards, []);
   const [notice, setNotice] = useState<string | null>(null);
+
+  // Invitation links: /social?add=<handle> · /social?join=<CODE>. Handled once, then dropped from the address.
+  const add = sp.get("add"),
+    join = sp.get("join");
   useEffect(() => {
-    const add = sp.get("add"),
-      join = sp.get("join");
-    if (add)
-      requestFriend(add).then((r) => setNotice(r === "sent" ? "בקשת החברות נשלחה." : r === "exists" ? "כבר יש ביניכם בקשה או חברות." : r === "self" ? "זה הקישור שלכם." : "לא נמצא משתמש עם הקישור הזה."));
+    if (add) {
+      requestFriend(add)
+        .then((r) => (setNotice(REQUEST_TEXT[r]), friends.reload()))
+        .catch(() => setNotice("הבקשה לא נשלחה. בדקו את החיבור ונסו שוב."))
+        .finally(() => router.replace("/social"));
+    }
     if (join)
       joinRoom(join)
         .then((id) => router.replace(`/social/room/${id}`))
         .catch(() => setNotice("לא מצאנו חדר עם הקוד הזה."));
-  }, [sp, router]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [add, join]);
 
   return (
-    <div className="mt-5 grid gap-8">
-      {notice && <p className="rounded-2xl bg-spring/45 px-4 py-3 text-[15px] text-slate" role="status">{notice}</p>}
-      <ProfileEditor />
-      <Friends onNotice={setNotice} />
+    <div className="mt-5 grid gap-9">
+      <div className="grid gap-3">
+        <Me />
+        {notice && (
+          <p className="rounded-[22px] bg-cream px-5 py-3.5 text-[15.5px] font-semibold text-slate" role="status">
+            {notice}
+          </p>
+        )}
+      </div>
+      <Friends q={friends} onNotice={setNotice} />
       <Rooms />
-      <button className="justify-self-start min-h-[44px] text-[14px] font-bold text-mute" onClick={() => signOut()}>
-        התנתקות ({s.user?.email})
-      </button>
+      {s.profile && <Settings key={s.profile.id} />}
     </div>
   );
 }
 
-const VIS: { v: Visibility; l: string; d: string }[] = [
-  { v: "private", l: "פרטי", d: "רק אני" },
-  { v: "friends", l: "חברים", d: "חברים ושותפים לחדר" },
-  { v: "public", l: "ציבורי", d: "כל מי שמחובר ויש לו את הקישור" },
-];
-
-function ProfileEditor() {
+/** Your own card, with the one thing you usually come here to do: invite. */
+function Me() {
   const { profile } = useSession();
-  const [name, setName] = useState(profile?.display_name ?? "");
-  const [handle, setHandle] = useState(profile?.handle ?? "");
-  const [vis, setVis] = useState<Visibility>(profile?.visibility ?? "private");
-  const [acts, setActs] = useState(profile?.show_activities ?? false);
-  const [msg, setMsg] = useState<string | null>(null);
-  const link = profile?.handle ? `${typeof location !== "undefined" ? location.origin : ""}/social?add=${profile.handle}` : null;
+  const { data } = useTrailData();
+  const { activities } = useAppState();
+  const trails = useMemo(() => data?.trails ?? [], [data]);
+  const p = useProgress(trails, activities);
+  const [copied, setCopied] = useState(false);
+  async function invite() {
+    const url = `${location.origin}/social?add=${profile!.handle}`;
+    try {
+      if (navigator.share) await navigator.share({ title: "אל בורות המים", text: "בואו לראות איפה טיילתי, ונשווה מוצ׳ילות", url });
+      else {
+        await navigator.clipboard.writeText(url);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2200);
+      }
+    } catch {
+      /* dismissed */
+    }
+  }
   return (
-    <section aria-labelledby="pr-h" className="rounded-[24px] bg-white p-5 shadow-[inset_0_0_0_1px_rgba(41,62,67,.07)]">
-      <h2 id="pr-h" className="text-[1.35rem] text-slate">
-        הפרופיל שלי
-      </h2>
-      <div className="mt-4 grid gap-4">
-        <div>
-          <label className="label" htmlFor="dn">
-            שם תצוגה
-          </label>
-          <input id="dn" className="field" maxLength={40} value={name} onChange={(e) => setName(e.target.value)} />
-        </div>
-        <div>
-          <label className="label" htmlFor="hd">
-            כינוי לקישור (אותיות באנגלית, ספרות ו־_)
-          </label>
-          <input id="hd" className="field text-start" dir="ltr" maxLength={24} value={handle} onChange={(e) => setHandle(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))} />
-        </div>
-        <fieldset>
-          <legend className="label">מי רואה את הדרכון שלי</legend>
-          <div className="grid gap-2">
-            {VIS.map((o) => (
-              <label key={o.v} className={`flex items-center gap-3 rounded-2xl px-4 min-h-[52px] cursor-pointer ${vis === o.v ? "bg-slate text-paper" : "bg-sand text-slate"}`}>
-                <input type="radio" name="vis" className="sr-only" checked={vis === o.v} onChange={() => setVis(o.v)} />
-                <span className="font-bold">{o.l}</span>
-                <span className={`text-[13px] ${vis === o.v ? "text-paper/75" : "text-mute"}`}>{o.d}</span>
-              </label>
-            ))}
+    <section aria-label="אני" className="rounded-[30px] tile-deep p-5">
+      <div className="flex items-center gap-4">
+        <AvatarPicker name={profile?.display_name || "אני"} url={profile?.avatar_url ?? null} />
+        <div className="min-w-0 flex-1">
+          <div className="truncate font-display text-[1.45rem] font-extrabold leading-tight text-cream">{profile?.display_name || "אני"}</div>
+          <div className="mt-0.5 text-[14px] text-cream/80">
+            <span className="num">{formatKm(p.completedKm, 0)}</span> ק״מ
           </div>
-        </fieldset>
-        <label className="flex items-center justify-between gap-3 min-h-[44px]">
-          <span className="text-[15px] text-ink">להציג טיולים ששיתפתי</span>
-          <input type="checkbox" className="h-6 w-6 accent-[#D34C5B]" checked={acts} onChange={(e) => setActs(e.target.checked)} />
-        </label>
-        <button
-          className="btn btn-primary min-h-[48px]"
-          onClick={async () => {
-            setMsg(null);
-            if (handle && handle.length < 3) return setMsg("הכינוי צריך לפחות 3 תווים.");
-            try {
-              await saveProfile({ display_name: name.trim(), handle: handle || null, visibility: vis, show_activities: acts });
-              setMsg("נשמר.");
-            } catch (e) {
-              setMsg(String((e as { code?: string }).code) === "23505" ? "הכינוי תפוס — נסו אחר." : "השמירה נכשלה.");
-            }
-          }}
-        >
-          שמירה
-        </button>
-        {msg && <p className="text-[14px] text-mute" role="status">{msg}</p>}
-        {link && (
-          <div className="rounded-2xl bg-sand px-4 py-3">
-            <div className="text-[13px] font-bold text-mute">קישור להזמנת חברים</div>
-            <div className="mt-1 flex items-center gap-2">
-              <span className="min-w-0 flex-1 truncate text-[13px] text-slate" dir="ltr">
-                {link}
-              </span>
-              <button
-                className="shrink-0 rounded-full bg-white px-3.5 min-h-[40px] text-[13px] font-bold text-slate"
-                onClick={() => (navigator.share ? navigator.share({ title: "אל בורות המים", url: link }).catch(() => {}) : navigator.clipboard.writeText(link))}
-              >
-                שיתוף
-              </button>
-            </div>
-          </div>
-        )}
+        </div>
+        <span className="flex shrink-0 items-center gap-1.5">
+          <span className="num text-[1.7rem] leading-none text-cream">{p.totalPoints.toLocaleString("he-IL")}</span>
+          <Backpack size={34} />
+        </span>
       </div>
+      <button className="btn btn-primary mt-5 min-h-[54px] w-full text-[1.05rem]" onClick={invite} disabled={!profile?.handle}>
+        {copied ? "הקישור הועתק" : "הזמנת חברים"}
+      </button>
     </section>
   );
 }
 
-
-
-function Friends({ onNotice }: { onNotice: (m: string) => void }) {
-  const q = useAsync(friendCards, []);
+function Friends({ q, onNotice }: { q: { data: FriendCard[] | null; error: string | null; loading: boolean; reload: () => void }; onNotice: (m: string) => void }) {
   const [handle, setHandle] = useState("");
+  const [busy, setBusy] = useState<string | null>(null);
   const list = q.data ?? [];
   const incoming = list.filter((f) => f.status === "pending" && f.incoming);
   const friends = list.filter((f) => f.status === "accepted");
   const outgoing = list.filter((f) => f.status === "pending" && !f.incoming);
+  const act = (id: string, fn: () => Promise<void>) => {
+    setBusy(id);
+    fn()
+      .then(q.reload)
+      .catch(() => onNotice("הפעולה לא הצליחה. נסו שוב."))
+      .finally(() => setBusy(null));
+  };
   return (
     <section aria-labelledby="fr-h">
-      <h2 id="fr-h" className="text-[1.35rem] text-slate">
-        חברים
+      <h2 id="fr-h" className="text-[1.5rem] text-slate">
+        מי איתי
       </h2>
+      {q.loading && !q.data && <div className="skeleton mt-3 h-[76px] rounded-[24px]" />}
+      {q.error && (
+        <p className="mt-3 text-[15px] text-danger" role="alert">
+          לא הצלחנו לטעון את החברים.{" "}
+          <button className="font-bold underline underline-offset-4" onClick={q.reload}>
+            ניסיון נוסף
+          </button>
+        </p>
+      )}
+      <ul className="mt-3 grid gap-2.5">
+        {incoming.map((f) => (
+          <li key={f.friendship_id} className="rounded-[24px] bg-olive-ink p-4 text-white">
+            <div className="flex items-center gap-3">
+              <Avatar name={f.display_name} url={f.avatar_url} size={48} />
+              <span className="min-w-0 flex-1 text-[16px] leading-snug">
+                <b>{f.display_name || "מטייל/ת"}</b> רוצה להיות חבר/ה
+              </span>
+            </div>
+            <div className="mt-3 grid grid-cols-[1fr_auto] gap-2">
+              <button className="btn min-h-[46px] bg-cream text-slate" disabled={busy === f.friendship_id} onClick={() => act(f.friendship_id, () => acceptFriend(f.friendship_id))}>
+                אישור
+              </button>
+              <button className="btn min-h-[46px] text-white" disabled={busy === f.friendship_id} onClick={() => act(f.friendship_id, () => removeFriend(f.friendship_id))}>
+                לא עכשיו
+              </button>
+            </div>
+          </li>
+        ))}
+        {friends.map((f) => (
+          <li key={f.friendship_id}>
+            <Link href={`/social/p/${f.other}`} className="flex min-h-[76px] items-center gap-3.5 rounded-[24px] bg-cream px-4 py-3 transition-transform active:scale-[.98]">
+              <Avatar name={f.display_name} url={f.avatar_url} size={52} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[17px] font-bold text-slate">{f.display_name || "מטייל/ת"}</span>
+                <span className="block truncate text-[13.5px] text-mute">
+                  {f.total_points == null ? "הדרכון פרטי" : `${formatKm(Number(f.km ?? 0), 0)} ק״מ · ${f.trails_done === 1 ? "מסלול אחד" : `${f.trails_done ?? 0} מסלולים`}`}
+                </span>
+              </span>
+              {f.total_points != null && (
+                <span className="flex shrink-0 items-center gap-1">
+                  <span className="num text-[1.25rem] text-slate">{f.total_points.toLocaleString("he-IL")}</span>
+                  <Backpack size={26} />
+                </span>
+              )}
+            </Link>
+          </li>
+        ))}
+        {outgoing.map((f) => (
+          <li key={f.friendship_id} className="flex min-h-[68px] items-center gap-3.5 rounded-[24px] bg-white/45 px-4 py-2.5">
+            <Avatar name={f.display_name} url={f.avatar_url} size={44} />
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-[16px] font-bold text-slate">{f.display_name || "מטייל/ת"}</span>
+              <span className="block text-[13.5px] text-mute">מחכה לאישור</span>
+            </span>
+            <button className="min-h-[44px] px-2 text-[14px] font-semibold text-red-ink" disabled={busy === f.friendship_id} onClick={() => act(f.friendship_id, () => removeFriend(f.friendship_id))}>
+              ביטול
+            </button>
+          </li>
+        ))}
+      </ul>
+      {!q.loading && !q.error && !list.length && <p className="text-[15.5px] leading-relaxed text-mute">שלחו קישור הזמנה. מי שיפתח אותו יופיע כאן עם המוצ׳ילות שלו.</p>}
       <form
         className="mt-3 flex gap-2"
         onSubmit={async (e) => {
           e.preventDefault();
           if (!handle.trim()) return;
-          const r = await requestFriend(handle).catch(() => "error" as const);
-          onNotice(r === "sent" ? "בקשת החברות נשלחה." : r === "exists" ? "כבר יש ביניכם בקשה או חברות." : r === "self" ? "זה הכינוי שלכם." : r === "not-found" ? "לא נמצא משתמש עם הכינוי הזה." : "השליחה נכשלה.");
+          setBusy("add");
+          onNotice(await requestFriend(handle).then((r) => REQUEST_TEXT[r]).catch(() => "הבקשה לא נשלחה. בדקו את החיבור ונסו שוב."));
+          setBusy(null);
           setHandle("");
           q.reload();
         }}
       >
-        <label className="sr-only" htmlFor="fh">
-          כינוי של חבר/ה
-        </label>
-        <input id="fh" className="field flex-1 text-start" dir="ltr" placeholder="@כינוי" value={handle} onChange={(e) => setHandle(e.target.value)} />
-        <button className="btn btn-accent shrink-0">הוספה</button>
+        <input aria-label="כינוי של חבר/ה" className="field flex-1" dir={handle ? "ltr" : "rtl"} autoCapitalize="none" autoCorrect="off" placeholder="או לפי כינוי" value={handle} onChange={(e) => setHandle(e.target.value)} />
+        <button className="btn btn-dark shrink-0" disabled={busy === "add"}>
+          הוספה
+        </button>
       </form>
-      {q.loading && <div className="mt-3 skeleton h-16 rounded-2xl" />}
-      {q.error && <p className="mt-3 text-danger text-[14px]">טעינת החברים נכשלה.</p>}
-      <ul className="mt-3 grid gap-2">
-        {incoming.map((f) => (
-          <li key={f.friendship_id} className="flex items-center gap-3 rounded-[18px] bg-spring/35 px-3.5 py-2.5">
-            <Avatar name={f.display_name} url={f.avatar_url} />
-            <span className="min-w-0 flex-1 truncate font-bold text-slate">{f.display_name || "מטייל/ת"} רוצה להתחבר</span>
-            <button className="rounded-full bg-slate px-3.5 min-h-[40px] text-[13px] font-bold text-paper" onClick={() => acceptFriend(f.friendship_id).then(q.reload)}>
-              אישור
-            </button>
-            <button className="rounded-full px-3 min-h-[40px] text-[13px] font-bold text-mute" onClick={() => removeFriend(f.friendship_id).then(q.reload)}>
-              דחייה
-            </button>
-          </li>
-        ))}
-        {friends.map((f) => (
-          <li key={f.friendship_id} className="flex items-center gap-3 rounded-[18px] bg-white px-3.5 py-2.5 shadow-[inset_0_0_0_1px_rgba(41,62,67,.06)]">
-            <Avatar name={f.display_name} url={f.avatar_url} />
-            <Link href={`/social/p/${f.other}`} className="min-w-0 flex-1 truncate font-bold text-slate min-h-[44px] flex items-center">
-              {f.display_name || "מטייל/ת"}
-            </Link>
-            <button className="rounded-full px-3 min-h-[40px] text-[13px] font-bold text-mute" onClick={() => confirm("להסיר מהחברים?") && removeFriend(f.friendship_id).then(q.reload)}>
-              הסרה
-            </button>
-          </li>
-        ))}
-        {outgoing.map((f) => (
-          <li key={f.friendship_id} className="flex items-center gap-3 rounded-[18px] bg-sand px-3.5 py-2.5">
-            <Avatar name={f.display_name} url={f.avatar_url} />
-            <span className="min-w-0 flex-1 truncate text-slate">{f.display_name || "מטייל/ת"} · ממתין לאישור</span>
-            <button className="rounded-full px-3 min-h-[40px] text-[13px] font-bold text-mute" onClick={() => removeFriend(f.friendship_id).then(q.reload)}>
-              ביטול
-            </button>
-          </li>
-        ))}
-        {!q.loading && !list.length && <li className="text-[14px] text-mute">עוד אין חברים. שלחו את הקישור שלכם או הוסיפו לפי כינוי.</li>}
-      </ul>
     </section>
+  );
+}
+
+const VIS: { v: Visibility; l: string; d: string }[] = [
+  { v: "friends", l: "חברים", d: "חברים וחברי חדר" },
+  { v: "public", l: "כולם", d: "כל מי שמחובר ויש לו קישור" },
+  { v: "private", l: "רק אני", d: "אף אחד לא רואה" },
+];
+
+function Settings() {
+  const { profile, user } = useSession();
+  const [name, setName] = useState(profile?.display_name ?? "");
+  const [handle, setHandle] = useState(profile?.handle ?? "");
+  const [vis, setVis] = useState<Visibility>(profile?.visibility ?? "friends");
+  const [acts, setActs] = useState(profile?.show_activities ?? true);
+  const [msg, setMsg] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  async function save() {
+    setMsg(null);
+    if (!name.trim()) return setMsg("צריך שם, כדי שהחברים יזהו אתכם.");
+    if (handle.length < 3) return setMsg("הכינוי צריך לפחות 3 תווים.");
+    setBusy(true);
+    try {
+      await saveProfile({ display_name: name.trim(), handle, visibility: vis, show_activities: acts });
+      setMsg("נשמר");
+    } catch (e) {
+      setMsg((e as { code?: string }).code === "23505" ? "הכינוי תפוס. נסו אחר." : "השמירה נכשלה. נסו שוב.");
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <details className="group rounded-[26px] bg-cream px-5">
+      <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between text-[1.1rem] font-bold text-slate">
+        הפרופיל והפרטיות שלי
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 group-open:rotate-180">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </summary>
+      <div className="grid gap-4 pb-5">
+        <div>
+          <label className="label" htmlFor="dn">
+            שם
+          </label>
+          <input id="dn" className="field !bg-white" maxLength={40} value={name} onChange={(e) => setName(e.target.value)} />
+        </div>
+        <div>
+          <label className="label" htmlFor="hd">
+            כינוי באנגלית
+          </label>
+          <input id="hd" className="field !bg-white text-start" dir="ltr" autoCapitalize="none" autoCorrect="off" maxLength={24} value={handle} onChange={(e) => setHandle(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))} />
+        </div>
+        <fieldset>
+          <legend className="label">מי רואה את הדרכון שלי</legend>
+          <div className="grid gap-2">
+            {VIS.map((o) => (
+              <label key={o.v} className={`flex min-h-[52px] cursor-pointer items-center gap-3 rounded-2xl px-4 focus-within:ring-2 focus-within:ring-red ${vis === o.v ? "bg-slate text-cream" : "bg-white text-slate"}`}>
+                <input type="radio" name="vis" className="sr-only" checked={vis === o.v} onChange={() => setVis(o.v)} />
+                <span className="font-bold">{o.l}</span>
+                <span className={`text-[13.5px] ${vis === o.v ? "text-cream/80" : "text-mute"}`}>{o.d}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <label className="flex min-h-[44px] items-center justify-between gap-3">
+          <span className="text-[15.5px] text-ink">להציג גם טיולים ששיתפתי</span>
+          <input type="checkbox" className="h-6 w-6 accent-[#D34C5B]" checked={acts} onChange={(e) => setActs(e.target.checked)} />
+        </label>
+        <button className="btn btn-dark min-h-[50px]" onClick={save} disabled={busy}>
+          {busy ? "שומר…" : "שמירה"}
+        </button>
+        {msg && (
+          <p className="text-center text-[14.5px] font-semibold text-slate" role="status">
+            {msg}
+          </p>
+        )}
+        <button className="min-h-[44px] text-[14.5px] font-semibold text-red-ink" onClick={() => signOut()}>
+          התנתקות
+        </button>
+        <p className="-mt-3 text-center text-[13px] text-mute" dir="ltr">
+          {user?.email}
+        </p>
+      </div>
+    </details>
   );
 }
 
@@ -347,10 +340,10 @@ function Rooms() {
   const [err, setErr] = useState<string | null>(null);
   return (
     <section aria-labelledby="rm-h">
-      <h2 id="rm-h" className="text-[1.35rem] text-slate">
-        חדרים משותפים
+      <h2 id="rm-h" className="text-[1.5rem] text-slate">
+        חדרים
       </h2>
-      <p className="mt-1 text-[14px] text-mute">קבוצת טיולים, טיול משותף או אתגר — כל חברי החדר רואים את ההתקדמות של כולם.</p>
+      <p className="mt-1 text-[14.5px] text-mute">קבוצה אחת, וכולם רואים את ההתקדמות של כולם.</p>
       <ul className="mt-3 grid gap-2">
         {(q.data ?? []).map((r) => (
           <li key={r.id}>
@@ -382,7 +375,7 @@ function Rooms() {
             שם החדר
           </label>
           <input id="rn" className="field flex-1" placeholder="שם לחדר חדש" maxLength={60} value={name} onChange={(e) => setName(e.target.value)} />
-          <button className="btn btn-primary shrink-0">יצירה</button>
+          <button className="btn btn-dark shrink-0">יצירה</button>
         </form>
         <form
           className="flex gap-2"
@@ -400,7 +393,7 @@ function Rooms() {
             קוד חדר
           </label>
           <input id="rc" className="field flex-1 text-start" dir="ltr" placeholder="קוד חדר" maxLength={8} value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} />
-          <button className="btn btn-quiet bg-white shrink-0">הצטרפות</button>
+          <button className="btn btn-olive shrink-0">הצטרפות</button>
         </form>
       </div>
       {err && <p className="mt-2 text-[14px] text-danger">{err}</p>}

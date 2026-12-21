@@ -38,10 +38,10 @@ export default function Badge({ a, size = 84 }: { a: Achievement; size?: number 
           {a.progress > 0 && <circle cx="50" cy="50" r={r} fill="none" stroke={look.c} strokeWidth="3.5" strokeLinecap="round" strokeDasharray={`${c * a.progress} ${c}`} transform="rotate(-90 50 50)" />}
         </>
       )}
-      <text x="50" y="55" textAnchor="middle" fontFamily="Rubik, system-ui" fontWeight="700" fontSize={look.mark.length > 1 ? 32 : 38} fill={on ? "#fff" : "#253C40"} fillOpacity={on ? 1 : 0.28} style={{ fontFeatureSettings: '"tnum"' }}>
+      <text x="50" y="55" textAnchor="middle" fontFamily="Borot, Rubik, system-ui" fontWeight="700" fontSize={look.mark.length > 1 ? 32 : 38} fill={on ? "#fff" : "#253C40"} fillOpacity={on ? 1 : 0.28} style={{ fontFeatureSettings: '"tnum"' }}>
         {look.mark}
       </text>
-      <text x="50" y="72" textAnchor="middle" fontFamily="Rubik, system-ui" fontWeight="600" fontSize="9.5" fill={on ? "#fff" : "#253C40"} fillOpacity={on ? 0.85 : 0.3} direction="rtl">
+      <text x="50" y="72" textAnchor="middle" fontFamily="Borot, Rubik, system-ui" fontWeight="600" fontSize="9.5" fill={on ? "#fff" : "#253C40"} fillOpacity={on ? 0.85 : 0.3} direction="rtl">
         {look.unit}
       </text>
     </svg>

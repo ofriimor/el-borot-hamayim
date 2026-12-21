@@ -18,6 +18,17 @@ export interface Source {
   url: string;
 }
 
+/** Height facts from a terrain model (scripts/trail-facts.mjs): an estimate, never official. */
+export interface Heights {
+  gain: number;
+  /** Unknown for day routes, whose climb was measured without the descent. */
+  loss: number | null;
+  min: number;
+  max: number;
+  /** Heights at even steps from start to end. */
+  p: number[];
+}
+
 export interface Segment {
   id: string;
   n: number;
@@ -28,10 +39,11 @@ export interface Segment {
   computedKm: number | null;
   lines: Line[];
   bbox: BBox | null;
-  geometrySource: "osm-relation" | "osm-child-relation" | "demo" | null;
+  geometrySource: "osm-relation" | "osm-child-relation" | "split-at-boundaries" | "demo" | null;
   /** "estimate" when the length is a share of the trail total, not measured or published. */
   kmQuality?: "official" | "geometry" | "estimate";
   photo?: Photo | null;
+  hgt?: Heights | null;
 }
 
 export interface Official {
@@ -83,6 +95,7 @@ export interface Trail {
   alt?: string[];
   /** Cumulative elevation gain estimate (SRTM), metres. */
   gainEstimate?: number | null;
+  hgt?: Heights | null;
   /** How `start` was chosen: mapped access point, linear start, or just a point on a loop. */
   startKind?: "access" | "start" | "onroute" | null;
   /** Far end of a linear route, from the mapped geometry. Loops have none. */
@@ -129,6 +142,7 @@ export interface LocalRoute {
   shape?: Line[];
   bbox?: BBox;
   gain?: number | null;
+  hgt?: Heights | null;
   reg?: Region;
   dup?: number[];
   /** v1 legacy fields */
@@ -193,4 +207,6 @@ export interface AppState {
   onboarded: boolean;
   profileName: string;
   activities: Activity[];
+  /** Deleted hikes (id → when), so a backup from another device doesn't bring them back. */
+  deleted?: Record<string, number>;
 }

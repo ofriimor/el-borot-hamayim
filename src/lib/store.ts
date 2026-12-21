@@ -28,6 +28,7 @@ export function migrate(raw: unknown): AppState {
     onboarded: !!r.onboarded,
     profileName: typeof r.profileName === "string" ? r.profileName : "",
     activities: Array.isArray(r.activities) ? r.activities.filter(validActivity) : [],
+    deleted: r.deleted && typeof r.deleted === "object" ? r.deleted : {},
   };
 }
 
@@ -128,7 +129,12 @@ export const actions = {
     });
   },
   deleteActivity(id: string) {
-    set({ ...getState(), activities: getState().activities.filter((a) => a.id !== id) });
+    const s = getState();
+    set({ ...s, activities: s.activities.filter((a) => a.id !== id), deleted: { ...s.deleted, [id]: Date.now() } });
+  },
+  /** Result of merging with the cloud backup. */
+  setJournal(activities: Activity[], deleted: Record<string, number>) {
+    set({ ...getState(), activities: activities.filter(validActivity), deleted });
   },
   replaceActivities(activities: Activity[]) {
     set({ ...getState(), activities: activities.filter(validActivity) });

@@ -23,6 +23,7 @@ import { XMLParser } from "fast-xml-parser";
 import { fromNames, parseMarking } from "./lib/marking.mjs";
 import { fileFromTags, photoFromWikipedia, rejections as photoRejections, wikiSummary } from "./lib/photos.mjs";
 import { makeElevation } from "./lib/elevation.mjs";
+import { splitAtBoundaries } from "./lib/split.mjs";
 import { altNames, decodeFull, dedupe, endPoint, isFragment, NOT_WALKING, startPoint } from "./lib/local.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -31,6 +32,10 @@ const CATALOG = JSON.parse(await fs.readFile(path.join(ROOT, "data", "catalog.js
 // Openly licensed Commons photos taken next to each route (scripts/geo-photos.mjs). Preferred
 // over Wikipedia lead images, which are often museum objects or maps rather than the trail.
 const GEO_PHOTOS = JSON.parse(await fs.readFile(path.join(ROOT, "data", "photos.json"), "utf8").catch(() => "{}"));
+
+// Climb, descent, height range and profile per route and segment (scripts/trail-facts.mjs).
+const FACTS = JSON.parse(await fs.readFile(path.join(ROOT, "data", "trail-facts.json"), "utf8").catch(() => "{}"));
+const heights = (f) => (f ? { gain: f.gain, loss: f.loss, min: f.min, max: f.max, p: f.profile } : null);
 
 const ENDPOINTS = (process.env.OVERPASS_URLS ||
   "https://overpass-api.de/api/interpreter,https://overpass.kumi.systems/api/interpreter,https://overpass.private.coffee/api/interpreter")
@@ -661,6 +666,10 @@ async function main() {
     local = await fs.readFile(path.join(snapDir, "local.json"), "utf8").then(JSON.parse).catch(() => []);
     finalReport.localFromSnapshot = true;
   }
+  for (const r of local) {
+    r.hgt = heights(FACTS[`osm-${r.id}`]);
+    r.gain = r.gain ?? r.hgt?.gain ?? null;
+  }
   for (const r of local) r.photo = GEO_PHOTOS[String(r.id)] ?? r.photo ?? null;
   finalReport.localRoutes = local.length;
   finalReport.localPhotos = local.filter((r) => r.photo).length;
@@ -678,10 +687,17 @@ async function main() {
     t.marking = cat?.marking ? fromNames(cat.marking) : parseMarking(t.osm?.tags ?? (t.osmSymbol ? { "osmc:symbol": t.osmSymbol } : {}));
     delete t.osmSymbol;
     const km = t.official?.distanceKm ?? t.computedKm ?? null;
-    if (t.official?.elevationGainM == null && km != null && km <= 40 && t.lines?.length) {
-      t.gainEstimate = await elevation(`m${t.osm?.id ?? t.id}:${Math.round(km * 10)}`, t.lines);
-      if (t.gainEstimate != null) quality.elevation++;
+    const bounds = cat?.official?.segmentBoundaries;
+    if (bounds) finalReport.segmentSplit = { ...finalReport.segmentSplit, [t.id]: splitAtBoundaries(t, bounds) };
+    if (t.official) delete t.official.segmentBoundaries;
+    t.hgt = heights(FACTS[t.id]);
+    if (t.segments.length > 1) for (const s of t.segments) s.hgt = heights(FACTS[s.id]);
+    if (t.hgt) quality.elevation++;
+    else if (t.official?.elevationGainM == null && km != null && km <= 40 && t.lines?.length) {
+      t.hgt = await elevation(`m${t.osm?.id ?? t.id}:${Math.round(km * 10)}`, t.lines);
+      if (t.hgt) quality.elevation++;
     }
+    t.gainEstimate = t.hgt?.gain ?? null;
     t.multiDay = (t.official?.distanceKm ?? t.computedKm ?? 0) > 30;
     if (t.osm?.tags) t.alt = [t.osm.tags.alt_name, t.osm.tags.old_name, t.osm.tags["name:en"]].filter(Boolean);
     for (const s of t.segments) if (s.officialKm == null && s.computedKm == null) s.kmQuality = "estimate";
