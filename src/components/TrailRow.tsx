@@ -14,7 +14,7 @@ export function kmText(t: Trail) {
 
 export function difficultyOf(t: Trail): string | null {
   const d = t.official.difficulty ? [t.official.difficulty] : trailDifficulties(t);
-  return d.length ? d.map((x) => DIFFICULTY_LABEL[x]).join("–") : null;
+  return d.length ? (d.length > 1 ? `${DIFFICULTY_LABEL[d[0]]} עד ${DIFFICULTY_LABEL[d[d.length - 1]]}` : DIFFICULTY_LABEL[d[0]]) : null;
 }
 
 /**

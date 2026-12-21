@@ -33,7 +33,8 @@ export function trailDifficulties(t: Trail): Difficulty[] {
   const s = new Set<Difficulty>();
   if (t.official.difficulty) s.add(t.official.difficulty);
   for (const seg of t.segments) if (seg.difficulty) s.add(seg.difficulty);
-  return [...s];
+  const order: Difficulty[] = ["easy", "moderate", "difficult", "very-difficult"];
+  return [...s].sort((a, b) => order.indexOf(a) - order.indexOf(b));
 }
 
 export const norm = (s: string) => s.replace(/["״׳'\-–]/g, "").replace(/\s+/g, " ").toLowerCase().trim();
