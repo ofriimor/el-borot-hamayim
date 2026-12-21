@@ -157,7 +157,7 @@ export default function CompletionSheet({
               </label>
               <div className="flex min-h-[56px] items-center gap-3 border-t border-rule px-4">
                 <span className="text-[15px] font-semibold text-slate">משך</span>
-                <div className="ms-auto flex items-center gap-1.5" dir="ltr">
+                <div className="ms-auto flex items-center gap-1.5" dir="rtl">
                   <input aria-label="שעות" inputMode="numeric" className="h-10 w-14 rounded-xl bg-cream text-center text-[16px] text-slate outline-none focus:ring-2 focus:ring-olive" placeholder="0" value={hours} onChange={(e) => setHours(e.target.value.replace(/\D/g, "").slice(0, 2))} />
                   <span className="text-[13px] text-mute">ש׳</span>
                   <input aria-label="דקות" inputMode="numeric" className="ms-2 h-10 w-14 rounded-xl bg-cream text-center text-[16px] text-slate outline-none focus:ring-2 focus:ring-olive" placeholder="00" value={mins} onChange={(e) => setMins(e.target.value.replace(/\D/g, "").slice(0, 2))} />

@@ -1,62 +1,68 @@
-<div align="center">
+<div align="center" dir="rtl">
 
-<img src="docs/brand/app-icon.png" width="112" alt="" />
+<img src="docs/brand/app-icon.png" width="104" alt="אל בורות המים" />
 
 # אל בורות המים
 
-**דרכון הטיולים של ישראל** — מפה של כל השבילים המסומנים בארץ, סימון מסלולים שעשיתם, איסוף מוצ׳ילות והישגים, ויומן טיולים. אפליקציית ווב (PWA) בעברית, מימין לשמאל.
+**דרכון הטיולים של ישראל** · כל השבילים המסומנים בארץ על מפה אחת, סימון מה שעשיתם, איסוף מוצ׳ילות ויומן טיולים.
 
-[el-borot-hamayim.vercel.app](https://el-borot-hamayim.vercel.app)
+[**el-borot-hamayim.vercel.app**](https://el-borot-hamayim.vercel.app)
 
-<img src="docs/screens/trails.jpg" width="200" alt="השבילים" /> <img src="docs/screens/trail.jpg" width="200" alt="עמוד מסלול" /> <img src="docs/screens/selected.jpg" width="200" alt="מסלול נבחר על המפה" /> <img src="docs/screens/saved.jpg" width="200" alt="סימון שעשיתי" />
-<img src="docs/screens/passport.jpg" width="200" alt="הדרכון" /> <img src="docs/screens/journal.jpg" width="200" alt="יומן" /> <img src="docs/screens/map.jpg" width="200" alt="מפה" /> <img src="docs/screens/social.jpg" width="200" alt="חברים" />
-
-<sub>Screenshots from the preview build. The map shown is the no-WebGL fallback; phones get the styled vector map.</sub>
+<img src="docs/screens/trails.jpg" width="190" alt="השבילים" /> <img src="docs/screens/trail.jpg" width="190" alt="עמוד מסלול" /> <img src="docs/screens/passport.jpg" width="190" alt="הדרכון" /> <img src="docs/screens/journal.jpg" width="190" alt="יומן" />
 
 </div>
 
-## מה יש באפליקציה
+<div dir="rtl">
 
-| | |
-|---|---|
-| **מפה** | כל המסלולים המסומנים בישראל, על מפה בגווני תכלת וחום. חום = עוד לא עשיתם, כחול = עשיתם. חיפוש וסינון בשורה אחת, ומונה המוצ׳ילות. גיליון זכוכית צף עם המסלולים שבאזור. |
-| **מסלול נבחר** | כרטיס עם תמונה, אורך, עלייה, זמן משוער, דרגת קושי וכמה מוצ׳ילות תקבלו, וכפתור "סימון שעשיתי". |
-| **השבילים** | שתי לשוניות בלבד, מסלולי יום ושבילים ארוכים, עם כרטיסי תמונה גדולים וסינון לפי אזור. |
-| **עמוד מסלול** | תמונה, נתונים, סימון השבילים, איך מגיעים (Waze / Apple Maps), מפה עם התחלה וסיום, מקטעים, וקישורים ללמטייל, טיולי ורשות הטבע והגנים. |
-| **הדרכון** | המוצ׳ילות שנאספו, שישה הישגים עגולים, ומפת "איפה אני מטייל/ת" שמורכבת מהמסלולים עצמם. |
-| **יומן** | כל טיול שסימנתם, עם תמונות, הערות וכרטיס שיתוף (סטורי / פוסט / ריבוע). |
-| **חברים וחדרים** | הרשמה עם אימייל וסיסמה, חברים, חדרים לקבוצות טיול, ופרטיות לכל פרופיל. מאובטח ב-RLS. |
+## במה מדובר
 
-## Stack
-Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · MapLibre GL 6 (Leaflet fallback without WebGL) · Supabase (Auth + Postgres + RLS) · Vercel · PWA.
+- **מפה** – כ־300 מסלולים מסומנים, מקטעי שבילים ארוכים, מקובצים ונצבעים לפי מה שעשיתם.
+- **מסלול** – תמונה מהשטח, אורך, עלייה, זמן, קושי, איך מגיעים ולבבות מהקהילה.
+- **דרכון ויומן** – מוצ׳ילות, שישה הישגים, חברים, ויומן עם כרטיס שיתוף לאינסטגרם.
 
-## Data — what's real
-- **Routes**: OpenStreetMap (© OpenStreetMap contributors, ODbL). `scripts/ingest.mjs` runs before every build and pulls every marked hiking route in Israel from Overpass: national/regional trails with their segments, plus about 280 local day routes. Fragments, cycling routes and duplicates are excluded and listed in `public/data/ingest-report.json`. If Overpass is down, committed snapshots in `data/snapshot/` are used.
-- **Photos** (297 of 319 routes): `scripts/geo-photos.mjs` searches Wikimedia Commons for photos **taken next to each route** (start, middle and end points). Only CC BY / CC BY-SA / CC0 / public-domain landscape JPEGs pass. Signs, maps, museum objects, people and vehicles are rejected. The result is committed in `data/photos.json`, so builds don't depend on Commons, and every photo carries its author and licence.
-- **Elevation**: SRTM through OpenTopoData, labelled "אומדן".
-- **Content from Lametayel / Tiuli / the Parks Authority is never copied.** The trail page links out to them.
-- Nothing is invented. Unknown values are hidden or marked as an estimate.
+אפליקציית ווב (PWA) בעברית, מותקנת למסך הבית ועובדת גם בלי רשת.
 
-## Scoring — מוצ׳ילות (v3)
-`(km × 5 + estimated hours × 6 + climb ÷ 50) × difficulty` with multipliers easy 1.00 / moderate 1.15 / hard 1.35 / very hard 1.55, and `hours = km/4 + climb/600`. Points are given once per segment, on its first completion. The calculation is shown on every trail page (`src/lib/rewards.ts`).
+## ארכיטקטורה
 
-## Run locally
-```bash
-npm install
-npm run dev            # uses public/data from the last ingest
-npm run ingest         # refresh routes (needs network)
-node scripts/geo-photos.mjs   # refresh photos (needs network, ~35 min)
-npm test && npm run typecheck && npm run lint
+```mermaid
+flowchart RL
+  OSM[(OpenStreetMap<br/>Overpass)] -->|ingest.mjs בזמן build| DATA[public/data<br/>מסלולים ומקטעים]
+  WC[(Wikimedia Commons)] -->|geo-photos.mjs| PH[data/photos.json]
+  PH --> DATA
+  DATA --> APP[Next.js 15 · React 19<br/>Vercel]
+  TILES[(OpenFreeMap)] --> MAP[MapLibre GL]
+  MAP --> APP
+  APP <--> LOCAL[(המכשיר<br/>יומן · תמונות)]
+  APP <--> SB[(Supabase<br/>Auth · Postgres RLS · Storage)]
 ```
 
-## Supabase
-Project `el-borot-hamayim-db`. Migrations are in `supabase/migrations/`. Vercel needs `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (the publishable key — no service-role key anywhere). Dashboard steps (Site URL, optional "Confirm email") are in [`docs/social-setup.md`](docs/social-setup.md).
+| שכבה | מה ואיך |
+|---|---|
+| **נתוני מסלולים** | `scripts/ingest.mjs` רץ לפני כל build ושולף מ־Overpass את כל יחסי `route=hiking` בישראל: שבילים ארוכים עם המקטעים שלהם ומסלולי יום. כפילויות, שברים ושבילי אופניים מסוננים. אם Overpass לא זמין, נעשה שימוש ב־snapshot שמור ב־`data/snapshot`. |
+| **תמונות** | `scripts/geo-photos.mjs` מחפש ב־Commons תמונות שצולמו **ליד המסלול עצמו** (התחלה, אמצע וסוף), רק ברישיונות פתוחים, ומסנן שלטים, אנשים ורכבים. התוצאה שמורה ב־`data/photos.json`. |
+| **מפה** | MapLibre עם אריחי וקטור של OpenFreeMap. העיצוב מוחל על הסגנון לפני יצירת המפה, כך שהפריים הראשון כבר בצבעי האפליקציה. ללא WebGL נטען Leaflet. |
+| **היומן** | Local-first: טיולים ב־localStorage ותמונות ב־IndexedDB. הם לא עולים לשרת. |
+| **חברתי** | Supabase: התחברות, פרופיל, חברים, חדרים ותמונת פרופיל (Storage). כל טבלה מוגנת ב־Row Level Security. |
+| **לבבות** | פעם אחת למכשיר, דרך פונקציות RPC בלבד. רק הסכום ציבורי, ואף אחד לא רואה מי סימן לב. |
 
-## Docs
-[`docs/brand.md`](docs/brand.md) — mark, palette, surfaces · [`docs/architecture.md`](docs/architecture.md) · [`docs/data-sources.md`](docs/data-sources.md) · [`docs/social-setup.md`](docs/social-setup.md)
+**מוצ׳ילות** = (ק״מ × 5 + שעות × 6 + מטרי עלייה ÷ 50) × מקדם קושי, רק בפעם הראשונה שמסמנים מסלול.
 
-## Known limitations
-- No GPS recording or GPX import (by design).
-- Terrain type is not available as verified data, so it isn't shown.
-- Walking times are estimates from distance and climb.
-- Map credits (OpenStreetMap / OpenFreeMap) are required by the licence and sit behind the small "i" on the map.
+## מקורות ורישיונות
+
+מסלולים © תורמי [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL) · רקע מפה [OpenFreeMap](https://openfreemap.org) / OpenMapTiles · תמונות [Wikimedia Commons](https://commons.wikimedia.org) (CC BY / BY-SA / CC0), עם קרדיט מלא בעמוד הקרדיטים באפליקציה · תיאורים מוויקיפדיה (CC BY-SA). תוכן מאתרי טיולים מסחריים לא מועתק, ויש רק קישור אליהם.
+
+## הרצה מקומית
+
+```bash
+npm install
+cp .env.example .env.local   # NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY (לא חובה)
+npm run dev
+```
+
+`npm test` מריץ את הבדיקות (Vitest). מיגרציות מסד הנתונים נמצאות ב־`supabase/migrations`.
+
+---
+
+<sub>© אופרי מור · Next.js · TypeScript · Tailwind CSS 4 · MapLibre · Supabase · Vercel</sub>
+
+</div>
