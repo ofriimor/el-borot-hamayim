@@ -86,7 +86,7 @@ export default function MapPage() {
   }, [filters.q]);
 
   const list = (
-    <div className="px-4 pb-4">
+    <div className="px-2 pb-4">
       {error && <p className="mt-6 text-danger text-sm">טעינת השבילים נכשלה.</p>}
       {data && inView.length === 0 && <p className="mt-8 text-center text-mute">אין כאן מסלולים. נסו להתרחק במפה.</p>}
       <ul className="mt-2">
@@ -126,7 +126,7 @@ export default function MapPage() {
       <TrailMap className="absolute inset-0 z-map map-full" trails={filtered} completed={progress.completedSegments} selection={sel} onSelect={(s) => select(s)} onViewChange={setView} focus={focus} fitPadding={fitPadding} />
 
       {/* Soft fades that tie the map into the app chrome */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-28 z-map-ui bg-gradient-to-b from-paper/80 to-transparent lg:hidden" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-32 z-map-ui bg-gradient-to-b from-[#DCEBF1]/70 via-[#DCEBF1]/25 to-transparent lg:hidden" />
 
       {/* The only two controls on the map: search and the backpack counter */}
       <div className="absolute inset-x-0 top-0 z-map-ui pointer-events-none pt-[calc(var(--safe-top)+0.6rem)] px-3 lg:pt-4 lg:ps-5 lg:pe-[460px]">
@@ -140,7 +140,7 @@ export default function MapPage() {
       </div>
 
       {/* Desktop: list / selection in a side panel */}
-      <aside className="hidden lg:flex flex-col absolute z-sheet right-4 top-4 bottom-4 w-[430px] rounded-[24px] bg-paper shadow-[0_10px_40px_rgba(41,62,67,.16)] overflow-hidden" aria-label="מסלולים">
+      <aside className="hidden lg:flex flex-col absolute z-sheet right-4 top-4 bottom-4 w-[430px] rounded-[30px] glass-sheet overflow-hidden" aria-label="מסלולים">
         {!selTrail && <div className="pt-5">{sheetHeader}</div>}
         <div className={`flex-1 min-h-0 overflow-y-auto ${selTrail ? "pt-5" : ""}`}>{panel}</div>
       </aside>

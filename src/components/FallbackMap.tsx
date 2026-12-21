@@ -52,7 +52,8 @@ export default function FallbackMap({
       const Lmod = (await import("leaflet")).default;
       if (disposed || !ref.current) return;
       libRef.current = Lmod;
-      const map = Lmod.map(ref.current, { zoomControl: false, attributionControl: true, preferCanvas: false, maxBounds: [[28.5, 32.5], [34.5, 37.5]] });
+      const map = Lmod.map(ref.current, { zoomControl: false, attributionControl: false, preferCanvas: false, maxBounds: [[28.5, 32.5], [34.5, 37.5]] });
+      Lmod.control.attribution({ position: "topleft", prefix: false }).addTo(map);
       // Keyless OpenStreetMap raster tiles, only for devices that cannot run the vector map.
       Lmod.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
@@ -117,7 +118,7 @@ export default function FallbackMap({
     }
     for (const [k, p] of [["start", endpoints?.start], ["end", endpoints?.end]] as const) {
       if (!p) continue;
-      Lmod.circleMarker([p[1], p[0]], { radius: 7, color: SELECTED_COLOUR, weight: 3, fillColor: k === "end" ? SELECTED_COLOUR : "#FAF8F4", fillOpacity: 1 })
+      Lmod.circleMarker([p[1], p[0]], { radius: 7, color: SELECTED_COLOUR, weight: 3, fillColor: k === "end" ? SELECTED_COLOUR : "#FFFFFF", fillOpacity: 1 })
         .bindTooltip(k === "end" ? "סיום" : endpoints?.end ? "התחלה" : "התחלה וסיום", { permanent: true, direction: "bottom", className: "ebh-tip" })
         .addTo(group);
     }

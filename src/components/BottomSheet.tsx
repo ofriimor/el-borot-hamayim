@@ -32,7 +32,8 @@ export default function BottomSheet({
     const measure = () => {
       const nav = document.querySelector<HTMLElement>("nav[aria-label='ניווט ראשי']");
       const vv = window.visualViewport?.height ?? window.innerHeight;
-      setAvail(Math.round(vv - (nav?.offsetHeight ?? 58)));
+      const navTop = nav ? nav.getBoundingClientRect().top : vv - 86;
+      setAvail(Math.round(navTop - 10));
     };
     measure();
     window.visualViewport?.addEventListener("resize", measure);
@@ -43,7 +44,7 @@ export default function BottomSheet({
     };
   }, []);
 
-  const heights: Record<Snap, number> = { peek: 72, half: Math.round(avail * 0.46), full: Math.max(300, avail - 84) };
+  const heights: Record<Snap, number> = { peek: 74, half: Math.round(avail * 0.6), full: Math.max(300, avail - 80) };
   const h = drag ?? heights[snap];
 
   function down(e: React.PointerEvent) {
@@ -83,7 +84,7 @@ export default function BottomSheet({
   return (
     <section
       aria-label={label}
-      className="lg:hidden fixed inset-x-0 z-sheet flex flex-col rounded-t-[26px] bg-paper shadow-[0_-8px_30px_rgba(41,62,67,0.14)]"
+      className="lg:hidden fixed inset-x-2 z-sheet flex flex-col overflow-hidden rounded-[30px] glass-sheet"
       style={{
         bottom: "var(--nav-total)",
         height: h,
@@ -107,7 +108,7 @@ export default function BottomSheet({
         }}
       >
         <div className="h-5 grid place-items-center">
-          <span className="h-[5px] w-9 rounded-full bg-slate/20" />
+          <span className="h-[5px] w-10 rounded-full bg-slate/25" />
         </div>
         {header}
       </div>

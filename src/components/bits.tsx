@@ -110,7 +110,7 @@ export function Blaze({ t, className = "" }: { t: Trail; className?: string }) {
 }
 
 /** The real route outline, drawn from its geometry. */
-export function RouteGlyph({ lines, stroke = "#DA525D", className = "" }: { lines: [number, number][][]; stroke?: string; className?: string }) {
+export function RouteGlyph({ lines, stroke = "#8A5636", className = "" }: { lines: [number, number][][]; stroke?: string; className?: string }) {
   const all = lines.flat();
   if (all.length < 2) return null;
   const k = Math.cos(((all.reduce((a, p) => a + p[1], 0) / all.length) * Math.PI) / 180);
@@ -153,15 +153,19 @@ export function TrailArt({ t, className = "", credit = false, rounded = "", size
           onError={() => setBroken(true)}
           className="absolute inset-0 h-full w-full object-cover"
         />
-        {credit && <span className="absolute bottom-1.5 left-2 max-w-[70%] truncate text-[9px] text-white/80 drop-shadow">© {t.photo.credit}</span>}
+        {credit && (
+          <a href={t.photo.page ?? t.photo.url} target="_blank" rel="noreferrer" className="absolute bottom-1.5 left-2 z-[1] max-w-[70%] truncate text-[9px] text-white/85 drop-shadow">
+            © {t.photo.credit}
+          </a>
+        )}
       </div>
     );
   const outline = t.lines.length ? t.lines : t.shape ?? [];
   return (
-    <div className={`${pos} overflow-hidden ${tone ? "" : "bg-sand"} ${rounded} ${className}`} style={tone ? { background: tone.bg } : undefined} aria-hidden="true">
+    <div className={`${pos} overflow-hidden ${tone ? "" : "tile-sky"} ${rounded} ${className}`} style={tone ? { background: tone.bg } : undefined} aria-hidden="true">
       {outline.length ? (
         <>
-          <RouteGlyph lines={outline} stroke={tone?.fg} className={tone ? "absolute inset-x-[12%] top-[8%] h-[52%] w-[76%]" : "absolute inset-0 h-full w-full"} />
+          <RouteGlyph lines={outline} stroke={tone?.fg ?? "#6F432A"} className={tone ? "absolute inset-x-[12%] top-[8%] h-[52%] w-[76%]" : "absolute inset-[10%] h-[80%] w-[80%]"} />
           {blaze && !tone && <Blaze t={t} className="absolute bottom-[10%] right-[8%] h-[14%] max-h-6 min-h-3 aspect-[3/2]" />}
         </>
       ) : (
@@ -178,10 +182,10 @@ export function BackpackCount({ points, className = "", compact = false }: { poi
   return (
     <Link
       href="/profile"
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/90 shadow-[0_2px_12px_rgba(41,62,67,.12)] ps-2 pe-3.5 min-h-[48px] ${className}`}
+      className={`glass inline-flex shrink-0 items-center gap-1.5 rounded-full ps-2 pe-3.5 min-h-[50px] ${className}`}
       aria-label={`${points.toLocaleString("he-IL")} מוצ׳ילות`}
     >
-      <Backpack size={compact ? 28 : 26} />
+      <Backpack size={compact ? 30 : 28} />
       <span className="num text-[1.15rem] leading-none text-slate whitespace-nowrap">{points.toLocaleString("he-IL")}</span>
       {!compact && <span className="text-[12px] font-bold text-mute whitespace-nowrap">מוצ׳ילות</span>}
     </Link>

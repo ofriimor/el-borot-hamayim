@@ -3,11 +3,8 @@ import { REGION_LABEL, type Progress } from "./data";
 
 export type Tab = "all" | "day" | "long" | "todo" | "done";
 export const TABS: { v: Tab; l: string }[] = [
-  { v: "all", l: "הכל" },
   { v: "day", l: "מסלולי יום" },
   { v: "long", l: "שבילים ארוכים" },
-  { v: "todo", l: "טרם השלמתי" },
-  { v: "done", l: "הושלמו" },
 ];
 
 /** A day route: a single-day local walk. Long/regional trails and multi-day loops are "long". */

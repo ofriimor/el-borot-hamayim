@@ -3,16 +3,16 @@ import { useEffect, useState } from "react";
 import { LogoMark } from "./brand";
 
 /**
- * In-app launch moment (the OS PWA launch screen is the static manifest colour + icon).
- * The trail marking is painted stripe by stripe, the name settles in, and the splash
- * dissolves into the app. ~1.2 s, once per session, tap to skip, instant with reduced motion.
+ * In-app launch moment. The pack drops onto the cream ground and settles, its lid bounces,
+ * the sun rises in the front pocket and the trail draws itself up to it — then the name.
+ * ~1.5 s, once per session, tap to skip, instant with reduced motion.
  */
 export default function Splash({ onDone }: { onDone: () => void }) {
   const [leaving, setLeaving] = useState(false);
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const t1 = setTimeout(() => setLeaving(true), reduce ? 0 : 950);
-    const t2 = setTimeout(onDone, reduce ? 120 : 1250);
+    const t1 = setTimeout(() => setLeaving(true), reduce ? 0 : 1350);
+    const t2 = setTimeout(onDone, reduce ? 120 : 1700);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
@@ -27,12 +27,20 @@ export default function Splash({ onDone }: { onDone: () => void }) {
         setLeaving(true);
         setTimeout(onDone, 220);
       }}
-      className="fixed inset-0 z-overlay flex flex-col items-center justify-center bg-slate"
-      style={{ transition: "opacity .3s ease, transform .3s ease", opacity: leaving ? 0 : 1, transform: leaving ? "scale(1.03)" : "none" }}
+      className="fixed inset-0 z-overlay flex flex-col items-center justify-center overflow-hidden"
+      style={{
+        background: "radial-gradient(120% 70% at 50% 0%, #DCEBF1 0%, #F7F3EE 62%)",
+        transition: "opacity .35s ease, transform .35s ease",
+        opacity: leaving ? 0 : 1,
+        transform: leaving ? "scale(1.04)" : "none",
+      }}
     >
-      <LogoMark size={112} animated tile={false} />
-      <span className="mt-5 font-display text-[2rem] leading-none text-paper" style={{ animation: "word-in .45s .5s cubic-bezier(.22,1,.36,1) both" }}>
+      <LogoMark size={150} animated tile={false} />
+      <span className="mt-4 font-display text-[2.1rem] leading-none text-slate" style={{ animation: "word-in .5s .8s cubic-bezier(.22,1,.36,1) both" }}>
         אל בורות המים
+      </span>
+      <span className="mt-2 text-[15px] font-medium text-mute" style={{ animation: "word-in .5s .95s cubic-bezier(.22,1,.36,1) both" }}>
+        דרכון הטיולים של ישראל
       </span>
     </button>
   );
