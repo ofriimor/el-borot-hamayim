@@ -15,7 +15,9 @@ import {
   removeFriend,
   requestFriend,
   saveProfile,
-  sendMagicLink,
+  authErrorText,
+  signIn,
+  signUp,
   signOut,
   socialConfigured,
   syncStats,
@@ -57,38 +59,81 @@ function Social() {
 }
 
 function SignIn() {
+  const [mode, setMode] = useState<"in" | "up">("in");
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [password, setPassword] = useState("");
+  const [state, setState] = useState<"idle" | "busy" | "confirm">("idle");
+  const [err, setErr] = useState<string | null>(null);
   return (
-    <section className="mt-6 rounded-[24px] bg-slate text-paper p-6">
-      <h2 className="text-[1.5rem]">הדרכון שלך, עם חברים</h2>
-      <p className="mt-2 text-[15px] text-paper/80 leading-relaxed">
-        התחברו כדי לחבר חברים, לפתוח חדר משותף לקבוצת טיולים ולראות את ההתקדמות של כולם. הפרופיל פרטי עד שתבחרו אחרת, והיומן נשאר במכשיר.
-      </p>
-      {state === "sent" ? (
-        <p className="mt-5 rounded-2xl bg-paper/10 px-4 py-3 text-[15px]">שלחנו קישור כניסה ל־{email}. פתחו אותו במכשיר הזה.</p>
+    <section className="mt-6 overflow-hidden rounded-[30px] tile-sky p-6">
+      <div className="flex items-center gap-3">
+        <Backpack size={54} />
+        <div>
+          <h2 className="text-[1.45rem] leading-tight text-slate">הדרכון שלך, עם חברים</h2>
+          <p className="mt-1 text-[14px] leading-snug text-slate/70">חברים, חדרים לקבוצת טיולים והתקדמות משותפת. הפרופיל פרטי עד שתבחרו אחרת.</p>
+        </div>
+      </div>
+
+      <div role="tablist" className="relative mt-5 grid grid-cols-2 rounded-full bg-white/50 p-1">
+        <span aria-hidden="true" className="absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-white shadow-sm transition-[inset-inline-start] duration-300" style={{ insetInlineStart: mode === "in" ? 4 : "50%" }} />
+        {(
+          [
+            ["in", "התחברות"],
+            ["up", "הרשמה"],
+          ] as const
+        ).map(([v, l]) => (
+          <button key={v} role="tab" aria-selected={mode === v} type="button" className={`relative min-h-[42px] rounded-full text-[14.5px] font-semibold ${mode === v ? "text-slate" : "text-slate/55"}`} onClick={() => (setMode(v), setErr(null))}>
+            {l}
+          </button>
+        ))}
+      </div>
+
+      {state === "confirm" ? (
+        <p className="mt-5 rounded-2xl bg-white/70 px-4 py-3 text-[15px] text-slate">נשלח מייל אימות ל־{email}. אחרי האישור חזרו לכאן והתחברו עם הסיסמה.</p>
       ) : (
         <form
-          className="mt-5 grid gap-3"
+          className="mt-4 grid gap-3"
           onSubmit={async (e) => {
             e.preventDefault();
-            setState("sending");
+            setErr(null);
+            setState("busy");
             try {
-              await sendMagicLink(email);
-              setState("sent");
-            } catch {
-              setState("error");
+              if (mode === "up") setState((await signUp(name, email, password)) === "confirm" ? "confirm" : "idle");
+              else {
+                await signIn(email, password);
+                setState("idle");
+              }
+            } catch (x) {
+              setErr(authErrorText(x));
+              setState("idle");
             }
           }}
         >
+          {mode === "up" && (
+            <>
+              <label className="sr-only" htmlFor="name">
+                שם
+              </label>
+              <input id="name" required maxLength={40} autoComplete="nickname" className="field" placeholder="איך לקרוא לך" value={name} onChange={(e) => setName(e.target.value)} />
+            </>
+          )}
           <label className="sr-only" htmlFor="email">
             אימייל
           </label>
-          <input id="email" type="email" required autoComplete="email" dir="ltr" className="field text-start" placeholder="name@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
-          <button className="btn btn-accent min-h-[50px]" disabled={state === "sending"}>
-            {state === "sending" ? "שולח…" : "שליחת קישור כניסה"}
+          <input id="email" type="email" required autoComplete="email" dir="ltr" className="field text-start" placeholder="אימייל" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <label className="sr-only" htmlFor="password">
+            סיסמה
+          </label>
+          <input id="password" type="password" required minLength={8} autoComplete={mode === "up" ? "new-password" : "current-password"} dir="ltr" className="field text-start" placeholder={mode === "up" ? "סיסמה (8 תווים לפחות)" : "סיסמה"} value={password} onChange={(e) => setPassword(e.target.value)} />
+          <button className="btn btn-primary min-h-[52px]" disabled={state === "busy"}>
+            {state === "busy" ? "רגע…" : mode === "up" ? "יצירת חשבון" : "כניסה"}
           </button>
-          {state === "error" && <p className="text-[14px] text-[#F5B3B8]">השליחה נכשלה. נסו שוב בעוד כמה דקות.</p>}
+          {err && (
+            <p className="text-[14px] font-medium text-danger" role="alert">
+              {err}
+            </p>
+          )}
         </form>
       )}
     </section>
@@ -183,7 +228,7 @@ function ProfileEditor() {
         </fieldset>
         <label className="flex items-center justify-between gap-3 min-h-[44px]">
           <span className="text-[15px] text-ink">להציג טיולים ששיתפתי</span>
-          <input type="checkbox" className="h-6 w-6 accent-[#DA525D]" checked={acts} onChange={(e) => setActs(e.target.checked)} />
+          <input type="checkbox" className="h-6 w-6 accent-[#8A5636]" checked={acts} onChange={(e) => setActs(e.target.checked)} />
         </label>
         <button
           className="btn btn-primary min-h-[48px]"
@@ -309,10 +354,10 @@ function Rooms() {
       <ul className="mt-3 grid gap-2">
         {(q.data ?? []).map((r) => (
           <li key={r.id}>
-            <Link href={`/social/room/${r.id}`} className="flex items-center gap-3 rounded-[18px] bg-slate text-paper px-4 min-h-[60px]">
+            <Link href={`/social/room/${r.id}`} className="card flex items-center gap-3 px-4 min-h-[64px] text-slate">
               <Backpack size={30} tone="water" />
               <span className="flex-1 font-display text-[1.1rem]">{r.name}</span>
-              <span className="num text-[13px] text-paper/70" dir="ltr">
+              <span className="num text-[13px] text-mute" dir="ltr">
                 {r.code}
               </span>
             </Link>

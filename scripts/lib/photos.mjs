@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 // Photo-quality gate: licence, type, resolution and relevance — Wikimedia Commons only.
 const REJECT =
   /(sign|signpost|שלט|map|מפה|memorial|אנדרטה|monument|plaque|לוח|board|panel|poster|כרזה|logo|סמל|emblem|סימון|marking|blaze|diagram|locator|location|chart|screenshot|stamp|בול|coat[_ ]of[_ ]arms|flag|דגל|building|city[_ ]?hall|עירייה|portrait)/i;
@@ -21,8 +22,13 @@ async function politeJson(getJson, url) {
 }
 const strip = (h) => String(h || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 
+/** Direct CDN thumbnail at a standard Wikimedia width (non-standard widths are refused under load). */
 export function filePath(file, width) {
-  return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file.replace(/ /g, "_"))}?width=${width}`;
+  const n = file.replace(/ /g, "_");
+  const h = createHash("md5").update(n).digest("hex");
+  const e = encodeURIComponent(n);
+  const w = width >= 1000 ? 960 : 500;
+  return `https://upload.wikimedia.org/wikipedia/commons/thumb/${h[0]}/${h.slice(0, 2)}/${e}/${w}px-${e}`;
 }
 
 /**
@@ -60,6 +66,7 @@ export async function vetCommonsFile(getJson, file, { minWidth = 900 } = {}) {
     small: filePath(name, 480),
     credit: [artist || "Wikimedia Commons", licence].filter(Boolean).join(" · "),
     ratio: +(info.width / info.height).toFixed(3),
+    page: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(name)}`,
   };
 }
 

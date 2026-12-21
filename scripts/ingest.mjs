@@ -28,6 +28,9 @@ import { altNames, decodeFull, dedupe, endPoint, isFragment, NOT_WALKING, startP
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const OUT_DIR = path.join(ROOT, "public", "data");
 const CATALOG = JSON.parse(await fs.readFile(path.join(ROOT, "data", "catalog.json"), "utf8"));
+// Openly licensed Commons photos taken next to each route (scripts/geo-photos.mjs). Preferred
+// over Wikipedia lead images, which are often museum objects or maps rather than the trail.
+const GEO_PHOTOS = JSON.parse(await fs.readFile(path.join(ROOT, "data", "photos.json"), "utf8").catch(() => "{}"));
 
 const ENDPOINTS = (process.env.OVERPASS_URLS ||
   "https://overpass-api.de/api/interpreter,https://overpass.kumi.systems/api/interpreter,https://overpass.private.coffee/api/interpreter")
@@ -658,15 +661,18 @@ async function main() {
     local = await fs.readFile(path.join(snapDir, "local.json"), "utf8").then(JSON.parse).catch(() => []);
     finalReport.localFromSnapshot = true;
   }
+  for (const r of local) r.photo = GEO_PHOTOS[String(r.id)] ?? r.photo ?? null;
   finalReport.localRoutes = local.length;
+  finalReport.localPhotos = local.filter((r) => r.photo).length;
+  finalReport.localWithoutPhoto = local.filter((r) => !r.photo).map((r) => r.n);
   finalReport.quality = quality;
 
   // 4) Photos (vetted) and markings for the long trails.
   for (const t of finalTrails) {
     const titles = [...(t.wikipedia ?? []), ...(CATALOG.extraPhotos?.[String(t.osm?.id)] ?? [])];
     if (t.osm?.tags?.wikipedia) titles.unshift(t.osm.tags.wikipedia);
-    let photo = await photoFromWikipedia(getJson, titles);
-    t.photo = photo;
+    t.photo = GEO_PHOTOS["trail:" + t.id] ?? (await photoFromWikipedia(getJson, titles));
+    for (const s of t.segments) s.photo = GEO_PHOTOS["seg:" + s.id] ?? null;
     t.wiki = await wikiSummary(getJson, titles);
     const cat = CATALOG.trails.find((c) => c.id === t.id);
     t.marking = cat?.marking ? fromNames(cat.marking) : parseMarking(t.osm?.tags ?? (t.osmSymbol ? { "osmc:symbol": t.osmSymbol } : {}));

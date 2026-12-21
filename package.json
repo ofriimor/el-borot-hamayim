@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "@fontsource/assistant": "^5.3.1",
+    "@fontsource/rubik": "^5.3.1",
     "@fontsource/secular-one": "^5.3.1",
     "@mapbox/mapbox-gl-rtl-text": "^0.3.0",
     "@supabase/ssr": "^0.12.7",

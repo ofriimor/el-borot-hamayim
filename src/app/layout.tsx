@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/secular-one/hebrew-400.css";
-import "@fontsource/secular-one/latin-400.css";
-import "@fontsource/assistant/hebrew-400.css";
-import "@fontsource/assistant/hebrew-600.css";
-import "@fontsource/assistant/hebrew-700.css";
-import "@fontsource/assistant/latin-400.css";
-import "@fontsource/assistant/latin-700.css";
+import "@fontsource/rubik/hebrew-400.css";
+import "@fontsource/rubik/hebrew-500.css";
+import "@fontsource/rubik/hebrew-600.css";
+import "@fontsource/rubik/hebrew-700.css";
+import "@fontsource/rubik/latin-400.css";
+import "@fontsource/rubik/latin-600.css";
+import "@fontsource/rubik/latin-700.css";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
 import AppShell from "@/components/AppShell";
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FAF8F4",
+  themeColor: "#F7F3EE",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

@@ -1,19 +1,19 @@
 import type { Region } from "./types";
 
 /**
- * Each region gets a role from the original palette, used for its collection
- * header on the trails screen and its bar in the passport.
+ * Each region gets one tone from the sky-and-earth palette, used for its marker
+ * on the passport's region chart. North is green-blue, the centre earthy, the south desert.
  */
 export const REGION_TONE: Record<Region, { bg: string; fg: string }> = {
-  golan: { bg: "#788D65", fg: "#FAF8F4" }, // Galilee Green
-  galilee: { bg: "#293E43", fg: "#FAF8F4" }, // Deep Water
-  valleys: { bg: "#9BD5D4", fg: "#293E43" }, // Spring Water
-  coast: { bg: "#9BD5D4", fg: "#293E43" },
-  jerusalem: { bg: "#DBC39D", fg: "#293E43" }, // Desert Sand
-  shfela: { bg: "#DBC39D", fg: "#293E43" },
-  negev: { bg: "#DA525D", fg: "#FAF8F4" }, // Eugenia Red
-  arava: { bg: "#DA525D", fg: "#FAF8F4" },
-  national: { bg: "#DA525D", fg: "#FAF8F4" }, // the length of the country, in the brand red
+  golan: { bg: "#5E8F7E", fg: "#FFFFFF" },
+  galilee: { bg: "#3F8CAB", fg: "#FFFFFF" },
+  valleys: { bg: "#7FB3C6", fg: "#FFFFFF" },
+  coast: { bg: "#B2D2DE", fg: "#2E241D" },
+  jerusalem: { bg: "#C9A27A", fg: "#2E241D" },
+  shfela: { bg: "#A9895E", fg: "#FFFFFF" },
+  negev: { bg: "#A65F35", fg: "#FFFFFF" },
+  arava: { bg: "#7A4A2A", fg: "#FFFFFF" },
+  national: { bg: "#2E241D", fg: "#FFFFFF" },
 };
 
 export const REGION_ORDER: Region[] = ["golan", "galilee", "valleys", "coast", "jerusalem", "shfela", "negev", "arava", "national"];

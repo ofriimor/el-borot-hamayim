@@ -1,41 +1,62 @@
+<div align="center">
+
+<img src="docs/brand/app-icon.png" width="112" alt="" />
+
 # אל בורות המים
 
-דרכון טיולים דיגיטלי לשבילי ישראל: מפה של השבילים והמקטעים האמיתיים, השלמת מקטעים לאורך זמן, יומן טיולים, הקלטת GPS וייבוא GPX, מוצ׳ילות והישגים, וכרטיסי שיתוף.
+**דרכון הטיולים של ישראל** — מפה של כל השבילים המסומנים בארץ, סימון מסלולים שעשיתם, איסוף מוצ׳ילות והישגים, ויומן טיולים. אפליקציית ווב (PWA) בעברית, מימין לשמאל.
+
+[el-borot-hamayim.vercel.app](https://el-borot-hamayim.vercel.app)
+
+<img src="docs/screens/trails.jpg" width="200" alt="השבילים" /> <img src="docs/screens/trail.jpg" width="200" alt="עמוד מסלול" /> <img src="docs/screens/selected.jpg" width="200" alt="מסלול נבחר על המפה" /> <img src="docs/screens/saved.jpg" width="200" alt="סימון שעשיתי" />
+<img src="docs/screens/passport.jpg" width="200" alt="הדרכון" /> <img src="docs/screens/journal.jpg" width="200" alt="יומן" /> <img src="docs/screens/map.jpg" width="200" alt="מפה" /> <img src="docs/screens/social.jpg" width="200" alt="חברים" />
+
+<sub>Screenshots from the preview build. The map shown is the no-WebGL fallback; phones get the styled vector map.</sub>
+
+</div>
+
+## מה יש באפליקציה
+
+| | |
+|---|---|
+| **מפה** | כל המסלולים המסומנים בישראל, על מפה בגווני תכלת וחום. חום = עוד לא עשיתם, כחול = עשיתם. חיפוש וסינון בשורה אחת, ומונה המוצ׳ילות. גיליון זכוכית צף עם המסלולים שבאזור. |
+| **מסלול נבחר** | כרטיס עם תמונה, אורך, עלייה, זמן משוער, דרגת קושי וכמה מוצ׳ילות תקבלו, וכפתור "סימון שעשיתי". |
+| **השבילים** | שתי לשוניות בלבד, מסלולי יום ושבילים ארוכים, עם כרטיסי תמונה גדולים וסינון לפי אזור. |
+| **עמוד מסלול** | תמונה, נתונים, סימון השבילים, איך מגיעים (Waze / Apple Maps), מפה עם התחלה וסיום, מקטעים, וקישורים ללמטייל, טיולי ורשות הטבע והגנים. |
+| **הדרכון** | המוצ׳ילות שנאספו, שישה הישגים עגולים, ומפת "איפה אני מטייל/ת" שמורכבת מהמסלולים עצמם. |
+| **יומן** | כל טיול שסימנתם, עם תמונות, הערות וכרטיס שיתוף (סטורי / פוסט / ריבוע). |
+| **חברים וחדרים** | הרשמה עם אימייל וסיסמה, חברים, חדרים לקבוצות טיול, ופרטיות לכל פרופיל. מאובטח ב-RLS. |
 
 ## Stack
-Next.js 15 (App Router) · TypeScript · Tailwind CSS 4 · MapLibre GL JS 6 · Supabase (Postgres + PostGIS + Auth, optional) · Vercel · PWA.
+Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · MapLibre GL 6 (Leaflet fallback without WebGL) · Supabase (Auth + Postgres + RLS) · Vercel · PWA.
 
-## Data — what is real and what is not
-* **Geometry** comes from OpenStreetMap (© OpenStreetMap contributors, ODbL). `scripts/ingest.mjs` runs before every build (`prebuild`), pulls every hiking relation in Israel tagged `network=nwn|rwn|iwn` (plus child relations) from Overpass, merges ways, simplifies, measures length and writes `public/data/trails.json` + `ingest-report.json`.
-* **Official facts** (length, segments, marking, seasons, safety, sources) live in `data/catalog.json`. Every value has a source URL; anything unverified is `null` and is shown as "לא זמין". Lengths measured on OSM geometry are labelled "מחושב".
-* Official segments get their own geometry only when the OSM relation has exactly the same number of child relations. Otherwise the trail line is shown and segments are tracked without per-segment geometry.
-* The ingestion and catalog report counts in-app at `/about`. Add a trail by adding an entry to `data/catalog.json` (or by tagging it correctly in OSM) — no code changes.
-* `npm run demo-data` writes **synthetic** demo geometry for offline development only. It is flagged `demo: true`, shown with a banner, never committed (`/public/data` is git-ignored) and is overwritten by the real ingest at build.
+## Data — what's real
+- **Routes**: OpenStreetMap (© OpenStreetMap contributors, ODbL). `scripts/ingest.mjs` runs before every build and pulls every marked hiking route in Israel from Overpass: national/regional trails with their segments, plus about 280 local day routes. Fragments, cycling routes and duplicates are excluded and listed in `public/data/ingest-report.json`. If Overpass is down, committed snapshots in `data/snapshot/` are used.
+- **Photos** (297 of 319 routes): `scripts/geo-photos.mjs` searches Wikimedia Commons for photos **taken next to each route** (start, middle and end points). Only CC BY / CC BY-SA / CC0 / public-domain landscape JPEGs pass. Signs, maps, museum objects, people and vehicles are rejected. The result is committed in `data/photos.json`, so builds don't depend on Commons, and every photo carries its author and licence.
+- **Elevation**: SRTM through OpenTopoData, labelled "אומדן".
+- **Content from Lametayel / Tiuli / the Parks Authority is never copied.** The trail page links out to them.
+- Nothing is invented. Unknown values are hidden or marked as an estimate.
 
-## Scoring — מוצ׳ילות v1
-`round(km × 10 × difficulty multiplier + min(50, gain/100 × 5))`, with multipliers easy 1.0 / moderate 1.3 / difficult 1.6 / very-difficult 2.0 (unknown → 1.0). Rewards are granted once per segment, on its first completion in date order, by replaying the journal (`src/lib/rewards.ts`). Speed, pace and weather never affect points. The DB enforces `unique(user_id, segment_id)` on `reward_transactions`.
+## Scoring — מוצ׳ילות (v3)
+`(km × 5 + estimated hours × 6 + climb ÷ 50) × difficulty` with multipliers easy 1.00 / moderate 1.15 / hard 1.35 / very hard 1.55, and `hours = km/4 + climb/600`. Points are given once per segment, on its first completion. The calculation is shown on every trail page (`src/lib/rewards.ts`).
 
-## Run
+## Run locally
 ```bash
 npm install
-npm run demo-data   # offline dev only, or `npm run ingest` with network access
-npm run dev
+npm run dev            # uses public/data from the last ingest
+npm run ingest         # refresh routes (needs network)
+node scripts/geo-photos.mjs   # refresh photos (needs network, ~35 min)
 npm test && npm run typecheck && npm run lint
 ```
 
-## Supabase (optional)
-1. Create a free project, run `supabase/migrations/*.sql` (enables PostGIS, tables, RLS).
-2. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in Vercel.
-3. Load the catalog: `SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… npm run catalog:push`.
-4. In Supabase Auth, add the deployment URL to the redirect allow-list (magic-link sign-in).
+## Supabase
+Project `el-borot-hamayim-db`. Migrations are in `supabase/migrations/`. Vercel needs `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (the publishable key — no service-role key anywhere). Dashboard steps (Site URL, optional "Confirm email") are in [`docs/social-setup.md`](docs/social-setup.md).
 
-Without these variables the app is fully usable in local mode; data stays on the device (export/import backup in the profile).
+## Docs
+[`docs/brand.md`](docs/brand.md) — mark, palette, surfaces · [`docs/architecture.md`](docs/architecture.md) · [`docs/data-sources.md`](docs/data-sources.md) · [`docs/social-setup.md`](docs/social-setup.md)
 
 ## Known limitations
-* Browsers (especially iOS Safari) stop geolocation when the screen locks; GPS recording is continuous only while the page is open. GPX import and manual logging are the reliable alternatives.
-* Elevation gain is shown only where an official source publishes it — there is no DEM processing yet.
-* Terrain type is not available as verified data, so there is no terrain filter.
-* Landscape art is original vector illustration; no photography was included because licences could not be verified. Users can add their own photos.
-
-### Snapshot
-`data/snapshot/trails.json` is the last verified import (OSM data, ODbL). When a build's fresh import has fewer routes — usually because public Overpass servers are busy — the build serves the snapshot instead, re-applying the current official catalog. Refresh it by copying a good `public/data/trails.json` over it.
+- No GPS recording or GPX import (by design).
+- Terrain type is not available as verified data, so it isn't shown.
+- Walking times are estimates from distance and climb.
+- Map credits (OpenStreetMap / OpenFreeMap) are required by the licence and sit behind the small "i" on the map.

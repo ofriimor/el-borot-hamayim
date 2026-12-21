@@ -42,7 +42,11 @@ export default function FilterBar({
   return (
     <div>
       {/* Search and filters are one control: the filter switch lives inside the search field. */}
-      <div className={`flex items-center rounded-full ${compact ? "bg-white/90 shadow-[0_2px_12px_rgba(41,62,67,.12)]" : "bg-white shadow-[inset_0_0_0_1px_rgba(41,62,67,.1)]"} ps-4 pe-1.5 min-h-[48px]`}>
+      <div className={`flex items-center gap-2 rounded-full ${compact ? "glass" : "bg-white shadow-[0_1px_2px_rgba(46,36,29,.06),inset_0_0_0_1px_rgba(46,36,29,.08)]"} ps-4 pe-1.5 min-h-[50px]`}>
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="shrink-0 text-slate/60" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="m20 20-4.2-4.2" />
+        </svg>
         <label className="sr-only" htmlFor={compact ? "q-map" : "q-list"}>
           חיפוש שביל
         </label>
@@ -50,23 +54,28 @@ export default function FilterBar({
           id={compact ? "q-map" : "q-list"}
           type="search"
           className="min-w-0 flex-1 bg-transparent text-[16px] text-ink placeholder:text-faint outline-none"
-          placeholder="חיפוש שביל, מקטע או אזור"
+          placeholder="חיפוש מסלול או אזור"
           value={value.q}
           onChange={(e) => set("q", e.target.value)}
           enterKeyHint="search"
         />
         <button
           type="button"
-          className={`shrink-0 rounded-full px-3.5 min-h-[38px] text-[13px] font-bold transition-colors ${open || n ? "bg-slate text-white" : "text-slate/70"}`}
+          className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3.5 min-h-[38px] text-[13px] font-semibold transition-colors ${open || n ? "bg-slate text-white" : "bg-slate/[.06] text-slate"}`}
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
         >
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+            <circle cx="16" cy="7" r="2" />
+            <circle cx="10" cy="17" r="2" />
+          </svg>
           סינון{n ? ` · ${n}` : ""}
         </button>
       </div>
 
       {open && (
-        <div className={`mt-2 grid gap-5 rise ${compact ? "rounded-[22px] bg-paper/95 p-4 shadow-[0_8px_30px_rgba(41,62,67,.16)] max-h-[60dvh] overflow-y-auto" : "mt-4"}`}>
+        <div className={`mt-2 grid gap-5 rise ${compact ? "glass rounded-[26px] p-4 max-h-[60dvh] overflow-y-auto" : "mt-4"}`}>
           <Group
             title="אזור"
             value={value.region}

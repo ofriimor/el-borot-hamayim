@@ -1,22 +1,113 @@
 import type { CSSProperties } from "react";
 
 /**
- * Brand mark — "הסימון שמוביל אל המים".
- * The Israeli three-stripe trail marking, painted slightly askew as on a rock:
- * white, the trail colour, and a third stripe that has become water.
- * The marking you follow, and where it leads. See docs/brand.md for the concepts considered.
+ * Brand mark — "המוצ׳ילה שהשביל בתוכה".
+ * A leather hiking pack whose front pocket is a window onto a trail climbing to the sun:
+ * the passport you carry, and every trail you have walked packed inside it.
+ * Earth browns for the pack, תכלת for the sky. See docs/brand.md.
  */
-export function LogoMark({ size = 40, animated = false, className = "", tile = true, onLight = false }: { size?: number; animated?: boolean; className?: string; tile?: boolean; onLight?: boolean }) {
-  const paint = (i: number): CSSProperties | undefined =>
-    animated ? { clipPath: "inset(0 100% 0 0)", animation: `paint .34s ${0.12 + i * 0.16}s cubic-bezier(.65,0,.35,1) forwards` } : undefined;
+type PackColours = { body: [string, string, string]; lid: [string, string]; strap: string; stitch: string; side: [string, string]; sky: [string, string]; hill: [string, string]; hi: string; sun: string };
+const PACK_COLOURS: PackColours = {
+  body: ["#9A6440", "#8A5636", "#6F432A"],
+  lid: ["#6E4328", "#5A341F"],
+  strap: "#3E2416",
+  stitch: "#E9D8C2",
+  side: ["#B2D2DE", "#8FB8C8"],
+  sky: ["#CFE4EC", "#9CC5D4"],
+  hill: ["#C9A27A", "#9A6440"],
+  hi: "#B57E57",
+  sun: "#F7F3EE",
+};
+const MUTED: PackColours = {
+  body: ["#DCD4C9", "#D3CABE", "#C7BDB0"],
+  lid: ["#C9BFB2", "#BDB2A4"],
+  strap: "#AFA496",
+  stitch: "#F2ECE4",
+  side: ["#E4DED6", "#D8D1C7"],
+  sky: ["#EEEAE4", "#E2DCD3"],
+  hill: ["#D3CABE", "#C3B8AA"],
+  hi: "#E6DFD6",
+  sun: "#F7F3EE",
+};
+
+let uid = 0;
+function PackArt({ c, animated, sidesOnSky = false }: { c: PackColours; animated?: boolean; sidesOnSky?: boolean }) {
+  const id = `pk${(uid = (uid + 1) % 1e6)}`;
+  const a = (name: string, delay: number, dur = 0.6): CSSProperties | undefined =>
+    animated ? { animation: `${name} ${dur}s ${delay}s cubic-bezier(.34,1.3,.5,1) both` } : undefined;
+  const side = sidesOnSky ? ["#F7F3EE", "#E6D5BF"] : c.side;
   return (
-    <svg viewBox="0 0 120 120" width={size} height={size} className={className} aria-hidden="true">
-      {tile && <rect width="120" height="120" rx="27" fill={onLight ? "#FAF8F4" : "#293E43"} />}
-      <g transform="rotate(-8 60 60)">
-        <path d="M40 28 H80 a10 10 0 0 1 10 10 V49.3 H30 V38 a10 10 0 0 1 10 -10Z" fill="#FAF8F4" stroke={onLight ? "#293E43" : "none"} strokeWidth={onLight ? 3 : 0} style={paint(0)} />
-        <rect x="30" y="49.3" width="60" height="21.4" fill="#DA525D" style={paint(1)} />
-        <path d="M30 70.7 H90 V82 a10 10 0 0 1 -10 10 H40 a10 10 0 0 1 -10 -10Z" fill="#9BD5D4" style={paint(2)} />
+    <>
+      <defs>
+        <linearGradient id={`${id}b`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor={c.body[0]} />
+          <stop offset=".55" stopColor={c.body[1]} />
+          <stop offset="1" stopColor={c.body[2]} />
+        </linearGradient>
+        <linearGradient id={`${id}l`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={c.lid[0]} />
+          <stop offset="1" stopColor={c.lid[1]} />
+        </linearGradient>
+        <linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={c.sky[0]} />
+          <stop offset="1" stopColor={c.sky[1]} />
+        </linearGradient>
+        {animated && (
+          <mask id={`${id}m`} maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="180">
+            <path d="M58 146c6-5 13-4 16-9s7-9 13-9 6-6 8-9" fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round" strokeDasharray="70" strokeDashoffset="70" style={{ animation: "pack-trail .8s .55s ease-out forwards" }} />
+          </mask>
+        )}
+        <clipPath id={`${id}w`}>
+          <rect x="50" y="98" width="60" height="44" rx="13" />
+        </clipPath>
+      </defs>
+      <g style={animated ? { transformOrigin: "80px 160px", animation: "pack-drop .7s cubic-bezier(.34,1.4,.5,1) both" } : undefined}>
+        <path d="M70 26c0-9 20-9 20 0" fill="none" stroke={c.strap} strokeWidth="5" strokeLinecap="round" />
+        <path d="M42 52c-9 14-12 36-10 62" fill="none" stroke={c.strap} strokeWidth="9" strokeLinecap="round" />
+        <path d="M118 52c9 14 12 36 10 62" fill="none" stroke={c.strap} strokeWidth="9" strokeLinecap="round" />
+        <path d="M36 100h-6c-7 0-11 5-11 12v30c0 8 5 13 13 13h6z" fill={side[0]} />
+        <path d="M124 100h6c7 0 11 5 11 12v30c0 8-5 13-13 13h-6z" fill={side[1]} />
+        <path d="M20 114h16M140 114h-16" stroke="#fff" strokeOpacity=".6" strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M52 38h56c12 0 19 7 20 19l4 86c.6 12-6 19-18 19H46c-12 0-18.6-7-18-19l4-86c1-12 8-19 20-19z" fill={`url(#${id}b)`} />
+        <path d="M40 70c-1 20-2 46-3 70" stroke={c.hi} strokeWidth="3" strokeLinecap="round" opacity=".6" />
+        <g style={animated ? { transformOrigin: "80px 78px", animation: "pack-lid .9s .35s ease-in-out both" } : undefined}>
+          <path d="M38 50c2-14 16-22 42-22s40 8 42 22l1.5 20c.4 6-3 9-9 9H45.5c-6 0-9.4-3-9-9z" fill={`url(#${id}l)`} />
+          <path d="M46 60s10-6 34-6 34 6 34 6" fill="none" stroke={c.stitch} strokeWidth="1.8" strokeDasharray="3 3.5" strokeLinecap="round" opacity=".9" />
+          <path d="M52 40c6-3 15-5 28-5" stroke={c.hi} strokeWidth="3" strokeLinecap="round" opacity=".55" />
+        </g>
+        <path d="M60 74v18M100 74v18" stroke={c.strap} strokeWidth="5.5" strokeLinecap="round" />
+        <rect x="55" y="85" width="10" height="8" rx="2.4" fill={c.stitch} />
+        <rect x="95" y="85" width="10" height="8" rx="2.4" fill={c.stitch} />
+        <rect x="48" y="96" width="64" height="48" rx="15" fill={c.lid[1]} opacity=".35" />
+        <rect x="50" y="98" width="60" height="44" rx="13" fill={`url(#${id}s)`} />
+        <g clipPath={`url(#${id}w)`}>
+          <circle cx="94" cy="112" r="6" fill={c.sun} opacity=".95" style={a("pack-sun", 0.75, 0.7)} />
+          <path d="M44 134l16-16 9 8 14-15 30 25v12H44z" fill={c.hill[0]} />
+          <path d="M44 140l20-12 12 6 16-9 24 15v8H44z" fill={c.hill[1]} />
+          <path
+            d="M58 146c6-5 13-4 16-9s7-9 13-9 6-6 8-9"
+            fill="none"
+            stroke={c.sun}
+            strokeWidth="2.4"
+            strokeDasharray="1 4.2"
+            strokeLinecap="round"
+            mask={animated ? `url(#${id}m)` : undefined}
+          />
+        </g>
+        <rect x="50" y="98" width="60" height="44" rx="13" fill="none" stroke={c.stitch} strokeWidth="1.6" strokeDasharray="3 3.5" opacity=".85" />
+        <path d="M80 92v6" stroke={c.stitch} strokeWidth="2.2" strokeLinecap="round" />
       </g>
+    </>
+  );
+}
+
+/** App mark: the pack, alone or on its תכלת tile. */
+export function LogoMark({ size = 40, animated = false, className = "", tile = true }: { size?: number; animated?: boolean; className?: string; tile?: boolean; onLight?: boolean }) {
+  return (
+    <svg viewBox={tile ? "-10 -6 180 180" : "0 14 160 160"} width={size} height={size} className={className} aria-hidden="true">
+      {tile && <rect x="-10" y="-6" width="180" height="180" rx="42" fill="#B2D2DE" />}
+      {!tile && <ellipse cx="80" cy="166" rx="48" ry="5.5" fill="#2A1F18" opacity=".13" style={animated ? { animation: "pack-shadow .7s cubic-bezier(.34,1.4,.5,1) both", transformOrigin: "80px 166px" } : undefined} />}
+      <PackArt c={PACK_COLOURS} animated={animated} sidesOnSky={tile} />
     </svg>
   );
 }
@@ -24,70 +115,19 @@ export function LogoMark({ size = 40, animated = false, className = "", tile = t
 export function Wordmark({ className = "", size = "text-xl" }: { className?: string; size?: string }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <LogoMark size={30} />
+      <LogoMark size={34} />
       <span className={`font-display ${size} leading-none text-slate`}>אל בורות המים</span>
     </span>
   );
 }
 
-/** The מוצ׳ילה — a premium technical hiking pack, drawn three-quarter front. */
+/** The מוצ׳ילה — the app's unit of reward. Same illustration as the mark. */
 export type BackpackTone = "red" | "green" | "water" | "sand" | "deep";
-
-const PACK: Record<BackpackTone, { body: string; lid: string; pocket: string; strap: string; mat: string; band: string; side: string; hi: string }> = {
-  red: { body: "#DA525D", lid: "#B43A46", pocket: "#293E43", strap: "#1D2D31", mat: "#DBC39D", band: "#788D65", side: "#788D65", hi: "#EE8E96" },
-  green: { body: "#788D65", lid: "#5E7150", pocket: "#293E43", strap: "#1D2D31", mat: "#DBC39D", band: "#DA525D", side: "#DA525D", hi: "#A6B794" },
-  water: { body: "#5FB3B1", lid: "#3F8F8D", pocket: "#293E43", strap: "#1D2D31", mat: "#FAF8F4", band: "#DA525D", side: "#DBC39D", hi: "#9BD5D4" },
-  sand: { body: "#C9A672", lid: "#A9884F", pocket: "#293E43", strap: "#1D2D31", mat: "#FAF8F4", band: "#788D65", side: "#788D65", hi: "#E6D3B0" },
-  deep: { body: "#293E43", lid: "#1D2D31", pocket: "#DA525D", strap: "#152225", mat: "#DBC39D", band: "#9BD5D4", side: "#788D65", hi: "#4D6970" },
-};
-
-export function Backpack({
-  size = 64,
-  muted = false,
-  tone = "red",
-  className = "",
-  title,
-}: {
-  size?: number;
-  muted?: boolean;
-  tone?: BackpackTone;
-  className?: string;
-  title?: string;
-}) {
-  const c = muted
-    ? { body: "#DDD6CA", lid: "#CFC7B9", pocket: "#C7C0B4", strap: "#B6AEA1", mat: "#EDE8DF", band: "#CBC3B5", side: "#D5CEC1", hi: "#EFEAE2" }
-    : PACK[tone];
+export function Backpack({ size = 64, muted = false, className = "", title }: { size?: number; muted?: boolean; tone?: BackpackTone; className?: string; title?: string }) {
   return (
-    <svg viewBox="0 0 120 140" width={size} height={(size * 140) / 120} className={className} role={title ? "img" : undefined} aria-hidden={title ? undefined : true}>
+    <svg viewBox="16 22 128 142" width={size} height={(size * 142) / 128} className={className} role={title ? "img" : undefined} aria-hidden={title ? undefined : true}>
       {title && <title>{title}</title>}
-      {/* haul loop */}
-      <path d="M52 14c0-6 16-6 16 0" fill="none" stroke={c.strap} strokeWidth="3.2" strokeLinecap="round" />
-      {/* shoulder straps peeking */}
-      <path d="M30 34c-6 8-8 22-7 40" fill="none" stroke={c.strap} strokeWidth="6" strokeLinecap="round" />
-      <path d="M90 34c6 8 8 22 7 40" fill="none" stroke={c.strap} strokeWidth="6" strokeLinecap="round" />
-      {/* side bottle pocket */}
-      <path d="M22 70c-4 0-6 3-6 7v26c0 5 3 8 8 8h6V70Z" fill={c.side} />
-      <path d="M98 70c4 0 6 3 6 7v26c0 5-3 8-8 8h-6V70Z" fill={c.side} opacity=".85" />
-      {/* main body */}
-      <path d="M34 26h52c7 0 11 4 12 11l4 66c.5 9-5 15-14 15H32c-9 0-14.5-6-14-15l4-66c1-7 5-11 12-11Z" fill={c.body} />
-      {/* subtle seam highlight */}
-      <path d="M38 33h44" stroke={c.hi} strokeWidth="1.4" strokeLinecap="round" opacity=".7" />
-      {/* lid */}
-      <path d="M30 22c2-8 10-12 30-12s28 4 30 12l1 16c.3 4-2 6-6 6H35c-4 0-6.3-2-6-6Z" fill={c.lid} />
-      <path d="M44 32h32" stroke={c.hi} strokeWidth="2" strokeLinecap="round" opacity=".8" />
-      {/* lid straps + buckles */}
-      <path d="M44 42v14M76 42v14" stroke={c.strap} strokeWidth="3.4" strokeLinecap="round" />
-      <rect x="40.5" y="54" width="7" height="6" rx="1.6" fill={c.mat} />
-      <rect x="72.5" y="54" width="7" height="6" rx="1.6" fill={c.mat} />
-      {/* front pocket */}
-      <path d="M36 70h48c3 0 5 2 5 5v22c0 7-4 11-11 11H42c-7 0-11-4-11-11V75c0-3 2-5 5-5Z" fill={c.pocket} />
-      <path d="M40 78h40" stroke={c.mat} strokeWidth="1.4" strokeLinecap="round" opacity=".55" strokeDasharray="2 3" />
-      {/* compression straps */}
-      <path d="M22 64h76" stroke={c.strap} strokeWidth="2.6" opacity=".85" />
-      {/* sleeping mat */}
-      <rect x="24" y="116" width="72" height="17" rx="8.5" fill={c.mat} />
-      <path d="M40 116v17M80 116v17" stroke={c.band} strokeWidth="3.4" />
-      <ellipse cx="94" cy="124.5" rx="3" ry="8.5" fill={c.band} opacity=".35" />
+      <PackArt c={muted ? MUTED : PACK_COLOURS} />
     </svg>
   );
 }
@@ -99,10 +139,10 @@ function rng(seed: number) {
 }
 
 const PALETTES: Record<string, { sky: string; sun: string; layers: string[] }> = {
-  north: { sky: "#F2EADB", sun: "#DBC39D", layers: ["#C9C6A6", "#A3A57A", "#788D65", "#4A5030"] },
-  center: { sky: "#F4ECDD", sun: "#E7C28A", layers: ["#D8CBB0", "#B9A684", "#8C8A63", "#293E43"] },
-  desert: { sky: "#F6EBD6", sun: "#BB7125", layers: ["#DBC39D", "#DDB37A", "#C68A47", "#8A4F15"] },
-  dusk: { sky: "#E9E2D3", sun: "#BB7125", layers: ["#B8BDB5", "#7D8C8E", "#4F6268", "#293E43"] },
+  north: { sky: "#DCEBF1", sun: "#F7F3EE", layers: ["#B2D2DE", "#9BB8A0", "#6F8F6A", "#3F5A3C"] },
+  center: { sky: "#DCEBF1", sun: "#F7F3EE", layers: ["#C9DCE3", "#C9A27A", "#9A6440", "#5A341F"] },
+  desert: { sky: "#E8F1F4", sun: "#F7E7CF", layers: ["#E6D5BF", "#D9B48A", "#B98252", "#7A4A2A"] },
+  dusk: { sky: "#CFE4EC", sun: "#F7F3EE", layers: ["#B2D2DE", "#8FB8C8", "#5E8FA3", "#2E241D"] },
 };
 
 export function paletteForRegion(region: string | null | undefined): keyof typeof PALETTES {

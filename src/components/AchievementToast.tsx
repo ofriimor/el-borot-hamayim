@@ -3,10 +3,9 @@ import { useEffect, useMemo, useState } from "react";
 import { computeAchievements } from "@/lib/achievements";
 import { useProgress, useTrailData } from "@/lib/data";
 import { useAppState } from "@/lib/store";
-import { Backpack, type BackpackTone } from "./brand";
+import Badge from "./Badge";
 
-const KEY = "ebh:ach-seen:v1";
-export const ACH_TONE: Record<string, BackpackTone> = { first: "red", km10: "sand", p100: "water", trail1: "green", km100: "deep", p500: "red", carmel: "green", "north-south": "sand", golan: "green", regions: "water", p1000: "deep", km500: "deep" };
+const KEY = "ebh:ach-seen:v2";
 
 /** A short celebration when a new achievement is earned. The first run records what is already earned silently. */
 export default function AchievementToast() {
@@ -15,7 +14,7 @@ export default function AchievementToast() {
   const trails = useMemo(() => data?.trails ?? [], [data]);
   const p = useProgress(trails, activities);
   const earned = useMemo(() => (trails.length ? computeAchievements(trails, activities, p).filter((a) => a.earned) : null), [trails, activities, p]);
-  const [show, setShow] = useState<{ id: string; title: string } | null>(null);
+  const [show, setShow] = useState<import("@/lib/achievements").Achievement | null>(null);
 
   useEffect(() => {
     if (!earned) return;
@@ -26,7 +25,7 @@ export default function AchievementToast() {
     const ids = earned.map((a) => a.id);
     if (seen) {
       const fresh = earned.find((a) => !seen!.includes(a.id));
-      if (fresh) setShow({ id: fresh.id, title: fresh.title });
+      if (fresh) setShow(fresh);
     }
     try {
       localStorage.setItem(KEY, JSON.stringify([...new Set([...(seen ?? []), ...ids])]));
@@ -42,9 +41,9 @@ export default function AchievementToast() {
   if (!show) return null;
   return (
     <div className="fixed inset-x-0 top-[calc(var(--safe-top)+0.75rem)] z-toast flex justify-center px-4 pointer-events-none" role="status" aria-live="polite">
-      <button onClick={() => setShow(null)} className="pointer-events-auto glass rounded-[22px] ps-3 pe-5 py-2.5 flex items-center gap-3 toast-in shadow-[0_12px_30px_rgba(41,62,67,.18)]">
+      <button onClick={() => setShow(null)} className="pointer-events-auto glass rounded-[22px] ps-3 pe-5 py-2.5 flex items-center gap-3 toast-in ">
         <span className="pop">
-          <Backpack size={40} tone={ACH_TONE[show.id] ?? "red"} />
+          <Badge a={show} size={46} />
         </span>
         <span className="text-start leading-tight">
           <span className="block text-[12px] font-bold text-mute">הישג חדש</span>

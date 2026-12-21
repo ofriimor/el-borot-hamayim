@@ -30,9 +30,9 @@ export default function TrailRow({ t, p, completed, onClick, href }: { t: Trail;
   const meta = [regionText(t), km ? `${km} ק״מ` : null, diff].filter(Boolean) as string[];
   const inner = (
     <>
-      <TrailArt t={t} className="h-[64px] w-[64px] shrink-0" rounded="rounded-[16px]" sizes="64px" />
+      <TrailArt t={t} className="h-[74px] w-[74px] shrink-0" rounded="rounded-[18px]" sizes="80px" />
       <div className="min-w-0 flex-1">
-        <div className="truncate font-display text-[1.06rem] leading-tight text-slate">{t.nameHe}</div>
+        <div className="truncate font-display text-[1.05rem] font-semibold leading-tight text-slate">{t.nameHe}</div>
         <div className="mt-1 truncate text-[13px] text-mute">{meta.join(" · ")}</div>
         {p && p.done > 0 && !done && (
           <div className="mt-1.5 flex items-center gap-2">
@@ -47,7 +47,7 @@ export default function TrailRow({ t, p, completed, onClick, href }: { t: Trail;
       </div>
       <div className="shrink-0 flex items-center gap-1 ps-1">
         {done ? (
-          <span className="rounded-full bg-olive/15 px-2.5 py-1 text-[12px] font-bold text-olive-ink">הושלם</span>
+          <span className="rounded-full bg-water/15 px-2.5 py-1 text-[12px] font-semibold text-olive-ink">הושלם</span>
         ) : value > 0 ? (
           <>
             <span className="num signed text-[14px] text-slate">+{value.toLocaleString("he-IL")}</span>
@@ -57,7 +57,7 @@ export default function TrailRow({ t, p, completed, onClick, href }: { t: Trail;
       </div>
     </>
   );
-  const cls = "flex w-full items-center gap-3 min-h-[80px] py-2 text-start rounded-[18px] px-2 transition-colors hover:bg-sand/70 active:bg-sand";
+  const cls = "flex w-full items-center gap-3 min-h-[88px] py-2 text-start rounded-[22px] px-2 transition-colors hover:bg-white/60 active:bg-white/80";
   return (
     <li>
       {href ? (

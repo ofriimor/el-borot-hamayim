@@ -19,3 +19,8 @@ Not used: KKL, Tiuli and other commercial or restricted sites (no open licence f
 - Direction of travel and multi-marking sequences: not in verified data — not inferred.
 - Elevation profiles: only totals are stored.
 - Photos: few routes have their own Wikipedia article with a usable photo; the rest show the route's real outline.
+
+## Photos (v5)
+`scripts/geo-photos.mjs` looks for a Wikimedia Commons photo taken near each route: geosearch around 3 points on the route (5 for long trails), within 1.5 km and then 4 km. A photo passes only if it is an openly licensed landscape JPEG (≥1000 px wide, wider than tall), and the file name, description and categories don't point to signs, maps, museum objects, people, vehicles or close-ups. Nature words and closeness to the route raise the score, and a photo already used by another route is pushed down. The results (`data/photos.json`) are preferred over Wikipedia lead images, which were often objects (the Megiddo trail showed a pottery sherd). Routes with no photo nearby are listed in the ingest report (`localWithoutPhoto`).
+
+Lametayel, Tiuli and the Israel Nature and Parks Authority publish copyrighted text and photos. The app doesn't copy them; trail pages link to them.
