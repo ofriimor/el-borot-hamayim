@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import FilterBar from "@/components/FilterBar";
 import TrailRow, { difficultyOf, kmText } from "@/components/TrailRow";
-import { BackpackCount, EmptyState, RouteGlyph, TrailArt } from "@/components/bits";
+import { BackpackCount, EmptyState, TrailArt } from "@/components/bits";
 import { Backpack } from "@/components/brand";
 import { REGION_LABEL, useProgress, useTrailData } from "@/lib/data";
 import { applyFilters, EMPTY_FILTERS, isDayRoute, TABS, tabFilter, trailKm, type Filters, type Tab } from "@/lib/filters";
@@ -40,7 +40,7 @@ export default function TrailsPage() {
   const byRegion = useMemo(() => {
     const m = new Map<Region, Trail[]>();
     for (const t of trails) if (isDayRoute(t) && t.region && trailKm(t) != null) m.set(t.region, [...(m.get(t.region) ?? []), t]);
-    return REGION_ORDER.filter((r) => m.has(r)).map((r) => ({ r, items: m.get(r)!.sort((a, b) => Number(!!b.photo) - Number(!!a.photo) || (trailKm(a) ?? 0) - (trailKm(b) ?? 0)) }));
+    return REGION_ORDER.filter((r) => m.has(r)).map((r) => ({ r, items: m.get(r)!.sort((a, b) => Number(!!b.photo) - Number(!!a.photo) || Math.abs((trailKm(a) ?? 0) - 8) - Math.abs((trailKm(b) ?? 0) - 8)) }));
   }, [trails]);
 
   return (
@@ -142,18 +142,11 @@ function JourneyCard({ t, p, reward }: { t: Trail; p?: { done: number; total: nu
   const diff = difficultyOf(t);
   const pct = p && p.total ? Math.round((p.done / p.total) * 100) : 0;
   const tone = REGION_TONE[t.region ?? "national"];
-  const outline = t.lines.length ? t.lines : t.shape ?? [];
   return (
     <li className="snap-start shrink-0 w-[68vw] max-w-[270px]">
       <Link href={`/trails/${t.id}`} className="group relative block aspect-[4/5] overflow-hidden rounded-[22px]" style={{ background: tone.bg }}>
-        {t.photo ? (
-          <TrailArt t={t} className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.04]" sizes="270px" />
-        ) : outline.length ? (
-          <div className="absolute inset-x-6 top-6 bottom-[42%]" aria-hidden="true">
-            <RouteGlyph lines={outline} stroke={tone.fg} className="h-full w-full opacity-90" />
-          </div>
-        ) : null}
-        <div className="absolute inset-0" style={{ background: t.photo ? "linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(20,26,29,.8) 100%)" : "linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(20,26,29,.35) 100%)" }} />
+        <TrailArt t={t} className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.04]" sizes="270px" tone={tone} />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(20,26,29,.72) 100%)" }} />
         <div className="absolute inset-x-0 bottom-0 p-4 text-white">
           <h3 className="text-[1.35rem] leading-tight line-clamp-2">{t.nameHe}</h3>
           <p className="mt-1 text-[12.5px] font-bold text-white/85">{[km ? `${km} ק״מ` : null, diff, t.segments.length > 1 ? `${t.segments.length} מקטעים` : null].filter(Boolean).join(" · ")}</p>
