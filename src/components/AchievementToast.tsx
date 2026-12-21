@@ -6,7 +6,7 @@ import { useAppState } from "@/lib/store";
 import { Backpack, type BackpackTone } from "./brand";
 
 const KEY = "ebh:ach-seen:v1";
-export const ACH_TONE: Record<string, BackpackTone> = { first: "red", km50: "sand", km100: "water", km500: "deep", seg10: "green", golan: "green", int: "deep", regions: "water", trails5: "sand" };
+export const ACH_TONE: Record<string, BackpackTone> = { first: "red", km10: "sand", p100: "water", trail1: "green", km100: "deep", p500: "red", carmel: "green", "north-south": "sand", golan: "green", regions: "water", p1000: "deep", km500: "deep" };
 
 /** A short celebration when a new achievement is earned. The first run records what is already earned silently. */
 export default function AchievementToast() {
@@ -41,7 +41,7 @@ export default function AchievementToast() {
 
   if (!show) return null;
   return (
-    <div className="fixed inset-x-0 top-[calc(var(--safe-top)+0.75rem)] z-[70] flex justify-center px-4 pointer-events-none" role="status" aria-live="polite">
+    <div className="fixed inset-x-0 top-[calc(var(--safe-top)+0.75rem)] z-toast flex justify-center px-4 pointer-events-none" role="status" aria-live="polite">
       <button onClick={() => setShow(null)} className="pointer-events-auto glass rounded-[22px] ps-3 pe-5 py-2.5 flex items-center gap-3 toast-in shadow-[0_12px_30px_rgba(41,62,67,.18)]">
         <span className="pop">
           <Backpack size={40} tone={ACH_TONE[show.id] ?? "red"} />

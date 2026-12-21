@@ -84,6 +84,12 @@ export interface Trail {
   gainEstimate?: number | null;
   /** How `start` was chosen: mapped access point, linear start, or just a point on a loop. */
   startKind?: "access" | "start" | "onroute" | null;
+  /** Far end of a linear route, from the mapped geometry. Loops have none. */
+  end?: [number, number] | null;
+  /** Description written by mappers in OpenStreetMap (Hebrew only). */
+  description?: string | null;
+  /** Summary of the route's own Hebrew Wikipedia article, with its source (CC BY-SA). */
+  wiki?: { t: string; src: string } | null;
   /** Light outline for thumbnails and low-zoom display. */
   shape?: Line[] | null;
   /** Ids of duplicate records merged into this one. */
@@ -124,6 +130,9 @@ export interface LocalRoute {
   en?: string | null;
   col?: string | null;
   img?: string | null;
+  e?: [number, number] | null;
+  d?: string | null;
+  w?: { t: string; src: string } | null;
 }
 
 export interface IngestReport {
@@ -168,6 +177,10 @@ export interface Activity {
   photoIds: string[];
   source: "manual" | "quick" | "gps" | "gpx";
   track: TrackPoint[] | null;
+  /** Set when the user recorded a whole long-distance trail in one entry. */
+  wholeTrailId?: string;
+  /** Backpacks awarded when this hike was saved, with their inputs (scoring v3+). */
+  awards?: { segmentId: string; breakdown: import("./rewards").RewardBreakdown }[];
 }
 
 export interface AppState {

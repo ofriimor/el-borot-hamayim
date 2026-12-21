@@ -1,109 +1,99 @@
 import type { Activity, Region, Trail } from "./types";
 import type { Progress } from "./data";
 
+/**
+ * Achievements. Every one has a measurable rule, shown as `requirement`, with the
+ * current value and target so progress is exact. Dates come from the reward ledger
+ * (the first completion that crossed the line). Nothing rewards streaks or daily visits.
+ */
 export interface Achievement {
   id: string;
   title: string;
-  description: string;
+  requirement: string;
+  /** current / target, in the unit of the rule */
+  current: number;
+  target: number;
+  unit: string;
   earned: boolean;
   progress: number; // 0..1
-  /** Present only when it can be determined from the data. */
   date?: string;
 }
 
 const pct = (v: number, of: number) => (of <= 0 ? 0 : Math.max(0, Math.min(1, v / of)));
 
-function kmMilestone(p: Progress, km: number) {
+function crossing(p: Progress, target: number, value: (acc: number, tx: Progress["ledger"][number]) => number) {
   let acc = 0;
   for (const tx of p.ledger) {
-    acc += tx.breakdown.km;
-    if (acc >= km) return tx.date;
+    acc = value(acc, tx);
+    if (acc >= target) return tx.date;
   }
   return undefined;
 }
 
-export function computeAchievements(trails: Trail[], acts: Activity[], p: Progress): Achievement[] {
+export function computeAchievements(trails: Trail[], _acts: Activity[], p: Progress): Achievement[] {
   const golan = trails.find((t) => t.id === "golan-trail");
-  const inta = trails.find((t) => t.id === "israel-national-trail");
-  const regionsInData = new Set(trails.map((t) => t.region).filter((r): r is Region => !!r && r !== "national"));
+  const carmelIds = new Set(trails.filter((t) => /כרמל/.test(t.nameHe)).map((t) => t.id));
+  const north = new Set<Region>(["golan", "galilee"]);
+  const south = new Set<Region>(["negev", "arava"]);
+  const regionOf = new Map(trails.map((t) => [t.id, t.region]));
   const visited = [...p.regionsVisited].filter((r) => r !== "national");
-  const trailDone = (t?: Trail) => {
-    if (!t) return { earned: false, progress: 0 };
-    const b = p.byTrail.get(t.id)!;
-    return { earned: b.total > 0 && b.done === b.total, progress: pct(b.done, b.total) };
-  };
-  const lastDate = (t?: Trail) =>
-    t ? t.segments.map((s) => p.firstCompletion.get(s.id)?.date).filter(Boolean).sort().pop() : undefined;
+  const regionsInData = new Set(trails.map((t) => t.region).filter((r): r is Region => !!r && r !== "national"));
+  const trailsDone = p.completedTrails.length;
+  const carmelDone = new Set(p.ledger.filter((tx) => carmelIds.has(tx.trailId)).map((tx) => tx.trailId)).size;
+  const golanB = golan ? p.byTrail.get(golan.id) : undefined;
+  const hasN = p.ledger.some((tx) => north.has(regionOf.get(tx.trailId) as Region));
+  const hasS = p.ledger.some((tx) => south.has(regionOf.get(tx.trailId) as Region));
 
-  const list: Achievement[] = [
-    {
-      id: "first",
-      title: "המוצ׳ילה הראשונה",
-      description: "השלמת המקטע הראשון בשביל",
-      earned: p.ledger.length > 0,
-      progress: pct(p.ledger.length, 1),
-      date: p.ledger[0]?.date,
-    },
-    {
-      id: "km50",
-      title: "50 ק״מ על השביל",
-      description: "חמישים קילומטרים של מקטעים שהושלמו",
-      earned: p.completedKm >= 50,
-      progress: pct(p.completedKm, 50),
-      date: kmMilestone(p, 50),
-    },
-    {
-      id: "km100",
-      title: "100 ק״מ על השביל",
-      description: "מאה קילומטרים של מקטעים שהושלמו",
-      earned: p.completedKm >= 100,
-      progress: pct(p.completedKm, 100),
-      date: kmMilestone(p, 100),
-    },
-    {
-      id: "km500",
-      title: "חצי אלף",
-      description: "חמש מאות קילומטרים על שבילי הארץ",
-      earned: p.completedKm >= 500,
-      progress: pct(p.completedKm, 500),
-      date: kmMilestone(p, 500),
-    },
-    {
-      id: "seg10",
-      title: "עשרה מקטעים",
-      description: "עשרה מקטעים שונים שהושלמו",
-      earned: p.ledger.length >= 10,
-      progress: pct(p.ledger.length, 10),
-      date: p.ledger[9]?.date,
-    },
+  const km = (target: number, id: string, title: string): Achievement => ({
+    id,
+    title,
+    requirement: `${target} ק״מ של מסלולים ומקטעים שונים`,
+    current: Math.floor(p.completedKm),
+    target,
+    unit: "ק״מ",
+    earned: p.completedKm >= target,
+    progress: pct(p.completedKm, target),
+    date: crossing(p, target, (a, tx) => a + tx.breakdown.km),
+  });
+  const packs = (target: number, id: string, title: string): Achievement => ({
+    id,
+    title,
+    requirement: `לצבור ${target.toLocaleString("he-IL")} מוצ׳ילות`,
+    current: p.totalPoints,
+    target,
+    unit: "מוצ׳ילות",
+    earned: p.totalPoints >= target,
+    progress: pct(p.totalPoints, target),
+    date: crossing(p, target, (a, tx) => a + tx.points),
+  });
+
+  return [
+    { id: "first", title: "הצעד הראשון", requirement: "להשלים מסלול או מקטע ראשון", current: Math.min(1, p.ledger.length), target: 1, unit: "", earned: p.ledger.length > 0, progress: pct(p.ledger.length, 1), date: p.ledger[0]?.date },
+    km(10, "km10", "עשרה קילומטרים ראשונים"),
+    packs(100, "p100", "מאה מוצ׳ילות"),
+    { id: "trail1", title: "שביל שהושלם", requirement: "להשלים מסלול שלם, כל המקטעים שלו", current: Math.min(1, trailsDone), target: 1, unit: "", earned: trailsDone >= 1, progress: pct(trailsDone, 1) },
+    km(100, "km100", "מאה קילומטרים בארץ"),
+    packs(500, "p500", "חמש מאות מוצ׳ילות"),
+    { id: "carmel", title: "חוקרי הכרמל", requirement: "שלושה מסלולים שונים בכרמל", current: Math.min(3, carmelDone), target: 3, unit: "מסלולים", earned: carmelDone >= 3, progress: pct(carmelDone, 3) },
+    { id: "north-south", title: "מהחרמון ועד המדבר", requirement: "מסלול אחד לפחות בצפון (גולן או גליל) ואחד בנגב או בערבה", current: Number(hasN) + Number(hasS), target: 2, unit: "", earned: hasN && hasS, progress: (Number(hasN) + Number(hasS)) / 2 },
     {
       id: "golan",
-      title: "השלמת שביל הגולן",
-      description: golan ? `כל ${golan.segments.length} המקטעים של שביל הגולן` : "השביל טרם יובא",
-      ...trailDone(golan),
-      date: trailDone(golan).earned ? lastDate(golan) : undefined,
+      title: "מגלי הגולן",
+      requirement: golan ? `כל ${golan.segments.length} המקטעים של שביל הגולן` : "שביל הגולן",
+      current: golanB?.done ?? 0,
+      target: golanB?.total ?? 13,
+      unit: "מקטעים",
+      earned: !!golanB && golanB.total > 0 && golanB.done === golanB.total,
+      progress: golanB ? pct(golanB.done, golanB.total) : 0,
+      date: golan && golanB && golanB.done === golanB.total ? golan.segments.map((s) => p.firstCompletion.get(s.id)?.date).filter(Boolean).sort().pop() : undefined,
     },
-    {
-      id: "int",
-      title: "השלמת שביל ישראל",
-      description: "כל מקטעי שביל ישראל, מהחרמון ועד אילת",
-      ...trailDone(inta),
-      date: trailDone(inta).earned ? lastDate(inta) : undefined,
-    },
-    {
-      id: "regions",
-      title: "בכל אזורי הארץ",
-      description: `מקטע לפחות בכל אחד מ-${regionsInData.size || "—"} האזורים`,
-      earned: regionsInData.size > 0 && visited.length >= regionsInData.size,
-      progress: pct(visited.length, regionsInData.size),
-    },
-    {
-      id: "trails5",
-      title: "חמישה שבילים",
-      description: "מסלולים בחמישה שבילים שונים",
-      earned: new Set(p.ledger.map((t) => t.trailId)).size >= 5,
-      progress: pct(new Set(p.ledger.map((t) => t.trailId)).size, 5),
-    },
+    { id: "regions", title: "בכל אזורי הארץ", requirement: `מסלול לפחות בכל אחד מ־${regionsInData.size} האזורים`, current: visited.length, target: regionsInData.size, unit: "אזורים", earned: regionsInData.size > 0 && visited.length >= regionsInData.size, progress: pct(visited.length, regionsInData.size) },
+    packs(1000, "p1000", "אלף מוצ׳ילות"),
+    km(500, "km500", "חמש מאות קילומטרים"),
   ];
-  return list;
+}
+
+/** The closest milestone not yet reached (highest progress first). */
+export function nextMilestone(list: Achievement[]): Achievement | null {
+  return list.filter((a) => !a.earned).sort((a, b) => b.progress - a.progress)[0] ?? null;
 }
