@@ -98,7 +98,7 @@ export default function CompletionSheet({
   // and a modal inside it would sit under the navigation.
   return createPortal(
     <div className="fixed inset-0 z-modal flex items-end justify-center lg:items-center" role="dialog" aria-modal="true" aria-label={saved ? "נשמר ביומן" : "רישום טיול"}>
-      <button className="absolute inset-0 bg-slate/35" aria-label="סגירה" onClick={onClose} tabIndex={-1} />
+      <button className="absolute inset-0 bg-slate/45 backdrop-blur-[3px]" aria-label="סגירה" onClick={onClose} tabIndex={-1} />
       <div className="relative w-full max-w-md max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-[28px] lg:rounded-[28px] bg-paper px-5 pt-5 pb-[calc(var(--safe-bottom)+1.25rem)] rise">
         {saved ? (
           <div className="text-center py-2">
@@ -143,7 +143,7 @@ export default function CompletionSheet({
               </p>
             )}
 
-            <div className="mt-4 flex items-center justify-between rounded-2xl bg-slate px-4 py-3 text-paper">
+            <div className="mt-4 flex items-center justify-between rounded-2xl tile-sky px-4 py-3 text-slate">
               <span className="text-[14px] font-bold">{gain > 0 ? "תקבלו" : "אין מוצ׳ילות חדשות"}</span>
               <span className="flex items-center gap-2">
                 {gain > 0 && <span className="num signed text-[1.6rem] leading-none">+{gain.toLocaleString("he-IL")}</span>}

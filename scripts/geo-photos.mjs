@@ -1,0 +1,168 @@
+#!/usr/bin/env node
+/**
+ * Finds a real, openly licensed photo for every route by searching Wikimedia Commons
+ * for photos taken near the route itself (start, middle and end points).
+ *
+ * Input:  the committed snapshots (data/snapshot/local.json, trails.json).
+ * Output: { [key]: photo | null } — written to data/photos.json and committed, so the
+ *         Vercel build never depends on Commons being reachable.
+ *
+ * Only CC BY / CC BY-SA / CC0 / public-domain JPEGs pass. Signs, maps, museum
+ * objects, portraits and tiny images are rejected; landscape photos close to the
+ * route win. Nothing is copied from commercial sites.
+ *
+ * usage: node scripts/geo-photos.mjs   (FORCE=1 to redo routes already in data/photos.json)
+ */
+import fs from "node:fs/promises";
+
+const ROOT = new URL("..", import.meta.url).pathname;
+const outFile = process.argv[2] || ROOT + "data/photos.json";
+const UA = "el-borot-hamayim/1.2 (https://github.com/ofriimor/el-borot-hamayim)";
+const REJECT =
+  /(sign|signpost|שלט|\bmap\b|maps|מפה|memorial|אנדרטה|monument|plaque|לוח|board|panel|poster|כרזה|logo|סמל|emblem|blaze|diagram|locator|chart|screenshot|stamp|בול|coat[_ ]of[_ ]arms|flag|דגל|city[_ ]?hall|עירייה|portrait|selfie|museum|מוזיאון|pottery|sherd|potsherd|\bcoins?\b|מטבע|\bjars?\b|vessel|figurine|statue|פסל|skull|\bbones?\b|inscription|כתובת|artifact|artefact|exhibit|\bvases?\b|\blamps?\b|tomb ?stone|gravestone|מצבה|\bgraves?\b|cemetery|בית קברות|interior|ceiling|church interior|altar|\bicons?\b|\bcars?\b|\bbuss?\b|truck|train|vehicle|\btanks?\b|aircraft|airplane|helicopter|\binsects?\b|beetle|spider|butterfly|moth|\bbees?\b|wasp|\bants?\b|lizard|gecko|snake|\bbirds?\b|\bnests?\b|\beggs?\b|mushroom|fungus|macro|close[- ]?up|specimen|herbarium|wedding|\bpeoples?\b|crowd|protest|demonstration|soldier|military|ceremony|concert|festival|\bfoods?\b|restaurant|hotel|\brooms?\b|office|school|\bshops?\b|\bstores?\b|mall|parking|highway interchange|traffic|aerial view of town|document|\bletters?\b|\bpages?\b|\btexts?\b|scan)/i;
+// Stricter rules learnt from the first run: organisms (Latin names, iNaturalist uploads), towns, vehicles, events.
+const REJECT_NAME =
+  /(hospital|conference|plenar|airstrip|airport|subaru|toyota|forester|at_night|roads_system|kikar|square|market|police|kibbutz|ulpana|group|church|kirche|temple_mount|mosque|factory|amfert|industr|water_plant|calendar|\bgate|highway|route_\d|road_\d|scorpion|ibex|deer|onager|gazelle|female|\bmale|fishermen|alma_mater|visit|entrance|_hot_|street|downtown|neighborhood|campus|stadium|\bmall\b|cycleway|pavement|vegetarian|integrated|winery|synagogue|monastery|studio|rehabilitation|center|centre|club|dorms|technion|spectrum|iss\d|view_of_earth|herzl|pubs|_sole|batch|meeting|ישיבת|19\d\d\.jpe?g$|city_center|barn|menorah)/i;
+// "Genus_species…" (case-sensitive) and long numeric suffixes are species photos (iNaturalist).
+const ORGANISM = /^[A-Z][a-z]+_[a-z]{5,}(\.|_\d|_kz\d)|_\d{9}\.jpe?g$|[Bb]uthus|[Oo]rthochirus|_kz\d/;
+export const badName = (file) => {
+  const f = String(file).replace(/^File:/, "").replace(/ /g, "_"); // API titles use spaces, file pages underscores
+  return REJECT_NAME.test(f) || ORGANISM.test(f);
+};
+const REJECT_CAT = /(^|\|)\s*(signs|road signs|trail signs|signposts|maps|plaques|memorials|monuments|logos|flags|coats of arms|diagrams|information boards|museum|archaeological artefacts|pottery|coins|insects|birds|reptiles|portraits|people|interiors|cemeteries|vehicles)\b/i;
+const NATURE = /(landscape|view|panorama|nature|reserve|national park|trail|hik|path|wadi|nahal|נחל|stream|spring|עין|waterfall|מפל|river|lake|sea|coast|beach|cliff|mountain|hill|הר|valley|עמק|forest|יער|wood|oak|pine|flower|bloom|anemone|כלנית|desert|crater|מכתש|canyon|gorge|cave|מערה|ruin|חורבה|fortress|מצד|meadow|field|spring|pool|lookout|תצפית|sunset|sunrise)/i;
+const LICENCE_OK = /^(cc[ -]?by(-sa)?|cc0|public domain|pd|attribution$)/i;
+const strip = (h) => String(h || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+import { createHash } from "node:crypto";
+/** Direct CDN thumbnail (standard Wikimedia widths only), no redirect. */
+export function thumb(name, w) {
+  const n = name.replace(/ /g, "_");
+  const h = createHash("md5").update(n).digest("hex");
+  const e = encodeURIComponent(n);
+  return `https://upload.wikimedia.org/wikipedia/commons/thumb/${h[0]}/${h.slice(0, 2)}/${e}/${w}px-${e}`;
+}
+const fp = (name, w) => thumb(name, w === 1280 ? 960 : 500);
+const km = (a, b) => {
+  const R = 6371, toR = Math.PI / 180;
+  const dLat = (b[1] - a[1]) * toR, dLon = (b[0] - a[0]) * toR;
+  const s = Math.sin(dLat / 2) ** 2 + Math.cos(a[1] * toR) * Math.cos(b[1] * toR) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(s));
+};
+const stats = { queries: 0, found: 0, none: 0, rejected: {} };
+const rej = (w) => ((stats.rejected[w] = (stats.rejected[w] || 0) + 1), null);
+
+async function get(url) {
+  for (let i = 0; i < 5; i++) {
+    await sleep(200 + i * 2000);
+    try {
+      const r = await fetch(url, { headers: { "User-Agent": UA } });
+      if (r.status === 429 || r.status >= 500) continue;
+      return await r.json();
+    } catch {}
+  }
+  return null;
+}
+
+async function around([lon, lat], radius) {
+  stats.queries++;
+  const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=geosearch&ggscoord=${lat}|${lon}&ggsradius=${radius}&ggsnamespace=6&ggslimit=50&prop=imageinfo|coordinates&iiprop=size|mime|extmetadata&iiextmetadatafilter=LicenseShortName|ImageDescription|ObjectName|Categories|Artist`;
+  const j = await get(u);
+  return Object.values(j?.query?.pages ?? {});
+}
+
+function vet(p, pts) {
+  const name = p.title.replace(/^File:/, "");
+  const info = p.imageinfo?.[0];
+  if (!info) return rej("missing");
+  if (!/\.(jpe?g)$/i.test(name) || !/image\/jpeg/.test(info.mime || "")) return rej("type");
+  const md = info.extmetadata || {};
+  const licence = strip(md.LicenseShortName?.value);
+  if (!LICENCE_OK.test(licence)) return rej("licence");
+  if ((info.width || 0) < 1000 || (info.height || 0) < 600) return rej("small");
+  const ratio = info.width / info.height;
+  if (ratio < 1.15 || ratio > 2.6) return rej("shape"); // landscape frames only
+  const desc = `${strip(md.ImageDescription?.value)} ${strip(md.ObjectName?.value)}`.slice(0, 500);
+  const cats = strip(md.Categories?.value);
+  if (REJECT.test(name.replace(/_/g, " ")) || badName(name)) return rej("name");
+  if (REJECT.test(desc)) return rej("description");
+  if (REJECT_CAT.test(cats)) return rej("category");
+  const c = p.coordinates?.[0];
+  const d = c ? Math.min(...pts.map((q) => km(q, [c.lon, c.lat]))) : 5;
+  const text = `${name} ${desc} ${cats}`;
+  let score = -d * 1.2;
+  if (NATURE.test(text)) score += 4;
+  if (ratio >= 1.3 && ratio <= 1.8) score += 0.6;
+  if (info.width >= 2000) score += 0.4;
+  const artist = strip(md.Artist?.value).replace(/^Own work\s*/i, "").slice(0, 60);
+  return {
+    score,
+    file: name,
+    photo: {
+      url: fp(name, 1280),
+      small: fp(name, 480),
+      credit: [artist || "Wikimedia Commons", licence].filter(Boolean).join(" · "),
+      ratio: +ratio.toFixed(3),
+      page: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(name.replace(/ /g, "_"))}`,
+      distanceKm: +d.toFixed(2),
+    },
+  };
+}
+
+function sample(lines, k = 3) {
+  const pts = (lines || []).flat();
+  if (!pts.length) return [];
+  return [...new Set(Array.from({ length: k }, (_, i) => Math.round((i * (pts.length - 1)) / (k - 1))))].map((i) => pts[i]);
+}
+const local = JSON.parse(await fs.readFile(ROOT + "data/snapshot/local.json", "utf8"));
+const long = JSON.parse(await fs.readFile(ROOT + "data/snapshot/trails.json", "utf8")).trails;
+const items = [];
+for (const r of local) items.push({ key: String(r.id), points: sample(r.shape).length ? sample(r.shape) : [r.c] });
+for (const t of long) {
+  items.push({ key: "trail:" + t.id, points: sample(t.lines, t.segments.length < 3 ? 5 : 3) });
+  for (const s of t.segments) if (s.lines?.length) items.push({ key: "seg:" + s.id, points: sample(s.lines) });
+}
+const out = JSON.parse(await fs.readFile(outFile, "utf8").catch(() => "{}"));
+const used = new Map(Object.values(out).filter(Boolean).map((p) => [p.url, 1]));
+// Older entries used Special:FilePath redirects; rewrite them to CDN thumbnails.
+for (const v of Object.values(out)) if (v && v.page) {
+  const n = decodeURIComponent(v.page.split("File:")[1]);
+  v.url = thumb(n, 960);
+  v.small = thumb(n, 500);
+}
+let n = 0;
+for (const it of items) {
+  n++;
+  const prev = out[it.key];
+  if (it.key in out && !process.env.FORCE && !(prev && badName(decodeURIComponent(prev.page.split("File:")[1] || "")))) continue;
+  let best = null;
+  for (const radius of [1500, 4000]) {
+    const seen = new Set();
+    const cands = [];
+    for (const pt of it.points) {
+      for (const p of await around(pt, radius)) {
+        if (seen.has(p.title)) continue;
+        seen.add(p.title);
+        const v = vet(p, it.points);
+        if (v) cands.push(v);
+      }
+    }
+    for (const c of cands) if (used.has(c.photo.url)) c.score -= 3; // prefer a photo no other route uses
+    cands.sort((a, b) => b.score - a.score);
+    if (cands[0]) {
+      best = cands[0];
+      break;
+    }
+  }
+  out[it.key] = best ? best.photo : null;
+  if (best) {
+    stats.found++;
+    used.set(best.photo.url, 1);
+  } else stats.none++;
+  if (n % 20 === 0) {
+    await fs.writeFile(outFile, JSON.stringify(out, null, 1));
+    console.log(`${n}/${items.length} found=${stats.found} none=${stats.none}`);
+  }
+}
+await fs.writeFile(outFile, JSON.stringify(out, null, 1));
+console.log("DONE", JSON.stringify(stats));

@@ -154,3 +154,26 @@ describe("journal naming", () => {
     expect(w.map((x) => x.segmentId)).toEqual(["golan-2"]);
   });
 });
+
+import { computeAchievements } from "../src/lib/achievements";
+import { TABS } from "../src/lib/filters";
+import { hoursText } from "../src/lib/trailFacts";
+
+describe("v5 passport and browsing", () => {
+  it("has at most six achievements, each with a rule", () => {
+    const p = computeProgress([], []);
+    const list = computeAchievements([], [], p);
+    expect(list.length).toBeLessThanOrEqual(6);
+    for (const a of list) expect(a.requirement.length).toBeGreaterThan(3);
+    expect(list.every((a) => !a.earned)).toBe(true);
+  });
+  it("offers only day routes and long trails as tabs", () => {
+    expect(TABS.map((t) => t.v)).toEqual(["day", "long"]);
+  });
+  it("formats hour estimates", () => {
+    expect(hoursText(0.4)).toBe("30 דק׳");
+    expect(hoursText(2.5)).toBe("2:30 ש׳");
+    expect(hoursText(3)).toBe("3 ש׳");
+    expect(hoursText(null)).toBeNull();
+  });
+});

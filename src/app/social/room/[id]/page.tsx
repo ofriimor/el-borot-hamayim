@@ -27,12 +27,12 @@ export default function RoomPage() {
   const invite = d ? `${location.origin}/social?join=${d.room.code}` : "";
   return (
     <div className="max-w-2xl mx-auto">
-      <header className="bg-slate text-paper px-[var(--page-x)] pt-[calc(var(--safe-top)+1.25rem)] lg:pt-8 pb-6 lg:rounded-b-[28px]">
-        <Link href="/social" className="text-[14px] font-bold text-paper/70 min-h-[44px] inline-flex items-center">
+      <header className="tile-sky text-slate rounded-b-[32px] px-[var(--page-x)] pt-[calc(var(--safe-top)+1.25rem)] lg:pt-8 pb-6 lg:rounded-b-[28px]">
+        <Link href="/social" className="text-[14px] font-bold text-slate/65 min-h-[44px] inline-flex items-center">
           חברים וחדרים
         </Link>
         {q.loading ? (
-          <div className="mt-2 h-10 w-40 rounded-xl bg-paper/10" />
+          <div className="mt-2 h-10 w-40 rounded-xl bg-white/60" />
         ) : !d ? (
           <p className="mt-2">החדר לא נמצא, או שאינכם חברים בו.</p>
         ) : (
@@ -42,11 +42,11 @@ export default function RoomPage() {
               <Backpack size={46} tone="water" />
               <div>
                 <div className="num text-[2rem] leading-none">{total.toLocaleString("he-IL")}</div>
-                <div className="text-[12px] font-bold text-paper/70">מוצ׳ילות של כל החדר · {Math.round(km)} ק״מ</div>
+                <div className="text-[12px] font-bold text-slate/65">מוצ׳ילות של כל החדר · {Math.round(km)} ק״מ</div>
               </div>
             </div>
-            <div className="mt-5 flex items-center gap-2 rounded-2xl bg-paper/10 px-4 py-2.5">
-              <span className="text-[13px] text-paper/75">קוד הזמנה</span>
+            <div className="mt-5 flex items-center gap-2 rounded-2xl bg-white/60 px-4 py-2.5">
+              <span className="text-[13px] text-slate/70">קוד הזמנה</span>
               <span className="num flex-1 text-[1.15rem] tracking-widest" dir="ltr">
                 {d.room.code}
               </span>

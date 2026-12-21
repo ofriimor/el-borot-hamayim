@@ -49,3 +49,15 @@ export function startLabel(t: Trail): string | null {
   if (t.startKind === "onroute") return "מסלול מעגלי · נקודה על המסלול";
   return null;
 }
+
+/** "כ־3:30 ש׳" style label for an hour estimate. */
+export function hoursText(h: number | null | undefined): string | null {
+  if (h == null || !(h > 0)) return null;
+  if (h > 14) return `${Math.max(2, Math.round(h / 7))} ימים`;
+  const min = Math.round(h * 60);
+  const hh = Math.floor(min / 60),
+    mm = Math.round((min % 60) / 15) * 15;
+  if (!hh) return `${Math.max(15, mm)} דק׳`;
+  if (mm === 60) return `${hh + 1} ש׳`;
+  return mm ? `${hh}:${String(mm).padStart(2, "0")} ש׳` : `${hh} ש׳`;
+}

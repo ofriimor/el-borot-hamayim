@@ -54,7 +54,7 @@ function summerStyle(map: MLMap) {
       if (l.type === "symbol") {
         if (!/^(label_city|label_country|water_name|label_state)/.test(id)) map.setLayoutProperty(l.id, "visibility", "none");
         else {
-          map.setPaintProperty(l.id, "text-color", "#3D5257");
+          map.setPaintProperty(l.id, "text-color", "#5C4D42");
           map.setPaintProperty(l.id, "text-halo-color", "rgba(250,248,244,.92)");
           map.setPaintProperty(l.id, "text-halo-width", 1.4);
         }
@@ -64,14 +64,14 @@ function summerStyle(map: MLMap) {
         map.setLayoutProperty(l.id, "visibility", "none");
         continue;
       }
-      if (l.type === "background") map.setPaintProperty(l.id, "background-color", "#F3EEE4");
-      else if (l.type === "fill" && id.includes("water")) map.setPaintProperty(l.id, "fill-color", "#9BD5D4");
-      else if (l.type === "line" && /water|river|stream/.test(id)) map.setPaintProperty(l.id, "line-color", "#8ECFCD");
-      else if (l.type === "fill" && /(wood|forest)/.test(id)) map.setPaintProperty(l.id, "fill-color", "#C4D3AE");
-      else if (l.type === "fill" && /(park|grass|meadow|scrub|landcover)/.test(id)) map.setPaintProperty(l.id, "fill-color", "#DCE5C6");
-      else if (l.type === "fill" && /(sand|beach|bare)/.test(id)) map.setPaintProperty(l.id, "fill-color", "#EBDCBD");
-      else if (l.type === "fill" && /(residential|landuse|built)/.test(id)) map.setPaintProperty(l.id, "fill-color", "#EDE6D9");
-      else if (l.type === "fill" && id.includes("building")) map.setPaintProperty(l.id, "fill-color", "#E5DCCB");
+      if (l.type === "background") map.setPaintProperty(l.id, "background-color", "#F4EFE8");
+      else if (l.type === "fill" && id.includes("water")) map.setPaintProperty(l.id, "fill-color", "#B2D2DE");
+      else if (l.type === "line" && /water|river|stream/.test(id)) map.setPaintProperty(l.id, "line-color", "#9CC5D4");
+      else if (l.type === "fill" && /(wood|forest)/.test(id)) map.setPaintProperty(l.id, "fill-color", "#D6DDC6");
+      else if (l.type === "fill" && /(park|grass|meadow|scrub|landcover)/.test(id)) map.setPaintProperty(l.id, "fill-color", "#E5E7D5");
+      else if (l.type === "fill" && /(sand|beach|bare)/.test(id)) map.setPaintProperty(l.id, "fill-color", "#EEDFC9");
+      else if (l.type === "fill" && /(residential|landuse|built)/.test(id)) map.setPaintProperty(l.id, "fill-color", "#EEE7DE");
+      else if (l.type === "fill" && id.includes("building")) map.setPaintProperty(l.id, "fill-color", "#E6DCCE");
     } catch {
       /* expression-only paint keeps its default */
     }
@@ -177,7 +177,7 @@ function VectorMap({
           [37.5, 34.5],
         ],
         interactive,
-        attributionControl: { compact: true },
+        attributionControl: false,
         dragRotate: false,
         pitchWithRotate: false,
       });
@@ -186,6 +186,10 @@ function VectorMap({
       return;
     }
     mapRef.current = map;
+    // OpenStreetMap / OpenFreeMap credit is required by the licence: kept, but folded into a small "i".
+    const attrib = new maplibregl.AttributionControl({ compact: true });
+    map.addControl(attrib, "top-left");
+    map.once("idle", () => ref.current?.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show"));
     map.touchZoomRotate.disableRotation();
     const styleTimer = setTimeout(() => {
       if (!map.isStyleLoaded()) cb.current.onFail("מפה בסיסית — רקע המפה לא נטען");
@@ -201,7 +205,7 @@ function VectorMap({
       const visible: maplibregl.FilterSpecification = ["any", ["==", ["get", "outline"], 0], [">=", ["zoom"], 9]];
       map.addLayer({ id: "trails-casing", type: "line", source: "trails", filter: visible, layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#FFFFFF", "line-opacity": 0.85, "line-width": width(2.6, 7) } });
       map.addLayer({ id: "trails-line", type: "line", source: "trails", filter: visible, layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": statusColour, "line-opacity": ["interpolate", ["linear"], ["zoom"], 6, 0.75, 11, 1], "line-width": width(1.4, 4) } });
-      map.addLayer({ id: "trails-glow", type: "line", source: "trails", filter: ["==", ["get", "segId"], "__none__"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": SELECTED_COLOUR, "line-width": width(10, 18), "line-opacity": 0.18, "line-blur": 4 } });
+      map.addLayer({ id: "trails-glow", type: "line", source: "trails", filter: ["==", ["get", "segId"], "__none__"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#FFFFFF", "line-width": width(7, 13), "line-opacity": 0.95 } });
       map.addLayer({ id: "trails-selected", type: "line", source: "trails", filter: ["==", ["get", "segId"], "__none__"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": SELECTED_COLOUR, "line-width": width(3.6, 7) } });
       map.addLayer({ id: "trails-hit", type: "line", source: "trails", paint: { "line-color": "#000", "line-opacity": 0, "line-width": 20 } });
 
@@ -256,8 +260,8 @@ function VectorMap({
       map.addLayer({ id: "point-selected", type: "circle", source: "points", filter: ["==", ["get", "trailId"], "__none__"], paint: { "circle-color": SELECTED_COLOUR, "circle-radius": 9, "circle-stroke-color": "#FFFFFF", "circle-stroke-width": 3 } });
 
       map.addSource("ends", { type: "geojson", data: endsGeo(endpoints) });
-      map.addLayer({ id: "ends", type: "circle", source: "ends", paint: { "circle-radius": 7, "circle-color": ["match", ["get", "k"], "end", "#293E43", "#FAF8F4"], "circle-stroke-color": "#293E43", "circle-stroke-width": 3 } });
-      map.addLayer({ id: "ends-label", type: "symbol", source: "ends", layout: { "text-field": ["get", "l"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-offset": [0, 1.4], "text-anchor": "top" }, paint: { "text-color": "#293E43", "text-halo-color": "#FAF8F4", "text-halo-width": 1.6 } });
+      map.addLayer({ id: "ends", type: "circle", source: "ends", paint: { "circle-radius": 7, "circle-color": ["match", ["get", "k"], "end", "#2E241D", "#FFFFFF"], "circle-stroke-color": "#2E241D", "circle-stroke-width": 3 } });
+      map.addLayer({ id: "ends-label", type: "symbol", source: "ends", layout: { "text-field": ["get", "l"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-offset": [0, 1.4], "text-anchor": "top" }, paint: { "text-color": "#2E241D", "text-halo-color": "#FFFFFF", "text-halo-width": 1.6 } });
 
       map.addSource("track", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       map.addLayer({ id: "track", type: "line", source: "track", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": SELECTED_COLOUR, "line-width": 3.5, "line-dasharray": [1, 1.6] } });
@@ -355,7 +359,7 @@ function VectorMap({
         const ll: [number, number] = [pos.coords.longitude, pos.coords.latitude];
         if (!meMarker.current) {
           const el = document.createElement("div");
-          el.style.cssText = "width:18px;height:18px;border-radius:50%;background:#293E43;box-shadow:0 0 0 4px #fff,0 0 0 12px rgba(41,62,67,.18)";
+          el.style.cssText = "width:18px;height:18px;border-radius:50%;background:#3F8CAB;box-shadow:0 0 0 4px #fff,0 0 0 12px rgba(63,140,171,.22)";
           meMarker.current = new maplibregl.Marker({ element: el });
         }
         meMarker.current.setLngLat(ll).addTo(m);
