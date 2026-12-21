@@ -8,8 +8,10 @@
 
 [el-borot-hamayim.vercel.app](https://el-borot-hamayim.vercel.app)
 
-<img src="docs/screens/map.png" width="200" alt="מפה" /> <img src="docs/screens/selected.png" width="200" alt="מסלול נבחר" /> <img src="docs/screens/trails.png" width="200" alt="השבילים" /> <img src="docs/screens/trail.png" width="200" alt="עמוד מסלול" />
-<img src="docs/screens/passport.png" width="200" alt="הדרכון" /> <img src="docs/screens/journal.png" width="200" alt="יומן" /> <img src="docs/screens/social.png" width="200" alt="חברים" /> <img src="docs/screens/splash.png" width="200" alt="פתיחה" />
+<img src="docs/screens/trails.jpg" width="200" alt="השבילים" /> <img src="docs/screens/trail.jpg" width="200" alt="עמוד מסלול" /> <img src="docs/screens/selected.jpg" width="200" alt="מסלול נבחר על המפה" /> <img src="docs/screens/saved.jpg" width="200" alt="סימון שעשיתי" />
+<img src="docs/screens/passport.jpg" width="200" alt="הדרכון" /> <img src="docs/screens/journal.jpg" width="200" alt="יומן" /> <img src="docs/screens/map.jpg" width="200" alt="מפה" /> <img src="docs/screens/social.jpg" width="200" alt="חברים" />
+
+<sub>Screenshots from the preview build. The map shown is the no-WebGL fallback; phones get the styled vector map.</sub>
 
 </div>
 
@@ -30,7 +32,7 @@ Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · MapLibre 
 
 ## Data — what's real
 - **Routes**: OpenStreetMap (© OpenStreetMap contributors, ODbL). `scripts/ingest.mjs` runs before every build and pulls every marked hiking route in Israel from Overpass: national/regional trails with their segments, plus about 280 local day routes. Fragments, cycling routes and duplicates are excluded and listed in `public/data/ingest-report.json`. If Overpass is down, committed snapshots in `data/snapshot/` are used.
-- **Photos**: `scripts/geo-photos.mjs` searches Wikimedia Commons for photos **taken next to each route** (start, middle and end points). Only CC BY / CC BY-SA / CC0 / public-domain landscape JPEGs pass. Signs, maps, museum objects, people and vehicles are rejected. The result is committed in `data/photos.json`, so builds don't depend on Commons, and every photo carries its author and licence.
+- **Photos** (297 of 319 routes): `scripts/geo-photos.mjs` searches Wikimedia Commons for photos **taken next to each route** (start, middle and end points). Only CC BY / CC BY-SA / CC0 / public-domain landscape JPEGs pass. Signs, maps, museum objects, people and vehicles are rejected. The result is committed in `data/photos.json`, so builds don't depend on Commons, and every photo carries its author and licence.
 - **Elevation**: SRTM through OpenTopoData, labelled "אומדן".
 - **Content from Lametayel / Tiuli / the Parks Authority is never copied.** The trail page links out to them.
 - Nothing is invented. Unknown values are hidden or marked as an estimate.
