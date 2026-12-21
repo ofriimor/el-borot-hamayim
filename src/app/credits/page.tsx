@@ -9,6 +9,7 @@ export default function CreditsPage() {
   const { data } = useTrailData();
   const photos = useMemo(() => {
     const seen = new Map<string, { photo: Photo; name: string }>();
+    for (const c of data?.covers ?? []) seen.set(c.url, { photo: c, name: c.name });
     for (const t of data?.trails ?? []) {
       if (t.photo && !seen.has(t.photo.url)) seen.set(t.photo.url, { photo: t.photo, name: t.nameHe });
       for (const s of t.segments) if (s.photo && !seen.has(s.photo.url)) seen.set(s.photo.url, { photo: s.photo, name: `${t.nameHe} · ${s.nameHe}` });
@@ -44,7 +45,7 @@ export default function CreditsPage() {
 
       <section className="mt-4 card p-5">
         <h2 className="text-[1.1rem] text-slate">צילומים</h2>
-        <p className="mt-1 text-[13.5px] text-mute">כל התמונות מ־Wikimedia Commons, ברישיונות פתוחים.</p>
+        <p className="mt-1 text-[13.5px] text-mute">כל התמונות מ־Wikimedia Commons, ברישיונות פתוחים. הספרות בגופן: Montserrat, ברישיון SIL OFL.</p>
         <ul className="mt-3 divide-y divide-rule">
           {photos.map(({ photo, name }) => (
             <li key={photo.url} className="py-2.5 text-[13.5px]">

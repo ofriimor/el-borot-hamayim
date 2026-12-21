@@ -7,6 +7,16 @@ Environment (Vercel → Project → Settings → Environment Variables), set for
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY=<publishable key>` (browser-safe; access is enforced by RLS)
 The service-role key is used only inside the `signup` edge function, where Supabase injects it. It is never in the app or in this repository.
 
+## Sign-in with a phone number
+The app asks for a number and a 6-digit code sent by SMS **as soon as the project can send texts**. It reads the public `/auth/v1/settings`, so no release is needed. Until then it shows email + password.
+
+To turn it on: Supabase → Authentication → Sign In / Providers → **Phone** → enable, pick an SMS provider (such as Twilio) and paste its keys there. The provider charges per message.
+- Leave **Enable phone confirmations** on. With it off anyone could claim any number, so the app keeps phone sign-in hidden.
+- Keep the code length at 6. Under Authentication → Rate Limits set a low hourly SMS limit, and at the provider allow **Israel only**: the app itself sends to Israeli mobiles only, but the API can be called directly.
+- CAPTCHA (Authentication → Attack Protection) needs a widget in the app, which is not built yet. Do not switch it on before that.
+
+Once it is on, new email accounts through the app are closed (the `signup` function refuses them). Existing accounts keep working through "נרשמתי עם אימייל" and can add a number under "הפרופיל והפרטיות שלי".
+
 ## Sign-in: email + password
 Registration asks for a name, an email and a password (8+ characters). The name goes to the profile through the `handle_new_user` trigger, which also gives every profile a handle for invitations.
 
@@ -31,5 +41,10 @@ For real users, set a custom SMTP sender under Authentication → Emails → SMT
 - Friends see totals only: backpacks, km, routes, regions and medals.
 - **Journal backup** (`journals`, `src/lib/sync.ts`): when signed in, a copy of the journal is kept in a row only its owner can read. Photos and GPS tracks stay on the device.
 - Shared hikes carry title, segment line, date, km and backpacks — no map, no track, no location.
+
+## Security
+- **Two layers**: RLS decides which rows, and table grants decide which operations and columns (`20261221000800_hardening.sql`). Signed-out visitors have no access to any personal table.
+- Profile photos can only be files the person uploaded to their own folder.
+- `next.config.ts` sends a Content Security Policy (only the hosts the app uses), and blocks framing, MIME sniffing, camera and microphone.
 
 Authorization was tested with three simulated users in a rolled-back transaction: strangers see no rooms, members, profiles or friendships; a requester cannot accept their own request; nobody can edit another profile or insert themselves into a room except with its code.

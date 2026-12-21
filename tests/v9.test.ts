@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { gradeEffort, hasGrade, levelOf, segmentGrade, trailGrade } from "@/lib/difficulty";
 import { mergeJournals } from "@/lib/sync";
+import { israeliMobile, showPhone } from "@/lib/phone";
 import type { Activity, Heights, Segment, Trail } from "@/lib/types";
 import { cutLine, project, splitAtBoundaries } from "../scripts/lib/split.mjs";
 
@@ -105,5 +106,15 @@ describe("walking time", () => {
       const t = { official: {}, computedKm: km, gainEstimate: 246, segments: [], lines: [] } as unknown as Trail;
       expect(durationText(t) ?? "").not.toMatch(/:60|60 דק/);
     }
+  });
+});
+
+describe("phone numbers", () => {
+  it("reads every common spelling of an Israeli mobile", () => {
+    for (const s of ["0501234567", "050-123-4567", "+972 50 123 4567", "972501234567", "00972501234567", "+9720501234567"]) expect(israeliMobile(s)).toBe("+972501234567");
+    expect(showPhone("972501234567")).toBe("050-123-4567");
+  });
+  it("refuses anything else, so no paid text goes abroad", () => {
+    for (const s of ["", "031234567", "+14155552671", "05012345", "05012345678"]) expect(israeliMobile(s)).toBeNull();
   });
 });

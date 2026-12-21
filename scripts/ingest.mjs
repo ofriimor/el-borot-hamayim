@@ -21,7 +21,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { XMLParser } from "fast-xml-parser";
 import { fromNames, parseMarking } from "./lib/marking.mjs";
-import { fileFromTags, photoFromWikipedia, rejections as photoRejections, wikiSummary } from "./lib/photos.mjs";
+import { covers, fileFromTags, photoFromWikipedia, rejections as photoRejections, wikiSummary } from "./lib/photos.mjs";
 import { makeElevation } from "./lib/elevation.mjs";
 import { splitAtBoundaries } from "./lib/split.mjs";
 import { altNames, decodeFull, dedupe, endPoint, isFragment, NOT_WALKING, startPoint } from "./lib/local.mjs";
@@ -345,6 +345,12 @@ async function processLocal(e, elevation) {
 }
 
 async function main() {
+  // First, while Wikimedia hasn't rate-limited this build yet. If it fails, the committed copy is used.
+  const coversFile = path.join(ROOT, "data", "snapshot", "covers.json");
+  const savedCovers = await fs.readFile(coversFile, "utf8").then(JSON.parse).catch(() => []);
+  const slots = CATALOG.journalCovers ?? [];
+  const freshCovers = await covers(getJson, slots).catch((e) => (console.warn(`[ingest] covers: ${e.message}`), []));
+  const journalCovers = freshCovers.length >= savedCovers.length ? freshCovers : savedCovers;
   const started = Date.now();
   const report = {
     generatedAt: new Date().toISOString(),
@@ -702,12 +708,13 @@ async function main() {
     if (t.osm?.tags) t.alt = [t.osm.tags.alt_name, t.osm.tags.old_name, t.osm.tags["name:en"]].filter(Boolean);
     for (const s of t.segments) if (s.officialKm == null && s.computedKm == null) s.kmQuality = "estimate";
   }
+  finalReport.covers = journalCovers.map((c) => `${c.name}: ${c.page}`);
   finalReport.photos = finalTrails.filter((t) => t.photo).length;
   finalReport.photoRejections = photoRejections;
   await fs.writeFile(path.join(OUT_DIR, "elevation-fresh.json"), JSON.stringify(elevCache));
   finalReport.durationMs = Date.now() - started;
 
-  await fs.writeFile(path.join(OUT_DIR, "trails.json"), JSON.stringify({ demo: false, version: finalReport.generatedAt, report: finalReport, trails: finalTrails, local }));
+  await fs.writeFile(path.join(OUT_DIR, "trails.json"), JSON.stringify({ demo: false, version: finalReport.generatedAt, report: finalReport, trails: finalTrails, local, covers: journalCovers }));
   await fs.writeFile(path.join(OUT_DIR, "ingest-report.json"), JSON.stringify(finalReport, null, 2));
   console.log(`[ingest] routes=${finalReport.routes} local=${local.length} photos=${finalReport.photos} excluded=${quality.excludedNotWalking.length} merged=${quality.merged.length} elev=${quality.elevation}`);
 }

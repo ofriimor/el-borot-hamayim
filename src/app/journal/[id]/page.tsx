@@ -149,7 +149,7 @@ function ActivityView() {
         <dl className="grid auto-cols-fr grid-flow-col gap-2">
           {distance != null && <JStat label="ק״מ" value={formatKm(distance)} tone="bg-slate" />}
           {!!a.durationMin && <JStat label="שעות" value={`${Math.floor(a.durationMin / 60)}:${String(Math.round(a.durationMin % 60)).padStart(2, "0")}`} tone="bg-[#7d5432]" />}
-          {elev != null && <JStat label="מ׳ עלייה" value={elev.toLocaleString("he-IL")} tone="bg-olive-ink" />}
+          {elev != null && <JStat label="מ׳ עלייה" value={elev.toLocaleString("he-IL")} tone="bg-olive" />}
           {(points > 0 || segs.length > 0) && <JStat label={points ? "מוצ׳ילות" : "ביקור חוזר"} value={points ? `+${points}` : "שוב"} tone="bg-red" />}
         </dl>
 
@@ -253,7 +253,7 @@ function JournalHero({ trail, onBack, children }: { trail: import("@/lib/types")
   const tone = usePhotoTone(trail?.photo?.small ?? trail?.photo?.url);
   return (
     <header className="relative h-[42vh] min-h-[280px] max-h-[440px] overflow-hidden rounded-b-[36px] lg:-mt-16" style={{ background: tone }}>
-      {trail?.photo && <TrailArt t={trail} className="absolute inset-0" blaze={false} />}
+      {trail?.photo && <TrailArt t={trail} className="absolute inset-0" blaze={false} eager />}
       <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, rgba(0,0,0,.25) 0%, transparent 25%, color-mix(in srgb, ${tone} 35%, transparent) 55%, ${tone} 100%)` }} />
       <button onClick={onBack} className="glass-dark absolute top-[calc(var(--safe-top)+0.75rem)] right-4 z-[2] grid h-11 w-11 place-items-center rounded-full lg:top-20" aria-label="ליומן">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

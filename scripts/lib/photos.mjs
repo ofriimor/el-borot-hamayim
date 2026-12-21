@@ -35,10 +35,10 @@ export function filePath(file, width) {
  * Checks a Commons file. Returns a photo record, or null when it fails any gate.
  * minWidth guards against tiny images being stretched into a hero.
  */
-export async function vetCommonsFile(getJson, file, { minWidth = 900 } = {}) {
+export async function vetCommonsFile(getJson, file, { minWidth = 900, handPicked = false } = {}) {
   const name = file.replace(/^(File|קובץ|Image):/i, "").replace(/ /g, "_");
   if (!/\.(jpe?g|webp)$/i.test(name)) return no("type");
-  if (REJECT.test(name.replace(/_/g, " "))) return no("name");
+  if (!handPicked && REJECT.test(name.replace(/_/g, " "))) return no("name");
   let page;
   try {
     const meta = await politeJson(
@@ -49,6 +49,10 @@ export async function vetCommonsFile(getJson, file, { minWidth = 900 } = {}) {
   } catch {
     return no("request");
   }
+  return judge(page, name, { minWidth, handPicked });
+}
+
+function judge(page, name, { minWidth = 900, handPicked = false }) {
   const info = page?.imageinfo?.[0];
   if (!info) return no("missing");
   const md = info.extmetadata || {};
@@ -58,8 +62,8 @@ export async function vetCommonsFile(getJson, file, { minWidth = 900 } = {}) {
   if (!LICENCE_OK.test(licence)) return no(`licence:${licence.slice(0, 20)}`);
   if (!/image\/(jpeg|webp)/.test(info.mime || "")) return no("mime");
   if ((info.width || 0) < minWidth || (info.height || 0) < minWidth * 0.5) return no("small");
-  if (REJECT.test(desc.slice(0, 400))) return no("description");
-  if (REJECT_CAT.test(cats)) return no("category");
+  if (!handPicked && REJECT.test(desc.slice(0, 400))) return no("description");
+  if (!handPicked && REJECT_CAT.test(cats)) return no("category");
   const artist = strip(md.Artist?.value).replace(/^Own work\s*/i, "").slice(0, 60);
   return {
     url: filePath(name, 1280),
@@ -68,6 +72,35 @@ export async function vetCommonsFile(getJson, file, { minWidth = 900 } = {}) {
     ratio: +(info.width / info.height).toFixed(3),
     page: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(name)}`,
   };
+}
+
+/**
+ * The first file of each list that exists and is openly licensed. One request covers every file, so a busy
+ * Wikimedia can't drop just one of them. Panoramas are fetched wider, so a tall crop stays sharp.
+ */
+export async function covers(getJson, slots) {
+  const all = slots.flatMap((s) => s.files).map((f) => `File:${f}`);
+  if (!all.length) return [];
+  let q;
+  for (let i = 0; !q; i++) {
+    try {
+      q = (await getJson(`https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=size|mime|extmetadata&titles=${encodeURIComponent(all.join("|"))}`)).query;
+    } catch (e) {
+      if (i === 4) throw e;
+      await sleep(4000 * (i + 1));
+    }
+  }
+  const pages = new Map(Object.values(q.pages ?? {}).map((p) => [p.title, p]));
+  const out = [];
+  for (const { name, files } of slots) {
+    for (const f of files) {
+      const p = judge(pages.get(`File:${f}`), f.replace(/ /g, "_"), { handPicked: true });
+      if (!p) continue;
+      out.push({ ...p, url: p.ratio > 2.4 ? p.url.replace(/\/960px-/, "/1920px-") : p.url, name });
+      break;
+    }
+  }
+  return out;
 }
 
 /** Lead image of a Wikipedia article, else the first vetted photo inside it. */

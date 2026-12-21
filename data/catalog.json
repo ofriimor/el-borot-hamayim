@@ -496,5 +496,31 @@
     "17752845": [
       "he:שביל הים"
     ]
-  }
+  },
+  "journalCovers": [
+    {
+      "name": "שמי הלילה במכתש רמון",
+      "files": [
+        "Milky Way, Nahal Gvanim, Makhtesh Ramon at night 01.jpg",
+        "Israel-2013-Aerial 00-Negev-Makhtesh Ramon adjusted.jpg",
+        "Israel-2013-Aerial 05-Negev-Makhtesh Ramon.jpg"
+      ]
+    },
+    {
+      "name": "ים המלח",
+      "files": [
+        "Dead Sea salt formation (Aerial view, 2007).jpg",
+        "Totes Meer Israel.jpg",
+        "Dead Sea by David Shankbone.jpg"
+      ]
+    },
+    {
+      "name": "זריחה מעל הכנרת, מהגולן",
+      "files": [
+        "Israel Sea of Galilee at sunrise panoramic view from Ramot (Golan).jpg",
+        "Yam Kinneret, seen from Golan (5290219288).jpg",
+        "Brechat ram mt hermon.JPG"
+      ]
+    }
+  ]
 }

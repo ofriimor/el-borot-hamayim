@@ -30,10 +30,16 @@ Deno.serve(async (req) => {
   if (password.length < 8 || password.length > 72) return reply(400, { error: "password" });
   if (!name) return reply(400, { error: "name" });
 
+  // Once numbers can be verified by SMS, this unverified way in closes by itself.
+  const settings = await fetch(`${Deno.env.get("SUPABASE_URL")}/auth/v1/settings`, { headers: { apikey: Deno.env.get("SUPABASE_ANON_KEY")! } })
+    .then((r) => r.json())
+    .catch(() => null);
+  if (settings?.external?.phone === true && settings?.phone_autoconfirm !== true) return reply(403, { error: "phone" });
+
   const secret = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
   const admin = createClient(Deno.env.get("SUPABASE_URL")!, secret, { auth: { persistSession: false } });
 
-  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
+  const ip = (req.headers.get("cf-connecting-ip") ?? (req.headers.get("x-forwarded-for") ?? "").split(",")[0]).trim() || "unknown";
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${secret.slice(-24)}:${ip}`));
   const who = [...new Uint8Array(digest)].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
   const ago = (h: number) => new Date(Date.now() - h * 3600_000).toISOString();

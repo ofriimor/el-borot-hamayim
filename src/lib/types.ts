@@ -176,6 +176,8 @@ export interface TrailData {
   report: IngestReport;
   trails: Trail[];
   local?: LocalRoute[];
+  /** Three views of the country for the empty journal. */
+  covers?: (Photo & { name: string })[];
 }
 
 /** [lon, lat, unix ms, accuracy m] */
