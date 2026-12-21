@@ -4,6 +4,7 @@ import { formatKm } from "@/lib/geo";
 import { trailDifficulties, trailKm } from "@/lib/filters";
 import { DIFFICULTY_LABEL, potentialPoints, trailValue } from "@/lib/rewards";
 import type { Trail } from "@/lib/types";
+import { HeartCount } from "./Heart";
 import { Backpack } from "./brand";
 import { regionText, TrailArt } from "./bits";
 
@@ -45,7 +46,8 @@ export default function TrailRow({ t, p, completed, onClick, href }: { t: Trail;
           </div>
         )}
       </div>
-      <div className="shrink-0 flex items-center gap-1 ps-1">
+      <div className="shrink-0 flex flex-col items-end gap-1 ps-1">
+        <div className="flex items-center gap-1">
         {done ? (
           <span className="rounded-full bg-water/15 px-2.5 py-1 text-[12px] font-semibold text-olive-ink">הושלם</span>
         ) : value > 0 ? (
@@ -54,6 +56,8 @@ export default function TrailRow({ t, p, completed, onClick, href }: { t: Trail;
             <Backpack size={22} />
           </>
         ) : null}
+        </div>
+        <HeartCount trailId={t.id} />
       </div>
     </>
   );

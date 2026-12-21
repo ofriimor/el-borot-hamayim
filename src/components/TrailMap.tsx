@@ -46,36 +46,36 @@ interface Props {
   endpoints?: { start?: [number, number] | null; end?: [number, number] | null } | null;
 }
 
-/** Summer palette on the vector basemap; only big place names stay, so trails read clearly. */
-function summerStyle(map: MLMap) {
-  for (const l of map.getStyle().layers ?? []) {
+/** Our palette applied to the basemap style *before* the map is created, so the very first frame is
+ *  already ours (no flash of the stock map). Only city and sea names stay; borders and country labels go. */
+function summerStyle(style: maplibregl.StyleSpecification): maplibregl.StyleSpecification {
+  const hide = (l: { layout?: Record<string, unknown> }) => (l.layout = { ...(l.layout ?? {}), visibility: "none" });
+  for (const l of style.layers as (maplibregl.LayerSpecification & { paint?: Record<string, unknown>; layout?: Record<string, unknown> })[]) {
     const id = l.id.toLowerCase();
-    try {
-      if (l.type === "symbol") {
-        if (!/^(label_city|label_country|water_name|label_state)/.test(id)) map.setLayoutProperty(l.id, "visibility", "none");
-        else {
-          map.setPaintProperty(l.id, "text-color", "#5C4D42");
-          map.setPaintProperty(l.id, "text-halo-color", "rgba(250,248,244,.92)");
-          map.setPaintProperty(l.id, "text-halo-width", 1.4);
-        }
-        continue;
+    const paint = (k: string, v: unknown) => (l.paint = { ...(l.paint ?? {}), [k]: v });
+    if (l.type === "symbol") {
+      if (!/^(label_city|water_name)/.test(id)) hide(l);
+      else {
+        paint("text-color", "#4A5B5E");
+        paint("text-halo-color", "rgba(250,248,244,.92)");
+        paint("text-halo-width", 1.4);
       }
-      if (l.type === "fill-extrusion" || (l.type === "line" && /(boundary|admin)/.test(id))) {
-        map.setLayoutProperty(l.id, "visibility", "none");
-        continue;
-      }
-      if (l.type === "background") map.setPaintProperty(l.id, "background-color", "#F4F2EA");
-      else if (l.type === "fill" && id.includes("water")) map.setPaintProperty(l.id, "fill-color", "#9DCFD0");
-      else if (l.type === "line" && /water|river|stream/.test(id)) map.setPaintProperty(l.id, "line-color", "#9CC5D4");
-      else if (l.type === "fill" && /(wood|forest)/.test(id)) map.setPaintProperty(l.id, "fill-color", "#CFDDB8");
-      else if (l.type === "fill" && /(park|grass|meadow|scrub|landcover)/.test(id)) map.setPaintProperty(l.id, "fill-color", "#E2EBD2");
-      else if (l.type === "fill" && /(sand|beach|bare)/.test(id)) map.setPaintProperty(l.id, "fill-color", "#F3E3C6");
-      else if (l.type === "fill" && /(residential|landuse|built)/.test(id)) map.setPaintProperty(l.id, "fill-color", "#ECEFEC");
-      else if (l.type === "fill" && id.includes("building")) map.setPaintProperty(l.id, "fill-color", "#E1E5E3");
-    } catch {
-      /* expression-only paint keeps its default */
+      continue;
     }
+    if (l.type === "fill-extrusion" || (l.type === "line" && /(boundary|admin)/.test(id))) {
+      hide(l);
+      continue;
+    }
+    if (l.type === "background") paint("background-color", "#F4F2EA");
+    else if (l.type === "fill" && id.includes("water")) paint("fill-color", "#C6E3F1");
+    else if (l.type === "line" && /water|river|stream/.test(id)) paint("line-color", "#A9CFE0");
+    else if (l.type === "fill" && /(wood|forest)/.test(id)) paint("fill-color", "#CFDDB8");
+    else if (l.type === "fill" && /(park|grass|meadow|scrub|landcover)/.test(id)) paint("fill-color", "#E2EBD2");
+    else if (l.type === "fill" && /(sand|beach|bare)/.test(id)) paint("fill-color", "#F3E3C6");
+    else if (l.type === "fill" && /(residential|landuse|built)/.test(id)) paint("fill-color", "#ECEFEC");
+    else if (l.type === "fill" && id.includes("building")) paint("fill-color", "#E1E5E3");
   }
+  return style;
 }
 
 const statusColour: maplibregl.ExpressionSpecification = ["match", ["get", "status"], "done", STATUS_COLOUR.done, STATUS_COLOUR.todo];
@@ -165,11 +165,28 @@ function VectorMap({
 
   useEffect(() => {
     if (!ref.current) return;
+    let cancelled = false;
+    let teardown = () => {};
+    fetch(STYLE_URL)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((json: maplibregl.StyleSpecification) => {
+        if (!cancelled) teardown = start(summerStyle(json));
+      })
+      .catch(() => !cancelled && cb.current.onFail("מפה בסיסית — רקע המפה לא נטען"));
+    return () => {
+      cancelled = true;
+      teardown();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function start(style: maplibregl.StyleSpecification): () => void {
+    if (!ref.current) return () => {};
     let map: MLMap;
     try {
       map = new maplibregl.Map({
         container: ref.current,
-        style: STYLE_URL,
+        style,
         bounds: focus ?? ISRAEL_BOUNDS,
         fitBoundsOptions: { padding: 40 },
         maxBounds: [
@@ -183,7 +200,7 @@ function VectorMap({
       });
     } catch (e) {
       cb.current.onFail(`מפה בסיסית (${String((e as Error)?.message || "שגיאת תצוגה").slice(0, 40)})`);
-      return;
+      return () => {};
     }
     mapRef.current = map;
     // OpenStreetMap / OpenFreeMap credit is required by the licence: kept, but folded into a small "i".
@@ -199,7 +216,6 @@ function VectorMap({
 
     map.on("load", () => {
       clearTimeout(styleTimer);
-      summerStyle(map);
 
       map.addSource("trails", { type: "geojson", data: lines });
       const width = (thin: number, thick: number): maplibregl.ExpressionSpecification => ["interpolate", ["linear"], ["zoom"], 7, thin, 13, thick];
@@ -305,8 +321,7 @@ function VectorMap({
       map.remove();
       mapRef.current = null;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }
 
   useEffect(() => {
     if (ready) (mapRef.current?.getSource("trails") as GeoJSONSource | undefined)?.setData(lines);
@@ -376,7 +391,8 @@ function VectorMap({
 
   return (
     <div className={className || "relative"}>
-      <div ref={ref} style={{ position: "absolute", inset: 0 }} role="application" aria-label="מפת שבילים" />
+      {/* hidden until our style and the trails are on it, then a soft fade — no flash of a stock map */}
+      <div ref={ref} style={{ position: "absolute", inset: 0, background: "#F4F2EA", opacity: ready ? 1 : 0, transition: "opacity .45s ease" }} role="application" aria-label="מפת שבילים" />
       {showControls && ready && (
         <div className="absolute left-3 flex flex-col items-start gap-2" style={{ top: "var(--map-controls-top, 0.75rem)" }}>
           {locMsg && (
