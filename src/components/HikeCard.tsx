@@ -18,7 +18,7 @@ export default function HikeCard({ a, label, km, points, big }: { a: Activity; l
         {a.photoIds[0] ? (
           <PhotoThumb id={a.photoIds[0]} className="absolute inset-0 h-full w-full object-cover" />
         ) : label.trail ? (
-          <TrailArt t={label.trail} className="absolute inset-0" blaze={false} sizes="(min-width:1024px) 700px, 100vw" tone={label.trail.photo ? undefined : { bg: "#253C40", fg: "#C6E3F1" }} />
+          <TrailArt t={label.trail} className="absolute inset-0" blaze={false} tone={label.trail.photo ? undefined : { bg: "#253C40", fg: "#C6E3F1" }} />
         ) : null}
         <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(20,32,34,.12) 0%, rgba(20,32,34,0) 30%, rgba(20,32,34,.5) 66%, rgba(20,32,34,.86) 100%)" }} />
         <span className="absolute top-3 right-3 grid min-w-[52px] justify-items-center rounded-[18px] bg-cream px-2.5 pb-1.5 pt-2 text-slate">

@@ -28,7 +28,7 @@ export default function TrailRow({ t, p, completed, onClick, href }: { t: Trail;
   const meta = [regionText(t), km ? `${km} ק״מ` : null].filter(Boolean) as string[];
   const inner = (
     <>
-      <TrailArt t={t} className="h-[74px] w-[74px] shrink-0" rounded="rounded-[18px]" sizes="80px" />
+      <TrailArt t={t} className="h-[74px] w-[74px] shrink-0" rounded="rounded-[18px]" sharp={false} />
       <div className="min-w-0 flex-1">
         <div className="truncate font-display text-[1.05rem] font-semibold leading-tight text-slate">{t.nameHe}</div>
         <div className="mt-1 truncate text-[13px] text-mute">{meta.join(" · ")}</div>

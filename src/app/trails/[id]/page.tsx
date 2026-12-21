@@ -297,7 +297,7 @@ function Hero({ trail, onBack, children }: { trail: Trail; onBack: () => void; c
       <div className="relative h-[58vh] min-h-[360px] max-h-[620px]" style={{ background: photo ? tone : "var(--tone)" }}>
         {photo ? (
           <div data-trail-hero className="absolute inset-0 overflow-hidden">
-            <TrailArt t={trail} className="absolute inset-0" blaze={false} />
+            <TrailArt t={trail} className="absolute inset-0" blaze={false} eager />
           </div>
         ) : outline.length ? (
           // No photo found near this route: its own outline — never a stand-in image of another place.
@@ -305,6 +305,7 @@ function Hero({ trail, onBack, children }: { trail: Trail; onBack: () => void; c
             <RouteGlyph lines={outline} stroke="#D34C5B" className="h-full w-full" />
           </div>
         ) : null}
+        <div data-trail-ink className="absolute inset-0">
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/30 to-transparent" />
         {/* the melt: transparent → the photo's tone */}
         <div className="absolute inset-x-0 bottom-0 h-[75%]" style={{ background: `linear-gradient(to bottom, transparent 0%, color-mix(in srgb, ${tone} 18%, transparent) 25%, color-mix(in srgb, ${tone} 52%, transparent) 55%, color-mix(in srgb, ${tone} 85%, transparent) 82%, ${tone} 100%)` }} />
@@ -325,6 +326,7 @@ function Hero({ trail, onBack, children }: { trail: Trail; onBack: () => void; c
           </button>
         </div>
         <div className="absolute inset-x-0 bottom-0 z-[1] max-w-3xl mx-auto px-5 lg:px-6 pb-10">{children}</div>
+        </div>
       </div>
       {/* tone → water-blue page */}
       <div aria-hidden="true" className="h-28 -mb-28" style={{ background: `linear-gradient(to bottom, ${tone}, transparent)` }} />

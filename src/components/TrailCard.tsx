@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { useOpenTrail } from "@/lib/openTrail";
 import { trailGrade } from "@/lib/difficulty";
+import { warmTone } from "@/lib/photoTone";
 import { potentialPoints, scoreFor } from "@/lib/rewards";
 import { hoursText } from "@/lib/trailFacts";
 import type { Trail } from "@/lib/types";
@@ -28,15 +29,17 @@ export default function TrailCard({ t, p, completed, featured = false }: { t: Tr
       <Link
         href={`/trails/${t.id}`}
         className="group block"
+        onPointerDown={() => t.photo && warmTone(t.photo.small ?? t.photo.url)}
         onClick={(e) => {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
           e.preventDefault();
           open(t.id, photo.current);
         }}
       >
-        <div ref={photo} data-trail-photo={featured ? undefined : t.id} className="relative overflow-hidden rounded-[26px]">
-          <TrailArt t={t} className={`${featured ? "aspect-[4/5]" : "aspect-[4/3]"} w-full transition-transform duration-500 group-active:scale-[.98]`} rounded="rounded-[26px]" blaze={false} sizes={featured ? "330px" : "(min-width:1024px) 33vw, 100vw"} />
-          <div className="pointer-events-none absolute inset-0 rounded-[26px]" style={{ background: "linear-gradient(to bottom, rgba(20,32,34,.22) 0%, rgba(20,32,34,0) 22%, rgba(20,32,34,0) 42%, rgba(20,32,34,.45) 68%, rgba(20,32,34,.82) 100%)" }} />
+        <div ref={photo} data-trail-card={featured ? undefined : t.id} className="relative overflow-hidden rounded-[26px]">
+          <TrailArt t={t} className={`${featured ? "aspect-[4/5]" : "aspect-[4/3]"} w-full transition-transform duration-500 group-active:scale-[.98]`} rounded="rounded-[26px]" blaze={false} />
+          <div className="absolute inset-0 overflow-hidden rounded-[26px]">
+          <div className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(20,32,34,.22) 0%, rgba(20,32,34,0) 22%, rgba(20,32,34,0) 42%, rgba(20,32,34,.45) 68%, rgba(20,32,34,.82) 100%)" }} />
           {done ? (
             <span className="absolute top-3 right-3 rounded-full bg-olive px-3 py-1 text-[12px] font-semibold text-white shadow">הושלם</span>
           ) : reward > 0 ? (
@@ -61,6 +64,7 @@ export default function TrailCard({ t, p, completed, featured = false }: { t: Tr
                 <div className="h-full rounded-full bg-olive" style={{ width: `${pct * 100}%` }} />
               </div>
             )}
+          </div>
           </div>
         </div>
       </Link>

@@ -11,6 +11,8 @@ import dynamic from "next/dynamic";
 
 const Sync = dynamic(() => import("./Sync"), { ssr: false });
 
+const MapScreen = dynamic(() => import("./MapScreen"), { ssr: false });
+
 const NAV = [
   { href: "/", label: "המפה", match: (p: string) => p === "/" },
   { href: "/trails", label: "השבילים", match: (p: string) => p.startsWith("/trails") },
@@ -36,6 +38,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     }
     if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") navigator.serviceWorker.register("/sw.js").catch(() => {});
   }, []);
+  const [mapOpened, setMapOpened] = useState(path === "/");
+  if (path === "/" && !mapOpened) setMapOpened(true);
   const endSplash = useCallback(() => {
     try {
       sessionStorage.setItem(SPLASH_KEY, "1");
@@ -64,7 +68,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           </header>
 
           {/* Every scrolling screen clears the bottom bar so its last item stays reachable; the map docks to it itself. */}
-          <main key={path} className={`page-in ${path === "/" ? "" : "page-bottom lg:pt-16"}`}>
+          {mapOpened && <MapScreen active={path === "/"} />}
+          <main key={path} className={path === "/" ? "" : "page-bottom lg:pt-16"}>
             {children}
           </main>
 

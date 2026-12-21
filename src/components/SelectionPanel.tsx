@@ -54,7 +54,7 @@ export default function SelectionPanel({
     <div className="pb-6 sheet-in">
       {/* The photo runs behind the title, numbers and actions, dissolving into its own tone and then into the sheet. */}
       <div className="relative -mt-5 overflow-hidden" style={{ background: tone, transition: "background-color .6s ease" }}>
-        <TrailArt t={photoTrail} className="zoom-settle absolute inset-x-0 top-0 h-[min(78vw,400px)] w-full" sizes="(min-width:1024px) 430px, 100vw" blaze={false} />
+        <TrailArt t={photoTrail} className="zoom-settle absolute inset-x-0 top-0 h-[min(78vw,400px)] w-full" eager blaze={false} />
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-[min(78vw,400px)]"
           style={{

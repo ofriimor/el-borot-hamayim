@@ -2,6 +2,7 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useState } from "react";
+import Picture from "./Picture";
 import { Backpack } from "./brand";
 import { REGION_LABEL } from "@/lib/data";
 import { trailKm } from "@/lib/filters";
@@ -131,23 +132,13 @@ export function RouteGlyph({ lines, stroke = "#D34C5B", className = "" }: { line
  * A vetted real photograph (credited once, on the credits page). Without one: the route's real outline and
  * its trail blaze — never a stand-in photo of somewhere else.
  */
-export function TrailArt({ t, className = "", rounded = "", sizes = "100vw", blaze = true, tone }: { t: Trail; className?: string; /** @deprecated credits live on /credits */ credit?: boolean; rounded?: string; sizes?: string; blaze?: boolean; tone?: { bg: string; fg: string } }) {
+export function TrailArt({ t, className = "", rounded = "", sharp = true, eager = false, blaze = true, tone }: { t: Trail; className?: string; rounded?: string; sharp?: boolean; eager?: boolean; blaze?: boolean; tone?: { bg: string; fg: string } }) {
   const [broken, setBroken] = useState(false);
   const pos = /\babsolute\b/.test(className) ? "" : "relative";
   if (t.photo && !broken)
     return (
-      <div className={`${pos} overflow-hidden bg-dune ${rounded} ${className}`}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={t.photo.small ?? t.photo.url}
-          srcSet={t.photo.small ? `${t.photo.small} 480w, ${t.photo.url} 1280w` : undefined}
-          sizes={sizes}
-          alt={t.nameHe}
-          loading="lazy"
-          decoding="async"
-          onError={() => setBroken(true)}
-          className="absolute inset-0 h-full w-full object-cover"
-        />
+      <div className={`${pos} overflow-hidden bg-[#a9c4cf] ${rounded} ${className}`}>
+        <Picture photo={t.photo} alt={t.nameHe} sharp={sharp} eager={eager} onError={() => setBroken(true)} />
       </div>
     );
   const outline = t.lines.length ? t.lines : t.shape ?? [];

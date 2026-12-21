@@ -2,14 +2,17 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
-import AuthCard, { NewPassword } from "@/components/AuthCard";
+import AuthCard, { AskName, NewPassword } from "@/components/AuthCard";
 import AvatarPicker from "@/components/AvatarPicker";
 import { Backpack } from "@/components/brand";
+import PhoneForm from "@/components/PhoneForm";
 import { Avatar } from "@/components/SocialBits";
+import { showPhone } from "@/lib/phone";
 import { useProgress, useTrailData } from "@/lib/data";
 import { formatKm } from "@/lib/geo";
 import {
   acceptFriend,
+  authMethods,
   createRoom,
   friendCards,
   joinRoom,
@@ -56,6 +59,8 @@ function Social() {
         <div className="skeleton mt-5 h-[380px] rounded-[34px]" />
       ) : !s.user ? (
         <AuthCard invited={invited} />
+      ) : s.profile && !s.profile.display_name ? (
+        <AskName />
       ) : (
         <SignedIn />
       )}
@@ -177,7 +182,7 @@ function Friends({ q, onNotice }: { q: { data: FriendCard[] | null; error: strin
       )}
       <ul className="mt-3 grid gap-2.5">
         {incoming.map((f) => (
-          <li key={f.friendship_id} className="rounded-[24px] bg-olive-ink p-4 text-white">
+          <li key={f.friendship_id} className="rounded-[24px] bg-olive p-4 text-white">
             <div className="flex items-center gap-3">
               <Avatar name={f.display_name} url={f.avatar_url} size={48} />
               <span className="min-w-0 flex-1 text-[16px] leading-snug">
@@ -321,14 +326,30 @@ function Settings() {
             {msg}
           </p>
         )}
+        <PhoneRow />
         <button className="min-h-[44px] text-[14.5px] font-semibold text-red-ink" onClick={() => signOut()}>
           התנתקות
         </button>
         <p className="-mt-3 text-center text-[13px] text-mute" dir="ltr">
-          {user?.email}
+          {user?.email || (user?.phone ? showPhone(user.phone) : "")}
         </p>
       </div>
     </details>
+  );
+}
+
+/** An account opened with an email can add a phone number, so both ways lead to the same passport. */
+function PhoneRow() {
+  const { user } = useSession();
+  const { data } = useAsync(authMethods, []);
+  const [open, setOpen] = useState(false);
+  if (!data?.phone || !user || user.phone) return null;
+  return open ? (
+    <PhoneForm link onDone={() => setOpen(false)} />
+  ) : (
+    <button className="btn min-h-[50px] bg-white text-slate" onClick={() => setOpen(true)}>
+      כניסה גם עם מספר טלפון
+    </button>
   );
 }
 

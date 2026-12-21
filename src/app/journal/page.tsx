@@ -1,4 +1,6 @@
 "use client";
+import Picture from "@/components/Picture";
+import type { Photo } from "@/lib/types";
 import Link from "next/link";
 import { useMemo } from "react";
 import { Backpack } from "@/components/brand";
@@ -42,7 +44,7 @@ export default function JournalPage() {
     return [...m.entries()];
   }, [hikes]);
 
-  if (!activities.length) return <Empty photos={trails.filter((t) => t.kind !== "local" && t.photo).slice(0, 3).map((t) => t.photo!.small ?? t.photo!.url)} />;
+  if (!activities.length) return <Empty photos={[...(data?.covers ?? []), ...trails.flatMap((t) => (t.kind !== "local" && t.photo ? [t.photo] : []))].slice(0, 3)} />;
 
   const totalKm = hikes.reduce((x, h) => x + (h.km ?? 0), 0);
   return (
@@ -63,7 +65,7 @@ export default function JournalPage() {
           </div>
           <KmBars hikes={hikes} />
         </div>
-        <div className="flex flex-col justify-between rounded-[26px] bg-olive-ink p-4 text-white">
+        <div className="flex flex-col justify-between rounded-[26px] bg-olive p-4 text-white">
           <div className="num text-[2rem] leading-none">{hikes.length.toLocaleString("he-IL")}</div>
           <div className="text-[14px] text-white/85">{hikes.length === 1 ? "טיול" : "טיולים"}</div>
         </div>
@@ -131,7 +133,7 @@ function KmBars({ hikes }: { hikes: { a: Activity; km: number | null }[] }) {
 }
 
 /** Before the first hike: somewhere to go, and two clearly different next steps. */
-function Empty({ photos }: { photos: string[] }) {
+function Empty({ photos }: { photos: Photo[] }) {
   return (
     <div className="mx-auto max-w-3xl px-[var(--page-x)] lg:px-8">
       <h1 className="pt-[calc(var(--safe-top)+1.25rem)] text-[2.4rem] leading-none text-slate lg:pt-8">היומן</h1>
@@ -143,8 +145,7 @@ function Empty({ photos }: { photos: string[] }) {
             { r: -1, x: "25%", y: 0 },
           ].map((p, i) => (
             <span key={i} className="absolute block h-[176px] w-[50%] overflow-hidden rounded-[20px] border-[5px] border-cream bg-olive shadow-[0_18px_30px_-14px_rgba(0,0,0,.6)]" style={{ insetInlineStart: p.x, top: p.y, transform: `rotate(${p.r}deg)` }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              {photos[i] && <img src={photos[i]} alt="" className="h-full w-full object-cover" />}
+              {photos[i] && <Picture photo={photos[i]} alt="" eager />}
             </span>
           ))}
         </div>

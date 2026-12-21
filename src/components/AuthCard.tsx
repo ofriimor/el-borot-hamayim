@@ -1,13 +1,40 @@
 "use client";
-import { useState } from "react";
-import { authErrorText, sendReset, setPassword, signIn, signUp } from "@/lib/social";
+import { useEffect, useState } from "react";
+import { authErrorText, authMethods, saveProfile, sendReset, setPassword, signIn, signUp } from "@/lib/social";
 import { Backpack } from "./brand";
+import PhoneForm from "./PhoneForm";
 
 type Mode = "in" | "up" | "reset";
 
-/** Sign in, sign up, or get a "new password" link. */
+/** Phone number and an SMS code when the project can send texts; otherwise email and password. */
 export default function AuthCard({ invited }: { invited?: boolean }) {
-  const [mode, setMode] = useState<Mode>(invited ? "up" : "in");
+  const [phone, setPhone] = useState<boolean | null>(null);
+  const [byEmail, setByEmail] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    authMethods().then((m) => alive && setPhone(m.phone));
+    return () => {
+      alive = false;
+    };
+  }, []);
+  if (phone === null) return <div className="mt-5 h-[420px] rounded-[34px] tile-deep" aria-busy="true" />;
+  if (!phone || byEmail) return <EmailCard invited={invited} existingOnly={phone} onPhone={phone ? () => setByEmail(false) : undefined} />;
+  return (
+    <section className="relative mt-5 overflow-hidden rounded-[34px] tile-deep p-6">
+      <Backpack size={112} className="absolute -left-4 -top-2 rotate-[-10deg]" />
+      <h2 className="max-w-[64%] text-[2rem] leading-[1.08] text-cream">{invited ? "חבר מחכה לכם" : "שומרים הכול"}</h2>
+      <p className="mb-6 mt-2 max-w-[64%] text-[15.5px] leading-snug text-cream/85">מספר טלפון, קוד קצר, ואתם בפנים.</p>
+      <PhoneForm />
+      <button type="button" className="mt-1.5 min-h-[44px] w-full text-[14.5px] font-semibold text-cream/75" onClick={() => setByEmail(true)}>
+        נרשמתי עם אימייל
+      </button>
+    </section>
+  );
+}
+
+/** Sign in, sign up, or get a "new password" link. */
+function EmailCard({ invited, existingOnly, onPhone }: { invited?: boolean; existingOnly?: boolean; onPhone?: () => void }) {
+  const [mode, setMode] = useState<Mode>(invited && !existingOnly ? "up" : "in");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPw] = useState("");
@@ -43,7 +70,7 @@ export default function AuthCard({ invited }: { invited?: boolean }) {
         {mode === "reset" ? "נשלח לכם קישור למייל." : "התחברו כדי לשמור את כל הטיולים ולראות כמה מוצ׳ילות החברים אספו."}
       </p>
 
-      {mode !== "reset" && (
+      {mode !== "reset" && !existingOnly && (
         <div role="tablist" aria-label="כניסה או הרשמה" className="relative mt-6 grid grid-cols-2 rounded-full bg-white/12 p-1">
           <span aria-hidden="true" className="absolute bottom-1 top-1 w-[calc(50%-4px)] rounded-full bg-cream transition-[inset-inline-start] duration-300" style={{ insetInlineStart: mode === "in" ? 4 : "50%" }} />
           {(
@@ -82,7 +109,40 @@ export default function AuthCard({ invited }: { invited?: boolean }) {
       <button type="button" className="mt-1.5 min-h-[44px] w-full text-[14.5px] font-semibold text-cream/85" onClick={() => go(mode === "reset" ? "in" : "reset")}>
         {mode === "reset" ? "חזרה לכניסה" : "שכחתי סיסמה"}
       </button>
+      {onPhone && (
+        <button type="button" className="min-h-[44px] w-full text-[14.5px] font-semibold text-cream/85" onClick={onPhone}>
+          כניסה עם טלפון
+        </button>
+      )}
     </section>
+  );
+}
+
+/** Someone who came in with a phone number has no name yet; friends need one. */
+export function AskName() {
+  const [name, setName] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(false);
+  return (
+    <form
+      className="mt-5 rounded-[34px] tile-deep p-6"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        if (!name.trim()) return;
+        setBusy(true);
+        setErr(false);
+        await saveProfile({ display_name: name.trim() }).catch(() => setErr(true));
+        setBusy(false);
+      }}
+    >
+      <h2 className="text-[1.9rem] leading-tight text-cream">איך לקרוא לכם?</h2>
+      <p className="mt-1.5 text-[15.5px] text-cream/85">כך החברים יזהו אתכם.</p>
+      <input required maxLength={40} autoComplete="nickname" aria-label="שם" className="field mt-4 !min-h-[52px] !bg-cream" placeholder="שם" value={name} onChange={(e) => setName(e.target.value)} />
+      {err && <p className="mt-2.5 rounded-2xl bg-cream px-4 py-3 text-[14.5px] font-semibold text-danger" role="alert">השמירה נכשלה. נסו שוב.</p>}
+      <button className="btn btn-primary mt-2.5 min-h-[54px] w-full text-[1.05rem]" disabled={busy}>
+        {busy ? "רגע…" : "ממשיכים"}
+      </button>
+    </form>
   );
 }
 

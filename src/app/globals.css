@@ -3,8 +3,11 @@
 /* ---------- Borot: the app's own typeface (scripts/font) ---------- */
 /* Hebrew, digits and punctuation. Latin falls through to Rubik. */
 @font-face { font-family: "Borot"; src: url("/fonts/borot-400.woff2") format("woff2"); font-weight: 100 550; font-display: swap; }
+@font-face { font-family: "Borot"; src: url("/fonts/numbers-400.woff2") format("woff2"); font-weight: 100 550; unicode-range: U+25, U+30-39; font-display: swap; }
 @font-face { font-family: "Borot"; src: url("/fonts/borot-600.woff2") format("woff2"); font-weight: 551 699; font-display: swap; }
+@font-face { font-family: "Borot"; src: url("/fonts/numbers-600.woff2") format("woff2"); font-weight: 551 699; unicode-range: U+25, U+30-39; font-display: swap; }
 @font-face { font-family: "Borot"; src: url("/fonts/borot-800.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
+@font-face { font-family: "Borot"; src: url("/fonts/numbers-800.woff2") format("woff2"); font-weight: 700 900; unicode-range: U+25, U+30-39; font-display: swap; }
 
 /* ---------- Brand palette & semantic tokens ---------- */
 @theme {
@@ -20,7 +23,7 @@
   --color-sky: #c6e3f1;
   --color-sky-soft: #e6f2f8;
   --color-olive: #7e906a; /* Nature green — walked */
-  --color-olive-ink: #56663f;
+  --color-olive-ink: #56663f; /* the same green for small text on light; never a fill */
   --color-water: #7e906a;
   --color-slate: #253c40; /* Deep green — text and dark surfaces */
   --color-brown: #b88157;
@@ -165,7 +168,7 @@ h3,
   background: #c2404f;
 }
 .btn-olive {
-  background: var(--color-olive-ink);
+  background: var(--color-olive);
   color: #fff;
   box-shadow: 0 6px 16px -6px rgba(86, 102, 63, 0.6);
 }
@@ -314,7 +317,7 @@ h3,
 .sp { position: fixed; inset: 0; --line: 43dvh; --t: 1.45s; --d: .6s; --e: cubic-bezier(.5,0,.18,1); --tile: 440px; transition: transform .7s cubic-bezier(.6,0,.2,1); }
 .sp > * { position: absolute; inset: 0; display: block; }
 .sp-sky { overflow: hidden; background: var(--color-sky); }
-.sp-name { position: absolute; inset-inline: 0; top: calc(var(--line) + 7dvh); display: grid; justify-items: center; font-weight: 800; font-size: min(19.5vw, 13dvh, 132px); line-height: 1.04; }
+.sp-name { position: absolute; inset-inline: 0; top: calc(var(--line) + 6dvh); display: grid; justify-items: center; font-weight: 800; font-size: min(14.5vw, 9.5dvh, 100px); line-height: 1.04; }
 .sp-name > span { display: block; overflow: hidden; padding-block: .1em .16em; margin-block-end: -.2em; }
 .sp-name i { display: block; font-style: normal; animation: sp-word .7s .04s var(--ease-out-soft) both; }
 .sp-name > span + span i { animation-delay: .13s; }
@@ -341,7 +344,7 @@ h3,
 @keyframes sp-flow { to { transform: translateX(calc(var(--tile) * -1)); } }
 @keyframes sp-unflow { to { transform: translateX(var(--tile)); } }
 /* The pack stands above the name; when the water arrives it lifts and floats, a little under the surface. */
-.sp > .sp-pack { --s: min(56vw, 29dvh); inset: auto; left: calc(50% - var(--s) / 2); top: calc(var(--line) + 42px - var(--s)); width: var(--s); height: var(--s); transform-origin: 50% 80%; animation: sp-in .6s var(--ease-out-soft) both, sp-float 1.9s 1.45s cubic-bezier(.35,0,.3,1) both; }
+.sp > .sp-pack { --s: min(38vw, 20dvh); inset: auto; left: calc(50% - var(--s) / 2); top: calc(var(--line) + 30px - var(--s)); width: var(--s); height: var(--s); transform-origin: 50% 80%; animation: sp-in .6s var(--ease-out-soft) both, sp-float 1.9s 1.45s cubic-bezier(.35,0,.3,1) both; }
 @keyframes sp-in { from { opacity: 0; transform: translateY(-8px) scale(.94); } to { opacity: 1; transform: translateY(-8px); } }
 @keyframes sp-float { 0% { transform: translateY(-8px); } 28% { transform: translateY(-15px) rotate(-4deg); } 58% { transform: translateY(2px) rotate(2.6deg); } 82% { transform: translateY(-4px) rotate(-1.4deg); } 100% { transform: none; } }
 /* Leaving: everything slides up, trailing a wave. */
@@ -350,11 +353,14 @@ h3,
 .sp-leave { transform: translateY(calc(-100% - 42px)); pointer-events: none; }
 
 /* ---------- Opening a trail: the card's photo grows into the page ---------- */
+/* Pages themselves have no entrance animation: any animation that starts from "invisible" reads as a flash. */
 [data-trail-hero] { view-transition-name: trail-photo; }
+[data-trail-ink] { view-transition-name: trail-ink; }   /* title and buttons fade above the moving photo */
 ::view-transition-group(trail-photo) { animation-duration: .5s; animation-timing-function: cubic-bezier(.32,.72,0,1); }
 ::view-transition-old(trail-photo), ::view-transition-new(trail-photo) { height: 100%; width: 100%; object-fit: cover; overflow: clip; animation-duration: .32s; }
-::view-transition-old(root) { animation-duration: .22s; }
-::view-transition-new(root) { animation-duration: .38s; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
+::view-transition-old(trail-ink) { animation-duration: .16s; }
+::view-transition-new(trail-ink) { animation-duration: .34s; animation-delay: .14s; }
 .tabbar { view-transition-name: tabbar; }
 ::view-transition-group(tabbar) { z-index: 5; }
 /* Page content follows in small steps. */
@@ -362,10 +368,7 @@ h3,
 .settle > :nth-child(2) { animation-delay: .05s; }
 .settle > :nth-child(3) { animation-delay: .1s; }
 .settle > :nth-child(n+4) { animation-delay: .15s; }
-@keyframes settle { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
-.page-in { animation: page-in .3s ease-out both; }
-.vt .page-in { animation: none; }
-@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes settle { from { transform: translateY(26px); } to { transform: none; } }
 /* Modal sheet: slides up from the edge, the page dims behind it. */
 .sheet-up { animation: sheet-up .5s cubic-bezier(.32,.72,0,1) both; }
 @keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }

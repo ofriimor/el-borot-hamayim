@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import FilterBar from "@/components/FilterBar";
 import TrailCard from "@/components/TrailCard";
 import { BackpackCount, EmptyState } from "@/components/bits";
@@ -9,15 +9,18 @@ import { REGION_ORDER } from "@/lib/regions";
 import { useAppState } from "@/lib/store";
 
 const PAGE = 24;
+/** Where you were in the list, so coming back from a trail lands on the same card. */
+const memory: { f: Filters; tab: Tab; shown: number } = { f: EMPTY_FILTERS, tab: "day", shown: PAGE };
 
 export default function TrailsPage() {
   const { data, error, loading } = useTrailData();
   const { activities } = useAppState();
   const trails = useMemo(() => data?.trails ?? [], [data]);
   const progress = useProgress(trails, activities);
-  const [f, setF] = useState<Filters>(EMPTY_FILTERS);
-  const [tab, setTab] = useState<Tab>("day");
-  const [shown, setShown] = useState(PAGE);
+  const [f, setF] = useState<Filters>(memory.f);
+  const [tab, setTab] = useState<Tab>(memory.tab);
+  const [shown, setShown] = useState(memory.shown);
+  useEffect(() => void Object.assign(memory, { f, tab, shown }), [f, tab, shown]);
   const regions = useMemo(() => REGION_ORDER.filter((r) => trails.some((t) => t.region === r && isDayRoute(t))), [trails]);
 
   const list = useMemo(() => {
@@ -46,7 +49,7 @@ export default function TrailsPage() {
       {/* Two kinds of trail, as a segmented control */}
       <div className="px-[var(--page-x)] lg:px-8 mt-3">
         <div role="tablist" aria-label="סוג מסלול" className="relative grid grid-cols-2 rounded-full bg-cream/60 p-1 lg:max-w-sm">
-          <span aria-hidden="true" className="absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-olive shadow-[0_2px_8px_-2px_rgba(86,102,63,.45)] transition-[inset-inline-start] duration-300" style={{ insetInlineStart: tab === "day" ? 4 : "calc(50%)" }} />
+          <span aria-hidden="true" className="absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-olive shadow-[0_2px_8px_-2px_rgba(126,144,106,.45)] transition-[inset-inline-start] duration-300" style={{ insetInlineStart: tab === "day" ? 4 : "calc(50%)" }} />
           {TABS.map((t) => (
             <button key={t.v} role="tab" aria-selected={tab === t.v} className={`relative min-h-[42px] rounded-full text-[14.5px] font-semibold transition-colors ${tab === t.v ? "text-white" : "text-slate/65"}`} onClick={() => (setTab(t.v), setShown(PAGE))}>
               {t.l}
