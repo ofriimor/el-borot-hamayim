@@ -61,7 +61,7 @@ export default function FilterBar({
         />
         <button
           type="button"
-          className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3.5 min-h-[38px] text-[13px] font-semibold transition-colors ${open || n ? "bg-slate text-white" : "bg-slate/[.06] text-slate"}`}
+          className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3.5 min-h-[38px] text-[13px] font-semibold transition-colors ${open || n ? "bg-olive text-white" : "bg-leaf text-slate"}`}
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
         >
@@ -75,7 +75,7 @@ export default function FilterBar({
       </div>
 
       {open && (
-        <div className={`mt-2 grid gap-5 rise ${compact ? "glass rounded-[26px] p-4 max-h-[60dvh] overflow-y-auto" : "mt-4"}`}>
+        <div className={`mt-2 grid gap-5 rise ${compact ? "rounded-[26px] bg-[#FBFAF6] p-4 shadow-[0_16px_40px_-14px_rgba(37,60,64,.35)] max-h-[60dvh] overflow-y-auto" : "mt-4"}`}>
           <Group
             title="אזור"
             value={value.region}

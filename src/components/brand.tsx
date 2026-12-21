@@ -51,10 +51,10 @@ function rng(seed: number) {
 }
 
 const PALETTES: Record<string, { sky: string; sun: string; layers: string[] }> = {
-  north: { sky: "#E3F1F0", sun: "#F4F0E6", layers: ["#9DCFD0", "#A7B78F", "#7E906A", "#56663F"] },
-  center: { sky: "#E3F1F0", sun: "#F4F0E6", layers: ["#9DCFD0", "#F2D8A8", "#7E906A", "#253C40"] },
-  desert: { sky: "#9DCFD0", sun: "#F4F0E6", layers: ["#F4F0E6", "#F0C98E", "#D88F55", "#B88157"] },
-  dusk: { sky: "#CFE6E6", sun: "#F4F0E6", layers: ["#9DCFD0", "#7FB8BA", "#4E8486", "#253C40"] },
+  north: { sky: "#E3F1F0", sun: "#F4F0E6", layers: ["#C6E3F1", "#A7B78F", "#7E906A", "#56663F"] },
+  center: { sky: "#E3F1F0", sun: "#F4F0E6", layers: ["#C6E3F1", "#F2D8A8", "#7E906A", "#253C40"] },
+  desert: { sky: "#C6E3F1", sun: "#F4F0E6", layers: ["#F4F0E6", "#F0C98E", "#D88F55", "#B88157"] },
+  dusk: { sky: "#CFE6E6", sun: "#F4F0E6", layers: ["#C6E3F1", "#7FB8BA", "#4E8486", "#253C40"] },
 };
 
 export function paletteForRegion(region: string | null | undefined): keyof typeof PALETTES {
