@@ -387,6 +387,12 @@ h3,
   height: var(--nav-h);
   border-radius: 999px;
   padding: 6px;
+  /* clear liquid glass: the content shows through, no box-in-a-box */
+  background: rgba(255, 255, 255, 0.34) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  box-shadow: 0 10px 30px -12px rgba(37, 60, 64, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
 }
 .nav-indicator {
   position: absolute;
@@ -394,10 +400,11 @@ h3,
   bottom: 6px;
   width: calc((100% - 12px) / 4);
   border-radius: 999px;
-  background: #253c40;
-  box-shadow: 0 4px 12px -4px rgba(37, 60, 64, 0.5);
+  /* the red drop: stretches across to the new tab, then settles there */
+  background: var(--color-red);
+  box-shadow: 0 6px 14px -6px rgba(211, 76, 91, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   pointer-events: none;
-  transition: inset-inline-start 0.45s cubic-bezier(0.34, 1.4, 0.5, 1);
+  transition: inset-inline-start 0.5s cubic-bezier(0.3, 1.35, 0.5, 1), width 0.5s cubic-bezier(0.3, 1.35, 0.5, 1);
 }
 .nav-surface-top {
   background: rgba(198, 227, 241, 0.85);

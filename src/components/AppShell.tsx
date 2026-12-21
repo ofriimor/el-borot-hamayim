@@ -75,18 +75,25 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Four text tabs; the selected one sits in a deep-green pill that glides between them. */
+/** Four text tabs on clear glass; the selected one is a red drop that stretches across to the next tab, then settles. */
 function NavTabs({ path }: { path: string }) {
   const active = Math.max(0, NAV.findIndex((n) => n.match(path)));
+  const [span, setSpan] = useState<[number, number]>([active, active]);
+  useEffect(() => {
+    setSpan(([a]) => [Math.min(a, active), Math.max(a, active)]);
+    const t = setTimeout(() => setSpan([active, active]), 170);
+    return () => clearTimeout(t);
+  }, [active]);
+  const [lo, hi] = span;
   return (
     <ul className="relative grid grid-cols-4 h-full lg:h-11 lg:w-[440px] lg:rounded-full lg:bg-slate/[.05] lg:p-1">
-      <li aria-hidden="true" className="nav-indicator lg:!top-1 lg:!bottom-1" style={{ insetInlineStart: `calc(6px + ${active} * (100% - 12px) / 4)` }} />
+      <li aria-hidden="true" className="nav-indicator lg:!top-1 lg:!bottom-1" style={{ insetInlineStart: `calc(6px + ${lo} * (100% - 12px) / 4)`, width: `calc(${hi - lo + 1} * (100% - 12px) / 4)` }} />
       {NAV.map((n, i) => (
         <li key={n.href} className="relative">
           <Link
             href={n.href}
             aria-current={i === active ? "page" : undefined}
-            className={`flex h-full items-center justify-center text-[15px] lg:text-[14px] font-semibold transition-colors duration-300 ${i === active ? "text-cream" : "text-slate/70 hover:text-slate"}`}
+            className={`flex h-full items-center justify-center text-[15px] lg:text-[14px] font-semibold transition-colors duration-300 ${i === active ? "text-white" : "text-slate/75 hover:text-slate"}`}
           >
             {n.label}
           </Link>
