@@ -158,7 +158,7 @@ export default function ActivityForm({
               </button>
             </div>
           ))}
-          <label className="h-20 px-4 rounded-2xl bg-olive-ink px-5 grid place-items-center text-[14.5px] font-bold text-white cursor-pointer">
+          <label className="h-20 px-4 rounded-2xl bg-olive px-5 grid place-items-center text-[14.5px] font-bold text-white cursor-pointer">
             {busy ? "שומר…" : "הוספת תמונות"}
             <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => onPhotos(e.target.files)} />
           </label>

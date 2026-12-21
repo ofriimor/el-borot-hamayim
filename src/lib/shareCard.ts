@@ -50,9 +50,9 @@ function fmtDuration(min: number) {
 async function ensureFonts() {
   if (typeof document === "undefined" || !document.fonts) return;
   await Promise.all([
-    document.fonts.load('700 80px "Borot"', "אבג"),
-    document.fonts.load('600 40px "Borot"', "אבג"),
-    document.fonts.load('400 40px "Borot"', "אבג"),
+    document.fonts.load('700 80px "Borot"', "אבג123%"),
+    document.fonts.load('600 40px "Borot"', "אבג123%"),
+    document.fonts.load('400 40px "Borot"', "אבג123%"),
   ]).catch(() => {});
 }
 

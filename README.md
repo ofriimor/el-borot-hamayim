@@ -47,7 +47,8 @@ flowchart RL
 | **עלייה וגובה** | דגימת גבהים לאורך כל קו, וסיכום העלייה לכל מקטע ולכל השביל. נתון רשמי, כשיש כזה, גובר על החישוב. |
 | **מפה** | MapLibre GL עם אריחי וקטור של OpenFreeMap. ללא WebGL נטען Leaflet. |
 | **היומן** | נשמר קודם כול במכשיר. למי שמחובר נשמר גם גיבוי פרטי שרק הוא יכול לקרוא. תמונות ומסלולי GPS לא עולים לשרת. |
-| **חברתי** | Supabase. כל טבלה מוגנת ב־Row Level Security, וחברים רואים סיכומים בלבד. |
+| **חברתי** | Supabase. כניסה עם אימייל, ועם קוד ב־SMS ברגע שמחברים ספק הודעות. חברים רואים סיכומים בלבד. |
+| **אבטחה** | Row Level Security והרשאות מצומצמות בכל טבלה אישית, ו־Content Security Policy באתר. |
 
 ### דרגות קושי
 
@@ -86,7 +87,7 @@ npm run dev
 
 ## מקורות ורישיונות
 
-מסלולים © תורמי [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL) · מפה [OpenFreeMap](https://openfreemap.org) / OpenMapTiles · תמונות [Wikimedia Commons](https://commons.wikimedia.org) ברישיונות פתוחים · תיאורים מוויקיפדיה (CC BY-SA). הקרדיט לכל צילום מופיע ב[עמוד הקרדיטים](https://el-borot-hamayim.vercel.app/credits).
+מסלולים © תורמי [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL) · מפה [OpenFreeMap](https://openfreemap.org) / OpenMapTiles · תמונות [Wikimedia Commons](https://commons.wikimedia.org) ברישיונות פתוחים · תיאורים מוויקיפדיה (CC BY-SA) · ספרות [Montserrat](https://github.com/JulietaUla/Montserrat) (SIL OFL). הקרדיט לכל צילום מופיע ב[עמוד הקרדיטים](https://el-borot-hamayim.vercel.app/credits).
 
 תודה ל־Rani Giterman על חלוקת שביל הגולן למקטעים ועל רעיון פרופיל הגובה ([#1](https://github.com/ofriimor/el-borot-hamayim/pull/1)).
 

@@ -107,6 +107,7 @@ export async function signUp(name: string, email: string, password: string): Pro
   }
   const status = (fe as { context?: { status?: number } }).context?.status;
   if (status === 409) throw new Error("already registered");
+  if (status === 403) throw new Error("phone only");
   if (status === 429) throw new Error("rate");
   const { data, error } = await c.auth.signUp({
     email: mail,
@@ -135,15 +136,42 @@ export async function signIn(email: string, password: string) {
   const { error } = await c.auth.signInWithPassword({ email: email.trim(), password });
   if (error) throw error;
 }
+/**
+ * Phone sign-in turns itself on once the project has an SMS provider (docs/social-setup.md), so no release is needed.
+ * "Autoconfirm" would let anyone claim any number, so that setting counts as off.
+ */
+let methods: Promise<{ phone: boolean }> | null = null;
+export function authMethods(): Promise<{ phone: boolean }> {
+  methods ??= fetch(`${URL}/auth/v1/settings`, { headers: { apikey: KEY! } })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+    .then((s) => ({ phone: s?.external?.phone === true && s?.phone_autoconfirm !== true }))
+    .catch(() => ((methods = null), { phone: false }));
+  return methods;
+}
+/** Texts a one-time code. Opens the account if the number is new. */
+export async function sendCode(phone: string, link = false) {
+  const c = sb()!;
+  const { error } = link ? await c.auth.updateUser({ phone }) : await c.auth.signInWithOtp({ phone });
+  if (error) throw error;
+}
+export async function verifyCode(phone: string, token: string, link = false) {
+  const { error } = await sb()!.auth.verifyOtp({ phone, token, type: link ? "phone_change" : "sms" });
+  if (error) throw error;
+  if (link) await sb()!.auth.refreshSession();
+}
 /** Hebrew text for the auth errors people actually hit. */
 export function authErrorText(e: unknown): string {
   const m = String((e as { message?: string })?.message ?? e).toLowerCase();
+  if (m.includes("token") && (m.includes("expired") || m.includes("invalid"))) return "הקוד לא נכון או שפג תוקפו.";
+  if (m.includes("phone") && m.includes("already")) return "המספר הזה כבר מחובר לחשבון אחר.";
+  if (m.includes("sms") || m.includes("phone provider")) return "לא הצלחנו לשלוח הודעה. נסו שוב בעוד דקה.";
   if (m.includes("invalid login")) return "האימייל או הסיסמה לא נכונים.";
   if (m.includes("email not confirmed")) return "צריך קודם לאשר את המייל. חפשו את ההודעה מאיתנו בתיבת הדואר.";
   if (m.includes("different from the old")) return "זו כבר הסיסמה שלכם. בחרו סיסמה אחרת.";
   if (m.includes("already registered") || m.includes("already been registered")) return "כבר יש חשבון עם המייל הזה. התחברו, או בחרו סיסמה חדשה.";
   if (m.includes("password") && (m.includes("6") || m.includes("short") || m.includes("weak"))) return "הסיסמה קצרה מדי. צריך לפחות 8 תווים.";
-  if (m.includes("rate") || m.includes("too many")) return "יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.";
+  if (m.includes("phone only")) return "ההרשמה עברה למספר טלפון. רעננו את הדף ונסו שוב.";
+  if (m.includes("rate") || m.includes("security purposes") || m.includes("too many")) return "יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.";
   return "משהו השתבש. נסו שוב.";
 }
 export async function signOut() {
@@ -333,10 +361,12 @@ export async function setAvatar(file: File): Promise<string> {
   const c = sb();
   if (c && session.user) {
     const path = `${session.user.id}/avatar-${Date.now()}.jpg`;
-    const { error } = await c.storage.from("avatars").upload(path, blob, { contentType: "image/jpeg", upsert: true });
+    const { error } = await c.storage.from("avatars").upload(path, blob, { contentType: "image/jpeg" });
     if (error) throw error;
     const url = c.storage.from("avatars").getPublicUrl(path).data.publicUrl;
+    const old = session.profile?.avatar_url?.split("/avatars/")[1];
     await saveProfile({ avatar_url: url });
+    if (old && old !== path) await c.storage.from("avatars").remove([old]); // replaced photos don't linger
     return url;
   }
   const dataUrl = await new Promise<string>((res) => {

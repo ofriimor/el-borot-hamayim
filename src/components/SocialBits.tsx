@@ -7,7 +7,7 @@ import type { SharedActivity, Stats } from "@/lib/social";
 import type { Region } from "@/lib/types";
 import { Backpack } from "./brand";
 
-const TONES = ["#D34C5B", "#56663F", "#253C40", "#9A6A44", "#3E7596"];
+const TONES = ["#D34C5B", "#7E906A", "#253C40", "#9A6A44", "#3E7596"];
 
 export function Avatar({ name, url, size = 44 }: { name: string; url: string | null; size?: number }) {
   if (url)
@@ -32,7 +32,7 @@ export function RegionBars({ regions }: { regions: { r: Region; routes: number; 
             {routes === 1 ? "מסלול אחד" : `${routes} מסלולים`} · {formatKm(km, 0)} ק״מ
           </div>
           <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/12">
-            <div className="h-full rounded-full" style={{ width: `${(routes / max) * 100}%`, background: REGION_TONE[r].bg === "#5C6B40" ? "#7E906A" : REGION_TONE[r].bg }} />
+            <div className="h-full rounded-full" style={{ width: `${(routes / max) * 100}%`, background: REGION_TONE[r].bg }} />
           </div>
         </li>
       ))}

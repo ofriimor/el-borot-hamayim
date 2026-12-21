@@ -5,7 +5,8 @@ Borot, the typeface of "אל בורות המים".
 The Hebrew letters live in letters.json: corner points, corner radii and side bearings, measured from
 the reference the app's owner supplied (their mother's typeface, used with her permission). ExtraBold is that drawing.
 Regular and SemiBold are thinned from the same outlines, so the family shares one skeleton.
-Digits and punctuation are drawn here to the same height and stem. Latin falls back to the system stack.
+Punctuation is drawn here to the same height and stem. Digits are Montserrat's (SIL Open Font License), cut to size
+into their own files by figures.py. Latin falls back to the system stack.
 
     pip install fonttools brotli shapely
     python3 scripts/font/build.py          # writes public/fonts/borot-{400,600,800}.woff2
@@ -88,36 +89,88 @@ def flat(path, n=24):
     return Polygon(pts).buffer(0)
 
 
-JOINT = {'א': (250, 647, 311), 'מ': (0, 268, 370), 'צ': (200, 582, 370), 'ץ': (300, 569, 246)}
+def inset(path, d):
+    """Move every edge of an outline inwards by d, keeping corners as true curves."""
+    n = len(path)
+    turn = lambda i: cross(path[i - 1], path[i], path[(i + 1) % n])
+    cross = lambda p, q, r: (q[0] - p[0]) * (r[1] - q[1]) - (q[1] - p[1]) * (r[0] - q[0])
+    ccw = sum(path[i - 1][0] * path[i][1] - path[i][0] * path[i - 1][1] for i in range(n)) > 0
+    sign = 1 if ccw else -1
+    edges = []
+    for i in range(n):
+        (x0, y0), (x1, y1) = path[i][:2], path[(i + 1) % n][:2]
+        L = math.hypot(x1 - x0, y1 - y0)
+        ux, uy = (x1 - x0) / L, (y1 - y0) / L
+        edges.append((x0 - uy * d * sign, y0 + ux * d * sign, ux, uy))
+    out = []
+    for i in range(n):
+        x0, y0, ux, uy = edges[i - 1]
+        x1, y1, vx, vy = edges[i]
+        det = ux * vy - uy * vx
+        t = ((x1 - x0) * vy - (y1 - y0) * vx) / det
+        q = (x0 + ux * t, y0 + uy * t)
+        if len(path[i]) > 2:
+            a, b, k1, k2 = path[i][2:]
+            g = d * math.tan(math.acos(max(-1, min(1, ux * vx + uy * vy))) / 2) * (1 if turn(i) * sign > 0 else -1)
+            q += (max(4, a - g), max(4, b - g), k1, k2)
+        out.append(q)
+    return out
+
+
+def scaled(path, k, dx, dy):
+    return [(p[0] * k + dx, p[1] * k + dy, *(v * k for v in p[2:4]), *p[4:]) for p in path]
+
+
+# Letters whose notches close up in the heavy drawing. Shaving that drawing leaves chips and steps, so their light
+# version is drawn on its own and the weights between are interpolated. Same points, same order, as `HEAVY`.
+LIGHT = {
+    'א': [(0, 613), (140, 613), (331, 396), (530, 396), (530, 613), (651, 613), (651, 290), (425, 290), (680, 0), (530, 0), (121, 464), (121, 0), (0, 0)],
+    'מ': [(0, 613), (221, 613), (221, 497), (330, 628, 90, 130, .57, .60), (738, 628, 285, 300, .56, .66), (738, 0), (428, 0), (428, 106), (617, 106), (617, 522, 190, 185, .56, .56), (221, 522, 175, 190, .56, .56), (221, 0), (100, 0), (100, 507), (0, 507)],
+    'צ': [(0, 613), (140, 613), (256, 456), (454, 456), (454, 613), (575, 613), (575, 350), (335, 350), (535, 80), (535, 0), (30, 0), (30, 106), (376, 106)],
+    'ץ': [(0, 613), (137, 613), (259, 368), (459, 368), (497, 613), (620, 613), (565, 262), (353, 262), (353, -105), (232, -105), (232, 149)],
+}
+AT = {'א': 2, 'צ': 2, 'ץ': 2}       # the heavy notch is one point; the light one is two
+
+
+def paths(c, face):
+    """The outlines of one letter at the face's weight, as corner points."""
+    L, d, k = SRC['letters'][c], face.inset, face.k
+    if d == 0:
+        return L['paths']
+    if c in LIGHT:
+        heavy, t = [tuple(p) for p in L['paths'][0]], d / 58
+        if c in AT:
+            heavy.insert(AT[c] + 1, heavy[AT[c]][:2])
+        mix = []
+        for h, l in zip(heavy, LIGHT[c], strict=True):
+            h, l = (tuple(p) + ((0, 0, .5, .5) if len(p) == 2 else ()) for p in (h, l))
+            q = tuple(a + (b - a) * t for a, b in zip(h, l))
+            mix.append(q if q[2] + q[3] > 3 else q[:2])
+        return [mix]
+    hole = len(L['paths']) > 1 and flat(L['paths'][0]).contains(flat(L['paths'][1]))
+    thin = [scaled(inset(p, -d if hole and i else d), k, -d * k, -d * k) for i, p in enumerate(L['paths'])]
+    if len(thin) > 1 and not hole:   # he, qof: the loose leg keeps its distance from the bar instead of shrinking away
+        xs, ys = [p[0] for p in thin[1]], [p[1] for p in thin[1]]
+        top = H - face.h - (412 - max(p[1] for p in L['paths'][1])) * (.92 + d / 300)
+        thin[1] = [(min(xs), top), (max(xs), top), (max(xs), min(ys)), (min(xs), min(ys))]
+    return thin
 
 
 def letter(c, face):
-    """A reference letter, thinned to the face's weight."""
     L = SRC['letters'][c]
     d, k = face.inset, face.k
     if 'dot' in L:
-        cy, r = L['dot']
-        r = (r - d * .95) * k
+        r = (L['dot'][1] - d * .95) * k
         return Point(r, r - (r * .08 if d == 0 else 8)).buffer(r, quad_segs=24)
-    parts = [flat(p) for p in L['paths']]
+    parts = [flat(p) for p in paths(c, face)]
     if len(parts) > 1 and parts[0].contains(parts[1]):
         parts = [parts[0].difference(parts[1])]
-    if d == 0:
-        return U(*parts)
-    if c in JOINT:      # thinning opens the notch of these letters; keep the arm tied to the body
-        x0, x1, y = JOINT[c]
-        parts = [p.buffer(-d, join_style='mitre', mitre_limit=8).union(box(x0 + (d if x0 == 0 else 0), y + d, x1 - d, y + d + (202 - 2 * d) * (1.25 if c == 'מ' else .92))).buffer(d, join_style='mitre', mitre_limit=8) for p in parts]
-    thin = [affinity.affine_transform(p.buffer(-d, join_style='mitre', mitre_limit=8), (k, 0, 0, k, -d * k, -d * k)) for p in parts]
-    if len(thin) > 1:   # he, qof: the loose leg keeps its distance from the bar instead of shrinking away
-        x0, y0, x1, y1 = thin[1].bounds
-        top = H - face.h - (412 - max(p[1] for p in L['paths'][1])) * (.92 + d / 300)
-        thin[1] = box(x0, y0, x1, top)
-    return U(*thin)
+    return U(*parts)
 
 
 class Face:
     def __init__(self, inset, side, soft):
-        # inset: how much is shaved off every edge of the reference, side: side bearing of the digits
+        # inset: how much is shaved off every edge of the reference, side: side bearing of the punctuation
         k = H / (H - 2 * inset)
         self.inset, self.k, self.side, self.soft = inset, k, side, soft
         self.v, self.h = (BLACK - 2 * inset) * k, (202 - 2 * inset) * k
@@ -129,36 +182,14 @@ class Face:
 
     def glyphs(self):
         v, h = self.v, self.h
-        m = self.inset / 58         # heavy digits need a touch less ink than letters to look the same
+        m = self.inset / 58         # heavy punctuation needs a touch less ink than letters to look the same
         v, h = v * (.85 + .1 * m), h * (.80 + .15 * m)
         g = {}
-        # ---------- digits, drawn to the Hebrew height ----------
-        D = 352 + v * 1.0
-        o = 200 + v * .35
-        g['0'] = self.ring(0, 0, D + 14, H, o, o, o, o, v=v, h=h)
-        w1 = v + 92
-        g['1'] = U(box(w1 - v, 0, w1, H), P((w1 - v * .5, H), (w1 - v, H), (0, H - 104), (0, H - 104 - h * 1.04), (w1 - v * .5, H - h * .55)))
-        t = (v + h) / 2 * (1.03 - v * .00100)        # round figures use one even stroke
-        cx, rx = D / 2, (D - t) / 2
-        ell = lambda cy, ry, k=1: Polygon(arc(cx, cy, rx * k, ry, 0, 360, 96)).exterior.buffer(t / 2, quad_segs=Q)
-        ry2 = H * .285 - t * .22      # lower bowl
-        cy2 = t / 2 + ry2
+        D = 352 + v
+        t = (v + h) / 2 * (1.03 - v * .00100)
+        cx = D / 2
+        rx = (D - t) / 2
         yt = H - t / 2
-        ry1 = (yt - (cy2 + ry2)) / 2  # upper bowl
-        cy1 = yt - ry1
-        g['2'] = U(line(arc(cx, yt - H * .235, rx, H * .235, 172, -28) + [(t * .62, t * .62)], t, 'round').intersection(box(0, t * .4, D, H)), box(0, 0, D, h))
-        g['3'] = U(line(arc(cx * .96, cy1, rx * .93, ry1, 152, -90) + [(cx * .62, cy1 - ry1)], t, 'round'), line([(cx * .62, cy2 + ry2)] + arc(cx, cy2, rx, ry2, 90, -156), t, 'round'))
-        g['4'] = U(box(D - v * 1.24, 0, D - v * .24, H), box(0, H * .19, D + 22, H * .19 + h * .92), P((D - v * 1.24, H), (D - v * .3, H), (v * .98, H * .19 + h * .5), (0, H * .19 + h * .5), (0, H * .19 + h * .92)))
-        ry5 = H * .315 - t * .18
-        cy5 = t / 2 + ry5
-        m5 = cy5 + ry5
-        x5 = D * .05
-        g['5'] = U(line([(x5, m5)] + arc(cx, cy5, rx, ry5, 90, -156), t, 'round'), box(x5, m5 - t / 2, x5 + t, H), box(x5, H - h, D - 14, H))
-        six = U(ell(cy5, ry5), line(arc(cx, cy5, rx, yt - cy5, 180, 52), t, 'round'))
-        g['6'] = six
-        g['9'] = affinity.rotate(six, 180, origin=(D / 2, H / 2))
-        g['7'] = P((0, H), (D - 6, H), (D - 6, H - h), (v * 1.36, 0), (v * .26, 0), (D - 6 - v * 1.16, H - h), (0, H - h))
-        g['8'] = U(ell(cy2, ry2), ell(cy1, ry1, .93))
 
         # ---------- punctuation ----------
         q = v * 1.02
@@ -246,8 +277,6 @@ def build(weight, style, face, out):
     glyf['.notdef'] = pen.glyph(); adv['.notdef'] = 480
     for s in ('space', 'uni00A0'):
         glyf[s] = TTGlyphPen(None).glyph(); adv[s] = SRC['space'] + round(face.inset * .3)
-    digits = [gl[c] for c in '023456789']
-    fig = max(s.bounds[2] - s.bounds[0] for s in digits) + 2 * face.side
     for c, s in gl.items():
         x0, _, x1, _ = s.bounds
         ref = SRC['letters'].get(c)
@@ -258,8 +287,8 @@ def build(weight, style, face, out):
         n = name_of(c)
         pen = TTGlyphPen(None)
         s = affinity.translate(s, dx, 0)
-        if ref and 'paths' in ref and not face.inset:
-            curves(ref['paths'], dx, pen)   # the reference weight keeps true curves
+        if ref and 'paths' in ref:
+            curves(paths(c, face), dx, pen)   # letters keep true curves
         else:
             for poly in (s.geoms if isinstance(s, MultiPolygon) else [s]):
                 if poly.area < 60:
@@ -277,21 +306,7 @@ def build(weight, style, face, out):
     kern = [f'  pos {name_of(a)} {name_of(b)} <{k} 0 {k} 0>;' for (a, b), k in SRC['kern'].items()]
     for a in 'דךץרףן':
         kern += [f'  pos {name_of(a)} {name_of(b)} <{k} 0 {k} 0>;' for b, k in (('.', -60), (',', -40)) if a in 'דר' and a + b not in SRC['kern']]
-    tnum = []
     fb = FontBuilder(1000, isTTF=True)
-    # tabular figures live as alternates with one shared width
-    alts = {}
-    for c in '0123456789':
-        n = name_of(c)
-        t = n + '.tf'
-        from fontTools.ttLib.tables import _g_l_y_f
-        import copy
-        G = copy.deepcopy(glyf[n])
-        d = round((fig - adv[n]) / 2)
-        G.coordinates.translate((d, 0))
-        glyf[t] = G; adv[t] = round(fig); order.append(t)
-        tnum.append(f'  sub {n} by {t};')
-        alts[c] = t
     fb.setupGlyphOrder(order)
     cmap = {32: 'space', 0xA0: 'uni00A0', **{ord(c): name_of(c) for c in gl}}
     cmap.update({0x2019: name_of("'"), 0x2018: name_of("'"), 0x201D: name_of('"'), 0x201C: name_of('"'), 0x2011: name_of('-'), 0x2212: name_of('–')})
@@ -304,7 +319,7 @@ def build(weight, style, face, out):
                        'copyright': 'Made for the app El Borot Hamayim, after a typeface used with its designer\'s permission.'})
     fb.setupOS2(sTypoAscender=930, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=930, usWinDescent=250, usWeightClass=weight, sxHeight=H, sCapHeight=H)
     fb.setupPost()
-    fea = 'languagesystem DFLT dflt;\nlanguagesystem hebr dflt;\nlanguagesystem latn dflt;\nfeature tnum {\n' + '\n'.join(tnum) + '\n} tnum;\n'
+    fea = 'languagesystem DFLT dflt;\nlanguagesystem hebr dflt;\nlanguagesystem latn dflt;\n'
     fea += 'feature kern {\n lookup K { lookupflag RightToLeft;\n' + '\n'.join(kern) + '\n } K;\n} kern;\n'
     addOpenTypeFeaturesFromString(fb.font, fea)
     fb.font.flavor = 'woff2'
