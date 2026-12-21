@@ -103,7 +103,7 @@ export default function ProfilePage() {
             {regions.length ? (
               <>
                 <div className="text-[12.5px] font-medium text-mute">הכי הרבה ב</div>
-                <div className="mt-0.5 text-[1.6rem] font-bold leading-tight text-slate">{REGION_LABEL[regions[0].r]}</div>
+                <div className="mt-0.5 text-[1.3rem] font-bold leading-tight text-slate">{REGION_LABEL[regions[0].r]}</div>
                 <div className="text-[13px] text-mute">
                   {regions[0].routes} מסלולים · {formatKm(regions[0].km, 0)} ק״מ
                 </div>

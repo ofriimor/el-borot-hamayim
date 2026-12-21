@@ -45,8 +45,8 @@ export default function SelectionPanel({
   return (
     <div className="px-3 pb-5">
       <div className="relative">
-        <TrailArt t={photoTrail} className="aspect-[16/9] w-full" rounded="rounded-[22px]" sizes="(min-width:1024px) 400px, 100vw" credit />
-        <div className="pointer-events-none absolute inset-0 rounded-[22px] photo-fade" />
+        <TrailArt t={photoTrail} className="aspect-[16/9] w-full" rounded="rounded-[22px]" sizes="(min-width:1024px) 400px, 100vw" credit blaze={false} />
+        <div className={`pointer-events-none absolute inset-0 rounded-[22px] ${photoTrail.photo ? "photo-fade" : "bg-gradient-to-t from-black/45 to-transparent to-50%"}`} />
         <button onClick={onClose} className="glass absolute top-2.5 left-2.5 grid h-10 w-10 place-items-center rounded-full text-slate" aria-label="סגירת התצוגה">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
             <path d="M6 6l12 12M18 6 6 18" />

@@ -33,7 +33,8 @@ function crossing(p: Progress, target: number, value: (acc: number, tx: Progress
 /** Six achievements — few enough to read at a glance, each with a measurable rule. */
 export function computeAchievements(trails: Trail[], _acts: Activity[], p: Progress): Achievement[] {
   const visited = [...p.regionsVisited].filter((r: Region) => r !== "national");
-  const trailsDone = p.completedTrails.length;
+  const longIds = new Set(trails.filter((t) => t.kind !== "local").map((t) => t.id));
+  const trailsDone = p.completedTrails.filter((t) => longIds.has(t.id)).length;
   const routesTouched = [...p.byTrail.values()].filter((b) => b.done > 0).length;
   const firstRouteDates = [...new Map(p.ledger.map((tx) => [tx.trailId, tx.date])).values()].sort();
 
