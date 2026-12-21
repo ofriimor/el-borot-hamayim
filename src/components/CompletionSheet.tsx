@@ -35,7 +35,6 @@ export default function CompletionSheet({
   const segs = trail.segments.filter((s) => ids.includes(s.id));
   const awards = useMemo(() => awardsFor(ids, completed, index), [ids, completed, index]);
   const gain = awards.reduce((a, w) => a + w.breakdown.total, 0);
-  const provisional = awards.some((w) => w.breakdown.provisional);
   const already = segs.filter((s) => completed.has(s.id)).length;
   const km = segs.reduce((a, s) => a + (segmentKm(s, trail) ?? 0), 0);
 
@@ -44,7 +43,6 @@ export default function CompletionSheet({
   const [mins, setMins] = useState("");
   const [notes, setNotes] = useState("");
   const [files, setFiles] = useState<File[]>([]);
-  const [more, setMore] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState<{ id: string; gain: number } | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -62,7 +60,7 @@ export default function CompletionSheet({
     };
   }, [onClose]);
 
-  const title = wholeTrail ? `${trail.nameHe} — כל השביל` : segs.length === 1 && trail.segments.length > 1 ? `מקטע ${segs[0].n} · ${segs[0].nameHe}` : segs.length > 1 ? `${segs.length} מקטעים` : trail.nameHe;
+  const title = wholeTrail ? trail.nameHe : segs.length === 1 && trail.segments.length > 1 ? `מקטע ${segs[0].n} · ${segs[0].nameHe}` : segs.length > 1 ? `${segs.length} מקטעים` : trail.nameHe;
 
   async function save() {
     setSaving(true);
@@ -99,7 +97,7 @@ export default function CompletionSheet({
   return createPortal(
     <div className="fixed inset-0 z-modal flex items-end justify-center lg:items-center" role="dialog" aria-modal="true" aria-label={saved ? "נשמר ביומן" : "רישום טיול"}>
       <button className="absolute inset-0 bg-slate/45 backdrop-blur-[3px]" aria-label="סגירה" onClick={onClose} tabIndex={-1} />
-      <div className="relative w-full max-w-md max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-[28px] lg:rounded-[28px] bg-paper px-5 pt-5 pb-[calc(var(--safe-bottom)+1.25rem)] rise">
+      <div className="relative w-full max-w-md max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-[30px] lg:rounded-[30px] bg-[#FBFAF6] px-5 pt-3 shadow-[0_-12px_40px_-12px_rgba(37,60,64,.35)] pb-[calc(var(--safe-bottom)+1.25rem)] rise">
         {saved ? (
           <div className="text-center py-2">
             <div className="mx-auto w-fit pop">
@@ -129,6 +127,7 @@ export default function CompletionSheet({
           </div>
         ) : (
           <>
+            <span aria-hidden="true" className="mx-auto mb-3 block h-[5px] w-10 rounded-full bg-slate/20" />
             <p className="text-[13px] font-bold text-mute">{trail.segments.length > 1 && !wholeTrail ? trail.nameHe : "רישום טיול"}</p>
             <h2 className="mt-0.5 text-[1.6rem] leading-tight text-slate">{title}</h2>
             {km > 0 && (
@@ -143,56 +142,56 @@ export default function CompletionSheet({
               </p>
             )}
 
-            <div className="mt-4 flex items-center justify-between rounded-2xl tile-sky px-4 py-3 text-slate">
-              <span className="text-[14px] font-bold">{gain > 0 ? "תקבלו" : "אין מוצ׳ילות חדשות"}</span>
+            <div className="mt-4 flex items-center justify-between rounded-[20px] tile-deep px-4 py-3">
+              <span className="text-[14px] font-bold text-cream/85">{gain > 0 ? "תקבלו" : "אין מוצ׳ילות חדשות"}</span>
               <span className="flex items-center gap-2">
-                {gain > 0 && <span className="num signed text-[1.6rem] leading-none">+{gain.toLocaleString("he-IL")}</span>}
+                {gain > 0 && <span className="num signed text-[1.6rem] leading-none text-cream">+{gain.toLocaleString("he-IL")}</span>}
                 <Backpack size={30} />
               </span>
             </div>
-            {provisional && gain > 0 && <p className="mt-1.5 text-[12px] text-mute">ניקוד זמני — חסרים נתוני קושי או עלייה למסלול.</p>}
 
-            <label className="label mt-5" htmlFor="c-date">
-              תאריך
-            </label>
-            <input id="c-date" type="date" className="field" value={date} max={today()} onChange={(e) => setDate(e.target.value)} />
-
-            {!more ? (
-              <button className="mt-3 min-h-[44px] text-[14px] font-bold text-red-ink" onClick={() => setMore(true)}>
-                הוספת משך, הערה ותמונות
-              </button>
-            ) : (
-              <div className="mt-4 grid gap-4">
-                <div>
-                  <span className="label">משך בפועל (רשות)</span>
-                  <div className="flex items-center gap-2" dir="rtl">
-                    <input aria-label="שעות" inputMode="numeric" className="field w-20 text-center" placeholder="שעות" value={hours} onChange={(e) => setHours(e.target.value.replace(/\D/g, "").slice(0, 2))} />
-                    <span className="text-mute">:</span>
-                    <input aria-label="דקות" inputMode="numeric" className="field w-20 text-center" placeholder="דקות" value={mins} onChange={(e) => setMins(e.target.value.replace(/\D/g, "").slice(0, 2))} />
-                  </div>
-                </div>
-                <div>
-                  <label className="label" htmlFor="c-notes">
-                    הערה (רשות)
-                  </label>
-                  <textarea id="c-notes" className="field min-h-[84px]" value={notes} onChange={(e) => setNotes(e.target.value.slice(0, 1000))} />
-                </div>
-                <div>
-                  <span className="label">תמונות (רשות)</span>
-                  <label className="btn btn-quiet bg-white cursor-pointer">
-                    {files.length ? `${files.length} תמונות נבחרו` : "בחירת תמונות"}
-                    <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => setFiles([...(e.target.files ?? [])].slice(0, 6))} />
-                  </label>
+            <div className="mt-4 overflow-hidden rounded-[20px] bg-white shadow-[0_1px_2px_rgba(37,60,64,.06),inset_0_0_0_1px_rgba(37,60,64,.06)]">
+              <label className="flex min-h-[56px] items-center gap-3 px-4" htmlFor="c-date">
+                <span className="text-[15px] font-semibold text-slate">תאריך</span>
+                <input id="c-date" type="date" className="date-plain ms-auto" value={date} max={today()} onChange={(e) => setDate(e.target.value)} />
+              </label>
+              <div className="flex min-h-[56px] items-center gap-3 border-t border-rule px-4">
+                <span className="text-[15px] font-semibold text-slate">משך</span>
+                <div className="ms-auto flex items-center gap-1.5" dir="rtl">
+                  <input aria-label="שעות" inputMode="numeric" className="h-10 w-14 rounded-xl bg-cream text-center text-[16px] text-slate outline-none focus:ring-2 focus:ring-olive" placeholder="0" value={hours} onChange={(e) => setHours(e.target.value.replace(/\D/g, "").slice(0, 2))} />
+                  <span className="text-[13px] text-mute">ש׳</span>
+                  <input aria-label="דקות" inputMode="numeric" className="ms-2 h-10 w-14 rounded-xl bg-cream text-center text-[16px] text-slate outline-none focus:ring-2 focus:ring-olive" placeholder="00" value={mins} onChange={(e) => setMins(e.target.value.replace(/\D/g, "").slice(0, 2))} />
+                  <span className="text-[13px] text-mute">דק׳</span>
                 </div>
               </div>
-            )}
+              <div className="border-t border-rule px-4 py-3">
+                <label className="text-[15px] font-semibold text-slate" htmlFor="c-notes">
+                  הערה
+                </label>
+                <textarea id="c-notes" className="mt-1.5 block min-h-[72px] w-full resize-none rounded-xl bg-cream px-3 py-2 text-[16px] text-slate outline-none focus:ring-2 focus:ring-olive" placeholder="איך היה?" value={notes} onChange={(e) => setNotes(e.target.value.slice(0, 1000))} />
+              </div>
+            </div>
+
+            <label className="mt-3 flex min-h-[88px] cursor-pointer items-center gap-4 rounded-[20px] border-2 border-dashed border-olive/60 bg-leaf px-4 py-3 transition-colors active:bg-olive/15">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-olive text-white">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-8Z" />
+                  <circle cx="12" cy="12.5" r="3.3" />
+                </svg>
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15.5px] font-bold text-slate">{files.length ? `${files.length} תמונות נבחרו` : "הוספת תמונות מהטיול"}</span>
+                <span className="block text-[13px] text-olive-ink">{files.length ? "לחיצה להחלפה" : "עד 6 תמונות · נשמרות רק במכשיר"}</span>
+              </span>
+              <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => setFiles([...(e.target.files ?? [])].slice(0, 6))} />
+            </label>
 
             {err && <p className="mt-3 text-[14px] text-danger">{err}</p>}
             <div className="mt-5 grid grid-cols-[1fr_auto] gap-2.5">
-              <button ref={first} className="btn btn-accent min-h-[52px] text-[1.02rem]" disabled={saving || !date} onClick={save}>
+              <button ref={first} className="btn btn-primary min-h-[54px] text-[1.05rem]" disabled={saving || !date} onClick={save}>
                 {saving ? "שומר…" : "שמירה"}
               </button>
-              <button className="btn btn-quiet bg-white min-h-[52px]" onClick={onClose}>
+              <button className="btn min-h-[54px] bg-cream text-slate" onClick={onClose}>
                 ביטול
               </button>
             </div>

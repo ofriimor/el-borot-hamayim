@@ -49,9 +49,9 @@ export default function SelectionPanel({
   const tone = usePhotoTone(photoTrail.photo?.small ?? photoTrail.photo?.url);
 
   return (
-    <div className="pb-6">
+    <div className="pb-6 sheet-in">
       {/* The photo runs behind the title, numbers and actions, dissolving into its own tone and then into the sheet. */}
-      <div className="relative -mt-5 overflow-hidden" style={{ background: tone }}>
+      <div className="relative -mt-5 overflow-hidden" style={{ background: tone, transition: "background-color .6s ease" }}>
         <TrailArt t={photoTrail} className="absolute inset-x-0 top-0 h-[min(78vw,400px)] w-full" sizes="(min-width:1024px) 430px, 100vw" blaze={false} />
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-[min(78vw,400px)]"
@@ -130,7 +130,7 @@ export default function SelectionPanel({
         </button>
       )}
       <TrailDetails trail={trail} loop={trailLoop(trail)} />
-      <Link href={`/trails/${trail.id}`} className="mt-7 flex min-h-[48px] items-center justify-center rounded-full bg-cream text-[14px] font-semibold text-slate">
+      <Link href={`/trails/${trail.id}`} className="btn btn-dark mt-7 flex min-h-[52px] w-full text-[15px]">
         מפה מלאה ומקטעים
       </Link>
       </div>

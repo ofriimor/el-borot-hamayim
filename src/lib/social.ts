@@ -258,3 +258,50 @@ export function useAsync<T>(fn: () => Promise<T>, deps: unknown[]) {
   }, [...deps, tick]);
   return { ...state, reload: () => setTick((t) => t + 1) };
 }
+
+// ---------- avatar ----------
+const LOCAL_AVATAR = "ebh:avatar";
+
+/** Square-crop and shrink a picked photo to a light JPEG (so it uploads fast and never ships the original). */
+async function avatarBlob(file: File, size = 384): Promise<Blob> {
+  const bmp = await createImageBitmap(file);
+  const s = Math.min(bmp.width, bmp.height);
+  const c = document.createElement("canvas");
+  c.width = c.height = size;
+  c.getContext("2d")!.drawImage(bmp, (bmp.width - s) / 2, (bmp.height - s) / 2, s, s, 0, 0, size, size);
+  return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error("image"))), "image/jpeg", 0.86));
+}
+
+/** Signed in: uploads to the avatars bucket and saves it on the profile (friends see it).
+ *  Not signed in: kept on this device only. Returns the URL to show. */
+export async function setAvatar(file: File): Promise<string> {
+  const blob = await avatarBlob(file);
+  const c = sb();
+  if (c && session.user) {
+    const path = `${session.user.id}/avatar-${Date.now()}.jpg`;
+    const { error } = await c.storage.from("avatars").upload(path, blob, { contentType: "image/jpeg", upsert: true });
+    if (error) throw error;
+    const url = c.storage.from("avatars").getPublicUrl(path).data.publicUrl;
+    await saveProfile({ avatar_url: url });
+    return url;
+  }
+  const dataUrl = await new Promise<string>((res) => {
+    const r = new FileReader();
+    r.onload = () => res(String(r.result));
+    r.readAsDataURL(blob);
+  });
+  try {
+    localStorage.setItem(LOCAL_AVATAR, dataUrl);
+  } catch {
+    /* storage full: still show it this session */
+  }
+  return dataUrl;
+}
+
+export function localAvatar(): string | null {
+  try {
+    return localStorage.getItem(LOCAL_AVATAR);
+  } catch {
+    return null;
+  }
+}
