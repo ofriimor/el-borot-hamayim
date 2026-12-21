@@ -126,7 +126,7 @@ export default function MapPage() {
       <TrailMap className="absolute inset-0 z-map map-full" trails={filtered} completed={progress.completedSegments} selection={sel} onSelect={(s) => select(s)} onViewChange={setView} focus={focus} fitPadding={fitPadding} />
 
       {/* Soft fades that tie the map into the app chrome */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-32 z-map-ui bg-gradient-to-b from-[#DCEBF1]/70 via-[#DCEBF1]/25 to-transparent lg:hidden" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-32 z-map-ui bg-gradient-to-b from-[#E4F4FE]/70 via-[#E4F4FE]/25 to-transparent lg:hidden" />
 
       {/* The only two controls on the map: search and the backpack counter */}
       <div className="absolute inset-x-0 top-0 z-map-ui pointer-events-none pt-[calc(var(--safe-top)+0.6rem)] px-3 lg:pt-4 lg:ps-5 lg:pe-[460px]">

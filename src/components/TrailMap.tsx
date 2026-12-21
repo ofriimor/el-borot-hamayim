@@ -64,14 +64,14 @@ function summerStyle(map: MLMap) {
         map.setLayoutProperty(l.id, "visibility", "none");
         continue;
       }
-      if (l.type === "background") map.setPaintProperty(l.id, "background-color", "#F4EFE8");
-      else if (l.type === "fill" && id.includes("water")) map.setPaintProperty(l.id, "fill-color", "#B2D2DE");
+      if (l.type === "background") map.setPaintProperty(l.id, "background-color", "#F4F2EA");
+      else if (l.type === "fill" && id.includes("water")) map.setPaintProperty(l.id, "fill-color", "#B3E3FD");
       else if (l.type === "line" && /water|river|stream/.test(id)) map.setPaintProperty(l.id, "line-color", "#9CC5D4");
-      else if (l.type === "fill" && /(wood|forest)/.test(id)) map.setPaintProperty(l.id, "fill-color", "#D6DDC6");
-      else if (l.type === "fill" && /(park|grass|meadow|scrub|landcover)/.test(id)) map.setPaintProperty(l.id, "fill-color", "#E5E7D5");
-      else if (l.type === "fill" && /(sand|beach|bare)/.test(id)) map.setPaintProperty(l.id, "fill-color", "#EEDFC9");
-      else if (l.type === "fill" && /(residential|landuse|built)/.test(id)) map.setPaintProperty(l.id, "fill-color", "#EEE7DE");
-      else if (l.type === "fill" && id.includes("building")) map.setPaintProperty(l.id, "fill-color", "#E6DCCE");
+      else if (l.type === "fill" && /(wood|forest)/.test(id)) map.setPaintProperty(l.id, "fill-color", "#CFDDB8");
+      else if (l.type === "fill" && /(park|grass|meadow|scrub|landcover)/.test(id)) map.setPaintProperty(l.id, "fill-color", "#E2EBD2");
+      else if (l.type === "fill" && /(sand|beach|bare)/.test(id)) map.setPaintProperty(l.id, "fill-color", "#F3E3C6");
+      else if (l.type === "fill" && /(residential|landuse|built)/.test(id)) map.setPaintProperty(l.id, "fill-color", "#ECEFEC");
+      else if (l.type === "fill" && id.includes("building")) map.setPaintProperty(l.id, "fill-color", "#E1E5E3");
     } catch {
       /* expression-only paint keeps its default */
     }
@@ -260,8 +260,8 @@ function VectorMap({
       map.addLayer({ id: "point-selected", type: "circle", source: "points", filter: ["==", ["get", "trailId"], "__none__"], paint: { "circle-color": SELECTED_COLOUR, "circle-radius": 9, "circle-stroke-color": "#FFFFFF", "circle-stroke-width": 3 } });
 
       map.addSource("ends", { type: "geojson", data: endsGeo(endpoints) });
-      map.addLayer({ id: "ends", type: "circle", source: "ends", paint: { "circle-radius": 7, "circle-color": ["match", ["get", "k"], "end", "#2E241D", "#FFFFFF"], "circle-stroke-color": "#2E241D", "circle-stroke-width": 3 } });
-      map.addLayer({ id: "ends-label", type: "symbol", source: "ends", layout: { "text-field": ["get", "l"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-offset": [0, 1.4], "text-anchor": "top" }, paint: { "text-color": "#2E241D", "text-halo-color": "#FFFFFF", "text-halo-width": 1.6 } });
+      map.addLayer({ id: "ends", type: "circle", source: "ends", paint: { "circle-radius": 7, "circle-color": ["match", ["get", "k"], "end", "#0B2230", "#FFFFFF"], "circle-stroke-color": "#0B2230", "circle-stroke-width": 3 } });
+      map.addLayer({ id: "ends-label", type: "symbol", source: "ends", layout: { "text-field": ["get", "l"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-offset": [0, 1.4], "text-anchor": "top" }, paint: { "text-color": "#0B2230", "text-halo-color": "#FFFFFF", "text-halo-width": 1.6 } });
 
       map.addSource("track", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       map.addLayer({ id: "track", type: "line", source: "track", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": SELECTED_COLOUR, "line-width": 3.5, "line-dasharray": [1, 1.6] } });
@@ -359,7 +359,7 @@ function VectorMap({
         const ll: [number, number] = [pos.coords.longitude, pos.coords.latitude];
         if (!meMarker.current) {
           const el = document.createElement("div");
-          el.style.cssText = "width:18px;height:18px;border-radius:50%;background:#3F8CAB;box-shadow:0 0 0 4px #fff,0 0 0 12px rgba(63,140,171,.22)";
+          el.style.cssText = "width:18px;height:18px;border-radius:50%;background:#7F915D;box-shadow:0 0 0 4px #fff,0 0 0 12px rgba(63,140,171,.22)";
           meMarker.current = new maplibregl.Marker({ element: el });
         }
         meMarker.current.setLngLat(ll).addTo(m);

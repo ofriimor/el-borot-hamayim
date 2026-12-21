@@ -36,7 +36,7 @@ export interface CardOptions {
   photo: Blob | null;
 }
 
-const P = { paper: "#F7F3EE", ivory: "#E6D5BF", sienna: "#A65F35", olive: "#3F8CAB", slate: "#2E241D", ink: "#2A2019", mute: "#6F6259", spring: "#B2D2DE" };
+const P = { paper: "#EAF6FE", ivory: "#FEEAC9", sienna: "#DF4E53", olive: "#7F915D", slate: "#0B2230", ink: "#0B2230", mute: "#6F6259", spring: "#B3E3FD" };
 
 export function heDate(d: string) {
   const [y, m, day] = d.split("-");
@@ -223,7 +223,7 @@ export async function renderCard(data: CardData, o: CardOptions, backpackSvg: st
     const cx = W * 0.58,
       cy = H * 0.42;
     for (let i = 18; i >= 1; i--) {
-      ctx.fillStyle = i % 2 ? "#F4EEE3" : P.paper;
+      ctx.fillStyle = i % 2 ? "#E4F4FE" : P.paper;
       ctx.beginPath();
       for (let k = 0; k <= 72; k++) {
         const t = (k / 72) * Math.PI * 2;

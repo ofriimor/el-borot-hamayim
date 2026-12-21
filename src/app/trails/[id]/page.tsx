@@ -335,7 +335,7 @@ function Hero({ trail, onBack }: { trail: Trail; onBack: () => void }) {
       ) : outline.length ? (
         // No photo found near this route: its own outline on sky — never a stand-in image of another place.
         <div className="absolute inset-x-10 top-[calc(var(--safe-top)+4.5rem)] bottom-[22%]" aria-hidden="true">
-          <RouteGlyph lines={outline} stroke="#6F432A" className="h-full w-full" />
+          <RouteGlyph lines={outline} stroke="#DF4E53" className="h-full w-full" />
         </div>
       ) : null}
       <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/30 to-transparent" />
