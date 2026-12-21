@@ -10,22 +10,24 @@
   --color-ivory: #f4f0e6; /* Cream — surfaces */
   --color-desert: #f4f0e6;
   --color-cream: #f4f0e6;
-  --color-spring: #9dcfd0; /* Water blue — the app ground */
-  --color-sky: #9dcfd0;
-  --color-sky-soft: #e3f1f0;
+  --color-spring: #c6e3f1; /* Sky blue — the app ground */
+  --color-sky: #c6e3f1;
+  --color-sky-soft: #e6f2f8;
   --color-olive: #7e906a; /* Nature green — walked */
   --color-olive-ink: #56663f;
   --color-water: #7e906a;
   --color-slate: #253c40; /* Deep green — text and dark surfaces */
   --color-brown: #b88157;
 
-  --color-paper: #9dcfd0; /* App background */
+  --color-paper: #c6e3f1; /* App background — the sky behind the van logo */
   --color-sand: #f4f0e6;
   --color-dune: #e6dfcf;
   --color-ink: #253c40;
   --color-mute: #3e5254;
   --color-faint: #64787a;
   --color-rule: #e3dccb;
+  --color-leaf: #e7ecdf; /* pale mat green for quiet chips */
+  --color-blush: #f6dfe1; /* pale pack red */
   --color-danger: #a93947;
 
   --font-display: "Rubik", system-ui, -apple-system, sans-serif;
@@ -80,13 +82,6 @@ body {
 
 body {
   overscroll-behavior-y: none;
-  /* Water ground: a soft light pool at the top and faint topographic contours, so the blue isn't flat. */
-  background-image:
-    radial-gradient(130% 55% at 85% -10%, rgba(244, 240, 230, 0.55), transparent 60%),
-    radial-gradient(90% 50% at -10% 105%, rgba(37, 60, 64, 0.16), transparent 60%),
-    url("/brand/contours.svg");
-  background-size: auto, auto, 560px 560px;
-  background-attachment: fixed;
 }
 
 h1,
@@ -214,14 +209,16 @@ h3,
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--color-slate);
-  background: var(--color-sand);
-  transition: background-color 0.2s, color 0.2s;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px rgba(126, 144, 106, 0.45);
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
   white-space: nowrap;
 }
 .chip[aria-pressed="true"],
 .chip[aria-selected="true"],
 .chip[aria-checked="true"] {
-  background: var(--color-slate);
+  background: var(--color-olive);
+  box-shadow: none;
   color: #fff;
 }
 
@@ -390,6 +387,12 @@ h3,
   height: var(--nav-h);
   border-radius: 999px;
   padding: 6px;
+  /* clear liquid glass: the content shows through, no box-in-a-box */
+  background: rgba(255, 255, 255, 0.34) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  box-shadow: 0 10px 30px -12px rgba(37, 60, 64, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
 }
 .nav-indicator {
   position: absolute;
@@ -397,13 +400,14 @@ h3,
   bottom: 6px;
   width: calc((100% - 12px) / 4);
   border-radius: 999px;
-  background: #253c40;
-  box-shadow: 0 4px 12px -4px rgba(37, 60, 64, 0.5);
+  /* the red drop: stretches across to the new tab, then settles there */
+  background: var(--color-red);
+  box-shadow: 0 6px 14px -6px rgba(211, 76, 91, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   pointer-events: none;
-  transition: inset-inline-start 0.45s cubic-bezier(0.34, 1.4, 0.5, 1);
+  transition: inset-inline-start 0.5s cubic-bezier(0.3, 1.35, 0.5, 1), width 0.5s cubic-bezier(0.3, 1.35, 0.5, 1);
 }
 .nav-surface-top {
-  background: rgba(157, 207, 208, 0.82);
+  background: rgba(198, 227, 241, 0.85);
   -webkit-backdrop-filter: blur(20px) saturate(170%);
   backdrop-filter: blur(20px) saturate(170%);
   border-bottom: 1px solid rgba(37, 60, 64, 0.06);
@@ -435,22 +439,13 @@ h3,
 
 /* ---------- Logo animation (splash) ---------- */
 /* Pack animation — three layers cut from the logo itself (bag, mat, bottle), so every frame is the real logo.
-   The bag springs up, the mat drops on top, the bottle slides into its pocket, then the pack "clicks" with a shine. */
+   The bag springs up, the bottle slides into its pocket, the mat drops on top. */
 .pa { position: relative; --t: var(--pa-delay, 0s); }
-.pa img, .pa .pa-shine { position: absolute; inset: 0; width: 100%; height: 100%; }
-.pa-stack { position: absolute; inset: 0; transform-origin: 50% 92%; animation: pa-pop .55s calc(var(--t) + 2.05s) cubic-bezier(.3,1.6,.5,1); }
+.pa img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pa-stack { position: absolute; inset: 0; }
 .pa-bag { transform-origin: 50% 92%; animation: pa-bag .8s var(--t) cubic-bezier(.3,1.25,.5,1) both, pa-bump .3s calc(var(--t) + .92s) ease-out, pa-bump .36s calc(var(--t) + 1.62s) ease-out; }
 .pa-mat { transform-origin: 50% 100%; animation: pa-mat .72s calc(var(--t) + 1.12s) cubic-bezier(.45,0,.4,1) both; }
 .pa-bottle { transform-origin: 50% 100%; animation: pa-bottle .55s calc(var(--t) + .45s) cubic-bezier(.45,0,.4,1) both; }
-.pa-shine {
-  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.65) 50%, transparent 58%) no-repeat;
-  background-size: 300% 100%;
-  background-position: 120% 0;
-  -webkit-mask: url(/brand/pack-512.png) center / 100% 100% no-repeat;
-  mask: url(/brand/pack-512.png) center / 100% 100% no-repeat;
-  animation: pa-shine .9s calc(var(--t) + 2.1s) ease-in-out both;
-  pointer-events: none;
-}
 @keyframes pa-bag {
   0% { transform: translateY(6%) scale(.35, .08); opacity: 0; }
   30% { opacity: 1; }
@@ -477,12 +472,6 @@ h3,
   0%, 100% { transform: none; }
   40% { transform: scale(1.025, .965); }
 }
-@keyframes pa-pop {
-  0%, 100% { transform: none; }
-  35% { transform: scale(1.07) rotate(-2deg); }
-  70% { transform: scale(.99) rotate(.6deg); }
-}
-@keyframes pa-shine { to { background-position: -20% 0; } }
 @keyframes pa-ring {
   from { transform: scale(.6); opacity: .7; }
   to { transform: scale(1.7); opacity: 0; }

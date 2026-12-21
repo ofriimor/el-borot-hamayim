@@ -7,6 +7,7 @@ import { Backpack } from "@/components/brand";
 import CompletionSheet from "@/components/CompletionSheet";
 import type { MapSelection } from "@/components/TrailMap";
 import TrailDetails, { trailLoop } from "@/components/TrailDetails";
+import { HeartButton } from "@/components/Heart";
 import { useProgress, useTrailData } from "@/lib/data";
 import { trailDifficulties } from "@/lib/filters";
 import { formatKm } from "@/lib/geo";
@@ -250,11 +251,7 @@ export default function TrailPage() {
         ) : (
           <p className="flex-1 text-center text-[15px] font-semibold text-olive-ink py-3">השביל הושלם</p>
         )}
-        {trail.start && !picking && (
-          <a className="btn btn-quiet bg-white/80 min-h-[54px] px-5" href={`https://waze.com/ul?ll=${trail.start[1].toFixed(5)},${trail.start[0].toFixed(5)}&navigate=yes`} target="_blank" rel="noopener noreferrer">
-            ניווט
-          </a>
-        )}
+        {!picking && <HeartButton trailId={trail.id} className="min-h-[54px]" />}
        </div>
       </div>
 
@@ -295,7 +292,7 @@ function Hero({ trail, onBack, children }: { trail: Trail; onBack: () => void; c
         ) : null}
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/30 to-transparent" />
         {/* the melt: transparent → the photo's tone */}
-        <div className="absolute inset-x-0 bottom-0 h-[62%]" style={{ background: `linear-gradient(to bottom, transparent 0%, color-mix(in srgb, ${tone} 55%, transparent) 45%, ${tone} 100%)` }} />
+        <div className="absolute inset-x-0 bottom-0 h-[75%]" style={{ background: `linear-gradient(to bottom, transparent 0%, color-mix(in srgb, ${tone} 18%, transparent) 25%, color-mix(in srgb, ${tone} 52%, transparent) 55%, color-mix(in srgb, ${tone} 85%, transparent) 82%, ${tone} 100%)` }} />
         <div className="absolute inset-x-4 top-[calc(var(--safe-top)+0.75rem)] lg:top-20 z-[2] flex items-center justify-between">
           <button onClick={onBack} className="glass-dark grid h-11 w-11 place-items-center rounded-full" aria-label="חזרה">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -315,7 +312,7 @@ function Hero({ trail, onBack, children }: { trail: Trail; onBack: () => void; c
         <div className="absolute inset-x-0 bottom-0 z-[1] max-w-3xl mx-auto px-5 lg:px-6 pb-10">{children}</div>
       </div>
       {/* tone → water-blue page */}
-      <div aria-hidden="true" className="h-16 -mb-16" style={{ background: `linear-gradient(to bottom, ${tone}, transparent)` }} />
+      <div aria-hidden="true" className="h-28 -mb-28" style={{ background: `linear-gradient(to bottom, ${tone}, transparent)` }} />
     </header>
   );
 }
