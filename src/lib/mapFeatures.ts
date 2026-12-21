@@ -4,10 +4,10 @@ import type { Trail } from "./types";
 export type Status = "done" | "todo";
 
 export const STATUS_COLOUR: Record<Status, string> = {
-  todo: "#A65F35", // Clay — still to walk
-  done: "#3F8CAB", // Water — walked
+  todo: "#DF4E53", // Pack red — still to walk
+  done: "#7F915D", // Mat green — walked
 };
-export const SELECTED_COLOUR = "#2E241D"; // Espresso
+export const SELECTED_COLOUR = "#0B2230"; // Outline navy
 
 export function trailStatus(t: Trail, completed: Set<string>): Status {
   return t.segments.length > 0 && t.segments.every((s) => completed.has(s.id)) ? "done" : "todo";
