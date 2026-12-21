@@ -97,3 +97,13 @@ describe("trail data", () => {
     }
   });
 });
+
+describe("walking time", () => {
+  it("never shows sixty minutes", async () => {
+    const { durationText } = await import("@/lib/trailFacts");
+    for (let km = 0.5; km <= 30; km += 0.1) {
+      const t = { official: {}, computedKm: km, gainEstimate: 246, segments: [], lines: [] } as unknown as Trail;
+      expect(durationText(t) ?? "").not.toMatch(/:60|60 דק/);
+    }
+  });
+});

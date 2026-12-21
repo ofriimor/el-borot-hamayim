@@ -156,6 +156,10 @@ export default function BottomSheet({
   }, [drag]);
 
   return (
+    <>
+    {/* The sheet's own colour continues under the floating bar, so the map doesn't show in the gap between them.
+        Slightly translucent on purpose: a fully opaque strip makes Chromium cull part of the map canvas. */}
+    <div aria-hidden="true" className="lg:hidden pointer-events-none fixed inset-x-2 bottom-0 z-sheet bg-[rgba(250,247,240,.96)]" style={{ height: "calc(var(--nav-total) + 1px)" }} />
     <div className="lg:hidden pointer-events-none fixed inset-x-0 top-0 z-sheet overflow-hidden" style={{ bottom: "var(--nav-total)" }}>
       <section
         ref={sheet}
@@ -195,5 +199,6 @@ export default function BottomSheet({
         </div>
       </section>
     </div>
+    </>
   );
 }
