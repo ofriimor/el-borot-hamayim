@@ -228,7 +228,7 @@ function ProfileEditor() {
         </fieldset>
         <label className="flex items-center justify-between gap-3 min-h-[44px]">
           <span className="text-[15px] text-ink">להציג טיולים ששיתפתי</span>
-          <input type="checkbox" className="h-6 w-6 accent-[#8A5636]" checked={acts} onChange={(e) => setActs(e.target.checked)} />
+          <input type="checkbox" className="h-6 w-6 accent-[#DF4E53]" checked={acts} onChange={(e) => setActs(e.target.checked)} />
         </label>
         <button
           className="btn btn-primary min-h-[48px]"
