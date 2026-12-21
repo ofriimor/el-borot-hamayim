@@ -45,4 +45,3 @@ next-env.d.ts
 .env*.local
 /public/qa-style.json
 /public/maplibre/
-/public/icons/

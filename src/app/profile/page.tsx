@@ -159,16 +159,16 @@ function CountryDots({ trails, walked, top }: { trails: import("@/lib/types").Tr
   const Y = (lat: number) => 10 + (lat1 - lat) * sc;
   return (
     <svg viewBox="0 0 100 280" className="h-[300px] w-[108px] shrink-0" aria-label="מפת המסלולים שלך" role="img">
-      <rect x="0" y="0" width="100" height="280" rx="22" fill="#EEF5F8" />
+      <rect x="0" y="0" width="100" height="280" rx="22" fill="#E4F4FE" />
       {pts
         .filter((x) => !walked.has(x.t.id))
         .map(({ t, a }) => (
-          <circle key={t.id} cx={X(a[0])} cy={Y(a[1])} r="1.9" fill={top && t.region === top ? "#C9DCE3" : "#D9CFC2"} />
+          <circle key={t.id} cx={X(a[0])} cy={Y(a[1])} r="1.9" fill={top && t.region === top ? "#B3E3FD" : "#C3DCEB"} />
         ))}
       {pts
         .filter((x) => walked.has(x.t.id))
         .map(({ t, a }) => (
-          <circle key={t.id} cx={X(a[0])} cy={Y(a[1])} r="4" fill="#3F8CAB" stroke="#fff" strokeWidth="1.5" />
+          <circle key={t.id} cx={X(a[0])} cy={Y(a[1])} r="4" fill="#7F915D" stroke="#fff" strokeWidth="1.5" />
         ))}
     </svg>
   );

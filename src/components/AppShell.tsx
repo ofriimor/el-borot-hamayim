@@ -43,7 +43,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   if (bare) return <>{children}</>;
-  if (!hydrated || splash === null) return <div className="min-h-dvh" style={{ background: "radial-gradient(120% 70% at 50% 0%, #DCEBF1 0%, #F7F3EE 62%)" }} />;
+  if (!hydrated || splash === null) return <div className="min-h-dvh" style={{ background: "radial-gradient(120% 70% at 50% 0%, #E4F4FE 0%, #EAF6FE 62%)" }} />;
 
   return (
     <>
