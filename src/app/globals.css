@@ -432,9 +432,14 @@ h3,
 
 /* ---------- Logo animation (splash) ---------- */
 /* Pack animation — three layers cut from the logo itself (bag, mat, bottle), so every frame is the real logo.
-   The bag springs up, the mat drops on top, the bottle slides into its pocket, then the pack "clicks" with a shine. */
+   The bag springs up, the bottle slides into its pocket, the mat drops on top. */
 .pa { position: relative; --t: var(--pa-delay, 0s); }
-.pa img, .pa @keyframes pa-bag {
+.pa img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pa-stack { position: absolute; inset: 0; }
+.pa-bag { transform-origin: 50% 92%; animation: pa-bag .8s var(--t) cubic-bezier(.3,1.25,.5,1) both, pa-bump .3s calc(var(--t) + .92s) ease-out, pa-bump .36s calc(var(--t) + 1.62s) ease-out; }
+.pa-mat { transform-origin: 50% 100%; animation: pa-mat .72s calc(var(--t) + 1.12s) cubic-bezier(.45,0,.4,1) both; }
+.pa-bottle { transform-origin: 50% 100%; animation: pa-bottle .55s calc(var(--t) + .45s) cubic-bezier(.45,0,.4,1) both; }
+@keyframes pa-bag {
   0% { transform: translateY(6%) scale(.35, .08); opacity: 0; }
   30% { opacity: 1; }
   50% { transform: translateY(-7%) scale(.94, 1.12); }
