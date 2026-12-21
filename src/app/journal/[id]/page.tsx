@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import ActivityForm from "@/components/ActivityForm";
-import { EmptyState, Stat, TrailMap } from "@/components/bits";
+import { EmptyState, TrailArt, TrailMap } from "@/components/bits";
+import { usePhotoTone } from "@/lib/photoTone";
 import { Backpack } from "@/components/brand";
 import PhotoThumb from "@/components/PhotoThumb";
 import ShareStudio from "@/components/ShareStudio";
@@ -46,7 +47,6 @@ function ActivityView() {
   const segs = useMemo(() => (a ? a.segmentIds.map((s) => index.get(s)).filter((x): x is NonNullable<typeof x> => !!x) : []), [a, index]);
   const tx = progress.ledger.filter((t) => t.activityId === id);
   const points = tx.reduce((s, t) => s + t.points, 0);
-  const repeated = a ? a.segmentIds.filter((s) => !tx.some((t) => t.segmentId === s) && index.has(s)) : [];
 
   const trackLL = useMemo(() => (a?.track ? a.track.map((p) => [p[0], p[1]] as [number, number]) : null), [a]);
   const segLines = useMemo(() => segs.flatMap((s) => (s.seg.lines.length ? s.seg.lines : s.trail.segments.length === 1 ? s.trail.lines : [])), [segs]);
@@ -109,129 +109,149 @@ function ActivityView() {
       </div>
     );
 
+  const heroTrail = segs.find((x) => x.trail.photo)?.trail ?? segs[0]?.trail ?? null;
+
   return (
-    <article className="max-w-4xl mx-auto lg:px-8 pb-20">
-      <header className="px-5 lg:px-0 pt-[calc(var(--safe-top)+1.25rem)] lg:pt-10">
-        <Link href="/journal" className="text-sm font-bold text-mute">
-          היומן שלי
-        </Link>
-        <div className="mt-3 eyebrow">{heDate(a.date)}</div>
-        <h1 className="mt-1 text-[2.2rem] leading-tight text-slate">{card!.trailName}</h1>
-        {card!.segmentsLine && <p className="mt-1 text-[16px] font-bold text-red-ink">{card!.segmentsLine}</p>}
+    <article className="max-w-3xl mx-auto pb-24">
+      {/* Hero: the trail's photo melting into the page, the date and name on it */}
+      <JournalHero trail={heroTrail} onBack={() => router.push("/journal")}>
+        <div className="text-[13px] font-semibold text-white/80">{heDate(a.date)}</div>
+        <h1 className="mt-1 text-[2.1rem] leading-[1.05] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,.35)]">{card!.trailName}</h1>
+        {card!.segmentsLine && <p className="mt-1 text-[15px] font-semibold text-white/85">{card!.segmentsLine}</p>}
+      </JournalHero>
+
+      <div className="relative z-[1] px-4 lg:px-6 -mt-3 grid gap-3">
         {isNew && points > 0 && (
-          <div className="mt-5 flex items-center gap-4 rounded-[22px] bg-sand px-5 py-4 rise">
+          <div className="flex items-center gap-4 rounded-[24px] tile-deep px-5 py-4 rise">
             <Backpack size={44} />
             <div>
-              <div className="font-display text-xl text-slate">
-                <span className="num">{points}</span> מוצ׳ילות חדשות
+              <div className="text-[1.2rem] font-bold text-cream">
+                <span className="num signed">+{points}</span> מוצ׳ילות חדשות
               </div>
-              <div className="text-sm text-mute">על {tx.length === 1 ? "מקטע ראשון" : `${tx.length} מקטעים ראשונים`}. כרטיס השיתוף מוכן למטה.</div>
+              <div className="text-[13px] text-cream/70">כרטיס השיתוף מוכן למטה.</div>
             </div>
           </div>
         )}
-      </header>
 
-      <div className="px-5 lg:px-0 mt-7 grid grid-cols-2 sm:grid-cols-4 gap-5">
-        <Stat label="מרחק" value={formatKm(distance)} unit="ק״מ" hint={a.distanceKm == null && distance != null ? (a.track ? "מההקלטה" : "סכום המקטעים") : undefined} />
-        <Stat label="משך" value={<span className="text-xl">{formatDuration(a.durationMin)}</span>} />
-        <Stat label="מוצ׳ילות" value={points} hint={repeated.length ? `${repeated.length} מקטעים כבר הושלמו בעבר` : undefined} />
-        <Stat label="עלייה" value={elev != null ? elev.toLocaleString("he-IL") : "—"} unit={elev != null ? "מ׳" : undefined} />
-      </div>
+        <dl className="grid grid-cols-4 rounded-[24px] bg-white py-4 text-center shadow-[0_10px_30px_-16px_rgba(37,60,64,.35)]">
+          <JStat label="מרחק" value={distance != null ? formatKm(distance) : "—"} unit={distance != null ? "ק״מ" : undefined} />
+          <JStat label="משך" value={a.durationMin ? formatDuration(a.durationMin) : "—"} />
+          <JStat label="עלייה" value={elev != null ? elev.toLocaleString("he-IL") : "—"} unit={elev != null ? "מ׳" : undefined} />
+          <JStat label="מוצ׳ילות" value={points ? `+${points}` : "0"} accent />
+        </dl>
 
-      {(trackLL || segLines.length > 0) && (
-        <div className="mt-8 sm:px-5 lg:px-0">
-          <div className="relative h-72 sm:rounded-[22px] overflow-hidden bg-sand">
-            <TrailMap className="absolute inset-0" trails={mapTrails} completed={new Set(a.segmentIds)} track={trackLL} focus={focus} showControls={false} />
-          </div>
-        </div>
-      )}
-
-      <section className="px-5 lg:px-0 mt-8 grid gap-6 sm:grid-cols-2">
-        <div>
-          <h2 className="text-xl text-slate">מקטעים</h2>
-          {segs.length ? (
-            <ul className="mt-2 divide-y hairline">
-              {segs.map(({ seg, trail }) => {
-                const t = tx.find((x) => x.segmentId === seg.id);
-                return (
-                  <li key={seg.id} className="py-2.5 flex justify-between gap-3">
-                    <Link href={`/trails/${trail.id}`} className="min-w-0 text-[15px] text-ink hover:text-sienna-ink">
-                      {trail.nameHe}
-                      {trail.segments.length > 1 && <span className="text-mute"> · {seg.n}. {seg.nameHe}</span>}
-                    </Link>
-                    <span className="shrink-0 text-sm text-mute">{t ? <span className="num signed text-olive-ink">+{t.points}</span> : "חזרה"}</span>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : (
-            <p className="mt-2 text-mute text-sm">לא שויכו מקטעים לטיול זה.</p>
-          )}
-        </div>
-        <div className="grid gap-4 content-start">
-          {a.companions && (
-            <div>
-              <h3 className="eyebrow">שותפים לדרך</h3>
-              <p className="mt-1">{a.companions}</p>
+        {(trackLL || segLines.length > 0) && (
+          <section className="rounded-[24px] bg-white p-2 shadow-[0_10px_30px_-16px_rgba(37,60,64,.35)]" aria-label="המסלול במפה">
+            <div className="relative h-64 overflow-hidden rounded-[18px] bg-cream">
+              <TrailMap className="absolute inset-0" trails={mapTrails} completed={new Set(a.segmentIds)} track={trackLL} focus={focus} showControls={false} />
             </div>
-          )}
-          {a.notes && (
-            <div>
-              <h3 className="eyebrow">הערות</h3>
-              <p className="mt-1 whitespace-pre-wrap leading-relaxed">{a.notes}</p>
-            </div>
-          )}
-        </div>
-      </section>
+            {segs.length > 0 && (
+              <ul className="mt-1 divide-y divide-rule px-2">
+                {segs.map(({ seg, trail }) => {
+                  const t = tx.find((x) => x.segmentId === seg.id);
+                  return (
+                    <li key={seg.id}>
+                      <Link href={`/trails/${trail.id}`} className="flex min-h-[48px] items-center justify-between gap-3">
+                        <span className="min-w-0 truncate text-[15px] font-semibold text-slate">
+                          {trail.segments.length > 1 ? `${seg.n}. ${seg.nameHe}` : trail.nameHe}
+                        </span>
+                        <span className="shrink-0 text-[13px]">{t ? <span className="num signed font-bold text-olive-ink">+{t.points}</span> : <span className="text-mute">שוב</span>}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+        )}
 
-      {a.photoIds.length > 0 && (
-        <section className="mt-8 px-5 lg:px-0">
-          <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+        {(a.notes || a.companions) && (
+          <section className="rounded-[24px] bg-white px-5 py-4 shadow-[0_10px_30px_-16px_rgba(37,60,64,.35)]">
+            {a.companions && <p className="text-[14px] text-mute">עם {a.companions}</p>}
+            {a.notes && <p className="mt-1 whitespace-pre-wrap text-[16px] leading-relaxed text-ink">{a.notes}</p>}
+          </section>
+        )}
+
+        {a.photoIds.length > 0 && (
+          <section className="grid grid-cols-3 gap-1.5 overflow-hidden rounded-[24px]">
             {a.photoIds.map((p) => (
-              <PhotoThumb key={p} id={p} className="aspect-square w-full rounded-xl object-cover" />
+              <PhotoThumb key={p} id={p} className="aspect-square w-full object-cover" />
             ))}
-          </div>
-        </section>
-      )}
-
-      {card && (segs.length > 0 || trackLL) && (
-        <section id="share" className="mt-12 px-5 lg:px-0 scroll-mt-6">
-          <h2 className="text-2xl text-slate mb-5">כרטיס שיתוף</h2>
-          <div className="mb-5">
-            <ShareWithFriends a={{ local_id: a.id, title: card!.trailName, sub: card!.segmentsLine, date: a.date, km: distance != null ? +distance.toFixed(1) : null, points: points || null }} />
-          </div>
-          <ShareStudio data={card} photoIds={a.photoIds} trailPhoto={segs.find((x) => x.trail.photo)?.trail.photo ?? null} fileBase={`el-borot-hamayim-${a.date}`} />
-        </section>
-      )}
-
-      <div className="mt-12 px-5 lg:px-0 flex flex-wrap gap-2.5 border-t hairline pt-6">
-        <button className="btn btn-quiet" onClick={() => setMode("edit")}>
-          עריכה
-        </button>
-        {!confirmDel ? (
-          <button className="btn btn-quiet text-danger" onClick={() => setConfirmDel(true)}>
-            מחיקה
-          </button>
-        ) : (
-          <div className="flex items-center gap-2.5 rounded-full bg-sand ps-4" role="alertdialog" aria-label="אישור מחיקה">
-            <span className="text-sm text-slate">למחוק את הטיול? המוצ׳ילות יחושבו מחדש.</span>
-            <button
-              className="btn bg-danger text-white"
-              onClick={() => {
-                a.photoIds.forEach((p) => deletePhoto(p));
-                actions.deleteActivity(a.id);
-                router.replace("/journal");
-              }}
-            >
-              מחיקה
-            </button>
-            <button className="btn" onClick={() => setConfirmDel(false)}>
-              ביטול
-            </button>
-          </div>
+          </section>
         )}
+
+        {card && (segs.length > 0 || trackLL) && (
+          <section id="share" className="mt-6 scroll-mt-6">
+            <h2 className="mb-3 text-[1.35rem] text-slate">כרטיס שיתוף</h2>
+            <div className="mb-4">
+              <ShareWithFriends a={{ local_id: a.id, title: card!.trailName, sub: card!.segmentsLine, date: a.date, km: distance != null ? +distance.toFixed(1) : null, points: points || null }} />
+            </div>
+            <ShareStudio data={card} photoIds={a.photoIds} trailPhoto={heroTrail?.photo ?? null} fileBase={`el-borot-hamayim-${a.date}`} />
+          </section>
+        )}
+
+        {/* Manage */}
+        <section className="mt-6 overflow-hidden rounded-[24px] bg-white shadow-[0_10px_30px_-16px_rgba(37,60,64,.35)]">
+          <button className="flex min-h-[56px] w-full items-center gap-3 px-5 text-start text-[15.5px] font-semibold text-slate" onClick={() => setMode("edit")}>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z" /></svg>
+            עריכת הטיול
+          </button>
+          {!confirmDel ? (
+            <button className="flex min-h-[56px] w-full items-center gap-3 border-t border-rule px-5 text-start text-[15.5px] font-semibold text-red" onClick={() => setConfirmDel(true)}>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 7h14M10 11v6m4-6v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" /></svg>
+              מחיקת הטיול
+            </button>
+          ) : (
+            <div className="border-t border-rule bg-blush px-5 py-4" role="alertdialog" aria-label="אישור מחיקה">
+              <p className="text-[14.5px] font-semibold text-slate">למחוק את הטיול? המוצ׳ילות יחושבו מחדש.</p>
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                <button
+                  className="btn min-h-[48px] bg-red text-white"
+                  onClick={() => {
+                    a.photoIds.forEach((p) => deletePhoto(p));
+                    actions.deleteActivity(a.id);
+                    router.replace("/journal");
+                  }}
+                >
+                  מחיקה
+                </button>
+                <button className="btn min-h-[48px] bg-white text-slate" onClick={() => setConfirmDel(false)}>
+                  ביטול
+                </button>
+              </div>
+            </div>
+          )}
+        </section>
       </div>
     </article>
+  );
+}
+
+function JStat({ label, value, unit, accent }: { label: string; value: string; unit?: string; accent?: boolean }) {
+  return (
+    <div className="min-w-0 border-s border-rule first:border-0 px-1">
+      <dt className="text-[11.5px] font-medium text-mute">{label}</dt>
+      <dd className="mt-1">
+        <span className={`num signed text-[1.15rem] leading-none ${accent ? "text-red" : "text-slate"}`}>{value}</span>
+        {unit && <span className="text-[11.5px] text-mute"> {unit}</span>}
+      </dd>
+    </div>
+  );
+}
+
+function JournalHero({ trail, onBack, children }: { trail: import("@/lib/types").Trail | null; onBack: () => void; children: React.ReactNode }) {
+  const tone = usePhotoTone(trail?.photo?.small ?? trail?.photo?.url);
+  return (
+    <header className="relative h-[42vh] min-h-[280px] max-h-[440px] lg:-mt-16" style={{ background: tone }}>
+      {trail?.photo && <TrailArt t={trail} className="absolute inset-0" blaze={false} />}
+      <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, rgba(0,0,0,.25) 0%, transparent 25%, color-mix(in srgb, ${tone} 35%, transparent) 55%, ${tone} 100%)` }} />
+      <button onClick={onBack} className="glass-dark absolute top-[calc(var(--safe-top)+0.75rem)] right-4 z-[2] grid h-11 w-11 place-items-center rounded-full lg:top-20" aria-label="ליומן">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+      <div className="absolute inset-x-0 bottom-0 z-[1] px-5 pb-8">{children}</div>
+    </header>
   );
 }
 

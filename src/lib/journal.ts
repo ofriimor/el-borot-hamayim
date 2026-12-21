@@ -9,14 +9,14 @@ import type { Activity, Trail } from "./types";
 export interface ActivityLabel {
   trail: Trail | null;
   title: string; // the trail (parent) name, or a fallback
-  sub: string | null; // "מקטע 4 · …", "כל השביל", "3 מקטעים"
+  sub: string | null; // "מקטע 4 · …", "3 מקטעים"
 }
 
 export function labelActivity(a: Activity, index: Map<string, SegmentIndexEntry>, trails: Trail[]): ActivityLabel {
   const entries = a.segmentIds.map((id) => index.get(id)).filter(Boolean) as SegmentIndexEntry[];
   if (a.wholeTrailId) {
     const t = trails.find((x) => x.id === a.wholeTrailId) ?? entries[0]?.trail ?? null;
-    return { trail: t, title: t?.nameHe ?? a.title ?? "טיול", sub: "כל השביל" };
+    return { trail: t, title: t?.nameHe ?? a.title ?? "טיול", sub: null };
   }
   if (!entries.length) return { trail: null, title: a.title || "טיול", sub: null };
   const trailIds = [...new Set(entries.map((e) => e.trail.id))];
@@ -24,7 +24,7 @@ export function labelActivity(a: Activity, index: Map<string, SegmentIndexEntry>
   const t = entries[0].trail;
   if (t.segments.length === 1) return { trail: t, title: t.nameHe, sub: null };
   if (entries.length === 1) return { trail: t, title: t.nameHe, sub: `מקטע ${entries[0].seg.n} · ${entries[0].seg.nameHe}` };
-  if (entries.length === t.segments.length) return { trail: t, title: t.nameHe, sub: "כל המקטעים" };
+  if (entries.length === t.segments.length) return { trail: t, title: t.nameHe, sub: null };
   const ns = entries.map((e) => e.seg.n).sort((x, y) => x - y);
   return { trail: t, title: t.nameHe, sub: `מקטעים ${ns.join(", ")}` };
 }

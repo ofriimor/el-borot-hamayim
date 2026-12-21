@@ -81,11 +81,26 @@ def save(name, mask, fill_hole=None):
     a = np.where(mask, alpha, 0).astype(np.uint8)
     out = rgb.copy()
     if fill_hole is not None:
-        # the slot behind the bottle: pocket red, keeping the bag's outline where it meets the sky
-        edge = ndimage.distance_transform_edt(fg) < 11
-        out[fill_hole] = (190, 62, 68)
-        out[fill_hole & edge] = (11, 34, 48)
-        a = np.where(fill_hole, 255, a).astype(np.uint8)
+        # What's behind the bottle: continue each row from the nearer side (bag body from the left,
+        # strap/sky from the right), with the bag's outline where body meets sky.
+        a = a.copy()
+        hy, hx = np.nonzero(fill_hole)
+        split = int(np.median(hx)) - 6            # the bag's side edge, hidden behind the bottle
+        body = np.median(rgb[(layer == BAG) & colour & (img[..., 0] > 190) & (img[..., 1] < 110)], axis=0)
+        for y in np.unique(hy):
+            xs_ = np.nonzero(fill_hole[y])[0]
+            r = xs_[-1] + 1
+            while r < w - 1 and navy[y, r] and r < xs_[-1] + 26:
+                r += 1
+            for x in xs_:
+                if x < split - 8:
+                    out[y, x] = body
+                    a[y, x] = 255
+                elif x <= split + 8:
+                    out[y, x] = (11, 34, 48)
+                    a[y, x] = 255
+                else:
+                    a[y, x] = 0                   # the gap between body and shoulder strap: sky
     rgba = np.dstack([out, a])[y0:y0 + s, x0:x0 + s]
     rgba = cv2.resize(rgba, (OUT, OUT), interpolation=cv2.INTER_AREA)
     cv2.imwrite(f"public/brand/layer-{name}.png", rgba[:, :, [2, 1, 0, 3]])
@@ -99,7 +114,43 @@ layer[(layer == BAG) & ~colour & far_from_bag & (yy < 440)] = MAT
 bottle = layer == BOTTLE
 # what sits behind the bottle is the bag's side pocket: fill it so the slot isn't empty while the bottle drops in
 bottle_hole = bottle
-save("bag", (layer == BAG) | bottle_hole, fill_hole=bottle_hole)
+save("bag", layer == BAG, fill_hole=bottle)
+# The empty pocket before the bottle arrives: also covers the bottle-shaped outline left on the bag.
+# Shown only until the bottle lands, so the resting frame is still exactly the logo.
+patch = bottle | (ndimage.binary_dilation(bottle, iterations=16) & navy & (layer == BAG) & (np.arange(h)[:, None] < np.nonzero(bottle)[0].max() - 4))
+save("patch", np.zeros_like(fg), fill_hole=patch)
 save("mat", layer == MAT)
 save("bottle", bottle)
 print("pixels", {k: int((layer == v).sum()) for k, v in {"mat": MAT, "bottle": BOTTLE, "bag": BAG}.items()})
+
+# ---- v8: the bottle slides *into* the pocket --------------------------------------------
+# A mesh layer (the pocket front) drawn above the bottle, and a bottle that continues below the
+# rim, so it can disappear behind the mesh as it goes in.
+ys, xs = np.nonzero(bottle)
+rim = ys.max()                                   # lowest bottle pixel = pocket rim (orig coords)
+bx0, bx1 = xs.min(), xs.max()
+green = colour & (img[..., 1] > img[..., 0])      # mesh diamonds are green
+glab, gn = ndimage.label(green & (np.arange(h)[:, None] > rim))
+mesh_ids = [i for i, sl in enumerate(ndimage.find_objects(glab), 1) if sl and bx0 - 20 <= (sl[1].start + sl[1].stop) / 2 <= bx1 + 20]
+mesh_col = np.isin(glab, mesh_ids)
+mys, mxs = np.nonzero(mesh_col)
+mesh_box = np.zeros_like(fg)
+mesh_box[rim - 2: mys.max() + 16, mxs.min() - 16: mxs.max() + 17] = True
+mesh = mesh_box & (layer == BAG)
+save("mesh", mesh)
+
+# bottle extended down (plain body + a navy base), hidden by the mesh once it's in
+ext = np.zeros_like(fg)
+out_rgb = rgb.copy()
+EXT = 110
+sil = bottle[rim - 100]                            # body silhouette above the cream band
+body = rgb[rim - 100].copy()
+for k in range(EXT):
+    y = rim + 1 + k
+    ext[y] = sil
+    out_rgb[y][sil] = (11, 34, 48) if k >= EXT - 12 else body[sil]
+rgb_backup = rgb
+rgb = out_rgb
+save("bottle", bottle | ext)
+rgb = rgb_backup
+print("mesh", int(mesh.sum()), "rim", int(rim))
