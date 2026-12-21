@@ -52,7 +52,9 @@ export default function BottomSheet({
     };
   }, []);
 
-  const full = Math.max(300, avail - (tall ? 70 : 80));
+  // The sheet element keeps one size; only its transform changes, so opening a route never re-lays it out.
+  const box = Math.max(300, avail - 70);
+  const full = tall ? box : box - 10;
   const heights: Record<Snap, number> = { peek, half: Math.round(avail * (tall ? 0.7 : 0.6)), full };
   const h = drag ?? heights[snap];
 
@@ -160,8 +162,8 @@ export default function BottomSheet({
         aria-label={label}
         className="pointer-events-auto absolute inset-x-2 bottom-0 flex flex-col overflow-hidden rounded-[30px] glass-sheet select-none"
         style={{
-          height: full,
-          transform: `translate3d(0, ${Math.round(full - h)}px, 0)`,
+          height: box,
+          transform: `translate3d(0, ${Math.round(box - h)}px, 0)`,
           transition: drag == null ? "transform .52s cubic-bezier(.32,.72,0,1)" : "none",
           willChange: "transform",
         }}

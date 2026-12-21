@@ -10,8 +10,8 @@ export default function Splash({ onDone }: { onDone: () => void }) {
   const [leaving, setLeaving] = useState(false);
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const t1 = setTimeout(() => setLeaving(true), reduce ? 0 : 2700);
-    const t2 = setTimeout(onDone, reduce ? 120 : 3150);
+    const t1 = setTimeout(() => setLeaving(true), reduce ? 0 : 2900);
+    const t2 = setTimeout(onDone, reduce ? 120 : 3350);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);

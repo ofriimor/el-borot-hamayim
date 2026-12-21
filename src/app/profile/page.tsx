@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Badge from "@/components/Badge";
 import { Backpack } from "@/components/brand";
 import { computeAchievements } from "@/lib/achievements";
@@ -8,7 +8,7 @@ import { REGION_LABEL, useProgress, useTrailData } from "@/lib/data";
 import { formatKm } from "@/lib/geo";
 import { REGION_TONE } from "@/lib/regions";
 import { heDate } from "@/lib/shareCard";
-import { useSession } from "@/lib/social";
+import { friendCards, localAvatar, setAvatar, useSession, type FriendCard } from "@/lib/social";
 import { useAppState } from "@/lib/store";
 import type { Region } from "@/lib/types";
 
@@ -70,6 +70,8 @@ export default function ProfilePage() {
           <Pill v={String(regions.length)} l="אזורים" />
         </dl>
       </section>
+
+      <FriendsRow />
 
       {/* Achievements — six medals */}
       <section className="mt-8" aria-labelledby="ach-h">
@@ -195,13 +197,103 @@ function CountryDots({ trails, walked, top }: { trails: import("@/lib/types").Tr
   );
 }
 
+/** Your picture, with a "+" to pick one. Signed in it goes to your profile (friends see it); otherwise it stays on this device. */
 function Avatar({ name, url }: { name: string; url: string | null }) {
-  if (url)
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={url} alt="" className="h-14 w-14 shrink-0 rounded-full object-cover" />;
+  const [local, setLocal] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(false);
+  useEffect(() => setLocal(localAvatar()), []);
+  const src = url ?? local;
   return (
-    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full tile-sky font-display text-[1.5rem] text-slate" aria-hidden="true">
-      {name.trim().charAt(0) || "מ"}
-    </span>
+    <label className="relative block h-16 w-16 shrink-0 cursor-pointer" aria-label="תמונת פרופיל">
+      {src ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={src} alt="" className={`h-16 w-16 rounded-full object-cover shadow-[0_0_0_3px_#fff,0_8px_18px_-8px_rgba(37,60,64,.5)] ${busy ? "opacity-50" : ""}`} />
+      ) : (
+        <span className="grid h-16 w-16 place-items-center rounded-full bg-white text-[1.6rem] font-bold text-slate shadow-[0_8px_18px_-8px_rgba(37,60,64,.4)]" aria-hidden="true">
+          {name.trim().charAt(0) || "מ"}
+        </span>
+      )}
+      <span className={`absolute -bottom-0.5 -left-0.5 grid h-7 w-7 place-items-center rounded-full text-white shadow-[0_0_0_2.5px_#fff] ${err ? "bg-slate" : "bg-red"}`} aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
+      </span>
+      <input
+        type="file"
+        accept="image/*"
+        className="sr-only"
+        onChange={async (e) => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          setBusy(true);
+          setErr(false);
+          try {
+            setLocal(await setAvatar(f));
+          } catch {
+            setErr(true);
+          } finally {
+            setBusy(false);
+          }
+        }}
+      />
+    </label>
+  );
+}
+
+/** Friends right under your numbers: their faces, or an invitation when there are none yet. */
+function FriendsRow() {
+  const session = useSession();
+  const [friends, setFriends] = useState<FriendCard[] | null>(null);
+  useEffect(() => {
+    if (!session.user) return setFriends([]);
+    friendCards()
+      .then((f) => setFriends(f.filter((x) => x.status === "accepted")))
+      .catch(() => setFriends([]));
+  }, [session.user]);
+  if (friends === null) return null;
+  if (!friends.length)
+    return (
+      <Link href="/social" className="mt-3 flex min-h-[64px] items-center gap-3 rounded-[22px] bg-white px-4 py-3 shadow-[0_8px_24px_-14px_rgba(37,60,64,.35)]">
+        <span className="flex" aria-hidden="true">
+          {["#D34C5B", "#7E906A", "#253C40"].map((c, i) => (
+            <span key={c} className={`h-8 w-8 rounded-full shadow-[0_0_0_2.5px_#fff] ${i ? "-ms-2.5" : ""}`} style={{ background: c }} />
+          ))}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[15px] font-bold text-slate">צרפו חברים לאל בורות המים</span>
+          <span className="block text-[13px] text-mute">שלחו קישור וראו את הדרכון אחד של השני</span>
+        </span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="text-mute" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+      </Link>
+    );
+  return (
+    <section className="mt-3 rounded-[22px] bg-white py-3 shadow-[0_8px_24px_-14px_rgba(37,60,64,.35)]" aria-label="חברים">
+      <div className="flex items-baseline justify-between px-4">
+        <h2 className="text-[15px] font-bold text-slate">חברים</h2>
+        <Link href="/social" className="text-[13px] font-semibold text-red-ink">הכל</Link>
+      </div>
+      <ul className="mt-2 flex gap-4 overflow-x-auto scroll-x px-4 pb-1">
+        {friends.map((f) => (
+          <li key={f.friendship_id} className="shrink-0">
+            <Link href={`/social/p/${f.other}`} className="flex w-16 flex-col items-center gap-1.5">
+              {f.avatar_url ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={f.avatar_url} alt="" className="h-14 w-14 rounded-full object-cover shadow-[0_0_0_2.5px_#C6E3F1]" />
+              ) : (
+                <span className="grid h-14 w-14 place-items-center rounded-full bg-cream text-[1.3rem] font-bold text-slate">{f.display_name.charAt(0)}</span>
+              )}
+              <span className="w-full truncate text-center text-[12.5px] font-semibold text-slate">{f.display_name}</span>
+            </Link>
+          </li>
+        ))}
+        <li className="shrink-0">
+          <Link href="/social" className="flex w-16 flex-col items-center gap-1.5" aria-label="הוספת חבר">
+            <span className="grid h-14 w-14 place-items-center rounded-full border-2 border-dashed border-olive/60 bg-leaf text-olive-ink">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
+            </span>
+            <span className="text-[12.5px] font-semibold text-olive-ink">הוספה</span>
+          </Link>
+        </li>
+      </ul>
+    </section>
   );
 }

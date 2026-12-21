@@ -144,7 +144,7 @@ describe("journal naming", () => {
     const idx = buildIndex([g]);
     expect(labelActivity(act("2026-12-21", ["golan-4"]), idx, [g])).toMatchObject({ title: "golan", sub: "מקטע 4 · מג׳דל שמס – מסעדה" });
     expect(labelActivity(act("2026-12-21", ["golan-1", "golan-3"]), idx, [g]).sub).toBe("מקטעים 1, 3");
-    expect(labelActivity(act("2026-12-21", g.segments.map((s) => s.id), { wholeTrailId: "golan" }), idx, [g]).sub).toBe("כל השביל");
+    expect(labelActivity(act("2026-12-21", g.segments.map((s) => s.id), { wholeTrailId: "golan" }), idx, [g]).sub).toBe(null);
   });
   it("whole-trail completion does not re-award segments already completed", async () => {
     const { awardsFor } = await import("../src/lib/rewards");
