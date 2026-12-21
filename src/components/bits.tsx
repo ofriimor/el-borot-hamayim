@@ -110,7 +110,7 @@ export function Blaze({ t, className = "" }: { t: Trail; className?: string }) {
 }
 
 /** The real route outline, drawn from its geometry. */
-export function RouteGlyph({ lines, stroke = "#DF4E53", className = "" }: { lines: [number, number][][]; stroke?: string; className?: string }) {
+export function RouteGlyph({ lines, stroke = "#D34C5B", className = "" }: { lines: [number, number][][]; stroke?: string; className?: string }) {
   const all = lines.flat();
   if (all.length < 2) return null;
   const k = Math.cos(((all.reduce((a, p) => a + p[1], 0) / all.length) * Math.PI) / 180);
@@ -133,10 +133,10 @@ export function RouteGlyph({ lines, stroke = "#DF4E53", className = "" }: { line
 }
 
 /**
- * A vetted real photograph (credited). Without one: the route's real outline and
+ * A vetted real photograph (credited once, on the credits page). Without one: the route's real outline and
  * its trail blaze — never a stand-in photo of somewhere else.
  */
-export function TrailArt({ t, className = "", credit = false, rounded = "", sizes = "100vw", blaze = true, tone }: { t: Trail; className?: string; credit?: boolean; rounded?: string; sizes?: string; blaze?: boolean; tone?: { bg: string; fg: string } }) {
+export function TrailArt({ t, className = "", rounded = "", sizes = "100vw", blaze = true, tone }: { t: Trail; className?: string; /** @deprecated credits live on /credits */ credit?: boolean; rounded?: string; sizes?: string; blaze?: boolean; tone?: { bg: string; fg: string } }) {
   const [broken, setBroken] = useState(false);
   const pos = /\babsolute\b/.test(className) ? "" : "relative";
   if (t.photo && !broken)
@@ -153,11 +153,6 @@ export function TrailArt({ t, className = "", credit = false, rounded = "", size
           onError={() => setBroken(true)}
           className="absolute inset-0 h-full w-full object-cover"
         />
-        {credit && (
-          <a href={t.photo.page ?? t.photo.url} target="_blank" rel="noreferrer" className="absolute bottom-1.5 left-2 z-[1] max-w-[70%] truncate text-[9px] text-white/85 drop-shadow">
-            © {t.photo.credit}
-          </a>
-        )}
       </div>
     );
   const outline = t.lines.length ? t.lines : t.shape ?? [];
@@ -165,7 +160,7 @@ export function TrailArt({ t, className = "", credit = false, rounded = "", size
     <div className={`${pos} overflow-hidden ${tone ? "" : "tile-sky"} ${rounded} ${className}`} style={tone ? { background: tone.bg } : undefined} aria-hidden="true">
       {outline.length ? (
         <>
-          <RouteGlyph lines={outline} stroke={tone?.fg ?? "#DF4E53"} className={tone ? "absolute inset-x-[12%] top-[8%] h-[52%] w-[76%]" : "absolute inset-[10%] h-[80%] w-[80%]"} />
+          <RouteGlyph lines={outline} stroke={tone?.fg ?? "#D34C5B"} className={tone ? "absolute inset-x-[12%] top-[8%] h-[52%] w-[76%]" : "absolute inset-[10%] h-[80%] w-[80%]"} />
           {blaze && !tone && <Blaze t={t} className="absolute bottom-[10%] right-[8%] h-[14%] max-h-6 min-h-3 aspect-[3/2]" />}
         </>
       ) : (
