@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* ---------- Borot: the app's own typeface (scripts/font) ---------- */
+/* Hebrew, digits and punctuation. Latin falls through to Rubik. */
+@font-face { font-family: "Borot"; src: url("/fonts/borot-400.woff2") format("woff2"); font-weight: 100 550; font-display: swap; }
+@font-face { font-family: "Borot"; src: url("/fonts/borot-600.woff2") format("woff2"); font-weight: 551 699; font-display: swap; }
+@font-face { font-family: "Borot"; src: url("/fonts/borot-800.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
+
 /* ---------- Brand palette & semantic tokens ---------- */
 @theme {
   /* v7 palette — water-blue ground, cream surfaces, the pack's red as the one loud colour. */
@@ -30,8 +36,8 @@
   --color-blush: #f6dfe1; /* pale pack red */
   --color-danger: #a93947;
 
-  --font-display: "Rubik", system-ui, -apple-system, sans-serif;
-  --font-sans: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Borot", "Rubik", system-ui, -apple-system, sans-serif;
+  --font-sans: "Borot", "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -89,8 +95,8 @@ h2,
 h3,
 .font-display {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  font-weight: 800;
+  letter-spacing: 0;
 }
 
 .num {
@@ -116,6 +122,8 @@ h3,
 }
 
 /* Buttons are text-first; these are the only two weights. */
+/* In the components layer, so size utilities on a button win over these defaults. */
+@layer components {
 .btn {
   display: inline-flex;
   align-items: center;
@@ -127,6 +135,7 @@ h3,
   font-weight: 700;
   font-size: 0.95rem;
   transition: transform 0.18s var(--ease-out-soft), background-color 0.2s, color 0.2s, opacity 0.2s;
+}
 }
 .btn:active {
   transform: scale(0.97);
@@ -154,6 +163,11 @@ h3,
 }
 .btn-accent:hover {
   background: #c2404f;
+}
+.btn-olive {
+  background: var(--color-olive-ink);
+  color: #fff;
+  box-shadow: 0 6px 16px -6px rgba(86, 102, 63, 0.6);
 }
 .btn-quiet {
   background: transparent;
@@ -297,22 +311,67 @@ h3,
 }
 
 /* ---------- Splash ---------- */
-@keyframes ripple {
-  0% { transform: scale(0.2); opacity: 0.9; }
-  100% { transform: scale(2.6); opacity: 0; }
+.sp { position: fixed; inset: 0; --line: 43dvh; --t: 1.45s; --d: .6s; --e: cubic-bezier(.5,0,.18,1); --tile: 440px; transition: transform .7s cubic-bezier(.6,0,.2,1); }
+.sp > * { position: absolute; inset: 0; display: block; }
+.sp-sky { overflow: hidden; background: var(--color-sky); }
+.sp-name { position: absolute; inset-inline: 0; top: calc(var(--line) + 7dvh); display: grid; justify-items: center; font-weight: 800; font-size: min(19.5vw, 13dvh, 132px); line-height: 1.04; }
+.sp-name > span { display: block; overflow: hidden; padding-block: .1em .16em; margin-block-end: -.2em; }
+.sp-name i { display: block; font-style: normal; animation: sp-word .7s .04s var(--ease-out-soft) both; }
+.sp-name > span + span i { animation-delay: .13s; }
+@keyframes sp-word { from { transform: translateY(112%); } to { transform: none; } }
+/* Water: the outer span rises, the inner one drifts sideways by one wave. Inside the front layer two more spans cancel both, so the name stands still. */
+.sp .sp-rise { top: var(--line); inset-block-end: 0; animation: sp-rise var(--t) var(--d) var(--e) both; }
+.sp-rise > span {
+  position: absolute; inset-block: 0; left: 0; width: calc(100vw + var(--tile)); display: block;
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20Q100-14 200 20T400 20V41H0Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--wave) 0 0 / var(--tile) 30px repeat-x, linear-gradient(#000 0 0) 0 29px / 100% 100% no-repeat;
+  mask: var(--wave) 0 0 / var(--tile) 30px repeat-x, linear-gradient(#000 0 0) 0 29px / 100% 100% no-repeat;
+  animation: sp-flow 3.4s linear infinite;
 }
-@keyframes drop {
-  0% { transform: translateY(-140px) scale(0.6); opacity: 0; }
-  55% { opacity: 1; }
-  100% { transform: translateY(0) scale(1); opacity: 1; }
-}
-@keyframes splash-out {
-  to { opacity: 0; transform: scale(1.06); visibility: hidden; }
-}
-@keyframes word-in {
-  from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
-  to { opacity: 1; transform: none; filter: none; }
-}
+.sp-back { margin-top: -34px; }
+.sp-back > span { background: #8fc3d8; animation-duration: 5.4s; animation-direction: reverse; }
+.sp-mid { margin-top: -15px; }
+.sp-mid > span { background: #4c8b9d; animation-duration: 4.3s; animation-delay: -1.7s; }
+.sp > .sp-front { inset-block-end: -4px; }
+.sp-front > span { background: linear-gradient(180deg, #2c626f 0%, #264a52 34%, #253c40 70%); }
+.sp-still-x { position: absolute; inset-block: 0; left: 0; width: 100vw; display: block; animation: sp-unflow 3.4s linear infinite; }
+.sp-still-y { position: absolute; inset-inline: 0; top: calc(var(--line) * -1); height: 100dvh; display: block; animation: sp-unrise var(--t) var(--d) var(--e) both; }
+@keyframes sp-rise { from { transform: translateY(64dvh); } to { transform: none; } }
+@keyframes sp-unrise { from { transform: translateY(-64dvh); } to { transform: none; } }
+@keyframes sp-flow { to { transform: translateX(calc(var(--tile) * -1)); } }
+@keyframes sp-unflow { to { transform: translateX(var(--tile)); } }
+/* The pack stands above the name; when the water arrives it lifts and floats, a little under the surface. */
+.sp > .sp-pack { --s: min(56vw, 29dvh); inset: auto; left: calc(50% - var(--s) / 2); top: calc(var(--line) + 42px - var(--s)); width: var(--s); height: var(--s); transform-origin: 50% 80%; animation: sp-in .6s var(--ease-out-soft) both, sp-float 1.9s 1.45s cubic-bezier(.35,0,.3,1) both; }
+@keyframes sp-in { from { opacity: 0; transform: translateY(-8px) scale(.94); } to { opacity: 1; transform: translateY(-8px); } }
+@keyframes sp-float { 0% { transform: translateY(-8px); } 28% { transform: translateY(-15px) rotate(-4deg); } 58% { transform: translateY(2px) rotate(2.6deg); } 82% { transform: translateY(-4px) rotate(-1.4deg); } 100% { transform: none; } }
+/* Leaving: everything slides up, trailing a wave. */
+.sp > .sp-lip { inset: auto 0; top: calc(100% - 3px); height: 40px; background: #253c40; --lip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V20Q300-14 200 20T0 20Z'/%3E%3C/svg%3E"); -webkit-mask: var(--lip) 0 0 / var(--tile) 40px repeat-x; mask: var(--lip) 0 0 / var(--tile) 40px repeat-x; }
+.sp:not(.sp-leave) > .sp-lip { visibility: hidden; }
+.sp-leave { transform: translateY(calc(-100% - 42px)); pointer-events: none; }
+
+/* ---------- Opening a trail: the card's photo grows into the page ---------- */
+[data-trail-hero] { view-transition-name: trail-photo; }
+::view-transition-group(trail-photo) { animation-duration: .5s; animation-timing-function: cubic-bezier(.32,.72,0,1); }
+::view-transition-old(trail-photo), ::view-transition-new(trail-photo) { height: 100%; width: 100%; object-fit: cover; overflow: clip; animation-duration: .32s; }
+::view-transition-old(root) { animation-duration: .22s; }
+::view-transition-new(root) { animation-duration: .38s; }
+.tabbar { view-transition-name: tabbar; }
+::view-transition-group(tabbar) { z-index: 5; }
+/* Page content follows in small steps. */
+.settle > * { animation: settle .6s cubic-bezier(.22,1,.36,1) both; }
+.settle > :nth-child(2) { animation-delay: .05s; }
+.settle > :nth-child(3) { animation-delay: .1s; }
+.settle > :nth-child(n+4) { animation-delay: .15s; }
+@keyframes settle { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+.page-in { animation: page-in .3s ease-out both; }
+.vt .page-in { animation: none; }
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+/* Modal sheet: slides up from the edge, the page dims behind it. */
+.sheet-up { animation: sheet-up .5s cubic-bezier(.32,.72,0,1) both; }
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+.dim-in { animation: page-in .3s ease-out both; }
+.zoom-settle { animation: zoom-settle .9s cubic-bezier(.22,1,.36,1) both; }
+@keyframes zoom-settle { from { transform: scale(1.12); } to { transform: none; } }
 
 .hairline {
   border-color: var(--color-rule);
@@ -355,16 +414,6 @@ h3,
   }
 }
 
-/* MapLibre: keep attribution legible and on-brand */
-.maplibregl-ctrl-attrib {
-  font-family: var(--font-sans) !important;
-  font-size: 10px !important;
-  background: rgba(255, 255, 255, 0.7) !important;
-  border-radius: 12px !important;
-}
-.maplibregl-ctrl-attrib a {
-  color: var(--color-slate) !important;
-}
 
 .pop {
   animation: pop 0.55s var(--ease-out-soft) both;
@@ -415,20 +464,6 @@ h3,
   border-bottom: 1px solid rgba(37, 60, 64, 0.06);
 }
 
-/* Map credits (required by the OpenStreetMap licence) fold into a small "i" under the search bar. */
-.map-full .maplibregl-ctrl-top-left { top: var(--map-controls-top, 0); }
-/* Collapsed to a faint "i" from the first frame; the credit text shows only when the "i" is tapped. */
-.maplibregl-ctrl-attrib.maplibregl-compact { min-height: 22px; }
-.maplibregl-ctrl-attrib.maplibregl-compact:not(.ebh-open) { padding: 0 !important; background: transparent !important; }
-.maplibregl-ctrl-attrib.maplibregl-compact:not(.ebh-open) .maplibregl-ctrl-attrib-inner { display: none; }
-.maplibregl-ctrl-attrib.ebh-open { background: rgba(248, 246, 240, 0.9) !important; }
-.maplibregl-ctrl-attrib-button { opacity: 0.35; width: 22px !important; height: 22px !important; background-size: 18px !important; }
-.leaflet-control-attribution {
-  font-family: var(--font-sans) !important;
-  font-size: 8px !important;
-  opacity: 0.55;
-  background: transparent !important;
-}
 .ebh-tip {
   font-family: var(--font-sans);
   font-weight: 700;
@@ -437,40 +472,6 @@ h3,
   background: rgba(250, 248, 244, 0.92);
   border: 0;
   box-shadow: 0 1px 6px rgba(37, 60, 64, 0.15);
-}
-
-/* ---------- Logo animation (splash) ---------- */
-/* Layers cut from the logo itself (scripts/brand-layers.py): the packed bag waits, the water bottle drops in
-   and slides down behind the pocket mesh, the bag gives under the weight, and the ground ripples like water. */
-.pa { position: relative; --t: var(--pa-delay, 0s); }
-.pa img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.pa-stack { position: absolute; inset: 0; transform-origin: 50% 92%; animation: pa-in .55s var(--t) cubic-bezier(.2,.9,.3,1) both, pa-give .5s calc(var(--t) + 1.08s) cubic-bezier(.3,1.4,.5,1); }
-.pa-bottle { transform-origin: 70% 64%; animation: pa-bottle .9s calc(var(--t) + .4s) cubic-bezier(.5,0,.6,1) both; }
-.pa-patch { animation: pa-out .14s calc(var(--t) + 1.02s) linear forwards; }
-.pa-mesh { transform-origin: 70% 64%; animation: pa-mesh .45s calc(var(--t) + 1.08s) ease-out; }
-.pa-ripple { position: absolute; left: 50%; top: 91%; width: 70%; aspect-ratio: 4 / 1; margin: 0 0 0 -35%; translate: 0 -50%; border-radius: 50%; border: 2px solid rgba(255,255,255,.9); opacity: 0; animation: pa-ripple 1.3s calc(var(--t) + 1.08s + var(--d, 0s)) cubic-bezier(.2,.7,.3,1) forwards; }
-.pa-drop { position: absolute; left: 70%; top: 63%; width: 3.2%; aspect-ratio: 1; border-radius: 50%; background: #9ecbe3; box-shadow: inset 0 0 0 1.5px #0b2230; opacity: 0; animation: pa-drop .7s calc(var(--t) + 1.05s) cubic-bezier(.2,.8,.4,1) forwards; }
-@keyframes pa-out { to { opacity: 0; } }
-@keyframes pa-in { from { opacity: 0; transform: translateY(4%) scale(.94); } to { opacity: 1; transform: none; } }
-@keyframes pa-bottle {
-  0% { transform: translateY(-62%) rotate(-16deg); opacity: 0; }
-  12% { opacity: 1; }
-  55% { transform: translateY(-14%) rotate(-4deg) scaleY(1.06); }
-  76% { transform: translateY(1.2%) rotate(0) scaleY(.97); }
-  90% { transform: translateY(-.8%) scaleY(1.01); }
-  100% { transform: none; opacity: 1; }
-}
-@keyframes pa-give { 0%, 100% { transform: none; } 35% { transform: scale(1.03, .955); } 70% { transform: scale(.99, 1.015); } }
-@keyframes pa-mesh { 0%, 100% { transform: none; } 40% { transform: scale(1.06, .96); } }
-@keyframes pa-ripple { 0% { opacity: .9; transform: scale(.55); } 100% { opacity: 0; transform: scale(1.7); } }
-@keyframes pa-drop {
-  0% { opacity: 1; transform: translate(0, 0) scale(.6); }
-  60% { opacity: 1; transform: translate(var(--x), -260%) scale(1); }
-  100% { opacity: 0; transform: translate(calc(var(--x) * 1.5), -80%) scale(.8); }
-}
-@keyframes pa-ring {
-  from { transform: scale(.6); opacity: .7; }
-  to { transform: scale(1.7); opacity: 0; }
 }
 
 /* content of a freshly opened route sheet settles in with the sheet */

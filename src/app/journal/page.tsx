@@ -1,15 +1,16 @@
 "use client";
 import Link from "next/link";
 import { useMemo } from "react";
-import { EmptyState, TrailArt } from "@/components/bits";
-import PhotoThumb from "@/components/PhotoThumb";
 import { Backpack } from "@/components/brand";
+import HikeCard from "@/components/HikeCard";
 import { buildIndex, useProgress, useTrailData } from "@/lib/data";
-import { formatDuration, formatKm } from "@/lib/geo";
+import { formatKm } from "@/lib/geo";
 import { labelActivity } from "@/lib/journal";
 import { segmentKm, sortActivities } from "@/lib/rewards";
-import { heDate } from "@/lib/shareCard";
 import { useAppState } from "@/lib/store";
+import type { Activity } from "@/lib/types";
+
+const MONTHS = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"];
 
 export default function JournalPage() {
   const { data } = useTrailData();
@@ -17,91 +18,148 @@ export default function JournalPage() {
   const trails = useMemo(() => data?.trails ?? [], [data]);
   const progress = useProgress(trails, activities);
   const index = useMemo(() => buildIndex(trails), [trails]);
-  const sorted = useMemo(() => sortActivities(activities).reverse(), [activities]);
   const pointsByAct = useMemo(() => {
     const m = new Map<string, number>();
     for (const tx of progress.ledger) m.set(tx.activityId, (m.get(tx.activityId) ?? 0) + tx.points);
     return m;
   }, [progress.ledger]);
-  const kmOf = (segIds: string[]) => segIds.reduce((x, id) => {
-    const e = index.get(id);
-    return x + (e ? segmentKm(e.seg, e.trail) ?? 0 : 0);
-  }, 0);
-  const totalKm = sorted.reduce((x, a) => x + (a.distanceKm ?? kmOf(a.segmentIds)), 0);
+  const hikes = useMemo(
+    () =>
+      sortActivities(activities)
+        .reverse()
+        .map((a) => {
+          const seg = a.segmentIds.reduce((x, id) => {
+            const e = index.get(id);
+            return x + (e ? segmentKm(e.seg, e.trail) ?? 0 : 0);
+          }, 0);
+          return { a, km: a.distanceKm ?? (seg || null) };
+        }),
+    [activities, index],
+  );
+  const months = useMemo(() => {
+    const m = new Map<string, typeof hikes>();
+    for (const h of hikes) m.set(h.a.date.slice(0, 7), [...(m.get(h.a.date.slice(0, 7)) ?? []), h]);
+    return [...m.entries()];
+  }, [hikes]);
 
+  if (!activities.length) return <Empty photos={trails.filter((t) => t.kind !== "local" && t.photo).slice(0, 3).map((t) => t.photo!.small ?? t.photo!.url)} />;
+
+  const totalKm = hikes.reduce((x, h) => x + (h.km ?? 0), 0);
   return (
-    <div className="max-w-3xl mx-auto">
-      <header className="px-[var(--page-x)] lg:px-8 pt-[calc(var(--safe-top)+1.25rem)] lg:pt-8 pb-2 flex items-center justify-between">
+    <div className="mx-auto max-w-3xl px-[var(--page-x)] lg:px-8">
+      <header className="flex items-center justify-between gap-3 pt-[calc(var(--safe-top)+1.25rem)] lg:pt-8">
         <h1 className="text-[2.4rem] leading-none text-slate">היומן</h1>
-        <Link href="/journal/new" className="btn btn-primary min-h-[44px]">
+        <Link href="/journal/new" className="btn btn-primary min-h-[48px] ps-4 pe-5">
+          <Plus />
           רישום טיול
         </Link>
       </header>
 
-      {activities.length > 0 && (
-        <dl className="mx-[var(--page-x)] lg:mx-8 mt-4 grid grid-cols-3 rounded-[26px] tile-sky text-slate">
-          {[
-            ["טיולים", sorted.length.toLocaleString("he-IL")],
-            ["ק״מ", formatKm(totalKm, 0)],
-            ["מוצ׳ילות", progress.totalPoints.toLocaleString("he-IL")],
-          ].map(([l, v], i) => (
-            <div key={l} className={`px-4 py-4 text-center ${i ? "border-s border-white/60" : ""}`}>
-              <dd className="num text-[1.6rem] leading-none">{v}</dd>
-              <dt className="mt-1 text-[12px] font-medium text-slate/65">{l}</dt>
-            </div>
-          ))}
-        </dl>
-      )}
+      <section aria-label="סיכום" className="mt-5 grid grid-cols-[1.35fr_1fr] grid-rows-2 gap-3">
+        <div className="row-span-2 flex min-h-[204px] flex-col justify-between overflow-hidden rounded-[30px] tile-deep p-5">
+          <div>
+            <div className="num text-[3.3rem] leading-none text-cream">{formatKm(totalKm, 0)}</div>
+            <div className="mt-1.5 text-[15px] text-cream/80">ק״מ ברגליים</div>
+          </div>
+          <KmBars hikes={hikes} />
+        </div>
+        <div className="flex flex-col justify-between rounded-[26px] bg-olive-ink p-4 text-white">
+          <div className="num text-[2rem] leading-none">{hikes.length.toLocaleString("he-IL")}</div>
+          <div className="text-[14px] text-white/85">{hikes.length === 1 ? "טיול" : "טיולים"}</div>
+        </div>
+        <Link href="/profile" className="relative flex flex-col justify-between overflow-hidden rounded-[26px] bg-red p-4 text-white">
+          <Backpack size={64} className="absolute -bottom-2 -left-2 rotate-[-10deg]" />
+          <div className="num text-[2rem] leading-none">{progress.totalPoints.toLocaleString("he-IL")}</div>
+          <div className="text-[14px] text-white/90">מוצ׳ילות</div>
+        </Link>
+      </section>
 
-      {!activities.length && (
-        <EmptyState title="היומן מחכה לטיול הראשון" body="סמנו מסלול שעשיתם — מהמפה, מעמוד המסלול או מכאן.">
-          <Link href="/trails" className="btn btn-primary">
-            בחירת מסלול
-          </Link>
-        </EmptyState>
-      )}
-
-      {sorted.length > 0 && (
-        <section className="mt-6 px-[var(--page-x)] lg:px-8" aria-label="הטיולים שלי">
-          <ul className="grid gap-3">
-            {sorted.map((a) => {
-              const L = labelActivity(a, index, trails);
-              const km = a.distanceKm ?? (kmOf(a.segmentIds) || null);
-              const pts = pointsByAct.get(a.id) ?? 0;
-              return (
-                <li key={a.id}>
-                  <Link href={`/journal/${a.id}`} className="card flex items-center gap-3.5 p-2.5 pe-3.5 transition-transform active:scale-[.99]">
-                    {a.photoIds[0] ? (
-                      <PhotoThumb id={a.photoIds[0]} className="h-[78px] w-[78px] shrink-0 rounded-[18px] object-cover" />
-                    ) : L.trail ? (
-                      <TrailArt t={L.trail} className="h-[78px] w-[78px] shrink-0" rounded="rounded-[18px]" sizes="72px" />
-                    ) : (
-                      <span className="h-[78px] w-[78px] shrink-0 rounded-[18px] bg-sand" />
-                    )}
-                    <div className="min-w-0 flex-1">
-                      <div className="truncate font-display text-[1.08rem] font-semibold leading-tight text-slate">{L.title}</div>
-                      {L.sub && <div className="truncate text-[13.5px] font-medium text-brown">{L.sub}</div>}
-                      <div className="mt-0.5 truncate text-[13px] text-mute">
-                        {[km != null ? `${formatKm(km)} ק״מ` : null, a.durationMin ? formatDuration(a.durationMin) : null, heDate(a.date)].filter(Boolean).join(" · ")}
-                      </div>
-                    </div>
-                    <div className="shrink-0 text-center">
-                      {pts > 0 ? (
-                        <span className="flex items-center gap-1">
-                          <span className="num signed text-[14px] text-slate">+{pts}</span>
-                          <Backpack size={22} />
-                        </span>
-                      ) : (
-                        <span className="text-[12px] font-bold text-faint">חוזר</span>
-                      )}
-                    </div>
-                  </Link>
-                </li>
-              );
-            })}
+      {months.map(([m, list], mi) => (
+        <section key={m} className="mt-8" aria-labelledby={`m-${m}`}>
+          <div className="flex items-baseline justify-between">
+            <h2 id={`m-${m}`} className="text-[1.5rem] text-slate">
+              {MONTHS[Number(m.slice(5)) - 1]} <span className="num font-normal text-mute">{m.slice(0, 4)}</span>
+            </h2>
+            {list.some((h) => h.km) && (
+              <span className="text-[14px] text-mute">
+                <span className="num">{formatKm(list.reduce((x, h) => x + (h.km ?? 0), 0), 0)}</span> ק״מ
+              </span>
+            )}
+          </div>
+          <ul className="mt-3 grid gap-3">
+            {list.map(({ a, km }, i) => (
+              <li key={a.id}>
+                <HikeCard a={a} km={km} label={labelActivity(a, index, trails)} points={pointsByAct.get(a.id) ?? 0} big={mi === 0 && i === 0} />
+              </li>
+            ))}
           </ul>
         </section>
-      )}
+      ))}
+    </div>
+  );
+}
+
+const Plus = () => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" aria-hidden="true">
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+);
+
+/** Km in each of the last six months; this month is on the left, where the eye ends in Hebrew. */
+function KmBars({ hikes }: { hikes: { a: Activity; km: number | null }[] }) {
+  const now = new Date();
+  const bars = Array.from({ length: 6 }, (_, i) => {
+    const d = new Date(now.getFullYear(), now.getMonth() - 5 + i, 1);
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    return { key, name: MONTHS[d.getMonth()], km: hikes.reduce((x, h) => x + (h.a.date.startsWith(key) ? h.km ?? 0 : 0), 0) };
+  });
+  const max = Math.max(...bars.map((b) => b.km));
+  if (!max) return <p className="text-[13px] text-cream/70">הטיול הבא יפתח את הגרף של החודשים האחרונים.</p>;
+  return (
+    <ul className="flex h-[78px] items-end gap-2" aria-label="ק״מ בששת החודשים האחרונים">
+      {bars.map((b) => (
+        <li key={b.key} className="flex h-full flex-1 flex-col items-center justify-end gap-1" title={`${b.name}: ${formatKm(b.km, 0)} ק״מ`}>
+          <span className="sr-only">{`${b.name}: ${formatKm(b.km, 0)} ק״מ`}</span>
+          <span aria-hidden="true" className="w-full rounded-[6px]" style={{ height: b.km ? `${Math.max(12, (b.km / max) * 100)}%` : 5, background: b.km ? "#C6E3F1" : "rgba(198,227,241,.25)" }} />
+          <span aria-hidden="true" className="num text-[11px] leading-none text-cream/70">
+            {Number(b.key.slice(5))}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Before the first hike: somewhere to go, and two clearly different next steps. */
+function Empty({ photos }: { photos: string[] }) {
+  return (
+    <div className="mx-auto max-w-3xl px-[var(--page-x)] lg:px-8">
+      <h1 className="pt-[calc(var(--safe-top)+1.25rem)] text-[2.4rem] leading-none text-slate lg:pt-8">היומן</h1>
+      <section className="mt-5 overflow-hidden rounded-[34px] tile-deep px-6 pb-6 pt-9">
+        <div className="relative mx-auto h-[210px] max-w-[320px]" aria-hidden="true">
+          {[
+            { r: 8, x: "52%", y: 26 },
+            { r: -9, x: "0%", y: 18 },
+            { r: -1, x: "25%", y: 0 },
+          ].map((p, i) => (
+            <span key={i} className="absolute block h-[176px] w-[50%] overflow-hidden rounded-[20px] border-[5px] border-cream bg-olive shadow-[0_18px_30px_-14px_rgba(0,0,0,.6)]" style={{ insetInlineStart: p.x, top: p.y, transform: `rotate(${p.r}deg)` }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {photos[i] && <img src={photos[i]} alt="" className="h-full w-full object-cover" />}
+            </span>
+          ))}
+        </div>
+        <h2 className="mt-6 text-[1.9rem] leading-tight text-cream">הטיול הראשון שלכם מתחיל כאן</h2>
+        <p className="mt-2 text-[16px] leading-relaxed text-cream/85">רשמו טיול שכבר עשיתם, או מצאו את הבא.</p>
+        <div className="mt-5 grid gap-2.5">
+          <Link href="/journal/new" className="btn btn-primary min-h-[54px] text-[1.05rem]">
+            <Plus />
+            רישום טיול
+          </Link>
+          <Link href="/trails" className="btn min-h-[54px] bg-sky text-[1.05rem] text-slate">
+            בחירת מסלול
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

@@ -2,15 +2,17 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import Badge from "@/components/Badge";
+import { Avatar, RegionBars } from "@/components/SocialBits";
 import { Backpack } from "@/components/brand";
 import { computeAchievements } from "@/lib/achievements";
-import { REGION_LABEL, useProgress, useTrailData } from "@/lib/data";
+import { useProgress, useTrailData } from "@/lib/data";
 import { formatKm } from "@/lib/geo";
-import { REGION_TONE } from "@/lib/regions";
 import { heDate } from "@/lib/shareCard";
-import { friendCards, localAvatar, setAvatar, useSession, type FriendCard } from "@/lib/social";
+import { friendCards, useSession, type FriendCard } from "@/lib/social";
+import { regionTotals } from "@/lib/sync";
+import AvatarPicker from "@/components/AvatarPicker";
+import CountryDots from "@/components/CountryDots";
 import { useAppState } from "@/lib/store";
-import type { Region } from "@/lib/types";
 
 /** The passport: what you've collected, your six achievements, and where in the country you walk. */
 export default function ProfilePage() {
@@ -20,28 +22,16 @@ export default function ProfilePage() {
   const p = useProgress(trails, activities);
   const achievements = useMemo(() => computeAchievements(trails, activities, p), [trails, activities, p]);
   const session = useSession();
-  const name = session.profile?.display_name || "המטייל/ת";
+  const name = session.profile?.display_name || "הדרכון שלי";
 
-  // Where you walk: routes and km per region (the national trail is spread over every region, so it's left out).
-  const regions = useMemo(() => {
-    const m = new Map<Region, { routes: number; km: number }>();
-    for (const t of trails) {
-      const b = p.byTrail.get(t.id);
-      if (!b?.done || !t.region || t.region === "national") continue;
-      const v = m.get(t.region) ?? { routes: 0, km: 0 };
-      v.routes++;
-      v.km += b.km;
-      m.set(t.region, v);
-    }
-    return [...m.entries()].map(([r, v]) => ({ r, ...v })).sort((a, b) => b.routes - a.routes || b.km - a.km);
-  }, [trails, p]);
+  const regions = useMemo(() => regionTotals(trails, p), [trails, p]);
   const routesDone = [...p.byTrail.values()].filter((b) => b.done > 0).length;
   const earned = achievements.filter((a) => a.earned).length;
 
   return (
     <div className="max-w-3xl mx-auto px-[var(--page-x)] lg:px-8 pt-[calc(var(--safe-top)+1.25rem)] lg:pt-8">
       <header className="flex items-center gap-3">
-        <Avatar name={name} url={session.profile?.avatar_url ?? null} />
+        <AvatarPicker name={name} url={session.profile?.avatar_url ?? null} />
         <div className="min-w-0 flex-1">
           <h1 className="text-[2rem] leading-none text-slate">הדרכון</h1>
           <p className="mt-1 truncate text-[14px] text-mute">{name}</p>
@@ -97,35 +87,16 @@ export default function ProfilePage() {
       {/* Where you walk */}
       <section className="mt-9 mb-4" aria-labelledby="where-h">
         <h2 id="where-h" className="text-[1.45rem] text-slate">
-          איפה את/ה מטייל/ת
+          איפה טיילתם
         </h2>
-        <div className="mt-3 card flex gap-4 p-4">
-          <CountryDots trails={trails} walked={new Set([...p.byTrail.entries()].filter(([, b]) => b.done > 0).map(([id]) => id))} top={regions[0]?.r ?? null} />
+        <div className="mt-3 flex gap-5 rounded-[28px] tile-deep p-5">
+          <CountryDots trails={trails} walked={new Set([...p.byTrail.entries()].filter(([, b]) => b.done > 0).map(([id]) => id))} />
           <div className="min-w-0 flex-1 py-1">
             {regions.length ? (
-              <>
-                <div className="text-[12.5px] font-medium text-mute">הכי הרבה ב</div>
-                <div className="mt-0.5 text-[1.3rem] font-bold leading-tight text-slate">{REGION_LABEL[regions[0].r]}</div>
-                <div className="text-[13px] text-mute">
-                  {regions[0].routes} מסלולים · {formatKm(regions[0].km, 0)} ק״מ
-                </div>
-                <ul className="mt-4 grid gap-2.5">
-                  {regions.map(({ r, routes }) => (
-                    <li key={r}>
-                      <div className="flex items-center justify-between text-[13px]">
-                        <span className="font-semibold text-slate">{REGION_LABEL[r]}</span>
-                        <span className="num text-mute">{routes}</span>
-                      </div>
-                      <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-sand">
-                        <div className="h-full rounded-full" style={{ width: `${(routes / regions[0].routes) * 100}%`, background: `linear-gradient(90deg, ${REGION_TONE[r].bg}, ${REGION_TONE[r].bg}cc)` }} />
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </>
+              <RegionBars regions={regions} />
             ) : (
-              <div className="grid h-full content-center gap-3">
-                <p className="text-[15px] leading-relaxed text-slate">כל נקודה במפה היא מסלול. סמנו טיול ראשון — והמפה תתחיל להתמלא בכחול.</p>
+              <div className="grid h-full content-center gap-4">
+                <p className="text-[15.5px] leading-relaxed text-cream/90">כל נקודה היא מסלול. סמנו טיול ראשון והמפה תתחיל להידלק.</p>
                 <Link href="/trails" className="btn btn-primary min-h-[46px] justify-self-start">
                   למסלולים
                 </Link>
@@ -146,154 +117,84 @@ export default function ProfilePage() {
           <p className="mt-2 rounded-2xl bg-sand px-4 py-3 text-[14px]">
             ק״מ × 5 + שעות הליכה × 6 + מטרים של עלייה ÷ 50
           </p>
-          <p className="mt-2">ואז כפול רמת הקושי: קל ×1, בינוני ×1.15, קשה ×1.35, מאתגר ×1.55. מוצ׳ילות ניתנות רק בפעם הראשונה שמסמנים מסלול.</p>
+          <p className="mt-2">ואז כפול רמת הקושי: קל ×1, בינוני ×1.15, קשה ×1.35, למיטיבי לכת ×1.55. מוצ׳ילות ניתנות רק בפעם הראשונה שמסמנים מסלול.</p>
+          <p className="mt-4 text-[13px] text-mute">
+            נתוני המסלולים מ־OpenStreetMap, הגבהים ממודל גובה לווייני.{" "}
+            <Link href="/credits" className="underline underline-offset-4">
+              מקורות ותודות
+            </Link>
+          </p>
         </div>
       </details>
 
-      <p className="mt-6 mb-2 text-center">
-        <Link href="/credits" className="text-[13px] font-semibold text-slate/60 underline underline-offset-4">
-          קרדיטים לתמונות ולמפה
-        </Link>
-      </p>
     </div>
   );
 }
 
 function Pill({ v, l }: { v: string; l: string }) {
   return (
-    <div className="rounded-[18px] bg-white/10 px-3 py-2.5 text-center shadow-[inset_0_0_0_1px_rgba(255,255,255,.12)]">
-      <dd className="num text-[1.3rem] leading-none text-cream">{v}</dd>
-      <dt className="mt-1 text-[12px] font-medium text-cream/65">{l}</dt>
+    <div className="rounded-[18px] bg-white/10 px-3 py-3 text-center shadow-[inset_0_0_0_1px_rgba(255,255,255,.12)]">
+      <dd className="num text-[1.4rem] leading-none text-cream">{v}</dd>
+      <dt className="mt-1.5 text-[12.5px] text-cream/75">{l}</dt>
     </div>
   );
 }
 
-/** Israel drawn only from the trails themselves: one dot per route, the ones you've walked in water blue. */
-function CountryDots({ trails, walked, top }: { trails: import("@/lib/types").Trail[]; walked: Set<string>; top: Region | null }) {
-  const lon0 = 34.2,
-    lat1 = 33.38,
-    k = Math.cos((31.5 * Math.PI) / 180),
-    sc = 92 / (1.78 * k); // a true-proportion projection that fits the 100×280 frame
-  const pts = trails
-    .filter((t) => t.region !== "national")
-    .map((t) => ({ t, a: t.start ?? t.center ?? null }))
-    .filter((x): x is { t: import("@/lib/types").Trail; a: [number, number] } => !!x.a);
-  const X = (lon: number) => 4 + (lon - lon0) * k * sc;
-  const Y = (lat: number) => 10 + (lat1 - lat) * sc;
-  return (
-    <svg viewBox="0 0 100 280" className="h-[300px] w-[108px] shrink-0" aria-label="מפת המסלולים שלך" role="img">
-      <rect x="0" y="0" width="100" height="280" rx="22" fill="#E3F1F0" />
-      {pts
-        .filter((x) => !walked.has(x.t.id))
-        .map(({ t, a }) => (
-          <circle key={t.id} cx={X(a[0])} cy={Y(a[1])} r="1.9" fill={top && t.region === top ? "#C6E3F1" : "#C9DCDB"} />
-        ))}
-      {pts
-        .filter((x) => walked.has(x.t.id))
-        .map(({ t, a }) => (
-          <circle key={t.id} cx={X(a[0])} cy={Y(a[1])} r="4" fill="#7E906A" stroke="#fff" strokeWidth="1.5" />
-        ))}
-    </svg>
-  );
-}
-
-/** Your picture, with a "+" to pick one. Signed in it goes to your profile (friends see it); otherwise it stays on this device. */
-function Avatar({ name, url }: { name: string; url: string | null }) {
-  const [local, setLocal] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState(false);
-  useEffect(() => setLocal(localAvatar()), []);
-  const src = url ?? local;
-  return (
-    <label className="relative block h-16 w-16 shrink-0 cursor-pointer" aria-label="תמונת פרופיל">
-      {src ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt="" className={`h-16 w-16 rounded-full object-cover shadow-[0_0_0_3px_#fff,0_8px_18px_-8px_rgba(37,60,64,.5)] ${busy ? "opacity-50" : ""}`} />
-      ) : (
-        <span className="grid h-16 w-16 place-items-center rounded-full bg-white text-[1.6rem] font-bold text-slate shadow-[0_8px_18px_-8px_rgba(37,60,64,.4)]" aria-hidden="true">
-          {name.trim().charAt(0) || "מ"}
-        </span>
-      )}
-      <span className={`absolute -bottom-0.5 -left-0.5 grid h-7 w-7 place-items-center rounded-full text-white shadow-[0_0_0_2.5px_#fff] ${err ? "bg-slate" : "bg-red"}`} aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
-      </span>
-      <input
-        type="file"
-        accept="image/*"
-        className="sr-only"
-        onChange={async (e) => {
-          const f = e.target.files?.[0];
-          if (!f) return;
-          setBusy(true);
-          setErr(false);
-          try {
-            setLocal(await setAvatar(f));
-          } catch {
-            setErr(true);
-          } finally {
-            setBusy(false);
-          }
-        }}
-      />
-    </label>
-  );
-}
-
-/** Friends right under your numbers: their faces, or an invitation when there are none yet. */
+/** Friends right under your numbers, each with their backpacks; or an invitation when there are none yet. */
 function FriendsRow() {
   const session = useSession();
-  const [friends, setFriends] = useState<FriendCard[] | null>(null);
+  const [all, setAll] = useState<FriendCard[] | null>(null);
   useEffect(() => {
-    if (!session.user) return setFriends([]);
-    friendCards()
-      .then((f) => setFriends(f.filter((x) => x.status === "accepted")))
-      .catch(() => setFriends([]));
-  }, [session.user]);
-  if (friends === null) return null;
-  if (!friends.length)
-    return (
-      <Link href="/social" className="mt-3 flex min-h-[64px] items-center gap-3 rounded-[22px] bg-white px-4 py-3 shadow-[0_8px_24px_-14px_rgba(37,60,64,.35)]">
-        <span className="flex" aria-hidden="true">
-          {["#D34C5B", "#7E906A", "#253C40"].map((c, i) => (
-            <span key={c} className={`h-8 w-8 rounded-full shadow-[0_0_0_2.5px_#fff] ${i ? "-ms-2.5" : ""}`} style={{ background: c }} />
-          ))}
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-[15px] font-bold text-slate">צרפו חברים לאל בורות המים</span>
-          <span className="block text-[13px] text-mute">שלחו קישור וראו את הדרכון אחד של השני</span>
-        </span>
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="text-mute" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
-      </Link>
-    );
+    if (session.loading) return;
+    if (!session.user) return setAll([]);
+    friendCards().then(setAll).catch(() => setAll([]));
+  }, [session.user, session.loading]);
+  if (all === null) return <div className="mt-3 h-[76px]" />;
+  const friends = all.filter((f) => f.status === "accepted");
+  const asks = all.filter((f) => f.status === "pending" && f.incoming).length;
+  const Arrow = <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>;
   return (
-    <section className="mt-3 rounded-[22px] bg-white py-3 shadow-[0_8px_24px_-14px_rgba(37,60,64,.35)]" aria-label="חברים">
-      <div className="flex items-baseline justify-between px-4">
-        <h2 className="text-[15px] font-bold text-slate">חברים</h2>
-        <Link href="/social" className="text-[13px] font-semibold text-red-ink">הכל</Link>
-      </div>
-      <ul className="mt-2 flex gap-4 overflow-x-auto scroll-x px-4 pb-1">
-        {friends.map((f) => (
-          <li key={f.friendship_id} className="shrink-0">
-            <Link href={`/social/p/${f.other}`} className="flex w-16 flex-col items-center gap-1.5">
-              {f.avatar_url ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={f.avatar_url} alt="" className="h-14 w-14 rounded-full object-cover shadow-[0_0_0_2.5px_#C6E3F1]" />
-              ) : (
-                <span className="grid h-14 w-14 place-items-center rounded-full bg-cream text-[1.3rem] font-bold text-slate">{f.display_name.charAt(0)}</span>
-              )}
-              <span className="w-full truncate text-center text-[12.5px] font-semibold text-slate">{f.display_name}</span>
+    <section className="mt-3 grid gap-3" aria-label="חברים">
+      {asks > 0 && (
+        <Link href="/social" className="flex min-h-[60px] items-center gap-3 rounded-[22px] bg-red px-5 text-white shadow-[0_12px_24px_-14px_rgba(211,76,91,.9)]">
+          <span className="flex-1 text-[15.5px] font-bold">{asks === 1 ? "בקשת חברות חדשה מחכה לכם" : `${asks} בקשות חברות מחכות לכם`}</span>
+          {Arrow}
+        </Link>
+      )}
+      {!friends.length ? (
+        <Link href="/social" className="flex min-h-[76px] items-center gap-3.5 rounded-[24px] bg-olive-ink px-5 py-3 text-white shadow-[0_12px_24px_-16px_rgba(86,102,63,.9)]">
+          <span className="min-w-0 flex-1">
+            <span className="block text-[16.5px] font-bold">{session.user ? "הזמינו חברים" : "התחברו"}</span>
+            <span className="mt-0.5 block text-[13.5px] text-white/85">{session.user ? "וראו כמה מוצ׳ילות הם אספו" : "לשמור הכול ולראות כמה מוצ׳ילות החברים אספו"}</span>
+          </span>
+          {Arrow}
+        </Link>
+      ) : (
+        <div className="rounded-[26px] bg-cream py-4">
+          <div className="flex items-baseline justify-between px-5">
+            <h2 className="text-[1.1rem] text-slate">חברים</h2>
+            <Link href="/social" className="-my-3 inline-flex min-h-[44px] items-center text-[13.5px] font-semibold text-red-ink">
+              לכולם
             </Link>
-          </li>
-        ))}
-        <li className="shrink-0">
-          <Link href="/social" className="flex w-16 flex-col items-center gap-1.5" aria-label="הוספת חבר">
-            <span className="grid h-14 w-14 place-items-center rounded-full border-2 border-dashed border-olive/60 bg-leaf text-olive-ink">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
-            </span>
-            <span className="text-[12.5px] font-semibold text-olive-ink">הוספה</span>
-          </Link>
-        </li>
-      </ul>
+          </div>
+          <ul className="mt-2 flex gap-4 overflow-x-auto scroll-x px-5 pb-1">
+            {friends.map((f) => (
+              <li key={f.friendship_id} className="shrink-0">
+                <Link href={`/social/p/${f.other}`} className="flex w-[72px] flex-col items-center">
+                  <Avatar name={f.display_name} url={f.avatar_url} size={60} />
+                  <span className="mt-1.5 w-full truncate text-center text-[13px] font-semibold text-slate">{f.display_name || "חבר/ה"}</span>
+                  {f.total_points != null && (
+                    <span className="flex items-center gap-0.5">
+                      <span className="num text-[12.5px] text-mute">{f.total_points.toLocaleString("he-IL")}</span>
+                      <Backpack size={15} />
+                    </span>
+                  )}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }

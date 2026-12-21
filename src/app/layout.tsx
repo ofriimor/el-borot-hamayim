@@ -1,8 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/rubik/hebrew-400.css";
-import "@fontsource/rubik/hebrew-500.css";
-import "@fontsource/rubik/hebrew-600.css";
-import "@fontsource/rubik/hebrew-700.css";
 import "@fontsource/rubik/latin-400.css";
 import "@fontsource/rubik/latin-600.css";
 import "@fontsource/rubik/latin-700.css";
@@ -36,6 +32,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="he" dir="rtl">
+      <head>
+        <link rel="preload" href="/fonts/borot-800.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/borot-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       <body>
         <AppShell>{children}</AppShell>
       </body>

@@ -4,7 +4,9 @@ import { useState } from "react";
 import type { Progress } from "@/lib/data";
 import { trailKm } from "@/lib/filters";
 import { formatKm } from "@/lib/geo";
-import { DIFFICULTY_LABEL, potentialPoints, scoreFor, segmentDifficulty, segmentKm } from "@/lib/rewards";
+import { potentialPoints, scoreFor, segmentKm } from "@/lib/rewards";
+import { heightsOf, segmentGrade, trailGrade } from "@/lib/difficulty";
+import { DifficultyTag } from "./Difficulty";
 import { durationText, gainFact, hoursText, splitFact } from "@/lib/trailFacts";
 import type { Trail } from "@/lib/types";
 import { usePhotoTone } from "@/lib/photoTone";
@@ -40,8 +42,8 @@ export default function SelectionPanel({
   const reward = seg ? (done ? 0 : scoreFor(seg, trail).total) : potentialPoints(trail, progress.completedSegments);
   const estimate = seg?.kmQuality === "estimate";
   const km = seg && !single ? segmentKm(seg, trail) : trailKm(trail);
-  const diff = seg ? segmentDifficulty(seg, trail) : trail.official.difficulty ?? null;
-  const gain = single ? gainFact(trail)?.m ?? null : null;
+  const diff = seg ? segmentGrade(seg, trail) : trailGrade(trail);
+  const gain = (seg && !single ? heightsOf(trail, seg)?.gain : gainFact(trail)?.m) ?? null;
   const hours = seg ? scoreFor(seg, trail).hours : trail.segments.reduce((a, s) => a + scoreFor(s, trail).hours, 0);
   const photoTrail = seg && !single && seg.photo ? { ...trail, photo: seg.photo } : trail;
   const [recording, setRecording] = useState(false);
@@ -52,7 +54,7 @@ export default function SelectionPanel({
     <div className="pb-6 sheet-in">
       {/* The photo runs behind the title, numbers and actions, dissolving into its own tone and then into the sheet. */}
       <div className="relative -mt-5 overflow-hidden" style={{ background: tone, transition: "background-color .6s ease" }}>
-        <TrailArt t={photoTrail} className="absolute inset-x-0 top-0 h-[min(78vw,400px)] w-full" sizes="(min-width:1024px) 430px, 100vw" blaze={false} />
+        <TrailArt t={photoTrail} className="zoom-settle absolute inset-x-0 top-0 h-[min(78vw,400px)] w-full" sizes="(min-width:1024px) 430px, 100vw" blaze={false} />
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-[min(78vw,400px)]"
           style={{
@@ -66,7 +68,7 @@ export default function SelectionPanel({
         </button>
         {done && <span className="absolute top-3 right-3 z-[1] rounded-full bg-olive px-3 py-1 text-[12px] font-semibold text-white shadow">הושלם</span>}
 
-        <div className="relative px-4 pt-[min(48vw,250px)] pb-5 text-white">
+        <div className="settle relative px-4 pt-[min(48vw,250px)] pb-5 text-white">
           {seg && !single && (
             <p className="text-[13px] font-semibold text-white/80">
               מקטע {seg.n} · {seg.nameHe}
@@ -76,7 +78,7 @@ export default function SelectionPanel({
           <div className="mt-1 flex items-center gap-2 text-[13px] text-white/85">
             <Blaze t={trail} className="h-3 w-[18px]" />
             <span className="truncate">{regionText(trail)}</span>
-            {diff && <span className="shrink-0 rounded-full bg-white/15 px-2.5 py-0.5 text-[12px] font-semibold text-white backdrop-blur">{DIFFICULTY_LABEL[diff]}</span>}
+            {diff && <span className="shrink-0 rounded-full bg-white/15 px-2.5 py-0.5 text-[12px] font-semibold text-white backdrop-blur"><DifficultyTag grade={diff} light /></span>}
           </div>
 
           <dl className="mt-4 grid grid-cols-3 rounded-[20px] bg-white/12 py-3 text-center backdrop-blur-md shadow-[inset_0_0_0_1px_rgba(255,255,255,.18)]">

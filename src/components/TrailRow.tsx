@@ -1,21 +1,18 @@
 "use client";
 import Link from "next/link";
 import { formatKm } from "@/lib/geo";
-import { trailDifficulties, trailKm } from "@/lib/filters";
-import { DIFFICULTY_LABEL, potentialPoints, trailValue } from "@/lib/rewards";
+import { trailKm } from "@/lib/filters";
+import { trailGrade } from "@/lib/difficulty";
+import { potentialPoints, trailValue } from "@/lib/rewards";
 import type { Trail } from "@/lib/types";
 import { HeartCount } from "./Heart";
 import { Backpack } from "./brand";
+import { DifficultyTag } from "./Difficulty";
 import { regionText, TrailArt } from "./bits";
 
 export function kmText(t: Trail) {
   const km = trailKm(t);
   return km == null ? null : formatKm(km, km < 20 ? 1 : 0);
-}
-
-export function difficultyOf(t: Trail): string | null {
-  const d = t.official.difficulty ? [t.official.difficulty] : trailDifficulties(t);
-  return d.length ? (d.length > 1 ? `${DIFFICULTY_LABEL[d[0]]} עד ${DIFFICULTY_LABEL[d[d.length - 1]]}` : DIFFICULTY_LABEL[d[0]]) : null;
 }
 
 /**
@@ -25,16 +22,21 @@ export function difficultyOf(t: Trail): string | null {
  */
 export default function TrailRow({ t, p, completed, onClick, href }: { t: Trail; p?: { done: number; total: number }; completed?: Set<string>; onClick?: () => void; href?: string }) {
   const km = kmText(t);
-  const diff = difficultyOf(t);
+  const diff = trailGrade(t);
   const done = !!p && p.total > 0 && p.done === p.total;
   const value = completed ? potentialPoints(t, completed) : trailValue(t);
-  const meta = [regionText(t), km ? `${km} ק״מ` : null, diff].filter(Boolean) as string[];
+  const meta = [regionText(t), km ? `${km} ק״מ` : null].filter(Boolean) as string[];
   const inner = (
     <>
       <TrailArt t={t} className="h-[74px] w-[74px] shrink-0" rounded="rounded-[18px]" sizes="80px" />
       <div className="min-w-0 flex-1">
         <div className="truncate font-display text-[1.05rem] font-semibold leading-tight text-slate">{t.nameHe}</div>
         <div className="mt-1 truncate text-[13px] text-mute">{meta.join(" · ")}</div>
+        {diff && (
+          <div className="mt-1 text-[13px] font-semibold text-slate">
+            <DifficultyTag grade={diff} />
+          </div>
+        )}
         {p && p.done > 0 && !done && (
           <div className="mt-1.5 flex items-center gap-2">
             <div className="h-1 w-24 overflow-hidden rounded-full bg-slate/10">

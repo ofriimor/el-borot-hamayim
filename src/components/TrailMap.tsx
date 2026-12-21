@@ -203,11 +203,7 @@ function VectorMap({
       return () => {};
     }
     mapRef.current = map;
-    // OpenStreetMap / OpenFreeMap credit is required by the licence: kept, but folded into a small "i".
-    const attrib = new maplibregl.AttributionControl({ compact: true });
-    map.addControl(attrib, "top-left");
-    const attribEl = ref.current?.querySelector<HTMLElement>(".maplibregl-ctrl-attrib");
-    attribEl?.querySelector(".maplibregl-ctrl-attrib-button")?.addEventListener("click", () => attribEl.classList.toggle("ebh-open"));
+    // The map stays clean by the owner's decision; OpenStreetMap and OpenFreeMap are credited on /credits.
     map.touchZoomRotate.disableRotation();
     const styleTimer = setTimeout(() => {
       if (!map.isStyleLoaded()) cb.current.onFail("מפה בסיסית — רקע המפה לא נטען");

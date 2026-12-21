@@ -1,6 +1,6 @@
 /* אל בורות המים — service worker: app shell + trail data offline. Personal data lives in localStorage/IndexedDB. */
 const V = "ebh-1797888091";
-const SHELL = ["/", "/trails", "/journal", "/profile", "/manifest.webmanifest", "/icons/icon-192.png"];
+const SHELL = ["/", "/trails", "/journal", "/profile", "/manifest.webmanifest", "/icons/icon-192.png", "/fonts/borot-400.woff2", "/fonts/borot-600.woff2", "/fonts/borot-800.woff2", "/brand/pack-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL).catch(() => {})).then(() => self.skipWaiting()));
 });
@@ -20,7 +20,7 @@ self.addEventListener("fetch", (e) => {
     );
     return;
   }
-  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/") || url.pathname.startsWith("/data/")) {
+  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/") || url.pathname.startsWith("/fonts/") || url.pathname.startsWith("/brand/") || url.pathname.startsWith("/data/")) {
     e.respondWith(
       caches.match(req).then((hit) => {
         const net = fetch(req).then((r) => { if (r.ok) { const copy = r.clone(); caches.open(V).then((c) => c.put(req, copy)); } return r; }).catch(() => hit);

@@ -41,15 +41,15 @@ export default function SegmentPicker({
         <ul className="mb-3 flex flex-wrap gap-2" aria-label="מקטעים שנבחרו">
           {value.map((id) => (
             <li key={id}>
-              <button type="button" onClick={() => toggle(id)} className="chip" aria-pressed="true" aria-label={`הסרת ${byId.get(id)?.name ?? id}`}>
+              <button type="button" onClick={() => toggle(id)} className="chip" aria-pressed="true" title="הסרה" aria-label={`הסרת ${byId.get(id)?.name ?? id}`}>
                 {byId.get(id)?.name ?? "מקטע שאינו בקטלוג"} <span className="ms-2 opacity-70">הסרה</span>
               </button>
             </li>
           ))}
         </ul>
       )}
-      <input type="search" className="field" placeholder="חיפוש שביל או מקטע" value={q} onChange={(e) => setQ(e.target.value)} aria-label="חיפוש שביל להוספה" />
-      <ul className="mt-2 divide-y hairline rounded-2xl bg-white shadow-[inset_0_0_0_1px_var(--color-rule)] max-h-80 overflow-y-auto">
+      <input type="search" className="field !bg-cream !min-h-[52px]" placeholder="חיפוש שביל או מקטע" value={q} onChange={(e) => setQ(e.target.value)} aria-label="חיפוש שביל להוספה" />
+      <ul className="mt-2 divide-y divide-rule rounded-[20px] bg-cream max-h-80 overflow-y-auto">
         {shown.map((t) => {
           const isOpen = open === t.id || !!q.trim();
           return (
@@ -99,7 +99,7 @@ function Row({ label, sub, on, done, onClick, indent }: { label: string; sub: st
           {done && " · הושלם בעבר"}
         </span>
       </span>
-      <span className={`shrink-0 h-6 min-w-6 px-2 rounded-full text-[11px] font-bold grid place-items-center transition-colors ${on ? "bg-sienna text-white" : "bg-sand text-faint"}`}>{on ? "נבחר" : "בחירה"}</span>
+      <span className={`shrink-0 h-6 min-w-6 px-2 rounded-full text-[12px] font-bold grid place-items-center transition-colors ${on ? "bg-red text-white" : "bg-white text-mute"}`}>{on ? "נבחר" : "בחירה"}</span>
     </button>
   );
 }

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { deletePhoto, savePhoto } from "@/lib/photos";
 import { today } from "@/lib/store";
 import type { Activity, Trail } from "@/lib/types";
+import { Star } from "./bits";
 import PhotoThumb from "./PhotoThumb";
 import SegmentPicker from "./SegmentPicker";
 
@@ -66,40 +67,40 @@ export default function ActivityForm({
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-7" noValidate>
-      <div>
-        <span className="label">איפה הלכת?</span>
+    <form onSubmit={submit} className="grid gap-3" noValidate>
+      <div className="rounded-[28px] tile-deep p-5">
+        <span className="mb-3 block font-display text-[1.3rem] font-extrabold text-cream">איפה הייתם?</span>
         <SegmentPicker trails={trails} value={d.segmentIds} onChange={(v) => set("segmentIds", v)} initialTrailId={initialTrailId} completed={completed} />
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-5 rounded-[28px] bg-cream p-5 sm:grid-cols-2">
         <div>
           <label className="label" htmlFor="f-date">
             תאריך
           </label>
-          <input id="f-date" type="date" className="field" value={d.date} max={today()} onChange={(e) => set("date", e.target.value)} required />
+          <input id="f-date" type="date" className="field !bg-white" value={d.date} max={today()} onChange={(e) => set("date", e.target.value)} required />
         </div>
         <div>
           <label className="label" htmlFor="f-title">
-            כותרת (לא חובה)
+            כותרת, לא חובה
           </label>
-          <input id="f-title" className="field" value={d.title ?? ""} maxLength={120} onChange={(e) => set("title", e.target.value)} placeholder="למשל: בוקר ערפילי בגולן" />
+          <input id="f-title" className="field !bg-white" value={d.title ?? ""} maxLength={120} onChange={(e) => set("title", e.target.value)} placeholder="למשל: בוקר ערפילי בגולן" />
         </div>
         <div>
           <span className="label">משך בפועל</span>
           <div className="flex gap-2">
-            <input aria-label="שעות" inputMode="numeric" className="field" placeholder="שעות" value={hours} onChange={(e) => setHours(e.target.value.replace(/\D/g, ""))} />
-            <input aria-label="דקות" inputMode="numeric" className="field" placeholder="דקות" value={mins} onChange={(e) => setMins(e.target.value.replace(/\D/g, ""))} />
+            <input aria-label="שעות" inputMode="numeric" className="field !bg-white" placeholder="שעות" value={hours} onChange={(e) => setHours(e.target.value.replace(/\D/g, ""))} />
+            <input aria-label="דקות" inputMode="numeric" className="field !bg-white" placeholder="דקות" value={mins} onChange={(e) => setMins(e.target.value.replace(/\D/g, ""))} />
           </div>
         </div>
         <div>
           <label className="label" htmlFor="f-dist">
-            מרחק בפועל בק״מ (אם ידוע)
+            מרחק בק״מ, אם ידוע
           </label>
           <input
             id="f-dist"
             inputMode="decimal"
-            className="field"
+            className="field !bg-white"
             value={d.distanceKm ?? ""}
             onChange={(e) => {
               const v = e.target.value.replace(",", ".");
@@ -109,14 +110,15 @@ export default function ActivityForm({
         </div>
       </div>
 
+      <div className="grid gap-5 rounded-[28px] bg-cream p-5">
       <div>
         <span className="label" id="rating-l">
-          דירוג אישי
+          איך היה?
         </span>
-        <div className="flex gap-2" role="radiogroup" aria-labelledby="rating-l">
+        <div className="-ms-1.5 flex gap-0.5" role="radiogroup" aria-labelledby="rating-l">
           {[1, 2, 3, 4, 5].map((r) => (
-            <button key={r} type="button" role="radio" aria-checked={d.rating === r} className={`chip num w-11 justify-center ${d.rating === r ? "!bg-slate !text-paper" : ""}`} onClick={() => set("rating", d.rating === r ? null : r)}>
-              {r}
+            <button key={r} type="button" role="radio" aria-checked={d.rating === r} aria-label={`${r} מתוך 5`} className={`grid h-11 w-11 place-items-center rounded-full transition-transform active:scale-90 ${(d.rating ?? 0) >= r ? "text-red" : "text-[#d6d5cb]"}`} onClick={() => set("rating", d.rating === r ? null : r)}>
+              <Star size={32} />
             </button>
           ))}
         </div>
@@ -124,19 +126,21 @@ export default function ActivityForm({
 
       <div>
         <label className="label" htmlFor="f-comp">
-          שותפים לדרך (לא חובה)
+          מי היה איתכם
         </label>
-        <input id="f-comp" className="field" value={d.companions} maxLength={300} onChange={(e) => set("companions", e.target.value)} />
+        <input id="f-comp" className="field !bg-white" value={d.companions} maxLength={300} onChange={(e) => set("companions", e.target.value)} />
       </div>
 
       <div>
         <label className="label" htmlFor="f-notes">
           הערות
         </label>
-        <textarea id="f-notes" className="field min-h-28" value={d.notes} maxLength={5000} onChange={(e) => set("notes", e.target.value)} />
+        <textarea id="f-notes" className="field !bg-white min-h-28" value={d.notes} maxLength={5000} onChange={(e) => set("notes", e.target.value)} />
       </div>
 
-      <div>
+      </div>
+
+      <div className="rounded-[28px] bg-cream p-5">
         <span className="label">תמונות</span>
         <div className="flex flex-wrap gap-2">
           {d.photoIds.map((id) => (
@@ -154,7 +158,7 @@ export default function ActivityForm({
               </button>
             </div>
           ))}
-          <label className="h-20 px-4 rounded-xl bg-sand grid place-items-center text-sm font-bold text-slate cursor-pointer hover:bg-dune">
+          <label className="h-20 px-4 rounded-2xl bg-olive-ink px-5 grid place-items-center text-[14.5px] font-bold text-white cursor-pointer">
             {busy ? "שומר…" : "הוספת תמונות"}
             <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => onPhotos(e.target.files)} />
           </label>
@@ -167,11 +171,11 @@ export default function ActivityForm({
           {err}
         </p>
       )}
-      <div className="flex gap-3 sticky bottom-[calc(var(--nav-h)+var(--safe-bottom)+0.5rem)] lg:bottom-4 bg-paper/95 py-3">
-        <button type="submit" className="btn btn-accent flex-1 sm:flex-none sm:min-w-44" disabled={busy}>
+      <div className="flex gap-3 sticky z-sheet bottom-[var(--nav-total)] lg:bottom-4 glass rounded-full p-1.5">
+        <button type="submit" className="btn btn-primary flex-1 min-h-[52px] text-[1.05rem]" disabled={busy}>
           {submitLabel}
         </button>
-        <button type="button" className="btn btn-quiet" onClick={onCancel}>
+        <button type="button" className="btn min-h-[52px] text-slate" onClick={onCancel}>
           ביטול
         </button>
       </div>

@@ -1,5 +1,6 @@
 import type { Difficulty, Region, Trail } from "./types";
 import { REGION_LABEL, type Progress } from "./data";
+import { hasGrade } from "./difficulty";
 
 export type Tab = "all" | "day" | "long" | "todo" | "done";
 export const TABS: { v: Tab; l: string }[] = [
@@ -24,14 +25,6 @@ export const EMPTY_FILTERS: Filters = { q: "", region: "", difficulty: "", dist:
 
 export function trailKm(t: Trail): number | null {
   return t.official.distanceKm ?? t.computedKm ?? null;
-}
-
-export function trailDifficulties(t: Trail): Difficulty[] {
-  const s = new Set<Difficulty>();
-  if (t.official.difficulty) s.add(t.official.difficulty);
-  for (const seg of t.segments) if (seg.difficulty) s.add(seg.difficulty);
-  const order: Difficulty[] = ["easy", "moderate", "difficult", "very-difficult"];
-  return [...s].sort((a, b) => order.indexOf(a) - order.indexOf(b));
 }
 
 export const norm = (s: string) => s.replace(/["״׳'\-–]/g, "").replace(/\s+/g, " ").toLowerCase().trim();
@@ -64,7 +57,7 @@ export function applyFilters(trails: Trail[], f: Filters, p: Progress): Trail[] 
   return trails.filter((t) => {
     if (q && !q.split(" ").every((w) => searchText(t).includes(w))) return false;
     if (f.region && t.region !== f.region) return false;
-    if (f.difficulty && !trailDifficulties(t).includes(f.difficulty)) return false;
+    if (f.difficulty && !hasGrade(t, f.difficulty)) return false;
     if (f.dist) {
       const km = trailKm(t);
       if (km == null) return false;

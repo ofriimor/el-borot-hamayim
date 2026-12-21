@@ -6,7 +6,7 @@ import type { Activity, Difficulty, Segment, Trail } from "./types";
  *   hours      = walking-time estimate, the same for everyone:
  *                km / 4 km/h + 10 min per 100 m of climb
  *   base       = km × 5 + hours × 6 + gain_m / 50
- *   multiplier = terrain/difficulty: קל 1.00 · בינוני 1.15 · קשה 1.35 · מאתגר 1.55
+ *   multiplier = terrain/difficulty: קל 1.00 · בינוני 1.15 · קשה 1.35 · למיטיבי לכת 1.55
  *   total      = round(base × multiplier)
  *
  * Why these weights: distance, time and climb are correlated, so each term is kept
@@ -34,7 +34,7 @@ export const DIFFICULTY_LABEL: Record<Difficulty, string> = {
   easy: "קל",
   moderate: "בינוני",
   difficult: "קשה",
-  "very-difficult": "מאתגר",
+  "very-difficult": "למיטיבי לכת",
 };
 
 /** Consistent walking-time estimate used for scoring and display. */
@@ -65,7 +65,7 @@ export function segmentDifficulty(seg: Segment, trail?: Trail): Difficulty | nul
 
 export function segmentElevationGain(seg: Segment, trail?: Trail): number | null {
   if (trail && trail.segments.length === 1) return trail.official.elevationGainM ?? trail.gainEstimate ?? null;
-  return null;
+  return seg.hgt?.gain ?? null;
 }
 
 export function scoreFor(seg: Segment, trail: Trail): RewardBreakdown {
