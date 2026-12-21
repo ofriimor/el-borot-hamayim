@@ -21,6 +21,7 @@ export default function FallbackMap({
   showPoints = true,
   onRetry,
   reason,
+  endpoints,
 }: {
   trails: Trail[];
   completed: Set<string>;
@@ -32,6 +33,7 @@ export default function FallbackMap({
   showPoints?: boolean;
   onRetry?: () => void;
   reason?: string | null;
+  endpoints?: { start?: [number, number] | null; end?: [number, number] | null } | null;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -113,7 +115,13 @@ export default function FallbackMap({
       });
       m.addTo(group);
     }
-  }, [lines, points, selection, ready]);
+    for (const [k, p] of [["start", endpoints?.start], ["end", endpoints?.end]] as const) {
+      if (!p) continue;
+      Lmod.circleMarker([p[1], p[0]], { radius: 7, color: SELECTED_COLOUR, weight: 3, fillColor: k === "end" ? SELECTED_COLOUR : "#FAF8F4", fillOpacity: 1 })
+        .bindTooltip(k === "end" ? "סיום" : endpoints?.end ? "התחלה" : "התחלה וסיום", { permanent: true, direction: "bottom", className: "ebh-tip" })
+        .addTo(group);
+    }
+  }, [lines, points, selection, ready, endpoints]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -127,7 +135,7 @@ export default function FallbackMap({
     <div className="absolute inset-0 isolate z-0">
       <div ref={ref} style={{ position: "absolute", inset: 0, background: "#EFE9DE" }} aria-label="מפת שבילים" role="application" />
       {onRetry && (
-        <div className="absolute left-3 z-[500] glass rounded-full ps-3 pe-1 py-1 flex items-center gap-2 text-[12px] font-bold text-slate max-w-[calc(100%-1.5rem)]" style={{ top: "var(--map-controls-top, 0.75rem)" }} role="status">
+        <div className="absolute left-3 z-[500] bg-white/90 rounded-full ps-3 pe-1 py-1 flex items-center gap-2 text-[12px] font-bold text-slate max-w-[calc(100%-1.5rem)]" style={{ top: "var(--map-controls-top, 0.75rem)" }} role="status" aria-live="polite">
           <span className="truncate">{reason ?? "מפה בסיסית"}</span>
           <button onClick={onRetry} className="shrink-0 rounded-full bg-white px-3 min-h-[36px] font-bold">
             ניסיון חוזר

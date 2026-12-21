@@ -14,24 +14,30 @@ const act = (date: string, segmentIds: string[], extra: Partial<Activity> = {}):
   id: `a${++n}`, createdAt: n, updatedAt: n, date, title: null, segmentIds, durationMin: null, distanceKm: null, notes: "", rating: null, companions: "", photoIds: [], source: "manual", track: null, ...extra,
 });
 
-describe("scoreSegment (v1)", () => {
-  it("applies the documented formula", () => {
-    expect(scoreSegment(10, "easy", null).total).toBe(100);
-    expect(scoreSegment(10, "moderate", null).total).toBe(130);
-    expect(scoreSegment(10, "difficult", null).total).toBe(160);
-    expect(scoreSegment(10, "very-difficult", null).total).toBe(200);
+describe("scoreSegment (v3)", () => {
+  it("applies the documented formula: km×5 + est. hours×6 + gain/50, × terrain", () => {
+    expect(scoreSegment(10, "easy", 0).total).toBe(65); // 50 + 2.5h×6
+    expect(scoreSegment(10, "moderate", 0).total).toBe(75); // 65 × 1.15
+    expect(scoreSegment(10, "difficult", 0).total).toBe(88); // 65 × 1.35
+    expect(scoreSegment(10, "very-difficult", 0).total).toBe(101); // 65 × 1.55
   });
-  it("treats unknown difficulty as 1.0 and missing km as 0", () => {
-    expect(scoreSegment(7.5, null, null).total).toBe(75);
-    expect(scoreSegment(null, "difficult", null).total).toBe(0);
+  it("rewards climb: a 20 km mountain day beats a flat 20 km walk", () => {
+    const flat = scoreSegment(20, "easy", 0).total;
+    const steep = scoreSegment(20, "difficult", 1200).total;
+    expect(flat).toBe(130);
+    expect(steep).toBeGreaterThan(flat * 1.5);
   });
-  it("caps the elevation bonus", () => {
-    expect(scoreSegment(10, "easy", 400).elevationBonus).toBe(20);
-    expect(scoreSegment(10, "easy", 5000).elevationBonus).toBe(50);
-    expect(scoreSegment(10, "easy", -100).elevationBonus).toBe(0);
+  it("is conservative and flagged when data is missing", () => {
+    const r = scoreSegment(7.5, null, null);
+    expect(r.total).toBe(49);
+    expect(r.provisional).toBe(true);
+    expect(scoreSegment(null, "difficult", 100).total).toBe(0);
+    expect(scoreSegment(5, "easy", 100).provisional).toBe(false);
   });
-  it("is deterministic", () => {
-    expect(scoreSegment(12.34, "moderate", 1560)).toEqual(scoreSegment(12.34, "moderate", 1560));
+  it("stores its inputs and version for audit", () => {
+    const r = scoreSegment(12, "moderate", 450);
+    expect(r).toMatchObject({ km: 12, gainM: 450, difficulty: "moderate", multiplier: 1.15, version: 3 });
+    expect(r.hours).toBeCloseTo(3.75, 2);
   });
 });
 
@@ -43,7 +49,7 @@ describe("ledger & anti-farming", () => {
     const acts = [act("2026-01-01", ["g-1"]), act("2026-02-01", ["g-1", "g-2"]), act("2026-03-01", ["g-1"])];
     const l = buildLedger(acts, idx);
     expect(l.map((x) => x.segmentId)).toEqual(["g-1", "g-2"]);
-    expect(l.reduce((s, x) => s + x.points, 0)).toBe(130 + 80);
+    expect(l.reduce((s, x) => s + x.points, 0)).toBe(75 + 52); // 10 km moderate + 8 km easy (v3)
   });
   it("dedupes a segment listed twice in one activity", () => {
     expect(buildLedger([act("2026-01-01", ["g-3", "g-3"])], idx)).toHaveLength(1);
@@ -70,7 +76,8 @@ describe("ledger & anti-farming", () => {
   it("whole-trail segment inherits official difficulty and elevation", () => {
     const y = trail("y", [{ km: 70 }], { official: { distanceKm: 70, difficulty: "moderate", elevationGainM: 1560 } });
     const l = buildLedger([act("2026-01-01", ["y-1"])], buildIndex([y]));
-    expect(l[0].points).toBe(Math.round(700 * 1.3 + 50));
+    // 70 km, 1,560 m, moderate: (350 + (17.5 + 2.6) h × 6 + 31.2) × 1.15
+    expect(l[0].points).toBe(Math.round((350 + (70 / 4 + 1560 / 600) * 6 + 1560 / 50) * 1.15));
   });
 });
 
@@ -90,6 +97,6 @@ describe("segment length fallback", () => {
     t.segments.forEach((s) => (s.officialKm = null));
     const l = buildLedger([act("2026-01-01", ["golan-1"])], buildIndex([t]));
     expect(l[0].breakdown.km).toBeCloseTo(9.2, 1);
-    expect(l[0].points).toBe(92);
+    expect(l[0].points).toBe(60); // 9.2 km, no difficulty, no climb → 46 + 13.8 = 60 (provisional)
   });
 });

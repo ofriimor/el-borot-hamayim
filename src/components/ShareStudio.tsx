@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { getPhoto } from "@/lib/photos";
-import { canvasToBlob, compactRoute, encodeSummary, renderCard, type CardData, type CardOptions, type CardTemplate, type PublicSummary } from "@/lib/shareCard";
+import { CARD_SIZE, canvasToBlob, compactRoute, encodeSummary, renderCard, type CardData, type CardFormat, type CardOptions, type CardTemplate, type PublicSummary } from "@/lib/shareCard";
 import type { Photo } from "@/lib/types";
 import { trimEnds } from "@/lib/geo";
 import { Backpack } from "./brand";
@@ -19,14 +19,14 @@ async function fetchBlob(url: string): Promise<Blob | null> {
 
 const TEMPLATES: { v: CardTemplate; l: string }[] = [
   { v: "landscape", l: "נוף" },
-  { v: "route", l: "מסלול" },
-  { v: "passport", l: "דרכון" },
+  { v: "cartographic", l: "מפה" },
+  { v: "achievement", l: "הישג" },
 ];
 
 export default function ShareStudio({ data, photoIds, fileBase, trailPhoto }: { data: CardData; photoIds: string[]; fileBase: string; trailPhoto?: Photo | null }) {
   const canLandscape = photoIds.length > 0 || !!trailPhoto;
   const [o, setO] = useState<Omit<CardOptions, "photo">>({
-    template: canLandscape ? "landscape" : "route",
+    template: canLandscape ? "landscape" : "cartographic",
     format: "story",
     showDistance: true,
     showDuration: true,
@@ -80,7 +80,7 @@ export default function ShareStudio({ data, photoIds, fileBase, trailPhoto }: { 
     };
   }, [data, o, photoId, upload, trailPhoto]);
 
-  const fname = `${fileBase}-${o.format === "story" ? "1080x1920" : "1080x1080"}.png`;
+  const fname = `${fileBase}-${CARD_SIZE[o.format].join("x")}.png`;
 
   function download() {
     if (!blobRef.current) return;
@@ -135,8 +135,8 @@ export default function ShareStudio({ data, photoIds, fileBase, trailPhoto }: { 
       <div ref={packRef} className="hidden" aria-hidden="true">
         <Backpack size={100} />
       </div>
-      <div className={`mx-auto w-full ${o.format === "story" ? "max-w-[300px]" : "max-w-[340px]"}`}>
-        <div className={`relative overflow-hidden rounded-[20px] bg-sand shadow-[0_10px_40px_rgba(31,42,46,0.14)] ${o.format === "story" ? "aspect-[9/16]" : "aspect-square"}`}>
+      <div className={`mx-auto w-full ${o.format === "story" ? "max-w-[300px]" : o.format === "portrait" ? "max-w-[320px]" : "max-w-[340px]"}`}>
+        <div className={`relative overflow-hidden rounded-[20px] bg-sand shadow-[0_10px_40px_rgba(31,42,46,0.14)] ${o.format === "story" ? "aspect-[9/16]" : o.format === "portrait" ? "aspect-[4/5]" : "aspect-square"}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {preview && <img src={preview} alt={`כרטיס שיתוף: ${data.trailName}`} className={`h-full w-full transition-opacity ${busy ? "opacity-60" : ""}`} />}
         </div>
@@ -149,13 +149,12 @@ export default function ShareStudio({ data, photoIds, fileBase, trailPhoto }: { 
             </button>
           ))}
         </div>
-        <div className="flex gap-2">
-          <button type="button" className="chip" aria-pressed={o.format === "story"} onClick={() => setO((x) => ({ ...x, format: "story" }))}>
-            סטורי 1080×1920
-          </button>
-          <button type="button" className="chip" aria-pressed={o.format === "square"} onClick={() => setO((x) => ({ ...x, format: "square" }))}>
-            ריבוע 1080×1080
-          </button>
+        <div className="flex flex-wrap gap-2">
+          {([["story", "סטורי"], ["portrait", "פוסט"], ["square", "ריבוע"]] as [CardFormat, string][]).map(([f, l]) => (
+            <button key={f} type="button" className="chip" aria-pressed={o.format === f} onClick={() => setO((x) => ({ ...x, format: f }))}>
+              {l} <span className="num ms-1 opacity-70" dir="ltr">{CARD_SIZE[f].join("×")}</span>
+            </button>
+          ))}
         </div>
         <fieldset>
           <legend className="eyebrow mb-2">מה להציג</legend>

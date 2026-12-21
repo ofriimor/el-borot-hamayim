@@ -6,7 +6,7 @@ import { useAppState } from "@/lib/store";
 import { Backpack, type BackpackTone } from "./brand";
 
 const KEY = "ebh:ach-seen:v1";
-export const ACH_TONE: Record<string, BackpackTone> = { first: "red", km50: "sand", km100: "water", km500: "deep", seg10: "green", golan: "green", int: "deep", regions: "water", trails5: "sand" };
+export const ACH_TONE: Record<string, BackpackTone> = { first: "red", km10: "sand", p100: "water", trail1: "green", km100: "deep", p500: "red", carmel: "green", "north-south": "sand", golan: "green", regions: "water", p1000: "deep", km500: "deep" };
 
 /** A short celebration when a new achievement is earned. The first run records what is already earned silently. */
 export default function AchievementToast() {
