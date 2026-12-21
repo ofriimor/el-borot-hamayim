@@ -36,7 +36,7 @@ export interface CardOptions {
   photo: Blob | null;
 }
 
-const P = { paper: "#FAF8F4", ivory: "#DBC39D", sienna: "#DA525D", olive: "#788D65", slate: "#293E43", ink: "#1E2C30", mute: "#5A686C", spring: "#9BD5D4" };
+const P = { paper: "#F7F3EE", ivory: "#E6D5BF", sienna: "#A65F35", olive: "#3F8CAB", slate: "#2E241D", ink: "#2A2019", mute: "#6F6259", spring: "#B2D2DE" };
 
 export function heDate(d: string) {
   const [y, m, day] = d.split("-");

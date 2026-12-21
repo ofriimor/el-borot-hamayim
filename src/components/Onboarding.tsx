@@ -2,34 +2,37 @@
 import { useMemo } from "react";
 import { useTrailData } from "@/lib/data";
 import { actions } from "@/lib/store";
-import { LogoMark } from "./brand";
+import { Backpack, Landscape } from "./brand";
 
-/** One screen, first launch only. */
+/** One screen, first launch only: a real trail photo, the pack, one line, one button. */
 export default function Onboarding() {
   const { data } = useTrailData();
-  const photo = useMemo(() => data?.trails.find((t) => t.id === "golan-trail" && t.photo)?.photo ?? data?.trails.find((t) => t.photo)?.photo ?? null, [data]);
+  const photo = useMemo(() => data?.trails.find((t) => t.id === "golan-trail" && t.photo)?.photo ?? data?.trails.find((t) => t.kind !== "local" && t.photo)?.photo ?? null, [data]);
 
   return (
-    <div className="fixed inset-0 bg-slate overflow-hidden">
-      {photo && (
+    <div className="fixed inset-0 overflow-hidden tile-sky">
+      {photo ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={photo.url} alt="" className="absolute inset-0 h-full w-full object-cover rise" style={{ animationDuration: "1.2s" }} />
+      ) : (
+        <Landscape palette="center" seed={11} className="absolute inset-x-0 bottom-0 h-[70%] w-full" animated />
       )}
-      <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(36,50,56,.15) 0%, rgba(36,50,56,.1) 40%, rgba(24,32,36,.82) 100%)" }} />
-      <div className="absolute inset-x-0 bottom-0 px-6 pb-[calc(var(--safe-bottom)+1.75rem)] max-w-lg mx-auto">
-        <div className="flex items-center gap-2 rise">
-          <LogoMark size={30} />
-          <span className="text-ivory font-bold">אל בורות המים</span>
+      <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(220,235,241,.0) 0%, rgba(30,22,17,.0) 45%, rgba(30,22,17,.45) 100%)" }} />
+      <div className="absolute inset-x-3 bottom-[calc(var(--safe-bottom)+0.75rem)] max-w-lg mx-auto">
+        <div className="glass rounded-[34px] p-6 rise">
+          <div className="flex items-center gap-3">
+            <Backpack size={58} className="shrink-0" />
+            <div>
+              <div className="text-[13px] font-semibold text-slate/65">אל בורות המים</div>
+              <h1 className="text-[1.95rem] leading-[1.05] text-slate">דרכון הטיולים של ישראל</h1>
+            </div>
+          </div>
+          <p className="mt-3 text-[15px] leading-relaxed text-slate/75">סמנו כל מסלול שעשיתם, אספו מוצ׳ילות, וראו את הארץ מתמלאת.</p>
+          <button className="btn btn-primary w-full mt-5 min-h-[56px] text-[1.05rem]" onClick={() => actions.completeOnboarding()}>
+            יוצאים לדרך
+          </button>
         </div>
-        <h1 className="mt-4 text-[2.9rem] leading-[1.02] text-white rise" style={{ animationDelay: ".1s" }}>
-          דרכון הטיולים
-          <br />
-          של ישראל
-        </h1>
-        <button className="btn btn-accent w-full mt-8 min-h-[54px] text-[1.05rem] rise" style={{ animationDelay: ".3s" }} onClick={() => actions.completeOnboarding()}>
-          יוצאים לדרך
-        </button>
-        {photo && <p className="mt-3 text-center text-[10px] text-white/45">צילום: {photo.credit}</p>}
+        {photo && <p className="mt-2 text-center text-[10px] text-white/70 drop-shadow">צילום: {photo.credit}</p>}
       </div>
     </div>
   );

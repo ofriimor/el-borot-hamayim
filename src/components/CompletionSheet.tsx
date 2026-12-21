@@ -143,7 +143,7 @@ export default function CompletionSheet({
               </p>
             )}
 
-            <div className="mt-4 flex items-center justify-between rounded-2xl bg-slate px-4 py-3 text-paper">
+            <div className="mt-4 flex items-center justify-between rounded-2xl tile-sky px-4 py-3 text-slate">
               <span className="text-[14px] font-bold">{gain > 0 ? "תקבלו" : "אין מוצ׳ילות חדשות"}</span>
               <span className="flex items-center gap-2">
                 {gain > 0 && <span className="num signed text-[1.6rem] leading-none">+{gain.toLocaleString("he-IL")}</span>}

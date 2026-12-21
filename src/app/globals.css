@@ -2,28 +2,33 @@
 
 /* ---------- Brand palette & semantic tokens ---------- */
 @theme {
-  --color-red: #da525d; /* Eugenia Red */
-  --color-red-ink: #b43a46;
-  --color-sienna: #b99a68; /* deep desert sand (accents) */
-  --color-sienna-ink: #b43a46; /* links share the red ink */
-  --color-ivory: #dbc39d; /* Desert Sand */
-  --color-desert: #dbc39d;
-  --color-spring: #9bd5d4; /* Spring Water */
-  --color-olive: #788d65; /* Galilee Green */
-  --color-olive-ink: #56683f;
-  --color-slate: #293e43; /* Deep Water */
+  /* "תכלת וחום" — sky, earth and cream. Token names are kept so every screen follows. */
+  --color-red: #a65f35; /* Clay — the one accent: CTAs, "not done yet" */
+  --color-red-ink: #874a27;
+  --color-sienna: #c9a27a; /* Caramel */
+  --color-sienna-ink: #874a27;
+  --color-ivory: #e6d5bf; /* Linen */
+  --color-desert: #e6d5bf;
+  --color-spring: #b2d2de; /* תכלת */
+  --color-sky: #b2d2de;
+  --color-sky-soft: #dcebf1;
+  --color-olive: #3f8cab; /* Water — "done" */
+  --color-olive-ink: #2c6b85;
+  --color-water: #3f8cab;
+  --color-slate: #2e241d; /* Espresso — primary dark */
+  --color-brown: #8a5636;
 
-  --color-paper: #faf8f4; /* Limestone */
-  --color-sand: #f1ece3;
-  --color-dune: #e4dccd;
-  --color-ink: #1e2c30;
-  --color-mute: #5a686c;
-  --color-faint: #8b9497;
-  --color-rule: #e6dfd3;
+  --color-paper: #f7f3ee; /* Cream */
+  --color-sand: #efe8de;
+  --color-dune: #e4d8c8;
+  --color-ink: #2a2019;
+  --color-mute: #6f6259;
+  --color-faint: #9a8e84;
+  --color-rule: #e7ddd0;
   --color-danger: #9a3412;
 
-  --font-display: "Secular One", "Assistant", system-ui, sans-serif;
-  --font-sans: "Assistant", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Rubik", system-ui, -apple-system, sans-serif;
+  --font-sans: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -34,8 +39,10 @@
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
   /* Bottom navigation: bar height + home indicator. Everything that docks to the bottom uses this. */
-  --nav-h: 58px;
-  --nav-total: calc(var(--nav-h) + var(--safe-bottom));
+  /* The tab bar floats above the bottom edge; everything that docks to the bottom clears it. */
+  --nav-h: 64px;
+  --nav-gap: max(12px, var(--safe-bottom));
+  --nav-total: calc(var(--nav-h) + var(--nav-gap) + 10px);
   --page-x: 1.25rem;
   color-scheme: light;
 
@@ -79,12 +86,13 @@ h2,
 h3,
 .font-display {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.005em;
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 .num {
   font-family: var(--font-display);
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 /* "+120" keeps its sign on the left inside RTL text */
@@ -129,15 +137,15 @@ h3,
   color: var(--color-paper);
 }
 .btn-primary:hover {
-  background: #2a383e;
+  background: #1f1813;
 }
 .btn-accent {
   background: var(--color-red);
   color: #fff;
-  box-shadow: 0 2px 8px rgba(218, 82, 93, 0.22);
+  box-shadow: 0 2px 8px rgba(166, 95, 53, 0.3);
 }
 .btn-accent:hover {
-  background: #cf4653;
+  background: #94532d;
 }
 .btn-quiet {
   background: transparent;
@@ -159,7 +167,7 @@ h3,
   min-height: 46px;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.78);
-  box-shadow: inset 0 0 0 1px rgba(52, 69, 76, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(46, 36, 29, 0.1);
   padding: 0.6rem 0.9rem;
   font-size: 16px; /* prevents iOS zoom */
   color: var(--color-ink);
@@ -200,38 +208,55 @@ h3,
 .chip[aria-pressed="true"],
 .chip[aria-selected="true"],
 .chip[aria-checked="true"] {
-  background: var(--color-red);
+  background: var(--color-slate);
   color: #fff;
 }
 
 /* ---------- Liquid glass ---------- */
 .glass {
-  background: rgba(250, 248, 244, 0.68);
-  -webkit-backdrop-filter: blur(24px) saturate(185%);
-  backdrop-filter: blur(24px) saturate(185%);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.72), rgba(247, 243, 238, 0.52));
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  backdrop-filter: blur(22px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
   box-shadow:
-    0 4px 16px rgba(41, 62, 67, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    0 10px 30px -8px rgba(46, 36, 29, 0.22),
+    0 2px 6px rgba(46, 36, 29, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 .glass-dark {
-  background: rgba(24, 32, 36, 0.34);
+  background: rgba(30, 22, 17, 0.32);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   backdrop-filter: blur(18px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   color: #fff;
 }
+/* The map sheet: frosted glass washed with תכלת, like the new Apple Maps sheet. */
 .glass-sheet {
-  background: rgba(250, 248, 244, 0.86);
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(178, 210, 222, 0.55), transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, rgba(230, 213, 191, 0.5), transparent 65%),
+    rgba(250, 247, 243, 0.8);
   -webkit-backdrop-filter: blur(30px) saturate(190%);
   backdrop-filter: blur(30px) saturate(190%);
-  border-top: 1px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 -8px 40px -10px rgba(46, 36, 29, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.card {
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 1px 2px rgba(46, 36, 29, 0.05), 0 8px 24px -12px rgba(46, 36, 29, 0.18);
+}
+.tile-sky {
+  background: linear-gradient(150deg, #dcebf1 0%, #b2d2de 100%);
+}
+.photo-fade {
+  background: linear-gradient(to top, rgba(30, 22, 17, 0.72) 0%, rgba(30, 22, 17, 0.15) 45%, rgba(30, 22, 17, 0) 70%);
 }
 
 /* Israeli trail blaze: three stripes */
 .blaze {
-  background: linear-gradient(to bottom, var(--b1, #fff) 0 33.3%, var(--b2, var(--color-red)) 33.3% 66.6%, var(--b3, #fff) 66.6% 100%);
-  box-shadow: inset 0 0 0 1px rgba(41, 62, 67, 0.12);
+  background: linear-gradient(to bottom, var(--b1, #fff) 0 33.3%, var(--b2, #da525d) 33.3% 66.6%, var(--b3, #fff) 66.6% 100%);
+  box-shadow: inset 0 0 0 1px rgba(46, 36, 29, 0.12);
 }
 
 /* No global overflow clipping: horizontal carousels scroll inside themselves (.scroll-x) and
@@ -318,7 +343,8 @@ h3,
 .maplibregl-ctrl-attrib {
   font-family: var(--font-sans) !important;
   font-size: 10px !important;
-  background: rgba(250, 246, 238, 0.85) !important;
+  background: rgba(255, 255, 255, 0.7) !important;
+  border-radius: 12px !important;
 }
 .maplibregl-ctrl-attrib a {
   color: var(--color-slate) !important;
@@ -337,57 +363,37 @@ h3,
 }
 
 /* ---------- Navigation ---------- */
-.nav-surface {
-  background: linear-gradient(to bottom, rgba(250, 248, 244, 0.72), rgba(250, 248, 244, 0.94));
-  -webkit-backdrop-filter: blur(20px) saturate(170%);
-  backdrop-filter: blur(20px) saturate(170%);
-  border-top: 1px solid rgba(41, 62, 67, 0.08);
+/* Phones: a floating glass tab bar. The selected tab sits in a תכלת bubble that glides. */
+.tabbar {
+  position: fixed;
+  inset-inline: 14px;
+  bottom: var(--nav-gap);
+  height: var(--nav-h);
+  border-radius: 999px;
+  padding: 6px;
 }
-.nav-surface-top {
-  background: rgba(250, 248, 244, 0.86);
-  -webkit-backdrop-filter: blur(20px) saturate(170%);
-  backdrop-filter: blur(20px) saturate(170%);
-  border-bottom: 1px solid rgba(41, 62, 67, 0.08);
-}
-/* The selected tab: a short red bar under the label that glides between tabs. */
 .nav-indicator {
   position: absolute;
-  top: 0;
-  width: 25%;
-  height: 100%;
+  top: 6px;
+  bottom: 6px;
+  width: calc((100% - 12px) / 4);
+  border-radius: 999px;
+  background: linear-gradient(150deg, rgba(220, 235, 241, 0.95), rgba(178, 210, 222, 0.95));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 8px -2px rgba(63, 140, 171, 0.35);
   pointer-events: none;
-  transition: inset-inline-start 0.42s var(--ease-out-soft);
+  transition: inset-inline-start 0.45s cubic-bezier(0.34, 1.4, 0.5, 1);
 }
-.nav-indicator::after {
-  content: "";
-  position: absolute;
-  inset-inline: calc(50% - 14px);
-  top: 0;
-  height: 3px;
-  border-radius: 0 0 3px 3px;
-  background: var(--color-red);
-}
-@media (min-width: 1024px) {
-  .nav-indicator::after {
-    top: 4px;
-    bottom: 4px;
-    height: auto;
-    inset-inline: 4px;
-    border-radius: 999px;
-    background: #fff;
-    box-shadow: 0 1px 6px rgba(41, 62, 67, 0.12);
-  }
-  .nav-indicator + li, .nav-indicator ~ li { z-index: 1; }
+.nav-surface-top {
+  background: rgba(247, 243, 238, 0.78);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  border-bottom: 1px solid rgba(46, 36, 29, 0.06);
 }
 
-/* Map attribution stays visible above the docked sheet and navigation on phones. */
-@media (max-width: 1023px) {
-  .map-full .maplibregl-ctrl-bottom-right,
-  .map-full .maplibregl-ctrl-bottom-left,
-  .map-full .leaflet-bottom {
-    bottom: calc(var(--nav-total) + 76px) !important;
-  }
-}
+/* Map credits (required by the OpenStreetMap licence) fold into a small "i" under the search bar. */
+.map-full .maplibregl-ctrl-top-left { top: var(--map-controls-top, 0); }
+.maplibregl-ctrl-attrib.maplibregl-compact { min-height: 24px; background: rgba(255, 255, 255, 0.6) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.maplibregl-ctrl-attrib-button { opacity: 0.6; }
 .leaflet-control-attribution {
   font-family: var(--font-sans) !important;
   font-size: 10px !important;
@@ -400,5 +406,29 @@ h3,
   color: var(--color-slate);
   background: rgba(250, 248, 244, 0.92);
   border: 0;
-  box-shadow: 0 1px 6px rgba(41, 62, 67, 0.15);
+  box-shadow: 0 1px 6px rgba(46, 36, 29, 0.15);
+}
+
+/* ---------- Pack mark animation (splash) ---------- */
+@keyframes pack-drop {
+  0% { transform: translateY(-70px) scale(.85, 1.1); opacity: 0; }
+  45% { opacity: 1; }
+  70% { transform: translateY(4px) scale(1.06, .93); }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes pack-shadow {
+  0% { transform: scale(.3); opacity: 0; }
+  70% { transform: scale(1.1); }
+  100% { transform: none; opacity: .13; }
+}
+@keyframes pack-lid {
+  0%, 30% { transform: none; }
+  55% { transform: translateY(-5px) rotate(-3deg); }
+  80% { transform: translateY(1px) rotate(1deg); }
+  100% { transform: none; }
+}
+@keyframes pack-trail { to { stroke-dashoffset: 0; } }
+@keyframes pack-sun {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: none; opacity: .95; }
 }

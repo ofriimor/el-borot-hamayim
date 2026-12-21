@@ -27,7 +27,7 @@ export default function ProgressRing({ total, regions }: { total: number; region
           cy="124"
           r={R}
           fill="none"
-          stroke="#9BD5D4"
+          stroke="#B2D2DE"
           strokeWidth="14"
           strokeLinecap="round"
           strokeDasharray={`${C * Math.max(0.015, pct)} ${C}`}

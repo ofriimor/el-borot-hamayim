@@ -31,6 +31,7 @@ export interface Segment {
   geometrySource: "osm-relation" | "osm-child-relation" | "demo" | null;
   /** "estimate" when the length is a share of the trail total, not measured or published. */
   kmQuality?: "official" | "geometry" | "estimate";
+  photo?: Photo | null;
 }
 
 export interface Official {
@@ -106,6 +107,10 @@ export interface Photo {
   small?: string;
   credit: string;
   ratio?: number;
+  /** Commons file page (licence + author). */
+  page?: string;
+  /** How far from the route the photo was taken. */
+  distanceKm?: number;
 }
 
 /** Compact record for a marked local route; its line is fetched on demand. */

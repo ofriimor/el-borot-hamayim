@@ -71,11 +71,33 @@ export function useSession(): Session {
 export const refreshProfile = () => loadProfile(session.user);
 
 // ---------- auth ----------
-export async function sendMagicLink(email: string) {
+/** Email + password. Returns "signed-in", or "confirm" when the project asks new users to confirm their email first. */
+export async function signUp(name: string, email: string, password: string): Promise<"signed-in" | "confirm"> {
   const c = sb();
   if (!c) throw new Error("not configured");
-  const { error } = await c.auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo: `${location.origin}/social` } });
+  const { data, error } = await c.auth.signUp({
+    email: email.trim(),
+    password,
+    options: { emailRedirectTo: `${location.origin}/social`, data: { display_name: name.trim().slice(0, 40) } },
+  });
   if (error) throw error;
+  return data.session ? "signed-in" : "confirm";
+}
+export async function signIn(email: string, password: string) {
+  const c = sb();
+  if (!c) throw new Error("not configured");
+  const { error } = await c.auth.signInWithPassword({ email: email.trim(), password });
+  if (error) throw error;
+}
+/** Hebrew text for the auth errors people actually hit. */
+export function authErrorText(e: unknown): string {
+  const m = String((e as { message?: string })?.message ?? e).toLowerCase();
+  if (m.includes("invalid login")) return "האימייל או הסיסמה לא נכונים.";
+  if (m.includes("email not confirmed")) return "צריך קודם לאשר את המייל — חפשו את ההודעה מאיתנו בתיבת הדואר.";
+  if (m.includes("already registered") || m.includes("already been registered")) return "כבר יש חשבון עם המייל הזה. נסו להתחבר.";
+  if (m.includes("password") && (m.includes("6") || m.includes("short") || m.includes("weak"))) return "הסיסמה קצרה מדי — לפחות 8 תווים.";
+  if (m.includes("rate") || m.includes("too many")) return "יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.";
+  return "משהו השתבש. נסו שוב.";
 }
 export async function signOut() {
   await sb()?.auth.signOut();
