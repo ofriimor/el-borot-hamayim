@@ -1,12 +1,13 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 export type Snap = "peek" | "half" | "full";
 
 /**
- * Native-feeling map sheet. It docks on top of the bottom navigation (never underneath it),
- * rests at three heights, follows the finger, snaps by position and flick velocity, and
- * settles with a soft spring. Content scrolls inside; the header is the drag handle.
+ * Apple-Maps-style sheet. The whole sheet is the handle: below full height any vertical drag moves
+ * the sheet; at full height the content scrolls, and pulling down from the top of the content takes the
+ * sheet back down. Moves with transform only (no layout per frame), follows the finger 1:1, snaps by
+ * position and flick velocity, and settles on an iOS-like curve.
  */
 export default function BottomSheet({
   children,
@@ -15,6 +16,8 @@ export default function BottomSheet({
   label,
   header,
   contentKey,
+  peek = 74,
+  tall = false,
 }: {
   children: React.ReactNode;
   snap: Snap;
@@ -22,10 +25,15 @@ export default function BottomSheet({
   label: string;
   header?: React.ReactNode;
   contentKey?: string;
+  /** Height when collapsed. */
+  peek?: number;
+  /** Let the full state reach almost to the top (a selected route), instead of stopping under the search bar. */
+  tall?: boolean;
 }) {
   const [avail, setAvail] = useState(700);
   const [drag, setDrag] = useState<number | null>(null);
-  const g = useRef<{ y: number; h: number; t: number; lastY: number; lastT: number } | null>(null);
+  const sheet = useRef<HTMLElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // Available height = viewport above the navigation bar (measured, so it follows iOS browser chrome).
@@ -44,77 +52,146 @@ export default function BottomSheet({
     };
   }, []);
 
-  const heights: Record<Snap, number> = { peek: 74, half: Math.round(avail * 0.6), full: Math.max(300, avail - 80) };
+  const full = Math.max(300, avail - (tall ? 70 : 80));
+  const heights: Record<Snap, number> = { peek, half: Math.round(avail * (tall ? 0.7 : 0.6)), full };
   const h = drag ?? heights[snap];
 
-  function down(e: React.PointerEvent) {
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-    const now = performance.now();
-    g.current = { y: e.clientY, h: heights[snap], t: now, lastY: e.clientY, lastT: now };
-    setDrag(heights[snap]);
-  }
-  function move(e: React.PointerEvent) {
-    const s = g.current;
-    if (!s) return;
-    const raw = s.h + (s.y - e.clientY);
-    // rubber-band past the ends
-    const lo = heights.peek,
-      hi = heights.full;
-    const v = raw < lo ? lo - (lo - raw) * 0.3 : raw > hi ? hi + (raw - hi) * 0.3 : raw;
-    s.lastY = e.clientY;
-    s.lastT = performance.now();
-    setDrag(v);
-  }
-  function up(e: React.PointerEvent) {
-    const s = g.current;
-    g.current = null;
-    if (!s || drag == null) return setDrag(null);
-    const moved = Math.abs(drag - s.h);
-    const dt = Math.max(1, performance.now() - s.lastT);
-    const vel = (s.lastY - e.clientY) / dt; // px/ms, positive = upward flick (recent)
-    const total = (s.y - e.clientY) / Math.max(1, performance.now() - s.t);
-    setDrag(null);
-    if (moved < 6) return onSnap(snap === "peek" ? "half" : snap === "half" ? "full" : "half");
-    const order: Snap[] = ["peek", "half", "full"];
-    const i = order.indexOf(snap);
-    if (Math.abs(total) > 0.6 || Math.abs(vel) > 0.6) return onSnap(order[Math.min(2, Math.max(0, i + (total > 0 ? 1 : -1)))]);
-    onSnap(order.reduce((a, b) => (Math.abs(heights[b] - drag) < Math.abs(heights[a] - drag) ? b : a)));
-  }
+  // Keep the latest values for the native listeners.
+  const live = useRef({ snap, heights, onSnap });
+  live.current = { snap, heights, onSnap };
+
+  // Leaving full height: bring the content back to its top so the photo/title is what you see.
+  useLayoutEffect(() => {
+    if (snap !== "full") scroller.current?.scrollTo({ top: 0, behavior: "smooth" });
+  }, [snap]);
+
+  useEffect(() => {
+    const el = sheet.current;
+    if (!el) return;
+    let g: { y0: number; h0: number; mode: "?" | "sheet" | "scroll"; hist: { y: number; t: number }[] } | null = null;
+
+    const start = (y: number) => {
+      const { snap, heights } = live.current;
+      g = { y0: y, h0: heights[snap], mode: "?", hist: [{ y, t: performance.now() }] };
+    };
+    const moveTo = (y: number, prevent: () => void) => {
+      if (!g) return;
+      const dy = y - g.y0;
+      if (g.mode === "?") {
+        if (Math.abs(dy) < 6) return;
+        const atTop = (scroller.current?.scrollTop ?? 0) <= 0;
+        g.mode = live.current.snap !== "full" || (atTop && dy > 0) ? "sheet" : "scroll";
+        g.y0 = y; // start from here so the sheet doesn't jump by the threshold
+      }
+      if (g.mode !== "sheet") return;
+      prevent();
+      const { heights } = live.current;
+      const raw = g.h0 - (y - g.y0);
+      const lo = heights.peek,
+        hi = heights.full;
+      setDrag(raw < lo ? lo - (lo - raw) * 0.25 : raw > hi ? hi + (raw - hi) * 0.25 : raw);
+      g.hist.push({ y, t: performance.now() });
+      if (g.hist.length > 6) g.hist.shift();
+    };
+    const end = () => {
+      const s = g;
+      g = null;
+      if (!s || s.mode !== "sheet") return;
+      const { snap, heights, onSnap } = live.current;
+      const a = s.hist[0],
+        b = s.hist[s.hist.length - 1];
+      const vel = (a.y - b.y) / Math.max(16, b.t - a.t); // px/ms, + = upward
+      const cur = s.h0 - (b.y - s.y0);
+      setDrag(null);
+      const order: Snap[] = ["peek", "half", "full"];
+      if (Math.abs(vel) > 0.45) {
+        // a flick: go one stop in its direction (two if it's fast and starts from an end)
+        const i = order.indexOf(snap);
+        const step = Math.abs(vel) > 1.6 ? 2 : 1;
+        return onSnap(order[Math.min(2, Math.max(0, i + (vel > 0 ? step : -step)))]);
+      }
+      onSnap(order.reduce((p, q) => (Math.abs(heights[q] - cur) < Math.abs(heights[p] - cur) ? q : p)));
+    };
+
+    const ts = (e: TouchEvent) => e.touches.length === 1 && start(e.touches[0].clientY);
+    const tm = (e: TouchEvent) => moveTo(e.touches[0].clientY, () => e.cancelable && e.preventDefault());
+    const te = () => end();
+    // Mouse (desktop browsers in a phone-sized window)
+    let mouse = false;
+    const md = (e: MouseEvent) => {
+      if (e.button) return;
+      mouse = true;
+      start(e.clientY);
+    };
+    const mm = (e: MouseEvent) => mouse && moveTo(e.clientY, () => e.preventDefault());
+    const mu = () => {
+      if (!mouse) return;
+      mouse = false;
+      end();
+    };
+    el.addEventListener("touchstart", ts, { passive: true });
+    el.addEventListener("touchmove", tm, { passive: false });
+    el.addEventListener("touchend", te);
+    el.addEventListener("touchcancel", te);
+    el.addEventListener("mousedown", md);
+    window.addEventListener("mousemove", mm);
+    window.addEventListener("mouseup", mu);
+    return () => {
+      el.removeEventListener("touchstart", ts);
+      el.removeEventListener("touchmove", tm);
+      el.removeEventListener("touchend", te);
+      el.removeEventListener("touchcancel", te);
+      el.removeEventListener("mousedown", md);
+      window.removeEventListener("mousemove", mm);
+      window.removeEventListener("mouseup", mu);
+    };
+  }, []);
+
+  // Swallow the click that ends a drag so a drag never also presses a button underneath.
+  const dragged = useRef(false);
+  useEffect(() => {
+    if (drag != null) dragged.current = true;
+  }, [drag]);
 
   return (
-    <section
-      aria-label={label}
-      className="lg:hidden fixed inset-x-2 z-sheet flex flex-col overflow-hidden rounded-[30px] glass-sheet"
-      style={{
-        bottom: "var(--nav-total)",
-        height: h,
-        transition: drag == null ? "height .5s cubic-bezier(.32,1.18,.5,1)" : undefined,
-      }}
-    >
-      <div
-        className="shrink-0 touch-none cursor-grab select-none"
-        onPointerDown={down}
-        onPointerMove={move}
-        onPointerUp={up}
-        onPointerCancel={up}
-        role="button"
-        tabIndex={0}
-        aria-label={`${label} — שינוי גובה`}
-        aria-expanded={snap !== "peek"}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowUp") onSnap(snap === "peek" ? "half" : "full");
-          if (e.key === "ArrowDown") onSnap(snap === "full" ? "half" : "peek");
-          if (e.key === "Enter" || e.key === " ") onSnap(snap === "peek" ? "half" : "peek");
+    <div className="lg:hidden pointer-events-none fixed inset-x-0 top-0 z-sheet overflow-hidden" style={{ bottom: "var(--nav-total)" }}>
+      <section
+        ref={sheet}
+        aria-label={label}
+        className="pointer-events-auto absolute inset-x-2 bottom-0 flex flex-col overflow-hidden rounded-[30px] glass-sheet select-none"
+        style={{
+          height: full,
+          transform: `translate3d(0, ${Math.round(full - h)}px, 0)`,
+          transition: drag == null ? "transform .52s cubic-bezier(.32,.72,0,1)" : "none",
+          willChange: "transform",
         }}
+        onClickCapture={(e) => {
+          if (dragged.current) {
+            dragged.current = false;
+            e.stopPropagation();
+            e.preventDefault();
+          }
+        }}
+        onPointerDown={() => (dragged.current = false)}
       >
-        <div className="h-5 grid place-items-center">
-          <span className="h-[5px] w-10 rounded-full bg-slate/25" />
+        <button
+          type="button"
+          className="absolute inset-x-0 top-0 z-[3] mx-auto grid h-6 w-24 place-items-center"
+          aria-label={`${label} — ${snap === "peek" ? "הרחבה" : "כיווץ"}`}
+          aria-expanded={snap !== "peek"}
+          onClick={() => onSnap(snap === "peek" ? "half" : snap === "half" ? "full" : "half")}
+        >
+          <span className={`h-[5px] w-10 rounded-full ${tall ? "bg-white/75 shadow-[0_1px_4px_rgba(0,0,0,.25)]" : "bg-slate/25"}`} />
+        </button>
+        <div
+          ref={scroller}
+          key={contentKey}
+          className={`flex-1 min-h-0 overscroll-contain pt-5 ${snap === "full" && drag == null ? "overflow-y-auto" : "overflow-y-hidden"}`}
+        >
+          {header}
+          <div className={`transition-opacity duration-300 ${snap === "peek" && drag == null && !tall ? "opacity-0 pointer-events-none" : ""}`}>{children}</div>
         </div>
-        {header}
-      </div>
-      <div key={contentKey} className={`flex-1 min-h-0 overflow-y-auto overscroll-contain transition-opacity duration-200 ${snap === "peek" && drag == null ? "opacity-0 pointer-events-none" : ""}`}>
-        {children}
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
