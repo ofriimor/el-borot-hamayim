@@ -46,9 +46,9 @@ export default function TrailsPage() {
       {/* Two kinds of trail, as a segmented control */}
       <div className="px-[var(--page-x)] lg:px-8 mt-3">
         <div role="tablist" aria-label="סוג מסלול" className="relative grid grid-cols-2 rounded-full bg-cream/60 p-1 lg:max-w-sm">
-          <span aria-hidden="true" className="absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-slate shadow-[0_2px_8px_-2px_rgba(37,60,64,.4)] transition-[inset-inline-start] duration-300" style={{ insetInlineStart: tab === "day" ? 4 : "calc(50%)" }} />
+          <span aria-hidden="true" className="absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-olive shadow-[0_2px_8px_-2px_rgba(86,102,63,.45)] transition-[inset-inline-start] duration-300" style={{ insetInlineStart: tab === "day" ? 4 : "calc(50%)" }} />
           {TABS.map((t) => (
-            <button key={t.v} role="tab" aria-selected={tab === t.v} className={`relative min-h-[42px] rounded-full text-[14.5px] font-semibold transition-colors ${tab === t.v ? "text-cream" : "text-slate/65"}`} onClick={() => (setTab(t.v), setShown(PAGE))}>
+            <button key={t.v} role="tab" aria-selected={tab === t.v} className={`relative min-h-[42px] rounded-full text-[14.5px] font-semibold transition-colors ${tab === t.v ? "text-white" : "text-slate/65"}`} onClick={() => (setTab(t.v), setShown(PAGE))}>
               {t.l}
             </button>
           ))}
@@ -88,7 +88,7 @@ export default function TrailsPage() {
           {!list.length ? (
             <EmptyState title="לא נמצאו מסלולים" body="נסו מילה אחרת או נקו את הסינון." />
           ) : (
-            <ul className="mt-3 grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-3 grid gap-x-4 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
               {rest.slice(0, shown).map((t) => (
                 <TrailCard key={t.id} t={t} p={progress.byTrail.get(t.id)} completed={progress.completedSegments} />
               ))}

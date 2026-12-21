@@ -54,8 +54,8 @@ export default function ProfilePage() {
       {/* What you've collected */}
       <section aria-label="סיכום" className="relative mt-5 overflow-hidden rounded-[32px] tile-deep p-5">
         <svg aria-hidden="true" viewBox="0 0 400 120" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-24 w-full">
-          <path d="M0 80 C60 50 110 95 170 70 S280 40 400 72 V120 H0Z" fill="#9DCFD0" opacity=".12" />
-          <path d="M0 100 C80 80 140 112 220 92 S330 80 400 98 V120 H0Z" fill="#9DCFD0" opacity=".16" />
+          <path d="M0 80 C60 50 110 95 170 70 S280 40 400 72 V120 H0Z" fill="#C6E3F1" opacity=".12" />
+          <path d="M0 100 C80 80 140 112 220 92 S330 80 400 98 V120 H0Z" fill="#C6E3F1" opacity=".16" />
         </svg>
         <div className="relative flex items-center gap-4">
           <Backpack size={92} className="shrink-0 drop-shadow-[0_10px_14px_rgba(0,0,0,.35)]" />
@@ -184,7 +184,7 @@ function CountryDots({ trails, walked, top }: { trails: import("@/lib/types").Tr
       {pts
         .filter((x) => !walked.has(x.t.id))
         .map(({ t, a }) => (
-          <circle key={t.id} cx={X(a[0])} cy={Y(a[1])} r="1.9" fill={top && t.region === top ? "#9DCFD0" : "#C9DCDB"} />
+          <circle key={t.id} cx={X(a[0])} cy={Y(a[1])} r="1.9" fill={top && t.region === top ? "#C6E3F1" : "#C9DCDB"} />
         ))}
       {pts
         .filter((x) => walked.has(x.t.id))

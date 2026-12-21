@@ -3,7 +3,7 @@ import type { Achievement } from "@/lib/achievements";
 /** Each achievement is a round medal: its own tone and glyph when earned, a progress ring while it isn't. */
 const LOOK: Record<string, { a: string; b: string; glyph: React.ReactNode }> = {
   first: { a: "#E27884", b: "#D34C5B", glyph: <path d="M9 19c1-4 0-7-2-9m8 9c-1-5 1-9 3-11M7 10a2 2 0 1 0 0-.01M17 6a2 2 0 1 0 0-.01" /> },
-  routes5: { a: "#9DCFD0", b: "#4E8486", glyph: <path d="M4 18l5-9 3.5 5 2.5-3.5L20 18H4Zm11-11.5a1.8 1.8 0 1 0 0-.01" /> },
+  routes5: { a: "#C6E3F1", b: "#4E8486", glyph: <path d="M4 18l5-9 3.5 5 2.5-3.5L20 18H4Zm11-11.5a1.8 1.8 0 1 0 0-.01" /> },
   km50: { a: "#A7B78F", b: "#7E906A", glyph: <path d="M5 17c3-1 4-5 7-5s4 4 7 5M5 9h3m3 0h2m3 0h3" /> },
   trail1: { a: "#D9A274", b: "#B88157", glyph: <path d="M6 20V5m0 0h10l-2 3.5 2 3.5H6" /> },
   regions3: { a: "#E9CFA0", b: "#D99A4E", glyph: <path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10Zm0-8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" /> },
