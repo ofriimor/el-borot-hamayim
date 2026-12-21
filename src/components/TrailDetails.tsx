@@ -51,7 +51,7 @@ function Characteristics({ trail, loop }: { trail: Trail; loop: boolean | null }
   return (
     <ul className="mt-5 flex flex-wrap gap-2">
       {tags.map((t) => (
-        <li key={t} className="rounded-full bg-cream px-3.5 py-2 text-[14px] font-semibold text-slate">
+        <li key={t} className="rounded-full bg-leaf px-3.5 py-2 text-[14px] font-semibold text-olive-ink shadow-[inset_0_0_0_1.5px_rgba(126,144,106,.35)]">
           {t}
         </li>
       ))}
@@ -72,12 +72,12 @@ function Access({ trail, loop }: { trail: Trail; loop: boolean | null }) {
       <h2 className="text-[1.35rem] text-slate">איך מגיעים</h2>
       <div className="mt-3 grid gap-2.5">
         {places.map(({ title, p }) => (
-          <div key={title} className="flex items-center gap-2 rounded-[20px] bg-cream px-4 py-3">
+          <div key={title} className="flex items-center gap-2 rounded-[20px] bg-white px-4 py-3 shadow-[0_6px_18px_-10px_rgba(37,60,64,.35),inset_0_0_0_1px_rgba(37,60,64,.06)]">
             <div className="min-w-0 flex-1 text-[15px] font-semibold text-slate">{title}</div>
             <a className="rounded-full bg-slate px-4 min-h-[40px] inline-flex items-center text-[13.5px] font-semibold text-cream" href={`https://waze.com/ul?ll=${ll(p)}&navigate=yes`} target="_blank" rel="noopener noreferrer">
               Waze
             </a>
-            <a className="rounded-full bg-white px-4 min-h-[40px] inline-flex items-center text-[13.5px] font-semibold text-slate" href={`https://www.google.com/maps/dir/?api=1&destination=${ll(p)}`} target="_blank" rel="noopener noreferrer">
+            <a className="rounded-full bg-white px-4 min-h-[40px] inline-flex items-center text-[13.5px] font-semibold text-slate shadow-[inset_0_0_0_1.5px_rgba(37,60,64,.18)]" href={`https://www.google.com/maps/dir/?api=1&destination=${ll(p)}`} target="_blank" rel="noopener noreferrer">
               Google
             </a>
           </div>
@@ -100,7 +100,7 @@ function MoreInfo({ trail }: { trail: Trail }) {
       <h2 className="text-[1.35rem] text-slate">עוד על המסלול</h2>
       <div className="mt-3 flex flex-wrap gap-2">
         {links.map((x) => (
-          <a key={x.l} href={x.u} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-cream px-4 min-h-[42px] text-[14px] font-semibold text-slate">
+          <a key={x.l} href={x.u} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 min-h-[42px] text-[14px] font-semibold text-red-ink shadow-[0_6px_16px_-10px_rgba(211,76,91,.5),inset_0_0_0_1.5px_rgba(211,76,91,.35)]">
             {x.l}
             <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M7 17 17 7M9 7h8v8" />

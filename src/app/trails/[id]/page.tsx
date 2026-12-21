@@ -246,7 +246,7 @@ export default function TrailPage() {
           </button>
         ) : !allDone ? (
           <button className="btn btn-primary flex-1 min-h-[54px]" onClick={() => setRecording({ ids: [], whole: true })}>
-            השלמתי את כל השביל
+            סימון שעשיתי
           </button>
         ) : (
           <p className="flex-1 text-center text-[15px] font-semibold text-olive-ink py-3">השביל הושלם</p>
