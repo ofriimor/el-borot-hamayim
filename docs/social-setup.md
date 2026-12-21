@@ -2,17 +2,22 @@
 
 Database: Supabase project **el-borot-hamayim-db** (`ookyyfozllqsxtttllhi`, eu-central-1). Migrations in `supabase/migrations/` are applied.
 
-Environment (Vercel → Project → Settings → Environment Variables), set for Preview and Development:
+Environment (Vercel → Project → Settings → Environment Variables), set for Production, Preview and Development:
 - `NEXT_PUBLIC_SUPABASE_URL=https://ookyyfozllqsxtttllhi.supabase.co`
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY=<publishable key>` (browser-safe; access is enforced by RLS)
-Add the same two for **Production** when the branch is merged. No service-role key is used anywhere.
+No service-role key is used anywhere.
 
-## Required one-time step in the Supabase dashboard (sign-in links)
+## Sign-in: email + password
+Registration asks for a name, an email and a password (8+ characters). The name goes to the profile through the `handle_new_user` trigger (migration `20261221000300_signup_name.sql`).
+
+## One-time steps in the Supabase dashboard
 Authentication → URL Configuration:
 - **Site URL**: `https://el-borot-hamayim.vercel.app`
 - **Redirect URLs**: add `https://el-borot-hamayim.vercel.app/**` and `https://*-ofriimor.vercel.app/**` (previews)
 
-Without this, the emailed sign-in link opens `localhost:3000`.
+Without this, the confirmation email opens `localhost:3000`.
+
+Optional: to let people in right after registering, without a confirmation email, turn off **Authentication → Sign In / Providers → Email → Confirm email**. The app handles both settings.
 
 The built-in email sender is rate-limited (a few emails per hour) and meant for testing. For real users, set a custom SMTP sender under Authentication → Emails → SMTP Settings.
 
