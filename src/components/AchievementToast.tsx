@@ -41,7 +41,7 @@ export default function AchievementToast() {
 
   if (!show) return null;
   return (
-    <div className="fixed inset-x-0 top-[calc(var(--safe-top)+0.75rem)] z-[70] flex justify-center px-4 pointer-events-none" role="status" aria-live="polite">
+    <div className="fixed inset-x-0 top-[calc(var(--safe-top)+0.75rem)] z-toast flex justify-center px-4 pointer-events-none" role="status" aria-live="polite">
       <button onClick={() => setShow(null)} className="pointer-events-auto glass rounded-[22px] ps-3 pe-5 py-2.5 flex items-center gap-3 toast-in shadow-[0_12px_30px_rgba(41,62,67,.18)]">
         <span className="pop">
           <Backpack size={40} tone={ACH_TONE[show.id] ?? "red"} />

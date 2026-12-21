@@ -13,7 +13,7 @@ export const REGION_TONE: Record<Region, { bg: string; fg: string }> = {
   shfela: { bg: "#DBC39D", fg: "#293E43" },
   negev: { bg: "#DA525D", fg: "#FAF8F4" }, // Eugenia Red
   arava: { bg: "#DA525D", fg: "#FAF8F4" },
-  national: { bg: "#293E43", fg: "#FAF8F4" },
+  national: { bg: "#DA525D", fg: "#FAF8F4" }, // the length of the country, in the brand red
 };
 
 export const REGION_ORDER: Region[] = ["golan", "galilee", "valleys", "coast", "jerusalem", "shfela", "negev", "arava", "national"];

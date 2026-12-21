@@ -66,7 +66,7 @@ export default function TrailPage() {
   const duration = durationText(trail);
   const o = trail.official;
   const diffs = o.difficulty ? [o.difficulty] : trailDifficulties(trail);
-  const diff = diffs.length ? diffs.map((d) => DIFFICULTY_LABEL[d]).join("–") : null;
+  const diff = diffs.length ? (diffs.length > 1 ? `${DIFFICULTY_LABEL[diffs[0]]} עד ${DIFFICULTY_LABEL[diffs[diffs.length - 1]]}` : DIFFICULTY_LABEL[diffs[0]]) : null;
   const loop: boolean | null = trail.startKind === "onroute" || o.circular === true ? true : trail.end ? false : null;
   const earned = trail.segments.reduce((a, s) => a + (progress.firstCompletion.get(s.id)?.points ?? 0), 0);
   const potential = potentialPoints(trail, completed);

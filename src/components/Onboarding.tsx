@@ -2,7 +2,7 @@
 import { useMemo } from "react";
 import { useTrailData } from "@/lib/data";
 import { actions } from "@/lib/store";
-import { Backpack } from "./brand";
+import { LogoMark } from "./brand";
 
 /** One screen, first launch only. */
 export default function Onboarding() {
@@ -18,7 +18,7 @@ export default function Onboarding() {
       <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(36,50,56,.15) 0%, rgba(36,50,56,.1) 40%, rgba(24,32,36,.82) 100%)" }} />
       <div className="absolute inset-x-0 bottom-0 px-6 pb-[calc(var(--safe-bottom)+1.75rem)] max-w-lg mx-auto">
         <div className="flex items-center gap-2 rise">
-          <Backpack size={30} />
+          <LogoMark size={30} />
           <span className="text-ivory font-bold">אל בורות המים</span>
         </div>
         <h1 className="mt-4 text-[2.9rem] leading-[1.02] text-white rise" style={{ animationDelay: ".1s" }}>
