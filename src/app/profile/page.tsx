@@ -46,22 +46,22 @@ export default function ProfilePage() {
           <h1 className="text-[2rem] leading-none text-slate">הדרכון</h1>
           <p className="mt-1 truncate text-[14px] text-mute">{name}</p>
         </div>
-        <Link href="/social" className="shrink-0 rounded-full bg-white px-4 min-h-[44px] inline-flex items-center text-[14px] font-semibold text-slate shadow-[0_1px_2px_rgba(46,36,29,.06),inset_0_0_0_1px_rgba(46,36,29,.08)]">
+        <Link href="/social" className="shrink-0 rounded-full bg-white px-4 min-h-[44px] inline-flex items-center text-[14px] font-semibold text-slate shadow-[0_1px_2px_rgba(37,60,64,.06),inset_0_0_0_1px_rgba(37,60,64,.08)]">
           {session.user ? "חברים" : "התחברות"}
         </Link>
       </header>
 
       {/* What you've collected */}
-      <section aria-label="סיכום" className="relative mt-5 overflow-hidden rounded-[32px] tile-sky p-5">
+      <section aria-label="סיכום" className="relative mt-5 overflow-hidden rounded-[32px] tile-deep p-5">
         <svg aria-hidden="true" viewBox="0 0 400 120" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-24 w-full">
-          <path d="M0 80 C60 50 110 95 170 70 S280 40 400 72 V120 H0Z" fill="#fff" opacity=".35" />
-          <path d="M0 100 C80 80 140 112 220 92 S330 80 400 98 V120 H0Z" fill="#fff" opacity=".45" />
+          <path d="M0 80 C60 50 110 95 170 70 S280 40 400 72 V120 H0Z" fill="#9DCFD0" opacity=".12" />
+          <path d="M0 100 C80 80 140 112 220 92 S330 80 400 98 V120 H0Z" fill="#9DCFD0" opacity=".16" />
         </svg>
         <div className="relative flex items-center gap-4">
-          <Backpack size={92} className="shrink-0 drop-shadow-[0_10px_14px_rgba(46,36,29,.25)]" />
+          <Backpack size={92} className="shrink-0 drop-shadow-[0_10px_14px_rgba(0,0,0,.35)]" />
           <div>
-            <div className="num text-[3rem] leading-none text-slate">{p.totalPoints.toLocaleString("he-IL")}</div>
-            <div className="mt-1 text-[15px] font-semibold text-slate/70">מוצ׳ילות בדרכון</div>
+            <div className="num text-[3rem] leading-none text-cream">{p.totalPoints.toLocaleString("he-IL")}</div>
+            <div className="mt-1 text-[15px] font-semibold text-cream/70">מוצ׳ילות בדרכון</div>
           </div>
         </div>
         <dl className="relative mt-5 grid grid-cols-3 gap-2">
@@ -132,15 +132,36 @@ export default function ProfilePage() {
           </div>
         </div>
       </section>
+
+      {/* How backpacks are counted — explained once, here, instead of on every route */}
+      <details className="group mt-8 card px-5 py-1">
+        <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between text-[16px] font-semibold text-slate">
+          איך מחושבות המוצ׳ילות
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="text-mute transition-transform duration-300 group-open:rotate-180"><path d="m6 9 6 6 6-6" /></svg>
+        </summary>
+        <div className="pb-4 text-[14.5px] leading-relaxed text-ink">
+          <p>כל מסלול שווה מוצ׳ילות לפי המאמץ שבו:</p>
+          <p className="mt-2 rounded-2xl bg-sand px-4 py-3 text-[14px]">
+            ק״מ × 5 + שעות הליכה × 6 + מטרים של עלייה ÷ 50
+          </p>
+          <p className="mt-2">ואז כפול רמת הקושי: קל ×1, בינוני ×1.15, קשה ×1.35, מאתגר ×1.55. מוצ׳ילות ניתנות רק בפעם הראשונה שמסמנים מסלול.</p>
+        </div>
+      </details>
+
+      <p className="mt-6 mb-2 text-center">
+        <Link href="/credits" className="text-[13px] font-semibold text-slate/60 underline underline-offset-4">
+          קרדיטים לתמונות ולמפה
+        </Link>
+      </p>
     </div>
   );
 }
 
 function Pill({ v, l }: { v: string; l: string }) {
   return (
-    <div className="rounded-[18px] bg-white/60 px-3 py-2.5 text-center shadow-[inset_0_1px_0_rgba(255,255,255,.9)]">
-      <dd className="num text-[1.3rem] leading-none text-slate">{v}</dd>
-      <dt className="mt-1 text-[12px] font-medium text-slate/65">{l}</dt>
+    <div className="rounded-[18px] bg-white/10 px-3 py-2.5 text-center shadow-[inset_0_0_0_1px_rgba(255,255,255,.12)]">
+      <dd className="num text-[1.3rem] leading-none text-cream">{v}</dd>
+      <dt className="mt-1 text-[12px] font-medium text-cream/65">{l}</dt>
     </div>
   );
 }
@@ -159,16 +180,16 @@ function CountryDots({ trails, walked, top }: { trails: import("@/lib/types").Tr
   const Y = (lat: number) => 10 + (lat1 - lat) * sc;
   return (
     <svg viewBox="0 0 100 280" className="h-[300px] w-[108px] shrink-0" aria-label="מפת המסלולים שלך" role="img">
-      <rect x="0" y="0" width="100" height="280" rx="22" fill="#E4F4FE" />
+      <rect x="0" y="0" width="100" height="280" rx="22" fill="#E3F1F0" />
       {pts
         .filter((x) => !walked.has(x.t.id))
         .map(({ t, a }) => (
-          <circle key={t.id} cx={X(a[0])} cy={Y(a[1])} r="1.9" fill={top && t.region === top ? "#B3E3FD" : "#C3DCEB"} />
+          <circle key={t.id} cx={X(a[0])} cy={Y(a[1])} r="1.9" fill={top && t.region === top ? "#9DCFD0" : "#C9DCDB"} />
         ))}
       {pts
         .filter((x) => walked.has(x.t.id))
         .map(({ t, a }) => (
-          <circle key={t.id} cx={X(a[0])} cy={Y(a[1])} r="4" fill="#7F915D" stroke="#fff" strokeWidth="1.5" />
+          <circle key={t.id} cx={X(a[0])} cy={Y(a[1])} r="4" fill="#7E906A" stroke="#fff" strokeWidth="1.5" />
         ))}
     </svg>
   );

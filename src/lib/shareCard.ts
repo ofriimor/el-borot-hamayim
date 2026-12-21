@@ -36,7 +36,7 @@ export interface CardOptions {
   photo: Blob | null;
 }
 
-const P = { paper: "#EAF6FE", ivory: "#FEEAC9", sienna: "#DF4E53", olive: "#7F915D", slate: "#0B2230", ink: "#0B2230", mute: "#6F6259", spring: "#B3E3FD" };
+const P = { paper: "#F4F0E6", ivory: "#F4F0E6", sienna: "#D34C5B", olive: "#7E906A", slate: "#253C40", ink: "#253C40", mute: "#4F6466", spring: "#9DCFD0" };
 
 export function heDate(d: string) {
   const [y, m, day] = d.split("-");
@@ -52,9 +52,9 @@ function fmtDuration(min: number) {
 async function ensureFonts() {
   if (typeof document === "undefined" || !document.fonts) return;
   await Promise.all([
-    document.fonts.load('400 80px "Secular One"', "אבג"),
-    document.fonts.load('700 40px "Assistant"', "אבג"),
-    document.fonts.load('400 40px "Assistant"', "אבג"),
+    document.fonts.load('700 80px "Rubik"', "אבג"),
+    document.fonts.load('600 40px "Rubik"', "אבג"),
+    document.fonts.load('400 40px "Rubik"', "אבג"),
   ]).catch(() => {});
 }
 
@@ -98,35 +98,6 @@ function drawRoute(ctx: CanvasRenderingContext2D, lines: [number, number][][], b
   ctx.restore();
 }
 
-function drawMark(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number, onDark: boolean) {
-  ctx.save();
-  ctx.fillStyle = onDark ? P.paper : P.slate;
-  ctx.beginPath();
-  ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = onDark ? P.slate : P.ivory;
-  ctx.lineWidth = r * 0.045;
-  [0.8, 0.6, 0.4].forEach((f, i) => {
-    ctx.globalAlpha = 0.35 + i * 0.22;
-    ctx.beginPath();
-    ctx.arc(cx, cy, r * f, 0, Math.PI * 2);
-    ctx.stroke();
-  });
-  ctx.globalAlpha = 1;
-  ctx.fillStyle = onDark ? P.slate : P.ivory;
-  ctx.beginPath();
-  ctx.arc(cx, cy, r * 0.19, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = P.sienna;
-  ctx.lineWidth = r * 0.085;
-  ctx.lineCap = "round";
-  ctx.beginPath();
-  ctx.moveTo(cx - r * 0.56, cy + r * 0.81);
-  ctx.bezierCurveTo(cx - r * 0.3, cy + r * 0.4, cx - r * 0.1, cy + r * 0.45, cx, cy);
-  ctx.stroke();
-  ctx.restore();
-}
-
 function fitText(ctx: CanvasRenderingContext2D, text: string, font: (px: number) => string, maxW: number, start: number, min: number) {
   let px = start;
   ctx.font = font(px);
@@ -152,7 +123,8 @@ export async function renderCard(data: CardData, o: CardOptions, backpackSvg: st
   const safeBottom = o.format === "story" ? 250 : 80;
   const M = 84;
   const template: CardTemplate = o.template ?? (o.photo ? "landscape" : "cartographic");
-  const pack = await loadImage("data:image/svg+xml;charset=utf-8," + encodeURIComponent(backpackSvg)).catch(() => null);
+  void backpackSvg;
+  const pack = await loadImage("/brand/pack-256.png").catch(() => null);
   const lines = data.route.filter((l) => l.length > 1);
 
   if (template === "achievement") {
@@ -162,7 +134,7 @@ export async function renderCard(data: CardData, o: CardOptions, backpackSvg: st
     const cy = safeTop + (H - safeTop - safeBottom) * 0.36;
     ctx.save();
     for (let i = 1; i < 14; i++) {
-      ctx.strokeStyle = `rgba(155,213,212,${0.2 - i * 0.012})`;
+      ctx.strokeStyle = `rgba(157,207,208,${0.22 - i * 0.013})`;
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.arc(W / 2, cy, 90 + i * 46, 0, Math.PI * 2);
@@ -170,31 +142,31 @@ export async function renderCard(data: CardData, o: CardOptions, backpackSvg: st
     }
     ctx.restore();
     const ps = Math.min(380, (H - safeTop - safeBottom) * 0.32);
-    if (pack) ctx.drawImage(pack, (W - ps) / 2, cy - ps * 0.6, ps, ps * 1.16);
+    if (pack) ctx.drawImage(pack, (W - ps) / 2, cy - ps * 0.62, ps, ps);
     ctx.textAlign = "center";
     let y = cy + ps * 0.75;
     if (data.points) {
       ctx.fillStyle = P.paper;
-      ctx.font = `400 ${Math.round(ps * 0.42)}px "Secular One"`;
+      ctx.font = `700 ${Math.round(ps * 0.42)}px "Rubik"`;
       ctx.fillText(`${data.points.toLocaleString("he-IL")}+`, W / 2, y);
       y += 64;
-      ctx.font = '700 42px "Assistant"';
+      ctx.font = '600 42px "Rubik"';
       ctx.fillStyle = P.spring;
       ctx.fillText("מוצ׳ילות", W / 2, y);
       y += 34;
     }
     if (data.achievement) {
       y += 50;
-      ctx.font = '700 34px "Assistant"';
+      ctx.font = '600 34px "Rubik"';
       ctx.fillStyle = P.ivory;
       ctx.fillText("הישג חדש", W / 2, y);
       y += 62;
       ctx.fillStyle = P.paper;
-      fitText(ctx, data.achievement, (px) => `400 ${px}px "Secular One"`, W - 2 * M, 64, 40);
+      fitText(ctx, data.achievement, (px) => `700 ${px}px "Rubik"`, W - 2 * M, 64, 40);
       ctx.fillText(data.achievement, W / 2, y);
     }
     footer(ctx, data, W, H, M, safeBottom, true, true);
-    brand(ctx, W, M, safeTop, true);
+    brand(ctx, W, M, safeTop, true, pack);
     return c;
   }
 
@@ -223,7 +195,7 @@ export async function renderCard(data: CardData, o: CardOptions, backpackSvg: st
     const cx = W * 0.58,
       cy = H * 0.42;
     for (let i = 18; i >= 1; i--) {
-      ctx.fillStyle = i % 2 ? "#E4F4FE" : P.paper;
+      ctx.fillStyle = i % 2 ? "#E3F1F0" : P.paper;
       ctx.beginPath();
       for (let k = 0; k <= 72; k++) {
         const t = (k / 72) * Math.PI * 2;
@@ -252,12 +224,12 @@ export async function renderCard(data: CardData, o: CardOptions, backpackSvg: st
   let y = H - safeBottom - textBlock + 70;
   if (data.segmentsLine) {
     ctx.fillStyle = dark ? P.spring : P.sienna;
-    fitText(ctx, data.segmentsLine, (px) => `700 ${px}px "Assistant"`, W - 2 * M, 40, 26);
+    fitText(ctx, data.segmentsLine, (px) => `600 ${px}px "Rubik"`, W - 2 * M, 40, 26);
     ctx.fillText(data.segmentsLine, W - M, y);
     y += 92;
   } else y += 40;
   ctx.fillStyle = fg;
-  const tpx = fitText(ctx, data.trailName, (px) => `400 ${px}px "Secular One"`, W - 2 * M, 100, 52);
+  const tpx = fitText(ctx, data.trailName, (px) => `700 ${px}px "Rubik"`, W - 2 * M, 100, 52);
   ctx.fillText(data.trailName, W - M, y);
   y += Math.round(tpx * 0.5);
 
@@ -273,31 +245,31 @@ export async function renderCard(data: CardData, o: CardOptions, backpackSvg: st
     const xr = W - M - i * colW;
     ctx.textAlign = "right";
     ctx.fillStyle = st.pack ? (dark ? P.paper : P.sienna) : fg;
-    ctx.font = '400 76px "Secular One"';
+    ctx.font = '700 76px "Rubik"';
     ctx.fillText(st.v, xr, sy);
     const vw = ctx.measureText(st.v).width;
-    if (st.pack && pack) ctx.drawImage(pack, xr - vw - 66, sy - 62, 54, 63);
-    ctx.font = '700 28px "Assistant"';
+    if (st.pack && pack) ctx.drawImage(pack, xr - vw - 74, sy - 64, 66, 66);
+    ctx.font = '600 28px "Rubik"';
     ctx.fillStyle = dark ? "rgba(250,248,244,0.78)" : P.mute;
     ctx.fillText(st.l, xr, sy + 46);
   });
 
-  brand(ctx, W, M, safeTop, dark);
+  brand(ctx, W, M, safeTop, dark, pack);
   ctx.textAlign = "left";
-  ctx.font = '700 30px "Assistant"';
+  ctx.font = '600 30px "Rubik"';
   ctx.fillStyle = dark ? "rgba(250,248,244,0.85)" : P.mute;
   ctx.fillText(heDate(data.date), M, safeTop + 42);
-  if (dark && o.photoCredit) drawCredit(ctx, o.photoCredit, H, safeBottom);
+  if (dark && o.photoCredit) drawCredit(ctx, o.photoCredit, H);
   return c;
 }
 
-function brand(ctx: CanvasRenderingContext2D, W: number, M: number, top: number, dark: boolean) {
+function brand(ctx: CanvasRenderingContext2D, W: number, M: number, top: number, dark: boolean, pack: HTMLImageElement | null) {
   ctx.save();
   ctx.textAlign = "right";
-  drawMark(ctx, W - M - 26, top + 30, 26, dark);
+  if (pack) ctx.drawImage(pack, W - M - 64, top - 6, 64, 64);
   ctx.fillStyle = dark ? P.paper : P.slate;
-  ctx.font = '400 36px "Secular One"';
-  ctx.fillText("אל בורות המים", W - M - 70, top + 43);
+  ctx.font = '700 34px "Rubik"';
+  ctx.fillText("אל בורות המים", W - M - (pack ? 76 : 0), top + 39);
   ctx.restore();
 }
 
@@ -305,24 +277,24 @@ function footer(ctx: CanvasRenderingContext2D, data: CardData, W: number, H: num
   ctx.save();
   ctx.textAlign = center ? "center" : "right";
   ctx.fillStyle = dark ? P.paper : P.slate;
-  fitText(ctx, data.trailName, (px) => `400 ${px}px "Secular One"`, W - 2 * M, 64, 38);
+  fitText(ctx, data.trailName, (px) => `700 ${px}px "Rubik"`, W - 2 * M, 64, 38);
   const y = H - safeBottom - 120;
   ctx.fillText(data.trailName, center ? W / 2 : W - M, y);
-  ctx.font = '700 30px "Assistant"';
+  ctx.font = '600 30px "Rubik"';
   ctx.fillStyle = dark ? "rgba(250,248,244,0.75)" : P.mute;
   const line = [data.segmentsLine, data.distanceKm != null ? `${data.distanceKm < 20 ? data.distanceKm.toFixed(1) : Math.round(data.distanceKm)} ק״מ` : null, heDate(data.date)].filter(Boolean).join(" · ");
-  fitText(ctx, line, (px) => `700 ${px}px "Assistant"`, W - 2 * M, 32, 22);
+  fitText(ctx, line, (px) => `600 ${px}px "Rubik"`, W - 2 * M, 32, 22);
   ctx.fillText(line, center ? W / 2 : W - M, y + 56);
   ctx.restore();
 }
 
-function drawCredit(ctx: CanvasRenderingContext2D, credit: string, H: number, safeBottom: number) {
+function drawCredit(ctx: CanvasRenderingContext2D, credit: string, H: number) {
   ctx.save();
   ctx.textAlign = "left";
   ctx.direction = "ltr";
-  ctx.font = '400 20px "Assistant"';
-  ctx.fillStyle = "rgba(250,248,244,0.7)";
-  ctx.fillText(`Photo: ${credit}`.slice(0, 90), 40, H - Math.max(30, safeBottom - 40));
+  ctx.font = '400 17px "Rubik"';
+  ctx.fillStyle = "rgba(244,240,230,0.5)";
+  ctx.fillText(credit.slice(0, 70), 40, H - 34);
   ctx.restore();
 }
 

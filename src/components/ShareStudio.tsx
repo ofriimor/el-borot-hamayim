@@ -206,7 +206,6 @@ export default function ShareStudio({ data, photoIds, fileBase, trailPhoto }: { 
             {msg}
           </p>
         )}
-        <p className="text-xs text-faint leading-relaxed">הטיולים פרטיים כברירת מחדל. דבר אינו מתפרסם עד שתורידו, תשתפו או תיצרו קישור — והקישור כולל רק את השדות שבחרתם.</p>
       </div>
     </div>
   );
