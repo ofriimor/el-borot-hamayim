@@ -37,7 +37,7 @@ export default function MapPage() {
     return () => mq.removeEventListener("change", on);
   }, []);
   // Keep fitted routes clear of the search bar and of the sheet (mobile) or side panel (desktop).
-  const fitPadding = desktop ? { top: 100, bottom: 50, left: 50, right: 470 } : { top: 110, bottom: Math.round((typeof innerHeight === "number" ? innerHeight : 800) * 0.5), left: 28, right: 28 };
+  const fitPadding = desktop ? { top: 100, bottom: 50, left: 50, right: 470 } : { top: 110, bottom: Math.round((typeof innerHeight === "number" ? innerHeight : 800) * 0.66), left: 28, right: 28 };
 
   const filtered = useMemo(() => applyFilters(trails, filters, progress), [trails, filters, progress]);
   const inView = useMemo(() => {

@@ -45,7 +45,7 @@ export function computeAchievements(trails: Trail[], _acts: Activity[], p: Progr
       id: "km50",
       title: "50 קילומטרים",
       requirement: "50 ק״מ של מסלולים ומקטעים שונים",
-      current: Math.floor(p.completedKm),
+      current: Math.round(p.completedKm),
       target: 50,
       unit: "ק״מ",
       earned: p.completedKm >= 50,
