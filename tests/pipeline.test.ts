@@ -97,7 +97,7 @@ describe("photo gate", () => {
   it("accepts a licensed landscape photo with credit", async () => {
     const p = await vetCommonsFile(meta({}), "Nahal Amud view.jpg");
     expect(p?.credit).toBe("Someone · CC BY-SA 4.0");
-    expect(p?.url).toContain("Special:FilePath");
+    expect(p?.url).toMatch(/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/.+\/960px-/);
   });
   it("ignores Commons meta categories but rejects sign/map categories", async () => {
     expect(await vetCommonsFile(meta({ Categories: { value: "Media with locations|Pages with maps|Makhtesh Ramon" } }), "Ramon crater view.jpg")).not.toBeNull();
