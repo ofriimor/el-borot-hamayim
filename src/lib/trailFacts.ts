@@ -61,3 +61,13 @@ export function hoursText(h: number | null | undefined): string | null {
   if (mm === 60) return `${hh + 1} ש׳`;
   return mm ? `${hh}:${String(mm).padStart(2, "0")} ש׳` : `${hh} ש׳`;
 }
+
+/** "כ־45–60 ימי הליכה" → { num: "45–60", unit: "ימים" }: numbers kept left-to-right, a short unit for compact fact grids. */
+export function splitFact(v: string): { num: string; unit: string } {
+  const s = v.replace(/^כ־/, "").trim();
+  const m = s.match(/^([\d.,:]+(?:\s*[–-]\s*[\d.,:]+)?)\s*(.*)$/);
+  if (!m) return { num: s, unit: "" };
+  const first = m[2].split(/\s+/)[0] ?? "";
+  const unit = /^ימי/.test(first) ? "ימים" : first;
+  return { num: m[1].replace(/\s*[–-]\s*/, "–"), unit };
+}

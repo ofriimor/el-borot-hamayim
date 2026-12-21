@@ -7,7 +7,6 @@ import { REGION_LABEL, useProgress, useTrailData } from "@/lib/data";
 import { applyFilters, EMPTY_FILTERS, isDayRoute, TABS, tabFilter, trailKm, type Filters, type Tab } from "@/lib/filters";
 import { REGION_ORDER } from "@/lib/regions";
 import { useAppState } from "@/lib/store";
-import type { Region } from "@/lib/types";
 
 const PAGE = 24;
 
@@ -32,7 +31,6 @@ export default function TrailsPage() {
   }, [trails, f, tab, progress]);
   const featured = tab === "day" && !f.q && !f.region && !f.difficulty && !f.dist && !f.type && !f.season ? list.filter((t) => t.photo).slice(0, 8) : [];
   const rest = featured.length ? list.filter((t) => !featured.includes(t)) : list;
-  const setRegion = (r: Region | "") => (setF({ ...f, region: r }), setShown(PAGE));
 
   return (
     <div className="max-w-6xl mx-auto">
@@ -47,28 +45,15 @@ export default function TrailsPage() {
 
       {/* Two kinds of trail, as a segmented control */}
       <div className="px-[var(--page-x)] lg:px-8 mt-3">
-        <div role="tablist" aria-label="סוג מסלול" className="relative grid grid-cols-2 rounded-full bg-slate/[.06] p-1 lg:max-w-sm">
-          <span aria-hidden="true" className="absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-white shadow-[0_2px_8px_-2px_rgba(46,36,29,.25)] transition-[inset-inline-start] duration-300" style={{ insetInlineStart: tab === "day" ? 4 : "calc(50%)" }} />
+        <div role="tablist" aria-label="סוג מסלול" className="relative grid grid-cols-2 rounded-full bg-cream/60 p-1 lg:max-w-sm">
+          <span aria-hidden="true" className="absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-slate shadow-[0_2px_8px_-2px_rgba(37,60,64,.4)] transition-[inset-inline-start] duration-300" style={{ insetInlineStart: tab === "day" ? 4 : "calc(50%)" }} />
           {TABS.map((t) => (
-            <button key={t.v} role="tab" aria-selected={tab === t.v} className={`relative min-h-[42px] rounded-full text-[14.5px] font-semibold transition-colors ${tab === t.v ? "text-slate" : "text-slate/55"}`} onClick={() => (setTab(t.v), setShown(PAGE))}>
+            <button key={t.v} role="tab" aria-selected={tab === t.v} className={`relative min-h-[42px] rounded-full text-[14.5px] font-semibold transition-colors ${tab === t.v ? "text-cream" : "text-slate/65"}`} onClick={() => (setTab(t.v), setShown(PAGE))}>
               {t.l}
             </button>
           ))}
         </div>
       </div>
-
-      {tab === "day" && (
-        <div className="mt-3 flex gap-2 overflow-x-auto scroll-x px-[var(--page-x)] lg:px-8 pb-1" role="group" aria-label="אזור">
-          <button className="chip shrink-0" aria-pressed={!f.region} onClick={() => setRegion("")}>
-            כל הארץ
-          </button>
-          {regions.map((r) => (
-            <button key={r} className="chip shrink-0" aria-pressed={f.region === r} onClick={() => setRegion(f.region === r ? "" : r)}>
-              {REGION_LABEL[r]}
-            </button>
-          ))}
-        </div>
-      )}
 
       {loading && (
         <ul className="px-[var(--page-x)] mt-6 grid gap-5" aria-busy="true">

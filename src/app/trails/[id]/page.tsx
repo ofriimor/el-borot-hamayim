@@ -6,14 +6,15 @@ import { EmptyState, RouteGlyph, TrailArt, TrailMap, regionText } from "@/compon
 import { Backpack } from "@/components/brand";
 import CompletionSheet from "@/components/CompletionSheet";
 import type { MapSelection } from "@/components/TrailMap";
-import TrailMarkingFlow from "@/components/TrailMarkingFlow";
+import TrailDetails, { trailLoop } from "@/components/TrailDetails";
 import { useProgress, useTrailData } from "@/lib/data";
 import { trailDifficulties } from "@/lib/filters";
 import { formatKm } from "@/lib/geo";
 import { loadGeometry } from "@/lib/geometry";
 import { DIFFICULTY_LABEL, potentialPoints, scoreFor, segmentDifficulty, segmentKm, trailValue } from "@/lib/rewards";
+import { usePhotoTone } from "@/lib/photoTone";
 import { useAppState } from "@/lib/store";
-import { distanceFact, durationText, gainFact, QUALITY_LABEL } from "@/lib/trailFacts";
+import { distanceFact, durationText, gainFact, QUALITY_LABEL, splitFact } from "@/lib/trailFacts";
 import type { Segment, Trail } from "@/lib/types";
 
 type Recording = { ids: string[]; whole: boolean } | null;
@@ -30,7 +31,6 @@ export default function TrailPage() {
   const [lineState, setLineState] = useState<"idle" | "loading" | "failed">("idle");
   const [recording, setRecording] = useState<Recording>(null);
   const [picking, setPicking] = useState<Set<string> | null>(null);
-  const [howScored, setHowScored] = useState(false);
 
   useEffect(() => {
     if (!trail?.lazy || trail.lines.length || !trail.osm) return;
@@ -67,13 +67,10 @@ export default function TrailPage() {
   const o = trail.official;
   const diffs = o.difficulty ? [o.difficulty] : trailDifficulties(trail);
   const diff = diffs.length ? (diffs.length > 1 ? `${DIFFICULTY_LABEL[diffs[0]]} עד ${DIFFICULTY_LABEL[diffs[diffs.length - 1]]}` : DIFFICULTY_LABEL[diffs[0]]) : null;
-  const loop: boolean | null = trail.startKind === "onroute" || o.circular === true ? true : trail.end ? false : null;
+  const loop = trailLoop(trail);
   const earned = trail.segments.reduce((a, s) => a + (progress.firstCompletion.get(s.id)?.points ?? 0), 0);
   const potential = potentialPoints(trail, completed);
   const firstSeg = trail.segments[0];
-  const br = single ? scoreFor(firstSeg, trail) : null;
-  const markingSteps = trail.marking ? [{ m: trail.marking }] : [];
-  const desc = trail.description ?? null;
   const pct = b.total ? Math.round((b.done / b.total) * 100) : 0;
 
   function kmQ(s: Segment) {
@@ -85,97 +82,55 @@ export default function TrailPage() {
 
   return (
     <article className="pb-36 lg:pb-12">
-      <Hero trail={trail} onBack={() => (history.length > 1 ? router.back() : router.push("/trails"))} />
-
-      <div className="relative z-[1] -mt-8 rounded-t-[32px] bg-paper">
-       <div className="max-w-3xl mx-auto px-5 lg:px-6 pt-6">
-        <h1 className="text-[2.05rem] leading-[1.08] text-slate">{trail.nameHe}</h1>
-        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] text-mute">
+      <Hero trail={trail} onBack={() => (history.length > 1 ? router.back() : router.push("/trails"))}>
+        <h1 className="text-[2.15rem] leading-[1.05] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,.35)]">{trail.nameHe}</h1>
+        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] text-white/80">
           <span>{regionText(trail)}</span>
-          {trail.multiDay && <span>· רב־יומי</span>}
           {!single && <span>· {trail.segments.length} מקטעים</span>}
-          {diff && <span className="rounded-full bg-sand px-2.5 py-0.5 text-[12.5px] font-semibold text-slate">{diff}</span>}
+          {diff && <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[12.5px] font-semibold text-white backdrop-blur">{diff}</span>}
         </div>
+      </Hero>
 
+      <div className="relative z-[1]">
+       <div className="max-w-3xl mx-auto px-5 lg:px-6">
         {/* Key facts — only what is known */}
-        <section aria-label="נתוני המסלול" className="mt-5 border-y border-rule py-5">
-          <dl className="grid grid-cols-2 gap-x-5 gap-y-5">
-            {dist && <Fact label="אורך המסלול" value={formatKm(dist.km, dist.km < 20 ? 1 : 0)} unit="ק״מ" note={QUALITY_LABEL[dist.q]} big />}
-            {gain && <Fact label="עלייה מצטברת" value={gain.m.toLocaleString("he-IL")} unit="מ׳" note={QUALITY_LABEL[gain.q]} big />}
-            {duration && <Fact label="זמן הליכה" value={duration.replace(/^כ־/, "")} note={!o.durationNote ? "אומדן" : undefined} big={duration.length < 14} />}
-            {loop != null && <Fact label="סוג מסלול" value={loop ? "מעגלי" : "קווי"} big />}
-          </dl>
-          {markingSteps.length > 0 && (
-            <div className="mt-5 flex items-center gap-3">
-              <h2 className="text-[13px] font-semibold text-mute">סימון</h2>
-              <TrailMarkingFlow steps={markingSteps} />
-            </div>
-          )}
+        <section aria-label="נתוני המסלול" className="-mt-2 grid grid-cols-3 rounded-[24px] bg-cream py-4 text-center shadow-[0_12px_30px_-14px_rgba(0,0,0,.35)]">
+          <Fact label="אורך" value={dist ? formatKm(dist.km, dist.km < 20 ? 1 : 0) : null} unit="ק״מ" note={dist ? QUALITY_LABEL[dist.q] : undefined} />
+          <Fact label="עלייה" value={gain ? gain.m.toLocaleString("he-IL") : null} unit="מ׳" />
+          <Fact label="זמן הליכה" value={duration ? splitFact(duration).num : null} unit={duration ? splitFact(duration).unit : undefined} />
         </section>
 
         {/* Backpacks: expected vs earned, and how it's computed */}
-        <section aria-label="מוצ׳ילות" className="mt-5 rounded-[26px] tile-sky text-slate p-5">
+        <section aria-label="מוצ׳ילות" className="mt-4 rounded-[26px] tile-deep p-5">
           <div className="flex items-center gap-4">
             <Backpack size={52} muted={allDone} />
             <div className="flex-1 leading-tight">
-              <div className="text-[13px] font-bold text-slate/65">{allDone ? "נאספו במסלול" : earned ? "נותרו לאסוף" : "תקבלו בסימון"}</div>
+              <div className="text-[13px] font-bold text-cream/65">{allDone ? "נאספו במסלול" : earned ? "נותרו לאסוף" : "תקבלו בסימון"}</div>
               <div className="num signed text-[2.2rem] leading-none mt-1">{allDone ? earned.toLocaleString("he-IL") : `+${potential.toLocaleString("he-IL")}`}</div>
             </div>
             {!single && (
               <div className="text-end leading-tight">
                 <div className="num text-[1.6rem]">{pct}%</div>
-                <div className="text-[12px] text-slate/65">
+                <div className="text-[12px] text-cream/65">
                   {b.done}/{b.total} מקטעים
                 </div>
               </div>
             )}
           </div>
           {!single && b.total > 0 && (
-            <div className="mt-4 h-1.5 rounded-full bg-white/50 overflow-hidden" aria-hidden="true">
+            <div className="mt-4 h-1.5 rounded-full bg-white/15 overflow-hidden" aria-hidden="true">
               <div className="h-full rounded-full bg-water" style={{ width: `${pct}%` }} />
             </div>
           )}
-          {trailValue(trail) === 0 ? (
-            <p className="mt-3 text-[13px] text-slate/70">אין עדיין אורך למסלול, ולכן אין ניקוד.</p>
-          ) : br ? (
-            <>
-              <button className="mt-3 min-h-[40px] text-[13px] font-semibold text-olive-ink underline underline-offset-4" aria-expanded={howScored} onClick={() => setHowScored((v) => !v)}>
-                איך זה מחושב
-              </button>
-              {howScored && (
-                <p className="text-[13px] leading-relaxed text-slate/80">
-                  <span className="num">{br.km}</span> ק״מ × 5 + <span className="num">{br.hours}</span> שעות משוערות × 6 + <span className="num">{br.gainM}</span> מ׳ עלייה ÷ 50, כפול{" "}
-                  <span className="num">{br.multiplier}</span> ({br.difficulty ? DIFFICULTY_LABEL[br.difficulty] : "קושי לא ידוע"}).
-                  {br.provisional && " ניקוד זמני — חסרים נתונים, ולכן הוא שמרני."} מוצ׳ילות ניתנות רק בפעם הראשונה.
-                </p>
-              )}
-            </>
-          ) : null}
+          {trailValue(trail) === 0 && <p className="mt-3 text-[13px] text-cream/70">אין עדיין אורך למסלול, ולכן אין ניקוד.</p>}
         </section>
 
-        {/* Description: only from real sources */}
-        {(desc || trail.wiki) && (
-          <section className="mt-8">
-            <h2 className="text-[1.45rem] text-slate">על המסלול</h2>
-            {desc && <p className="mt-2 text-[16px] leading-relaxed text-ink">{desc}</p>}
-            {trail.wiki && (
-              <p className="mt-2 text-[16px] leading-relaxed text-ink">
-                {trail.wiki.t}{" "}
-                <a className="link text-[13px] whitespace-nowrap" href={trail.wiki.src} target="_blank" rel="noopener noreferrer">
-                  מתוך ויקיפדיה (CC BY-SA)
-                </a>
-              </p>
-            )}
-          </section>
-        )}
-
-        <Characteristics trail={trail} loop={loop} />
-        <MoreInfo trail={trail} />
+        <TrailDetails trail={trail} loop={loop} />
 
         {/* Map */}
         <section className="mt-8" aria-label="מפת המסלול">
-          <h2 className="text-[1.45rem] text-slate">המסלול במפה</h2>
-          <div className="mt-3 relative h-[46vh] min-h-[280px] max-h-[460px] rounded-[22px] overflow-hidden bg-sand">
+          <h2 className="text-[1.35rem] text-slate">המסלול במפה</h2>
+          <div className="mt-3 relative h-[46vh] min-h-[280px] max-h-[460px] rounded-[24px] overflow-hidden bg-cream">
             {trail.lines.length ? (
               <TrailMap
                 className="absolute inset-0"
@@ -191,16 +146,13 @@ export default function TrailPage() {
               <div className="absolute inset-0 grid place-items-center text-mute">{lineState === "loading" ? <span className="skeleton absolute inset-0" /> : "קו המסלול לא זמין כרגע"}</div>
             )}
           </div>
-          <p className="mt-2 text-[12px] text-mute">כיוון ההליכה לא מסומן — אין לו מקור מאומת.</p>
         </section>
-
-        <Access trail={trail} loop={loop} />
 
        {/* Segments */}
         {!single && (
           <section className="mt-8">
             <div className="flex items-center justify-between gap-3">
-              <h2 className="text-[1.45rem] text-slate">המקטעים</h2>
+              <h2 className="text-[1.35rem] text-slate">המקטעים</h2>
               {picking ? (
                 <button className="min-h-[44px] px-2 text-[14px] font-bold text-mute" onClick={() => setPicking(null)}>
                   ביטול
@@ -211,7 +163,7 @@ export default function TrailPage() {
                 </button>
               )}
             </div>
-            <ol className="mt-2 card divide-y divide-rule overflow-hidden">
+            <ol className="mt-3 card divide-y divide-rule overflow-hidden">
               {trail.segments.map((s) => {
                 const done = completed.has(s.id);
                 const sk = segmentKm(s, trail);
@@ -260,7 +212,7 @@ export default function TrailPage() {
                         aria-label={`בחירה: ${s.nameHe}`}
                         className={`shrink-0 grid h-11 w-11 place-items-center rounded-full border-2 text-[15px] font-bold ${picked ? "bg-slate border-slate text-white" : "border-slate/25 text-transparent"}`}
                       >
-                        ✓
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
                       </button>
                     ) : (
                       <button
@@ -289,17 +241,17 @@ export default function TrailPage() {
           </button>
         ) : single ? (
           <button className={`btn flex-1 min-h-[54px] text-[1.02rem] ${allDone ? "bg-white text-slate" : "btn-primary"}`} onClick={() => setRecording({ ids: [firstSeg.id], whole: false })}>
-            {allDone ? "הושלם ✓ · רישום טיול חוזר" : "סימון שעשיתי"}
+            {allDone ? "הושלם · רישום טיול חוזר" : "סימון שעשיתי"}
           </button>
         ) : !allDone ? (
           <button className="btn btn-primary flex-1 min-h-[54px]" onClick={() => setRecording({ ids: [], whole: true })}>
             השלמתי את כל השביל
           </button>
         ) : (
-          <p className="flex-1 text-center text-[15px] font-semibold text-olive-ink py-3">השביל הושלם ✓</p>
+          <p className="flex-1 text-center text-[15px] font-semibold text-olive-ink py-3">השביל הושלם</p>
         )}
         {trail.start && !picking && (
-          <a className="btn btn-quiet bg-white/80 min-h-[54px] px-5" href={`https://waze.com/ul?ll=${coord(trail.start)}&navigate=yes`} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn-quiet bg-white/80 min-h-[54px] px-5" href={`https://waze.com/ul?ll=${trail.start[1].toFixed(5)},${trail.start[0].toFixed(5)}&navigate=yes`} target="_blank" rel="noopener noreferrer">
             ניווט
           </a>
         )}
@@ -311,9 +263,11 @@ export default function TrailPage() {
   );
 }
 
-function Hero({ trail, onBack }: { trail: Trail; onBack: () => void }) {
+/** Full-bleed photo that melts into the page in the photo's own tone; the title sits on the melt. */
+function Hero({ trail, onBack, children }: { trail: Trail; onBack: () => void; children: React.ReactNode }) {
   const photo = !!trail.photo;
   const outline = trail.lines.length ? trail.lines : trail.shape ?? [];
+  const tone = usePhotoTone(trail.photo?.small ?? trail.photo?.url);
   const [copied, setCopied] = useState(false);
   async function share() {
     const url = location.href;
@@ -329,136 +283,58 @@ function Hero({ trail, onBack }: { trail: Trail; onBack: () => void }) {
     }
   }
   return (
-    <header className={`relative h-[56vh] min-h-[340px] max-h-[600px] ${photo ? "" : "tile-sky"} lg:-mt-16`}>
-      {photo ? (
-        <TrailArt t={trail} className="absolute inset-0" blaze={false} />
-      ) : outline.length ? (
-        // No photo found near this route: its own outline on sky — never a stand-in image of another place.
-        <div className="absolute inset-x-10 top-[calc(var(--safe-top)+4.5rem)] bottom-[22%]" aria-hidden="true">
-          <RouteGlyph lines={outline} stroke="#DF4E53" className="h-full w-full" />
-        </div>
-      ) : null}
-      <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/30 to-transparent" />
-      <div className="absolute inset-x-4 top-[calc(var(--safe-top)+0.75rem)] lg:top-20 z-[2] flex items-center justify-between">
-        <button onClick={onBack} className="glass grid h-11 w-11 place-items-center rounded-full text-slate" aria-label="חזרה">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
-        <button onClick={share} className="glass grid h-11 min-w-11 place-items-center rounded-full px-3 text-slate" aria-label="שיתוף המסלול">
-          {copied ? (
-            <span className="text-[13px] font-semibold">הקישור הועתק</span>
-          ) : (
-            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v6a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-6" />
+    <header className="relative lg:-mt-16" style={{ ["--tone" as string]: tone }}>
+      <div className="relative h-[58vh] min-h-[360px] max-h-[620px]" style={{ background: photo ? tone : "var(--tone)" }}>
+        {photo ? (
+          <TrailArt t={trail} className="absolute inset-0" blaze={false} />
+        ) : outline.length ? (
+          // No photo found near this route: its own outline — never a stand-in image of another place.
+          <div className="absolute inset-x-10 top-[calc(var(--safe-top)+4.5rem)] bottom-[30%]" aria-hidden="true">
+            <RouteGlyph lines={outline} stroke="#D34C5B" className="h-full w-full" />
+          </div>
+        ) : null}
+        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/30 to-transparent" />
+        {/* the melt: transparent → the photo's tone */}
+        <div className="absolute inset-x-0 bottom-0 h-[62%]" style={{ background: `linear-gradient(to bottom, transparent 0%, color-mix(in srgb, ${tone} 55%, transparent) 45%, ${tone} 100%)` }} />
+        <div className="absolute inset-x-4 top-[calc(var(--safe-top)+0.75rem)] lg:top-20 z-[2] flex items-center justify-between">
+          <button onClick={onBack} className="glass-dark grid h-11 w-11 place-items-center rounded-full" aria-label="חזרה">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M9 5l7 7-7 7" />
             </svg>
-          )}
-        </button>
+          </button>
+          <button onClick={share} className="glass-dark grid h-11 min-w-11 place-items-center rounded-full px-3" aria-label="שיתוף המסלול">
+            {copied ? (
+              <span className="text-[13px] font-semibold">הקישור הועתק</span>
+            ) : (
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v6a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-6" />
+              </svg>
+            )}
+          </button>
+        </div>
+        <div className="absolute inset-x-0 bottom-0 z-[1] max-w-3xl mx-auto px-5 lg:px-6 pb-10">{children}</div>
       </div>
-      {photo && trail.photo && (
-        <a href={trail.photo.page ?? trail.photo.url} target="_blank" rel="noreferrer" className="absolute bottom-10 left-4 z-[2] max-w-[60%] truncate rounded-full bg-black/25 px-2.5 py-1 text-[10.5px] text-white/90 backdrop-blur">
-          📷 {trail.photo.credit}
-        </a>
-      )}
+      {/* tone → water-blue page */}
+      <div aria-hidden="true" className="h-16 -mb-16" style={{ background: `linear-gradient(to bottom, ${tone}, transparent)` }} />
     </header>
   );
 }
 
-function Fact({ label, value, unit, note, big }: { label: string; value: string | null; unit?: string; note?: string; big?: boolean }) {
+function Fact({ label, value, unit, note }: { label: string; value: string | null; unit?: string; note?: string }) {
   return (
-    <div className="min-w-0">
-      <dt className="text-[12.5px] font-medium text-mute">{label}</dt>
+    <div className="min-w-0 border-s border-rule first:border-0 px-1">
+      <dt className="text-[12px] font-medium text-mute">{label}</dt>
       <dd className="mt-1">
         {value == null ? (
-          <span className="text-[15px] text-faint">לא זמין</span>
+          <span className="num text-[1.3rem] text-faint">—</span>
         ) : (
           <>
-            <span className={big ? "num text-[1.55rem] leading-none text-slate" : "text-[1.08rem] font-semibold leading-tight text-slate"}>{value}</span>
-            {unit && <span className="ms-1 text-[13px] text-mute">{unit}</span>}
+            <span className="num signed text-[1.3rem] leading-none text-slate">{value}</span>
+            {unit && <span className="ms-1 text-[12px] text-mute">{unit}</span>}
           </>
         )}
-        {note && value != null && <div className="mt-0.5 text-[11px] font-semibold text-faint">{note}</div>}
+        {note && value != null && note !== "רשמי" && <div className="mt-0.5 text-[10.5px] font-semibold text-faint">{note}</div>}
       </dd>
-    </div>
-  );
-}
-
-function Characteristics({ trail, loop }: { trail: Trail; loop: boolean | null }) {
-  const tags: string[] = [];
-  if (loop === false) tags.push("נדרשת הקפצת רכבים או חזרה באותה דרך");
-  if (trail.multiDay) tags.push("מסלול רב־יומי");
-  if (trail.official.seasons?.length) tags.push(`עונה מומלצת: ${trail.official.seasons.join(", ")}`);
-  if (!tags.length) return null;
-  return (
-    <section className="mt-6">
-      <ul className="flex flex-wrap gap-2">
-        {tags.map((t) => (
-          <li key={t} className="rounded-full bg-sand px-3.5 py-2 text-[14px] font-semibold text-slate">
-            {t}
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-/** Outbound links to the big Israeli trail sites — we link, we don't copy their content. */
-function MoreInfo({ trail }: { trail: Trail }) {
-  const q = encodeURIComponent(trail.nameHe);
-  const links = [
-    { l: "למטייל", u: `https://www.google.com/search?q=${q}+site%3Alametayel.co.il` },
-    { l: "טיולי", u: `https://www.google.com/search?q=${q}+site%3Atiuli.com` },
-    { l: "רשות הטבע והגנים", u: `https://www.google.com/search?q=${q}+site%3Aparks.org.il` },
-  ];
-  return (
-    <section className="mt-7" aria-label="עוד על המסלול">
-      <h2 className="text-[1.25rem] text-slate">עוד על המסלול</h2>
-      <p className="mt-1 text-[13px] text-mute">תיאור מלא, תמונות ועדכונים באתרי הטיולים:</p>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {links.map((x) => (
-          <a key={x.l} href={x.u} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 min-h-[42px] text-[14px] font-semibold text-slate shadow-[inset_0_0_0_1px_rgba(46,36,29,.1)]">
-            {x.l}
-            <span aria-hidden="true">↗</span>
-          </a>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-const coord = (p: [number, number]) => `${p[1].toFixed(5)},${p[0].toFixed(5)}`;
-
-function Access({ trail, loop }: { trail: Trail; loop: boolean | null }) {
-  const start = trail.start ?? null;
-  if (!start) return null;
-  const startName = trail.startKind === "access" ? "נקודת גישה ממופה" : loop ? "נקודה על המסלול המעגלי" : "תחילת המסלול";
-  return (
-    <section className="mt-8" aria-label="איך מגיעים">
-      <h2 className="text-[1.45rem] text-slate">איך מגיעים</h2>
-      <div className="mt-3 grid gap-3">
-        <Place title={startName} p={start} />
-        {trail.end && <Place title="סוף המסלול" p={trail.end} />}
-      </div>
-      <p className="mt-3 text-[13px] leading-relaxed text-mute">הנקודות לקוחות מקו המסלול ב־OpenStreetMap. חניה, דרך גישה ותחבורה ציבורית לא מאומתות — בדקו שהדרך פתוחה ומותרת לנסיעה לפני היציאה.</p>
-    </section>
-  );
-}
-
-function Place({ title, p }: { title: string; p: [number, number] }) {
-  return (
-    <div className="flex flex-wrap items-center gap-2 rounded-[18px] bg-white px-4 py-3 shadow-[0_1px_2px_rgba(46,36,29,.05),inset_0_0_0_1px_rgba(46,36,29,.06)]">
-      <div className="min-w-0 flex-1 basis-40">
-        <div className="text-[15px] font-bold text-slate">{title}</div>
-        <div className="num text-[12px] text-mute" dir="ltr">
-          {coord(p)}
-        </div>
-      </div>
-      <a className="rounded-full bg-sky-soft px-3.5 min-h-[40px] inline-flex items-center text-[13px] font-semibold text-slate" href={`https://waze.com/ul?ll=${coord(p)}&navigate=yes`} target="_blank" rel="noopener noreferrer">
-        Waze
-      </a>
-      <a className="rounded-full bg-sky-soft px-3.5 min-h-[40px] inline-flex items-center text-[13px] font-semibold text-slate" href={`https://maps.apple.com/?daddr=${coord(p)}`} target="_blank" rel="noopener noreferrer">
-        Apple Maps
-      </a>
     </div>
   );
 }

@@ -126,7 +126,7 @@ export default function MapPage() {
       <TrailMap className="absolute inset-0 z-map map-full" trails={filtered} completed={progress.completedSegments} selection={sel} onSelect={(s) => select(s)} onViewChange={setView} focus={focus} fitPadding={fitPadding} />
 
       {/* Soft fades that tie the map into the app chrome */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-32 z-map-ui bg-gradient-to-b from-[#E4F4FE]/70 via-[#E4F4FE]/25 to-transparent lg:hidden" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-32 z-map-ui bg-gradient-to-b from-[#9DCFD0]/60 via-[#9DCFD0]/20 to-transparent lg:hidden" />
 
       {/* The only two controls on the map: search and the backpack counter */}
       <div className="absolute inset-x-0 top-0 z-map-ui pointer-events-none pt-[calc(var(--safe-top)+0.6rem)] px-3 lg:pt-4 lg:ps-5 lg:pe-[460px]">
@@ -145,7 +145,14 @@ export default function MapPage() {
         <div className={`flex-1 min-h-0 overflow-y-auto ${selTrail ? "pt-5" : ""}`}>{panel}</div>
       </aside>
 
-      <BottomSheet snap={snap} onSnap={setSnap} label={selTrail ? selTrail.nameHe : "מסלולים באזור"} header={sheetHeader} contentKey={sel.trailId ?? "list"}>
+      <BottomSheet
+        snap={snap}
+        onSnap={(s) => (s === "peek" && selTrail ? select({ trailId: null, segmentId: null }) : setSnap(s))}
+        label={selTrail ? selTrail.nameHe : "מסלולים באזור"}
+        header={sheetHeader}
+        contentKey={sel.trailId ?? "list"}
+        tall={!!selTrail}
+      >
         {panel}
       </BottomSheet>
     </div>

@@ -2,31 +2,31 @@
 
 /* ---------- Brand palette & semantic tokens ---------- */
 @theme {
-  /* The logo's palette: pack red, mat green, strap cream, sky blue and the navy outline. */
-  --color-red: #df4e53; /* Pack red — the accent and primary actions; routes still to walk */
-  --color-red-ink: #b83a40;
-  --color-sienna: #f2c98f;
-  --color-sienna-ink: #b83a40;
-  --color-ivory: #feeac9; /* Strap cream */
-  --color-desert: #feeac9;
-  --color-cream: #feeac9;
-  --color-spring: #b3e3fd; /* Sky */
-  --color-sky: #b3e3fd;
-  --color-sky-soft: #e4f4fe;
-  --color-olive: #7f915d; /* Mat green — walked */
-  --color-olive-ink: #5c6b40;
-  --color-water: #7f915d;
-  --color-slate: #0b2230; /* Outline navy — text and dark surfaces */
-  --color-brown: #b88157; /* Bottle cap */
+  /* v7 palette — water-blue ground, cream surfaces, the pack's red as the one loud colour. */
+  --color-red: #d34c5b; /* Pack red — primary actions, routes still to walk */
+  --color-red-ink: #a93947;
+  --color-sienna: #d34c5b;
+  --color-sienna-ink: #a93947;
+  --color-ivory: #f4f0e6; /* Cream — surfaces */
+  --color-desert: #f4f0e6;
+  --color-cream: #f4f0e6;
+  --color-spring: #9dcfd0; /* Water blue — the app ground */
+  --color-sky: #9dcfd0;
+  --color-sky-soft: #e3f1f0;
+  --color-olive: #7e906a; /* Nature green — walked */
+  --color-olive-ink: #56663f;
+  --color-water: #7e906a;
+  --color-slate: #253c40; /* Deep green — text and dark surfaces */
+  --color-brown: #b88157;
 
-  --color-paper: #eaf6fe; /* App background: light sky */
-  --color-sand: #d7edfb;
-  --color-dune: #c3e2f6;
-  --color-ink: #0b2230;
-  --color-mute: #4d6473;
-  --color-faint: #8199a7;
-  --color-rule: #c9e3f3;
-  --color-danger: #b83a40;
+  --color-paper: #9dcfd0; /* App background */
+  --color-sand: #f4f0e6;
+  --color-dune: #e6dfcf;
+  --color-ink: #253c40;
+  --color-mute: #3e5254;
+  --color-faint: #64787a;
+  --color-rule: #e3dccb;
+  --color-danger: #a93947;
 
   --font-display: "Rubik", system-ui, -apple-system, sans-serif;
   --font-sans: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -41,7 +41,7 @@
   --safe-right: env(safe-area-inset-right, 0px);
   /* Bottom navigation: bar height + home indicator. Everything that docks to the bottom uses this. */
   /* The tab bar floats above the bottom edge; everything that docks to the bottom clears it. */
-  --nav-h: 64px;
+  --nav-h: 58px;
   --nav-gap: max(12px, var(--safe-bottom));
   --nav-total: calc(var(--nav-h) + var(--nav-gap) + 10px);
   --page-x: 1.25rem;
@@ -70,7 +70,7 @@
 
 html,
 body {
-  background: var(--color-paper);
+  background-color: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -80,6 +80,13 @@ body {
 
 body {
   overscroll-behavior-y: none;
+  /* Water ground: a soft light pool at the top and faint topographic contours, so the blue isn't flat. */
+  background-image:
+    radial-gradient(130% 55% at 85% -10%, rgba(244, 240, 230, 0.55), transparent 60%),
+    radial-gradient(90% 50% at -10% 105%, rgba(37, 60, 64, 0.16), transparent 60%),
+    url("/brand/contours.svg");
+  background-size: auto, auto, 560px 560px;
+  background-attachment: fixed;
 }
 
 h1,
@@ -136,10 +143,10 @@ h3,
 .btn-primary {
   background: var(--color-red);
   color: #fff;
-  box-shadow: 0 6px 16px -6px rgba(223, 78, 83, 0.55), inset 0 -2px 0 rgba(11, 34, 48, 0.12);
+  box-shadow: 0 6px 16px -6px rgba(211, 76, 91, 0.55), inset 0 -2px 0 rgba(37, 60, 64, 0.12);
 }
 .btn-primary:hover {
-  background: #cf454a;
+  background: #c2404f;
 }
 .btn-dark {
   background: var(--color-slate);
@@ -148,10 +155,10 @@ h3,
 .btn-accent {
   background: var(--color-red);
   color: #fff;
-  box-shadow: 0 2px 8px rgba(223, 78, 83, 0.3);
+  box-shadow: 0 2px 8px rgba(211, 76, 91, 0.3);
 }
 .btn-accent:hover {
-  background: #cf454a;
+  background: #c2404f;
 }
 .btn-quiet {
   background: transparent;
@@ -173,7 +180,7 @@ h3,
   min-height: 46px;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.78);
-  box-shadow: inset 0 0 0 1px rgba(11, 34, 48, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(37, 60, 64, 0.1);
   padding: 0.6rem 0.9rem;
   font-size: 16px; /* prevents iOS zoom */
   color: var(--color-ink);
@@ -220,17 +227,17 @@ h3,
 
 /* ---------- Liquid glass ---------- */
 .glass {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.72), rgba(234, 246, 254, 0.55));
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.78), rgba(244, 240, 230, 0.62));
   -webkit-backdrop-filter: blur(22px) saturate(190%);
   backdrop-filter: blur(22px) saturate(190%);
   border: 1px solid rgba(255, 255, 255, 0.75);
   box-shadow:
-    0 10px 30px -8px rgba(11, 34, 48, 0.22),
-    0 2px 6px rgba(11, 34, 48, 0.06),
+    0 10px 30px -8px rgba(37, 60, 64, 0.22),
+    0 2px 6px rgba(37, 60, 64, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 .glass-dark {
-  background: rgba(11, 34, 48, 0.32);
+  background: rgba(37, 60, 64, 0.32);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   backdrop-filter: blur(18px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.25);
@@ -238,31 +245,37 @@ h3,
 }
 /* The map sheet: frosted glass washed with תכלת, like the new Apple Maps sheet. */
 .glass-sheet {
-  background:
-    radial-gradient(120% 80% at 100% 0%, rgba(179, 227, 253, 0.55), transparent 60%),
-    radial-gradient(90% 70% at 0% 100%, rgba(254, 234, 201, 0.5), transparent 65%),
-    rgba(244, 250, 255, 0.82);
+  background: rgba(248, 246, 240, 0.86);
   -webkit-backdrop-filter: blur(30px) saturate(190%);
   backdrop-filter: blur(30px) saturate(190%);
   border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 -8px 40px -10px rgba(11, 34, 48, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  box-shadow: 0 -8px 40px -10px rgba(37, 60, 64, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 .card {
-  background: #fff;
+  background: #fbfaf6;
   border-radius: 24px;
-  box-shadow: 0 1px 2px rgba(11, 34, 48, 0.05), 0 8px 24px -12px rgba(11, 34, 48, 0.18);
+  box-shadow: 0 1px 2px rgba(37, 60, 64, 0.05), 0 8px 24px -12px rgba(37, 60, 64, 0.18);
 }
+/* Cream tile (kept the old class name so every surface switched at once). */
 .tile-sky {
-  background: linear-gradient(150deg, #e4f4fe 0%, #b3e3fd 100%);
+  background: linear-gradient(160deg, #fbfaf6 0%, #f4f0e6 100%);
+}
+/* The one dark "pop" surface: deep green with a red glow. */
+.tile-deep {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(211, 76, 91, 0.35), transparent 55%),
+    radial-gradient(90% 80% at 0% 100%, rgba(126, 144, 106, 0.45), transparent 60%),
+    #253c40;
+  color: #f4f0e6;
 }
 .photo-fade {
-  background: linear-gradient(to top, rgba(11, 34, 48, 0.72) 0%, rgba(11, 34, 48, 0.15) 45%, rgba(11, 34, 48, 0) 70%);
+  background: linear-gradient(to top, rgba(37, 60, 64, 0.72) 0%, rgba(37, 60, 64, 0.15) 45%, rgba(37, 60, 64, 0) 70%);
 }
 
 /* Israeli trail blaze: three stripes */
 .blaze {
   background: linear-gradient(to bottom, var(--b1, #fff) 0 33.3%, var(--b2, #da525d) 33.3% 66.6%, var(--b3, #fff) 66.6% 100%);
-  box-shadow: inset 0 0 0 1px rgba(11, 34, 48, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(37, 60, 64, 0.12);
 }
 
 /* No global overflow clipping: horizontal carousels scroll inside themselves (.scroll-x) and
@@ -278,7 +291,7 @@ h3,
   to { transform: none; opacity: 1; }
 }
 .skeleton {
-  background: linear-gradient(90deg, var(--color-sand) 0%, #f7f3ec 50%, var(--color-sand) 100%);
+  background: linear-gradient(90deg, rgba(244,240,230,.55) 0%, rgba(255,255,255,.8) 50%, rgba(244,240,230,.55) 100%);
   background-size: 200% 100%;
   animation: shimmer 1.4s linear infinite;
 }
@@ -384,26 +397,31 @@ h3,
   bottom: 6px;
   width: calc((100% - 12px) / 4);
   border-radius: 999px;
-  background: linear-gradient(150deg, rgba(228, 244, 254, 0.95), rgba(179, 227, 253, 0.95));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 8px -2px rgba(92, 159, 203, 0.35);
+  background: #253c40;
+  box-shadow: 0 4px 12px -4px rgba(37, 60, 64, 0.5);
   pointer-events: none;
   transition: inset-inline-start 0.45s cubic-bezier(0.34, 1.4, 0.5, 1);
 }
 .nav-surface-top {
-  background: rgba(234, 246, 254, 0.8);
+  background: rgba(157, 207, 208, 0.82);
   -webkit-backdrop-filter: blur(20px) saturate(170%);
   backdrop-filter: blur(20px) saturate(170%);
-  border-bottom: 1px solid rgba(11, 34, 48, 0.06);
+  border-bottom: 1px solid rgba(37, 60, 64, 0.06);
 }
 
 /* Map credits (required by the OpenStreetMap licence) fold into a small "i" under the search bar. */
 .map-full .maplibregl-ctrl-top-left { top: var(--map-controls-top, 0); }
-.maplibregl-ctrl-attrib.maplibregl-compact { min-height: 24px; background: rgba(255, 255, 255, 0.6) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-.maplibregl-ctrl-attrib-button { opacity: 0.6; }
+/* Collapsed to a faint "i" from the first frame; the credit text shows only when the "i" is tapped. */
+.maplibregl-ctrl-attrib.maplibregl-compact { min-height: 22px; }
+.maplibregl-ctrl-attrib.maplibregl-compact:not(.ebh-open) { padding: 0 !important; background: transparent !important; }
+.maplibregl-ctrl-attrib.maplibregl-compact:not(.ebh-open) .maplibregl-ctrl-attrib-inner { display: none; }
+.maplibregl-ctrl-attrib.ebh-open { background: rgba(248, 246, 240, 0.9) !important; }
+.maplibregl-ctrl-attrib-button { opacity: 0.35; width: 22px !important; height: 22px !important; background-size: 18px !important; }
 .leaflet-control-attribution {
   font-family: var(--font-sans) !important;
-  font-size: 10px !important;
-  background: rgba(250, 246, 238, 0.85) !important;
+  font-size: 8px !important;
+  opacity: 0.55;
+  background: transparent !important;
 }
 .ebh-tip {
   font-family: var(--font-sans);
@@ -412,41 +430,60 @@ h3,
   color: var(--color-slate);
   background: rgba(250, 248, 244, 0.92);
   border: 0;
-  box-shadow: 0 1px 6px rgba(11, 34, 48, 0.15);
+  box-shadow: 0 1px 6px rgba(37, 60, 64, 0.15);
 }
 
 /* ---------- Logo animation (splash) ---------- */
-.pk-svg g { transform-box: fill-box; }
-.pk-all { transform-origin: 50% 100%; animation: pk-drop .62s cubic-bezier(.34,1.45,.5,1) both, pk-click .32s 1.42s ease-out; }
-.pk-mat { transform-origin: 50% 50%; animation: pk-roll .6s .42s cubic-bezier(.3,1.35,.5,1) both; }
-.pk-bottle { animation: pk-bottle .5s .82s cubic-bezier(.3,1.5,.5,1) both; }
-.pk-straps { transform-origin: 50% 0; animation: pk-buckle .42s 1.12s cubic-bezier(.3,1.7,.5,1) both; }
-.pk-final { opacity: 0; animation: pk-in .22s 1.62s ease-out forwards; }
-.pk-svg { animation: pk-out .22s 1.62s ease-in forwards; }
-@keyframes pk-drop {
-  0% { transform: translateY(-260px) scale(.9, 1.08); opacity: 0; }
-  40% { opacity: 1; }
-  70% { transform: translateY(6px) scale(1.06, .92); }
-  100% { transform: none; opacity: 1; }
+/* Pack animation — three layers cut from the logo itself (bag, mat, bottle), so every frame is the real logo.
+   The bag springs up, the mat drops on top, the bottle slides into its pocket, then the pack "clicks" with a shine. */
+.pa { position: relative; --t: var(--pa-delay, 0s); }
+.pa img, .pa .pa-shine { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pa-stack { position: absolute; inset: 0; transform-origin: 50% 92%; animation: pa-pop .55s calc(var(--t) + 2.05s) cubic-bezier(.3,1.6,.5,1); }
+.pa-bag { transform-origin: 50% 92%; animation: pa-bag .8s var(--t) cubic-bezier(.3,1.25,.5,1) both, pa-bump .3s calc(var(--t) + .92s) ease-out, pa-bump .36s calc(var(--t) + 1.62s) ease-out; }
+.pa-mat { transform-origin: 50% 100%; animation: pa-mat .72s calc(var(--t) + 1.12s) cubic-bezier(.45,0,.4,1) both; }
+.pa-bottle { transform-origin: 50% 100%; animation: pa-bottle .55s calc(var(--t) + .45s) cubic-bezier(.45,0,.4,1) both; }
+.pa-shine {
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.65) 50%, transparent 58%) no-repeat;
+  background-size: 300% 100%;
+  background-position: 120% 0;
+  -webkit-mask: url(/brand/pack-512.png) center / 100% 100% no-repeat;
+  mask: url(/brand/pack-512.png) center / 100% 100% no-repeat;
+  animation: pa-shine .9s calc(var(--t) + 2.1s) ease-in-out both;
+  pointer-events: none;
 }
-@keyframes pk-roll {
-  0% { transform: translateX(-520px) rotate(-14deg); opacity: 0; }
+@keyframes pa-bag {
+  0% { transform: translateY(6%) scale(.35, .08); opacity: 0; }
   30% { opacity: 1; }
+  50% { transform: translateY(-7%) scale(.94, 1.12); }
+  72% { transform: translateY(0) scale(1.07, .9); }
+  88% { transform: scale(.98, 1.03); }
   100% { transform: none; opacity: 1; }
 }
-@keyframes pk-bottle {
-  0% { transform: translateY(-330px); opacity: 0; }
-  35% { opacity: 1; }
+@keyframes pa-mat {
+  0% { transform: translateY(-120%) rotate(-8deg); opacity: 0; }
+  20% { opacity: 1; }
+  68% { transform: translateY(0) rotate(0) scale(1.04, .88); }
+  84% { transform: translateY(-4%) scale(.98, 1.04); }
   100% { transform: none; opacity: 1; }
 }
-@keyframes pk-buckle {
-  0% { transform: scaleY(.15); opacity: 0; }
-  40% { opacity: 1; }
+@keyframes pa-bottle {
+  0% { transform: translateY(-38%) rotate(6deg); opacity: 0; }
+  20% { opacity: 1; }
+  64% { transform: translateY(1.5%) scale(1.03, .94); }
+  84% { transform: translateY(-2%) scale(.98, 1.03); }
   100% { transform: none; opacity: 1; }
 }
-@keyframes pk-click {
+@keyframes pa-bump {
   0%, 100% { transform: none; }
-  45% { transform: scale(1.04, .96); }
+  40% { transform: scale(1.025, .965); }
 }
-@keyframes pk-in { to { opacity: 1; } }
-@keyframes pk-out { to { opacity: 0; } }
+@keyframes pa-pop {
+  0%, 100% { transform: none; }
+  35% { transform: scale(1.07) rotate(-2deg); }
+  70% { transform: scale(.99) rotate(.6deg); }
+}
+@keyframes pa-shine { to { background-position: -20% 0; } }
+@keyframes pa-ring {
+  from { transform: scale(.6); opacity: .7; }
+  to { transform: scale(1.7); opacity: 0; }
+}

@@ -177,3 +177,12 @@ describe("v5 passport and browsing", () => {
     expect(hoursText(null)).toBeNull();
   });
 });
+
+import { splitFact } from "../src/lib/trailFacts";
+describe("v7", () => {
+  it("splits duration facts into an LTR number and a short unit", () => {
+    expect(splitFact("כ־45–60 ימי הליכה")).toEqual({ num: "45–60", unit: "ימים" });
+    expect(splitFact("7-9 ימים עם תרמיל")).toEqual({ num: "7–9", unit: "ימים" });
+    expect(splitFact("כ־3:30 שעות")).toEqual({ num: "3:30", unit: "שעות" });
+  });
+});
