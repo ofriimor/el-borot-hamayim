@@ -136,7 +136,7 @@ export function RouteGlyph({ lines, stroke = "#DA525D", className = "" }: { line
  * A vetted real photograph (credited). Without one: the route's real outline and
  * its trail blaze — never a stand-in photo of somewhere else.
  */
-export function TrailArt({ t, className = "", credit = false, rounded = "", sizes = "100vw", blaze = true }: { t: Trail; className?: string; credit?: boolean; rounded?: string; sizes?: string; blaze?: boolean }) {
+export function TrailArt({ t, className = "", credit = false, rounded = "", sizes = "100vw", blaze = true, tone }: { t: Trail; className?: string; credit?: boolean; rounded?: string; sizes?: string; blaze?: boolean; tone?: { bg: string; fg: string } }) {
   const [broken, setBroken] = useState(false);
   const pos = /\babsolute\b/.test(className) ? "" : "relative";
   if (t.photo && !broken)
@@ -158,11 +158,11 @@ export function TrailArt({ t, className = "", credit = false, rounded = "", size
     );
   const outline = t.lines.length ? t.lines : t.shape ?? [];
   return (
-    <div className={`${pos} overflow-hidden bg-sand ${rounded} ${className}`} aria-hidden="true">
+    <div className={`${pos} overflow-hidden ${tone ? "" : "bg-sand"} ${rounded} ${className}`} style={tone ? { background: tone.bg } : undefined} aria-hidden="true">
       {outline.length ? (
         <>
-          <RouteGlyph lines={outline} className="absolute inset-0 h-full w-full" />
-          {blaze && <Blaze t={t} className="absolute bottom-[10%] right-[8%] h-[14%] max-h-6 min-h-3 aspect-[3/2]" />}
+          <RouteGlyph lines={outline} stroke={tone?.fg} className={tone ? "absolute inset-x-[12%] top-[8%] h-[52%] w-[76%]" : "absolute inset-0 h-full w-full"} />
+          {blaze && !tone && <Blaze t={t} className="absolute bottom-[10%] right-[8%] h-[14%] max-h-6 min-h-3 aspect-[3/2]" />}
         </>
       ) : (
         <div className="absolute inset-0 grid place-items-center">
