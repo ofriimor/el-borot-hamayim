@@ -54,7 +54,7 @@ export default function FilterBar({
           id={compact ? "q-map" : "q-list"}
           type="search"
           className="min-w-0 flex-1 bg-transparent text-[16px] text-ink placeholder:text-faint outline-none"
-          placeholder="חיפוש מסלול או אזור"
+          placeholder={compact ? "לאן יוצאים?" : "חיפוש מסלול או אזור"}
           value={value.q}
           onChange={(e) => set("q", e.target.value)}
           enterKeyHint="search"
@@ -83,7 +83,7 @@ export default function FilterBar({
             opts={regions.map((r) => ({ v: r, l: REGION_LABEL[r] }))}
           />
           <Group
-            title="דרגת קושי (רשמית)"
+            title="דרגת קושי"
             value={value.difficulty}
             onChange={(v) => set("difficulty", v as Filters["difficulty"])}
             opts={(Object.keys(DIFFICULTY_LABEL) as (keyof typeof DIFFICULTY_LABEL)[]).map((d) => ({ v: d, l: DIFFICULTY_LABEL[d] }))}

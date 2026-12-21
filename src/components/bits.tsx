@@ -6,8 +6,7 @@ import { Backpack } from "./brand";
 import { REGION_LABEL } from "@/lib/data";
 import { trailKm } from "@/lib/filters";
 import { formatKm } from "@/lib/geo";
-import { DIFFICULTY_LABEL } from "@/lib/rewards";
-import type { Difficulty, Trail, TrailData } from "@/lib/types";
+import type { Trail, TrailData } from "@/lib/types";
 
 export const TrailMap = dynamic(() => import("./TrailMap"), {
   ssr: false,
@@ -25,10 +24,6 @@ export function Stat({ label, value, unit, hint }: { label: string; value: React
       {hint && <div className="mt-1 text-[11px] leading-snug text-faint">{hint}</div>}
     </div>
   );
-}
-
-export function difficultyText(d: Difficulty | null | undefined) {
-  return d ? DIFFICULTY_LABEL[d] : "לא צוין";
 }
 
 export function TrailDistance({ t }: { t: Trail }) {
@@ -184,5 +179,13 @@ export function BackpackCount({ points, className = "", compact = false }: { poi
       <span className="num text-[1.15rem] leading-none text-slate whitespace-nowrap">{points.toLocaleString("he-IL")}</span>
       {!compact && <span className="text-[12px] font-bold text-mute whitespace-nowrap">מוצ׳ילות</span>}
     </Link>
+  );
+}
+
+export function Star({ size = 18 }: { size?: number }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} fill="currentColor" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round">
+      <path d="m12 4 2.4 5 5.5.7-4 3.8 1 5.5-4.9-2.7L7.1 19l1-5.5-4-3.8 5.5-.7z" />
+    </svg>
   );
 }

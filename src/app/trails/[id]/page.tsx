@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
+import { useOpenTrail } from "@/lib/openTrail";
 import { useEffect, useMemo, useState } from "react";
 import { EmptyState, RouteGlyph, TrailArt, TrailMap, regionText } from "@/components/bits";
 import { Backpack } from "@/components/brand";
@@ -9,10 +10,12 @@ import type { MapSelection } from "@/components/TrailMap";
 import TrailDetails, { trailLoop } from "@/components/TrailDetails";
 import { HeartButton } from "@/components/Heart";
 import { useProgress, useTrailData } from "@/lib/data";
-import { trailDifficulties } from "@/lib/filters";
+import { heightsOf, segmentGrade, trailGrade } from "@/lib/difficulty";
+import { DifficultyTag } from "@/components/Difficulty";
+import ElevationProfile from "@/components/ElevationProfile";
 import { formatKm } from "@/lib/geo";
 import { loadGeometry } from "@/lib/geometry";
-import { DIFFICULTY_LABEL, potentialPoints, scoreFor, segmentDifficulty, segmentKm, trailValue } from "@/lib/rewards";
+import { potentialPoints, scoreFor, segmentKm, trailValue } from "@/lib/rewards";
 import { usePhotoTone } from "@/lib/photoTone";
 import { useAppState } from "@/lib/store";
 import { distanceFact, durationText, gainFact, QUALITY_LABEL, splitFact } from "@/lib/trailFacts";
@@ -22,7 +25,7 @@ type Recording = { ids: string[]; whole: boolean } | null;
 
 export default function TrailPage() {
   const { id } = useParams<{ id: string }>();
-  const router = useRouter();
+  const { close } = useOpenTrail();
   const { data, loading } = useTrailData();
   const { activities } = useAppState();
   const trails = useMemo(() => data?.trails ?? [], [data]);
@@ -65,9 +68,10 @@ export default function TrailPage() {
   const dist = distanceFact(trail);
   const gain = gainFact(trail);
   const duration = durationText(trail);
-  const o = trail.official;
-  const diffs = o.difficulty ? [o.difficulty] : trailDifficulties(trail);
-  const diff = diffs.length ? (diffs.length > 1 ? `${DIFFICULTY_LABEL[diffs[0]]} עד ${DIFFICULTY_LABEL[diffs[diffs.length - 1]]}` : DIFFICULTY_LABEL[diffs[0]]) : null;
+  const grade = trailGrade(trail);
+  const selSeg = sel.segmentId ? trail.segments.find((s) => s.id === sel.segmentId) ?? null : null;
+  const segHeights = selSeg && !single ? heightsOf(trail, selSeg) : null;
+  const heights = segHeights ?? heightsOf(trail);
   const loop = trailLoop(trail);
   const earned = trail.segments.reduce((a, s) => a + (progress.firstCompletion.get(s.id)?.points ?? 0), 0);
   const potential = potentialPoints(trail, completed);
@@ -83,17 +87,17 @@ export default function TrailPage() {
 
   return (
     <article className="pb-36 lg:pb-12">
-      <Hero trail={trail} onBack={() => (history.length > 1 ? router.back() : router.push("/trails"))}>
+      <Hero trail={trail} onBack={() => close(trail.id)}>
         <h1 className="text-[2.15rem] leading-[1.05] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,.35)]">{trail.nameHe}</h1>
         <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] text-white/80">
           <span>{regionText(trail)}</span>
           {!single && <span>· {trail.segments.length} מקטעים</span>}
-          {diff && <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[12.5px] font-semibold text-white backdrop-blur">{diff}</span>}
+          {grade && <span className="rounded-full bg-white/15 px-2.5 py-1 text-[12.5px] font-semibold text-white backdrop-blur"><DifficultyTag grade={grade} light /></span>}
         </div>
       </Hero>
 
       <div className="relative z-[1]">
-       <div className="max-w-3xl mx-auto px-5 lg:px-6">
+       <div className="settle max-w-3xl mx-auto px-5 lg:px-6">
         {/* Key facts — only what is known */}
         <section aria-label="נתוני המסלול" className="-mt-2 grid grid-cols-3 rounded-[24px] bg-cream py-4 text-center shadow-[0_12px_30px_-14px_rgba(0,0,0,.35)]">
           <Fact label="אורך" value={dist ? formatKm(dist.km, dist.km < 20 ? 1 : 0) : null} unit="ק״מ" note={dist ? QUALITY_LABEL[dist.q] : undefined} />
@@ -126,7 +130,7 @@ export default function TrailPage() {
           {trailValue(trail) === 0 && <p className="mt-3 text-[13px] text-cream/70">אין עדיין אורך למסלול, ולכן אין ניקוד.</p>}
         </section>
 
-        <TrailDetails trail={trail} loop={loop} />
+        {heights && <ElevationProfile h={heights} km={segHeights ? segmentKm(selSeg!, trail) : dist?.km ?? null} officialGain={segHeights ? null : trail.official.elevationGainM} title={segHeights ? `הגובה במקטע ${selSeg!.n}` : "הגובה לאורך הדרך"} />}
 
         {/* Map */}
         <section className="mt-8" aria-label="מפת המסלול">
@@ -170,15 +174,16 @@ export default function TrailPage() {
                 const sk = segmentKm(s, trail);
                 const q = kmQ(s);
                 const sc = scoreFor(s, trail).total;
-                const d = segmentDifficulty(s, trail);
+                const d = segmentGrade(s, trail);
+                const up = heightsOf(trail, s)?.gain;
                 const picked = picking?.has(s.id);
                 return (
                   <li key={s.id} className={`flex items-center gap-3 px-4 py-3 ${sel.segmentId === s.id ? "bg-sand" : ""}`}>
                     <span className={`num grid h-9 w-9 shrink-0 place-items-center rounded-full text-[15px] ${done ? "bg-water text-white" : "bg-sand text-slate"}`} aria-label={done ? `מקטע ${s.n}, הושלם` : `מקטע ${s.n}`}>
                       {s.n}
                     </span>
-                    <button className="min-w-0 flex-1 text-start min-h-[44px]" onClick={() => setSel(s.lines.length ? { trailId: trail.id, segmentId: s.id } : { trailId: null, segmentId: null })}>
-                      <div className="truncate text-[15.5px] font-semibold text-ink">{s.nameHe}</div>
+                    <button className="min-w-0 flex-1 text-start min-h-[44px]" onClick={() => setSel(s.lines.length && sel.segmentId !== s.id ? { trailId: trail.id, segmentId: s.id } : { trailId: null, segmentId: null })}>
+                      <div className="text-[15.5px] font-semibold leading-snug text-ink">{s.nameHe}</div>
                       <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[13px] text-mute">
                         {sk != null && (
                           <span>
@@ -186,7 +191,12 @@ export default function TrailPage() {
                             <span className="num">{formatKm(sk)}</span> ק״מ{q === "estimate" && " (אומדן)"}
                           </span>
                         )}
-                        {d && <span>· {DIFFICULTY_LABEL[d]}</span>}
+                        {up != null && (
+                          <span>
+                            · <span className="num">{up.toLocaleString("he-IL")}</span> מ׳ עלייה
+                          </span>
+                        )}
+                        {d && <DifficultyTag grade={d} />}
                         {done ? (
                           <span className="font-bold text-olive-ink">· הושלם</span>
                         ) : (
@@ -230,6 +240,9 @@ export default function TrailPage() {
             </ol>
           </section>
         )}
+
+        <TrailDetails trail={trail} loop={loop} />
+
       </div>
 
        </div>
@@ -283,10 +296,12 @@ function Hero({ trail, onBack, children }: { trail: Trail; onBack: () => void; c
     <header className="relative lg:-mt-16" style={{ ["--tone" as string]: tone }}>
       <div className="relative h-[58vh] min-h-[360px] max-h-[620px]" style={{ background: photo ? tone : "var(--tone)" }}>
         {photo ? (
-          <TrailArt t={trail} className="absolute inset-0" blaze={false} />
+          <div data-trail-hero className="absolute inset-0 overflow-hidden">
+            <TrailArt t={trail} className="absolute inset-0" blaze={false} />
+          </div>
         ) : outline.length ? (
           // No photo found near this route: its own outline — never a stand-in image of another place.
-          <div className="absolute inset-x-10 top-[calc(var(--safe-top)+4.5rem)] bottom-[30%]" aria-hidden="true">
+          <div data-trail-hero className="absolute inset-x-10 top-[calc(var(--safe-top)+4.5rem)] bottom-[30%]" aria-hidden="true">
             <RouteGlyph lines={outline} stroke="#D34C5B" className="h-full w-full" />
           </div>
         ) : null}

@@ -1,22 +1,35 @@
 "use client";
 /**
  * Social layer: sign-in, profile, friends and shared rooms on Supabase.
- * The journal never leaves the device. Only what the user chooses is stored:
- * a profile, aggregate stats (backpacks, trails, km, achievements) and activities
- * they explicitly share. Access is enforced server-side by Row Level Security.
+ * Stored: a profile, aggregate stats (backpacks, trails, km, regions, achievements), activities the
+ * user explicitly shares, and a private backup of the journal that only its owner can read
+ * (src/lib/sync.ts). Photos and GPS tracks never leave the device.
+ * Access is enforced server-side by Row Level Security.
  */
 import { createBrowserClient } from "@supabase/ssr";
-import type { SupabaseClient, User } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient, type User } from "@supabase/supabase-js";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import type { Region } from "./types";
 
 const URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 export const socialConfigured = Boolean(URL && KEY);
 
 let client: SupabaseClient | null = null;
+/** Tokens that arrived in an emailed link (#access_token=…&type=recovery), read once and removed from the address bar. */
+let fromLink: { access_token: string; refresh_token: string; recovery: boolean } | null = null;
 export function sb(): SupabaseClient | null {
   if (!socialConfigured || typeof window === "undefined") return null;
-  if (!client) client = createBrowserClient(URL!, KEY!);
+  if (!client) {
+    const h = new URLSearchParams(location.hash.slice(1));
+    const access_token = h.get("access_token"),
+      refresh_token = h.get("refresh_token");
+    if (access_token && refresh_token) {
+      fromLink = { access_token, refresh_token, recovery: h.get("type") === "recovery" };
+      history.replaceState(history.state, "", location.pathname + location.search);
+    }
+    client = createBrowserClient(URL!, KEY!);
+  }
   return client;
 }
 
@@ -36,11 +49,12 @@ export interface Stats {
   segments_done: number;
   km: number;
   achievements: string[];
+  regions: Partial<Record<Region, { routes: number; km: number }>>;
 }
 
 // ---------- session (shared across components) ----------
-type Session = { user: User | null; profile: Profile | null; loading: boolean };
-let session: Session = { user: null, profile: null, loading: true };
+type Session = { user: User | null; profile: Profile | null; loading: boolean; /** Came from a "reset password" link: ask for a new one. */ recovery: boolean };
+let session: Session = { user: null, profile: null, loading: true, recovery: false };
 const subs = new Set<() => void>();
 const emit = (s: Partial<Session>) => {
   session = { ...session, ...s };
@@ -57,8 +71,15 @@ function start() {
   started = true;
   const c = sb();
   if (!c) return emit({ loading: false });
-  c.auth.getUser().then(({ data }) => loadProfile(data.user));
-  c.auth.onAuthStateChange((_e, s) => loadProfile(s?.user ?? null));
+  c.auth.onAuthStateChange((e, s) => {
+    if (e === "PASSWORD_RECOVERY") emit({ recovery: true });
+    // Not awaited inside the callback: supabase-js holds its auth lock while it runs.
+    setTimeout(() => loadProfile(s?.user ?? null), 0);
+  });
+  if (fromLink) {
+    const { recovery, ...tokens } = fromLink;
+    c.auth.setSession(tokens).then(({ error }) => !error && emit({ recovery }));
+  } else c.auth.getSession().then(({ data }) => !data.session && emit({ loading: false }));
 }
 export function useSession(): Session {
   useEffect(start, []);
@@ -71,17 +92,42 @@ export function useSession(): Session {
 export const refreshProfile = () => loadProfile(session.user);
 
 // ---------- auth ----------
-/** Email + password. Returns "signed-in", or "confirm" when the project asks new users to confirm their email first. */
+/**
+ * Email + password. The `signup` edge function opens an account that works right away; if it isn't deployed,
+ * falls back to the normal sign-up, which returns "confirm" when the project emails a confirmation link.
+ */
 export async function signUp(name: string, email: string, password: string): Promise<"signed-in" | "confirm"> {
   const c = sb();
   if (!c) throw new Error("not configured");
+  const mail = email.trim();
+  const { error: fe } = await c.functions.invoke("signup", { body: { name: name.trim(), email: mail, password } });
+  if (!fe) {
+    await signIn(mail, password);
+    return "signed-in";
+  }
+  const status = (fe as { context?: { status?: number } }).context?.status;
+  if (status === 409) throw new Error("already registered");
+  if (status === 429) throw new Error("rate");
   const { data, error } = await c.auth.signUp({
-    email: email.trim(),
+    email: mail,
     password,
     options: { emailRedirectTo: `${location.origin}/social`, data: { display_name: name.trim().slice(0, 40) } },
   });
   if (error) throw error;
+  // For an existing address Supabase answers "ok" with no identities and sends nothing.
+  if (data.user && !data.user.identities?.length) throw new Error("already registered");
   return data.session ? "signed-in" : "confirm";
+}
+/** Emails a link that opens /social with a "new password" form. Implicit flow, so it also works when the mail opens in another browser. */
+export async function sendReset(email: string) {
+  const c = createClient(URL!, KEY!, { auth: { flowType: "implicit", persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: "ebh-reset" } });
+  const { error } = await c.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${location.origin}/social` });
+  if (error) throw error;
+}
+export async function setPassword(password: string) {
+  const { error } = await sb()!.auth.updateUser({ password });
+  if (error) throw error;
+  emit({ recovery: false });
 }
 export async function signIn(email: string, password: string) {
   const c = sb();
@@ -93,9 +139,10 @@ export async function signIn(email: string, password: string) {
 export function authErrorText(e: unknown): string {
   const m = String((e as { message?: string })?.message ?? e).toLowerCase();
   if (m.includes("invalid login")) return "האימייל או הסיסמה לא נכונים.";
-  if (m.includes("email not confirmed")) return "צריך קודם לאשר את המייל — חפשו את ההודעה מאיתנו בתיבת הדואר.";
-  if (m.includes("already registered") || m.includes("already been registered")) return "כבר יש חשבון עם המייל הזה. נסו להתחבר.";
-  if (m.includes("password") && (m.includes("6") || m.includes("short") || m.includes("weak"))) return "הסיסמה קצרה מדי — לפחות 8 תווים.";
+  if (m.includes("email not confirmed")) return "צריך קודם לאשר את המייל. חפשו את ההודעה מאיתנו בתיבת הדואר.";
+  if (m.includes("different from the old")) return "זו כבר הסיסמה שלכם. בחרו סיסמה אחרת.";
+  if (m.includes("already registered") || m.includes("already been registered")) return "כבר יש חשבון עם המייל הזה. התחברו, או בחרו סיסמה חדשה.";
+  if (m.includes("password") && (m.includes("6") || m.includes("short") || m.includes("weak"))) return "הסיסמה קצרה מדי. צריך לפחות 8 תווים.";
   if (m.includes("rate") || m.includes("too many")) return "יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.";
   return "משהו השתבש. נסו שוב.";
 }
@@ -162,21 +209,28 @@ export interface FriendCard {
   incoming: boolean;
   display_name: string;
   avatar_url: string | null;
+  /** Null while pending, or when the friend keeps their passport private. */
+  total_points: number | null;
+  km: number | null;
+  trails_done: number | null;
 }
 export async function friendCards(): Promise<FriendCard[]> {
   const { data, error } = await sb()!.rpc("friend_cards");
   if (error) throw error;
   return (data as FriendCard[]) ?? [];
 }
-export async function requestFriend(handle: string): Promise<"sent" | "not-found" | "self" | "exists"> {
-  const c = sb()!;
-  const { data } = await c.rpc("find_by_handle", { h: handle.trim().replace(/^@/, "") });
-  const target = (data as { id: string }[] | null)?.[0];
-  if (!target) return "not-found";
-  if (target.id === session.user!.id) return "self";
-  const { error } = await c.from("friendships").insert({ addressee: target.id });
-  if (error) return error.code === "23505" ? "exists" : (() => { throw error; })();
-  return "sent";
+export type RequestResult = "sent" | "accepted" | "not-found" | "self" | "exists";
+export const REQUEST_TEXT: Record<RequestResult, string> = {
+  sent: "הבקשה נשלחה. ברגע שיאשרו, הדרכון שלהם יופיע כאן.",
+  accepted: "אתם חברים!",
+  exists: "כבר יש ביניכם בקשה או חברות.",
+  self: "זה הקישור שלכם. שלחו אותו לחברים.",
+  "not-found": "לא מצאנו מישהו עם הכינוי הזה.",
+};
+export async function requestFriend(handle: string): Promise<RequestResult> {
+  const { data, error } = await sb()!.rpc("request_friend", { h: handle.trim() });
+  if (error) throw error;
+  return data as RequestResult;
 }
 export async function acceptFriend(friendshipId: string) {
   const { error } = await sb()!.from("friendships").update({ status: "accepted" }).eq("id", friendshipId);

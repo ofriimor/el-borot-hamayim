@@ -84,6 +84,7 @@ export function localToTrail(l: LocalRoute): Trail {
     multiDay,
     alt: l.alt ?? [],
     gainEstimate: l.gain ?? null,
+    hgt: l.hgt ?? null,
     shape: l.shape ?? null,
     aliases: (l.dup ?? []).map((d) => `osm-${d}-1`),
   };

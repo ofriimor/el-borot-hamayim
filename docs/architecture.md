@@ -1,4 +1,4 @@
-# Architecture (v4)
+# Architecture
 
 ## App shell and layering
 - `AppShell` renders the page, a full-width bottom navigation docked to the bottom edge (mobile) or a slim top bar (desktop), the achievement toast and the splash.
@@ -13,6 +13,9 @@
 - On the map screen only search (with filters inside it) and the backpack counter float; the sheet has peek/half/full with drag, flick velocity and spring settle.
 
 ## Data and scoring
+- Difficulty (`src/lib/difficulty.ts`): a published grade wins; otherwise effort km = distance + climb / 100. Four grades: under 8, 8–16, 16–25, 25 and up. It measures effort only, not exposure or water.
+- Climb: elevation profiles sampled along each line (`scripts/lib/elevation.mjs`), summed per segment and per trail. An official total replaces the computed one when it exists.
+- The Golan Trail is cut into its 13 official segments at catalogued boundary points (`scripts/lib/split.mjs`, by Rani Giterman).
 - Build-time pipeline `scripts/ingest.mjs` (OSM, Wikimedia, OpenTopoData) → `public/data/trails.json` + per-route geometry; committed snapshots in `data/snapshot/` when sources are down.
 - New per-route fields: `end` (linear routes), `description` (OSM `description:he`), `wiki` (Hebrew Wikipedia summary + link), fragments under 300 m excluded and reported.
 - Scoring v3 (`src/lib/rewards.ts`): `(km×5 + estHours×6 + gain/50) × terrain`; provisional when data is missing; awards stored on the activity with inputs and version; first completion only.
@@ -20,5 +23,5 @@
 
 ## Social
 - Supabase project `el-borot-hamayim-db` (separate from other apps). Tables: `profiles`, `profile_stats`, `shared_activities`, `friendships`, `rooms`, `room_members`; RLS on all; relationship helpers in a non-exposed `private` schema; RPCs `find_by_handle`, `friend_cards`, `join_room`.
-- The journal never leaves the device. Only the profile, aggregate stats and explicitly shared hikes are stored. Profiles are private by default.
+- Stored: the profile, aggregate stats, explicitly shared hikes, and a private journal backup only its owner can read (`src/lib/sync.ts`: newest edit wins, deletions are kept as tombstones). Photos and GPS tracks never leave the device. Profiles are visible to friends by default.
 - See `docs/social-setup.md`.

@@ -35,10 +35,11 @@ export function durationText(t: Trail): string | null {
   const km = trailKm(t);
   if (km == null) return null;
   if (t.multiDay || km > 30) return `כ־${Math.max(2, Math.round(km / 18))} ימי הליכה`;
-  const min = walkingMinutes(km, gainFact(t)?.m ?? null);
-  if (min == null) return null;
+  const raw = walkingMinutes(km, gainFact(t)?.m ?? null);
+  if (raw == null) return null;
+  const min = Math.round(raw / 15) * 15; // to a quarter hour, before splitting into hours (never "5:60")
   const h = Math.floor(min / 60),
-    m = Math.round((min % 60) / 15) * 15;
+    m = min % 60;
   if (!h) return `כ־${Math.max(15, m)} דק׳`;
   return m ? `כ־${h}:${String(m).padStart(2, "0")} שעות` : `כ־${h} ${h === 1 ? "שעה" : "שעות"}`;
 }

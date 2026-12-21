@@ -50,19 +50,17 @@ export default function ShareStudio({ data, photoIds, fileBase, trailPhoto }: { 
     (async () => {
       setBusy(true);
       try {
-        let credit: string | null = null;
         let photo: Blob | null = null;
         if (o.template === "landscape") {
           if (upload) photo = upload;
           else if (photoId === "trail" && trailPhoto) {
             photo = await fetchBlob(trailPhoto.url);
-            credit = trailPhoto.credit;
-            if (!photo && alive) setMsg("תמונת המסלול לא נטענה — הכרטיס נוצר בלעדיה.");
+            if (!photo && alive) setMsg("תמונת המסלול לא נטענה. הכרטיס נוצר בלעדיה.");
           } else if (photoId) photo = (await getPhoto(photoId)) ?? null;
         }
         const svg = packRef.current?.innerHTML ?? "";
         const svgFull = svg.includes("xmlns") ? svg : svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
-        const c = await renderCard(data, { ...o, photo, photoCredit: credit }, svgFull);
+        const c = await renderCard(data, { ...o, photo }, svgFull);
         const blob = await canvasToBlob(c);
         if (!alive) return;
         blobRef.current = blob;
@@ -102,7 +100,7 @@ export default function ShareStudio({ data, photoIds, fileBase, trailPhoto }: { 
         if ((e as Error).name !== "AbortError") setMsg("השיתוף בוטל או נכשל");
       }
     } else {
-      setMsg("הדפדפן לא תומך בשיתוף קבצים — הורידו את התמונה ושתפו ממנה.");
+      setMsg("הדפדפן לא תומך בשיתוף קבצים. הורידו את התמונה ושתפו ממנה.");
     }
   }
 
@@ -120,7 +118,7 @@ export default function ShareStudio({ data, photoIds, fileBase, trailPhoto }: { 
       await navigator.clipboard.writeText(url);
       setMsg("הקישור הועתק. הוא מכיל רק את מה שבחרתם להציג.");
     } catch {
-      setMsg("הקישור נוצר — העתיקו אותו מהשדה.");
+      setMsg("הקישור נוצר. העתיקו אותו מהשדה.");
     }
   }
 

@@ -96,8 +96,8 @@ export default function CompletionSheet({
   // and a modal inside it would sit under the navigation.
   return createPortal(
     <div className="fixed inset-0 z-modal flex items-end justify-center lg:items-center" role="dialog" aria-modal="true" aria-label={saved ? "נשמר ביומן" : "רישום טיול"}>
-      <button className="absolute inset-0 bg-slate/45 backdrop-blur-[3px]" aria-label="סגירה" onClick={onClose} tabIndex={-1} />
-      <div className="relative w-full max-w-md max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-[30px] lg:rounded-[30px] bg-[#FBFAF6] px-5 pt-3 shadow-[0_-12px_40px_-12px_rgba(37,60,64,.35)] pb-[calc(var(--safe-bottom)+1.25rem)] rise">
+      <button className="absolute inset-0 bg-slate/45 backdrop-blur-[3px] dim-in" aria-label="סגירה" onClick={onClose} tabIndex={-1} />
+      <div className="relative w-full max-w-md max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-[30px] lg:rounded-[30px] bg-[#FBFAF6] px-5 pt-3 shadow-[0_-12px_40px_-12px_rgba(37,60,64,.35)] pb-[calc(var(--safe-bottom)+1.25rem)] sheet-up">
         {saved ? (
           <div className="text-center py-2">
             <div className="mx-auto w-fit pop">
@@ -112,12 +112,12 @@ export default function CompletionSheet({
                 "נשמר ביומן"
               )}
             </p>
-            <p className="mt-2 text-[14px] text-mute">{saved.gain > 0 ? title : "כבר קיבלתם מוצ׳ילות על המסלול הזה — הטיול נוסף ליומן."}</p>
+            <p className="mt-2 text-[14px] text-mute">{saved.gain > 0 ? title : "כבר קיבלתם מוצ׳ילות על המסלול הזה. הטיול נוסף ליומן."}</p>
             <div className="mt-6 grid grid-cols-2 gap-2.5">
-              <Link href={`/journal/${saved.id}?share=1`} className="btn btn-accent min-h-[50px]">
+              <Link href={`/journal/${saved.id}?share=1`} className="btn btn-accent min-h-[54px] text-[1.02rem]">
                 שיתוף
               </Link>
-              <Link href={`/journal/${saved.id}`} className="btn btn-quiet bg-white min-h-[50px]">
+              <Link href={`/journal/${saved.id}`} className="btn btn-dark min-h-[54px] text-[1.02rem]">
                 ליומן
               </Link>
             </div>
@@ -138,7 +138,7 @@ export default function CompletionSheet({
 
             {wholeTrail && (
               <p className="mt-3 rounded-2xl bg-sand px-4 py-3 text-[14px] text-ink">
-                כל {trail.segments.length} המקטעים יסומנו כהושלמו{already ? ` (${already} כבר סומנו — הם לא ייספרו שוב)` : ""}.
+                כל {trail.segments.length} המקטעים יסומנו כהושלמו{already ? ` (${already} כבר סומנו ולא ייספרו שוב)` : ""}.
               </p>
             )}
 

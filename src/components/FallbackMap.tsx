@@ -53,10 +53,8 @@ export default function FallbackMap({
       if (disposed || !ref.current) return;
       libRef.current = Lmod;
       const map = Lmod.map(ref.current, { zoomControl: false, attributionControl: false, preferCanvas: false, maxBounds: [[28.5, 32.5], [34.5, 37.5]] });
-      Lmod.control.attribution({ position: "topleft", prefix: false }).addTo(map);
       // Keyless OpenStreetMap raster tiles, only for devices that cannot run the vector map.
       Lmod.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         maxZoom: 18,
       }).addTo(map);
       const b = focus ?? [34.25, 29.45, 35.9, 33.35];
