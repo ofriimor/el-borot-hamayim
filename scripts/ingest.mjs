@@ -345,6 +345,12 @@ async function processLocal(e, elevation) {
 }
 
 async function main() {
+  // First, while Wikimedia hasn't rate-limited this build yet. If it fails, the committed copy is used.
+  const coversFile = path.join(ROOT, "data", "snapshot", "covers.json");
+  const savedCovers = await fs.readFile(coversFile, "utf8").then(JSON.parse).catch(() => []);
+  const slots = CATALOG.journalCovers ?? [];
+  const freshCovers = await covers(getJson, slots).catch((e) => (console.warn(`[ingest] covers: ${e.message}`), []));
+  const journalCovers = freshCovers.length >= savedCovers.length ? freshCovers : savedCovers;
   const started = Date.now();
   const report = {
     generatedAt: new Date().toISOString(),
@@ -702,7 +708,6 @@ async function main() {
     if (t.osm?.tags) t.alt = [t.osm.tags.alt_name, t.osm.tags.old_name, t.osm.tags["name:en"]].filter(Boolean);
     for (const s of t.segments) if (s.officialKm == null && s.computedKm == null) s.kmQuality = "estimate";
   }
-  const journalCovers = await covers(getJson, CATALOG.journalCovers ?? []).catch(() => []);
   finalReport.covers = journalCovers.map((c) => `${c.name}: ${c.page}`);
   finalReport.photos = finalTrails.filter((t) => t.photo).length;
   finalReport.photoRejections = photoRejections;
