@@ -53,7 +53,7 @@ export default function BottomSheet({
   }, []);
 
   const full = Math.max(300, avail - (tall ? 70 : 80));
-  const heights: Record<Snap, number> = { peek, half: Math.round(avail * 0.6), full };
+  const heights: Record<Snap, number> = { peek, half: Math.round(avail * (tall ? 0.7 : 0.6)), full };
   const h = drag ?? heights[snap];
 
   // Keep the latest values for the native listeners.
