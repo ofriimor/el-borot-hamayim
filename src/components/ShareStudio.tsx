@@ -152,7 +152,7 @@ export default function ShareStudio({ data, photoIds, fileBase, trailPhoto }: { 
         <div className="flex flex-wrap gap-2">
           {([["story", "סטורי"], ["portrait", "פוסט"], ["square", "ריבוע"]] as [CardFormat, string][]).map(([f, l]) => (
             <button key={f} type="button" className="chip" aria-pressed={o.format === f} onClick={() => setO((x) => ({ ...x, format: f }))}>
-              {l} <span className="num ms-1 opacity-70" dir="ltr">{CARD_SIZE[f].join("×")}</span>
+              {l}
             </button>
           ))}
         </div>
