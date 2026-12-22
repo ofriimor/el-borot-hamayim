@@ -48,7 +48,7 @@ export default function JournalPage() {
 
   const totalKm = hikes.reduce((x, h) => x + (h.km ?? 0), 0);
   return (
-    <div className="mx-auto max-w-3xl px-[var(--page-x)] lg:px-8">
+    <div className="mx-auto max-w-3xl px-[var(--page-x)] lg:max-w-6xl lg:px-8">
       <header className="flex items-center justify-between gap-3 pt-[calc(var(--safe-top)+1.25rem)] lg:pt-8">
         <h1 className="text-[2.4rem] leading-none text-slate">היומן</h1>
         <Link href="/journal/new" className="btn btn-primary min-h-[48px] ps-4 pe-5">
@@ -57,7 +57,8 @@ export default function JournalPage() {
         </Link>
       </header>
 
-      <section aria-label="סיכום" className="mt-5 grid grid-cols-[1.35fr_1fr] grid-rows-2 gap-3">
+      <div className="lg:grid lg:grid-cols-[21rem_minmax(0,1fr)] lg:items-start lg:gap-x-8">
+      <section aria-label="סיכום" className="mt-5 grid lg:sticky lg:top-24 grid-cols-[1.35fr_1fr] grid-rows-2 gap-3">
         <div className="row-span-2 flex min-h-[204px] flex-col justify-between overflow-hidden rounded-[30px] tile-deep p-5">
           <div>
             <div className="num text-[3.3rem] leading-none text-cream">{formatKm(totalKm, 0)}</div>
@@ -76,8 +77,9 @@ export default function JournalPage() {
         </Link>
       </section>
 
+      <div>
       {months.map(([m, list], mi) => (
-        <section key={m} className="mt-8" aria-labelledby={`m-${m}`}>
+        <section key={m} className="mt-8 lg:first:mt-4" aria-labelledby={`m-${m}`}>
           <div className="flex items-baseline justify-between">
             <h2 id={`m-${m}`} className="text-[1.5rem] text-slate">
               {MONTHS[Number(m.slice(5)) - 1]} <span className="num font-normal text-mute">{m.slice(0, 4)}</span>
@@ -88,15 +90,17 @@ export default function JournalPage() {
               </span>
             )}
           </div>
-          <ul className="mt-3 grid gap-3">
+          <ul className="mt-3 grid gap-3 sm:grid-cols-2">
             {list.map(({ a, km }, i) => (
-              <li key={a.id}>
+              <li key={a.id} className={mi === 0 && i === 0 ? "sm:col-span-2" : "only:sm:col-span-2 sm:[&:only-child>a>div]:aspect-[5/2]"}>
                 <HikeCard a={a} km={km} label={labelActivity(a, index, trails)} points={pointsByAct.get(a.id) ?? 0} big={mi === 0 && i === 0} />
               </li>
             ))}
           </ul>
         </section>
       ))}
+      </div>
+      </div>
     </div>
   );
 }

@@ -156,10 +156,10 @@ import { TABS } from "../src/lib/filters";
 import { hoursText } from "../src/lib/trailFacts";
 
 describe("v5 passport and browsing", () => {
-  it("has at most six achievements, each with a rule", () => {
+  it("starts with six achievements, each with a rule", () => {
     const p = computeProgress([], []);
     const list = computeAchievements([], [], p);
-    expect(list.length).toBeLessThanOrEqual(6);
+    expect(list).toHaveLength(6);
     for (const a of list) expect(a.requirement.length).toBeGreaterThan(3);
     expect(list.every((a) => !a.earned)).toBe(true);
   });

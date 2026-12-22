@@ -82,8 +82,11 @@ export default function SegmentPage() {
       </TrailHero>
 
       <div className="relative z-[1]">
-        <div className="settle max-w-3xl mx-auto px-5 lg:px-6">
-          <KeyFacts trail={view} />
+        <div className="settle mx-auto max-w-3xl px-5 lg:grid lg:max-w-6xl lg:grid-cols-2 lg:items-start lg:gap-x-8 lg:px-8">
+          <div className="lg:col-span-2">
+            <KeyFacts trail={view} />
+          </div>
+          <div className="min-w-0">
 
           <section aria-label="מוצ׳ילות" className="mt-4 flex items-center gap-4 rounded-[26px] tile-deep p-5">
             <Backpack size={52} muted={done} />
@@ -102,17 +105,20 @@ export default function SegmentPage() {
             </div>
           </section>
 
+          </div>
+          <div className="min-w-0 lg:[&>:first-child]:mt-4">
           <TrailDetails trail={view} trails={trails} />
 
           <nav aria-label="מקטעים סמוכים" className="mt-8 grid grid-cols-2 gap-2.5">
             <Near trail={trail} s={trail.segments[at - 1]} label="המקטע הקודם" way="right" />
             <Near trail={trail} s={trail.segments[at + 1]} label="המקטע הבא" way="left" />
           </nav>
+          </div>
         </div>
       </div>
 
-      <div className="fixed inset-x-3 z-sheet lg:static lg:max-w-3xl lg:mx-auto lg:px-6 lg:pt-6" style={{ bottom: "var(--nav-total)" }}>
-        <div className="glass flex gap-2 rounded-full p-1.5 lg:bg-none lg:shadow-none lg:border-0 lg:p-0">
+      <div className="dock z-sheet">
+        <div className="glass flex gap-2 rounded-full p-1.5">
           <button className={`btn flex-1 min-h-[54px] text-[1.02rem] ${done ? "bg-white text-slate" : "btn-primary"}`} onClick={() => setRecording(true)}>
             {done ? "הושלם · רישום טיול חוזר" : "סימון שעשיתי"}
           </button>

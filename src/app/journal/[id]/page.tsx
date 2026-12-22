@@ -99,7 +99,7 @@ function ActivityView() {
 
   if (mode === "edit")
     return (
-      <div className="max-w-2xl mx-auto px-5 lg:px-8 pb-24">
+      <div className="mx-auto max-w-2xl px-5 lg:max-w-5xl lg:px-8 pb-24">
         <h1 className="pt-[calc(var(--safe-top)+1.5rem)] lg:pt-10 pb-6 text-[2rem] text-slate">עריכת טיול</h1>
         <ActivityForm
           trails={trails}
@@ -119,7 +119,7 @@ function ActivityView() {
   const heroTrail = segs.find((x) => x.trail.photo)?.trail ?? segs[0]?.trail ?? null;
 
   return (
-    <article className="max-w-3xl mx-auto pb-24">
+    <article className="mx-auto max-w-3xl pb-24 lg:max-w-5xl">
       {/* Hero: the trail's photo melting into the page, the date and name on it */}
       <JournalHero trail={heroTrail} onBack={() => router.push("/journal")}>
         <div className="text-[13px] font-semibold text-white/80">{heDate(a.date)}</div>
@@ -134,7 +134,8 @@ function ActivityView() {
         )}
       </JournalHero>
 
-      <div className="relative z-[1] px-4 lg:px-6 -mt-3 grid gap-3">
+      <div className="relative z-[1] px-4 lg:px-6 -mt-3 grid gap-3 lg:grid-cols-2 lg:items-start lg:gap-x-6">
+        <div className="grid gap-3">
         {isNew && points > 0 && (
           <div className="flex items-center gap-4 rounded-[24px] tile-deep px-5 py-4 rise">
             <Backpack size={44} />
@@ -196,6 +197,8 @@ function ActivityView() {
           </section>
         )}
 
+        </div>
+        <div className="grid gap-3">
         {card && (segs.length > 0 || trackLL) && (
           <section id="share" className="mt-6 scroll-mt-6">
             <h2 className="mb-3 text-[1.35rem] text-slate">כרטיס שיתוף</h2>
@@ -238,6 +241,7 @@ function ActivityView() {
             </div>
           )}
         </section>
+        </div>
       </div>
     </article>
   );

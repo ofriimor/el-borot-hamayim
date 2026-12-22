@@ -72,12 +72,13 @@ export default function ActivityForm({
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-3" noValidate>
+    <form onSubmit={submit} className="grid gap-3 lg:grid-cols-2 lg:items-start" noValidate>
       <div className="rounded-[28px] tile-deep p-5">
         <span className="mb-3 block font-display text-[1.3rem] font-extrabold text-cream">איפה הייתם?</span>
         <SegmentPicker trails={trails} value={d.segmentIds} onChange={(v) => set("segmentIds", v)} initialTrailId={initialTrailId} completed={completed} />
       </div>
 
+      <div className="grid gap-3">
       <div className="grid gap-5 rounded-[28px] bg-cream p-5 sm:grid-cols-2">
         <div>
           <label className="label" htmlFor="f-date">
@@ -168,15 +169,15 @@ export default function ActivityForm({
             <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => onPhotos(e.target.files)} />
           </label>
         </div>
-        
+      </div>
       </div>
 
       {err && (
-        <p className="text-danger font-semibold" role="alert">
+        <p className="text-danger font-semibold lg:col-span-2" role="alert">
           {err}
         </p>
       )}
-      <div className="flex gap-3 sticky z-sheet bottom-[var(--nav-total)] lg:bottom-4 glass rounded-full p-1.5">
+      <div className="flex gap-3 sticky [@media(max-height:500px)]:static z-sheet bottom-[var(--nav-total)] lg:bottom-4 lg:col-span-2 lg:mx-auto lg:w-[27rem] glass rounded-full p-1.5">
         <button type="submit" className="btn btn-primary flex-1 min-h-[52px] text-[1.05rem]" disabled={busy}>
           {submitLabel}
         </button>
