@@ -154,7 +154,7 @@ function Empty({ photos }: { photos: Photo[] }) {
           ))}
         </div>
         <h2 className="mt-6 text-[1.9rem] leading-tight text-cream">השביל הזה מתחיל כאן</h2>
-        <p className="mt-2 text-[16px] leading-relaxed text-cream/85">לך עליו, לך עליו עכשיו.</p>
+        <p className="mt-2 text-[16px] leading-relaxed text-cream/85">עלה עליו עכשיו.</p>
         <div className="mt-5 grid gap-2.5">
           <Link href="/journal/new" className="btn btn-primary min-h-[54px] text-[1.05rem]">
             <Plus />
