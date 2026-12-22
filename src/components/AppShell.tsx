@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useAppState, useHydrated } from "@/lib/store";
 import { LogoMark } from "./brand";
 import AchievementToast from "./AchievementToast";
+import Signature from "./Signature";
 import Onboarding from "./Onboarding";
 import Splash from "./Splash";
 import { useSoftNav } from "@/lib/openTrail";
@@ -93,8 +94,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           {path === "/" ? (
             <div data-path="/">{children}</div>
           ) : (
-            <main key={path} data-path={path} className="page-bottom lg:pt-16">
-              {children}
+            <main key={path} data-path={path} className="page-bottom flex min-h-dvh flex-col lg:pt-16">
+              <div className="w-full flex-1">{children}</div>
+              {/* On a trail the action button floats above the bar; the signature ends above it. */}
+              {!path.startsWith("/walk") && <Signature className={/^\/trails\/./.test(path) ? "max-lg:pb-20" : ""} />}
             </main>
           )}
 

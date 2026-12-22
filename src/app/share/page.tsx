@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import Signature from "@/components/Signature";
 import { Backpack, LogoMark } from "@/components/brand";
 import { decodeSummary, heDate, type PublicSummary } from "@/lib/shareCard";
 
@@ -70,6 +71,7 @@ export default function SharePage() {
         <Link href="/" className="btn btn-primary mt-10 w-full">
           לגלות את השבילים
         </Link>
+        <Signature />
       </div>
     </main>
   );

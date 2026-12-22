@@ -88,7 +88,7 @@ export default function TrailPage() {
   }
 
   return (
-    <article className="pb-36 lg:pb-12">
+    <article>
       <Hero trail={trail} onBack={() => close(trail.id)}>
         <h1 className="text-[2.15rem] leading-[1.05] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,.35)]">{trail.nameHe}</h1>
         <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] text-white/80">

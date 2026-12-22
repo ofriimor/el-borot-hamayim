@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import BottomSheet from "@/components/BottomSheet";
 import FilterBar from "@/components/FilterBar";
+import Signature from "./Signature";
 import SelectionPanel from "@/components/SelectionPanel";
 import TrailRow from "@/components/TrailRow";
 import { BackpackCount, TrailMap } from "@/components/bits";
@@ -95,6 +96,7 @@ export default function MapScreen({ active }: { active: boolean }) {
           <TrailRow key={t.id} t={t} p={progress.byTrail.get(t.id)} completed={progress.completedSegments} onClick={() => select({ trailId: t.id, segmentId: null }, true)} />
         ))}
       </ul>
+      <Signature />
     </div>
   );
 
