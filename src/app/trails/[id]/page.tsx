@@ -1,24 +1,27 @@
 "use client";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useOpenTrail } from "@/lib/openTrail";
+import { useOpenTrail, useSoftNav } from "@/lib/openTrail";
 import { useEffect, useMemo, useState } from "react";
-import { EmptyState, RouteGlyph, TrailArt, TrailMap, regionText } from "@/components/bits";
+import { TrailHero, KeyFacts } from "@/components/TrailHero";
+import { EmptyState, LoadFailed, TrailMap, regionText } from "@/components/bits";
 import { Backpack } from "@/components/brand";
 import CompletionSheet from "@/components/CompletionSheet";
 import type { MapSelection } from "@/components/TrailMap";
-import TrailDetails, { trailLoop } from "@/components/TrailDetails";
+import TrailDetails from "@/components/TrailDetails";
 import { HeartButton } from "@/components/Heart";
 import { useProgress, useTrailData } from "@/lib/data";
 import { heightsOf, segmentGrade, trailGrade } from "@/lib/difficulty";
 import { DifficultyTag } from "@/components/Difficulty";
 import ElevationProfile from "@/components/ElevationProfile";
 import { formatKm } from "@/lib/geo";
+import { isLoop } from "@/lib/filters";
 import { loadGeometry } from "@/lib/geometry";
-import { potentialPoints, scoreFor, segmentKm, trailValue } from "@/lib/rewards";
-import { usePhotoTone } from "@/lib/photoTone";
+import { REGION_NAMES } from "@/lib/regions";
+import { segmentPath, segmentTrail } from "@/lib/segmentTrail";
+import { potentialPoints, segmentKm, trailValue } from "@/lib/rewards";
 import { useAppState } from "@/lib/store";
-import { distanceFact, durationText, gainFact, QUALITY_LABEL, splitFact } from "@/lib/trailFacts";
+import { distanceFact, durationText, splitFact } from "@/lib/trailFacts";
 import type { Segment, Trail } from "@/lib/types";
 
 type Recording = { ids: string[]; whole: boolean } | null;
@@ -26,7 +29,7 @@ type Recording = { ids: string[]; whole: boolean } | null;
 export default function TrailPage() {
   const { id } = useParams<{ id: string }>();
   const { close } = useOpenTrail();
-  const { data, loading } = useTrailData();
+  const { data, loading, error, retry } = useTrailData();
   const { activities } = useAppState();
   const trails = useMemo(() => data?.trails ?? [], [data]);
   const progress = useProgress(trails, activities);
@@ -52,9 +55,10 @@ export default function TrailPage() {
         </div>
       </div>
     );
+  if (error) return <LoadFailed retry={retry} />;
   if (!trail)
     return (
-      <EmptyState title="המסלול לא נמצא" body="ייתכן שהקישור שגוי.">
+      <EmptyState title="המסלול לא נמצא" body="ייתכן שהקישור שגוי, או שהמסלול הוסר.">
         <Link className="btn btn-accent" href="/trails">
           לכל המסלולים
         </Link>
@@ -66,44 +70,31 @@ export default function TrailPage() {
   const single = trail.segments.length === 1;
   const allDone = b.total > 0 && b.done === b.total;
   const dist = distanceFact(trail);
-  const gain = gainFact(trail);
-  const duration = durationText(trail);
   const grade = trailGrade(trail);
   const selSeg = sel.segmentId ? trail.segments.find((s) => s.id === sel.segmentId) ?? null : null;
   const segHeights = selSeg && !single ? heightsOf(trail, selSeg) : null;
   const heights = segHeights ?? heightsOf(trail);
-  const loop = trailLoop(trail);
+  const loop = isLoop(trail);
   const earned = trail.segments.reduce((a, s) => a + (progress.firstCompletion.get(s.id)?.points ?? 0), 0);
   const potential = potentialPoints(trail, completed);
   const firstSeg = trail.segments[0];
   const pct = b.total ? Math.round((b.done / b.total) * 100) : 0;
 
-  function kmQ(s: Segment) {
-    if (s.kmQuality) return s.kmQuality;
-    if (s.officialKm != null) return "official";
-    if (s.computedKm != null) return "geometry";
-    return segmentKm(s, trail) != null ? "estimate" : null;
-  }
 
   return (
     <article className="pb-36 lg:pb-12">
-      <Hero trail={trail} onBack={() => close(trail.id)}>
+      <TrailHero trail={trail} onBack={() => close(trail.id)}>
         <h1 className="text-[2.15rem] leading-[1.05] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,.35)]">{trail.nameHe}</h1>
         <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] text-white/80">
           <span>{regionText(trail)}</span>
           {!single && <span>· {trail.segments.length} מקטעים</span>}
           {grade && <span className="rounded-full bg-white/15 px-2.5 py-1 text-[12.5px] font-semibold text-white backdrop-blur"><DifficultyTag grade={grade} light /></span>}
         </div>
-      </Hero>
+      </TrailHero>
 
       <div className="relative z-[1]">
        <div className="settle max-w-3xl mx-auto px-5 lg:px-6">
-        {/* Key facts — only what is known */}
-        <section aria-label="נתוני המסלול" className="-mt-2 grid grid-cols-3 rounded-[24px] bg-cream py-4 text-center shadow-[0_12px_30px_-14px_rgba(0,0,0,.35)]">
-          <Fact label="אורך" value={dist ? formatKm(dist.km, dist.km < 20 ? 1 : 0) : null} unit="ק״מ" note={dist ? QUALITY_LABEL[dist.q] : undefined} />
-          <Fact label="עלייה" value={gain ? gain.m.toLocaleString("he-IL") : null} unit="מ׳" />
-          <Fact label="זמן הליכה" value={duration ? splitFact(duration).num : null} unit={duration ? splitFact(duration).unit : undefined} />
-        </section>
+        <KeyFacts trail={trail} />
 
         {/* Backpacks: expected vs earned, and how it's computed */}
         <section aria-label="מוצ׳ילות" className="mt-4 rounded-[26px] tile-deep p-5">
@@ -145,12 +136,17 @@ export default function TrailPage() {
                 onSelect={setSel}
                 focus={sel.segmentId ? trail.segments.find((s) => s.id === sel.segmentId)?.bbox ?? trail.bbox : trail.bbox}
                 showPoints={false}
-                endpoints={{ start: trail.start ?? null, end: trail.end ?? null }}
+                endpoints={{ start: trail.start ?? null, end: loop ? null : trail.end ?? null }}
               />
             ) : (
               <div className="absolute inset-0 grid place-items-center text-mute">{lineState === "loading" ? <span className="skeleton absolute inset-0" /> : "קו המסלול לא זמין כרגע"}</div>
             )}
           </div>
+          {selSeg && !single && (
+            <ol className="mt-3 card overflow-hidden">
+              <SegmentRow trail={trail} s={selSeg} done={completed.has(selSeg.id)} picked={null} />
+            </ol>
+          )}
         </section>
 
        {/* Segments */}
@@ -169,79 +165,28 @@ export default function TrailPage() {
               )}
             </div>
             <ol className="mt-3 card divide-y divide-rule overflow-hidden">
-              {trail.segments.map((s) => {
-                const done = completed.has(s.id);
-                const sk = segmentKm(s, trail);
-                const q = kmQ(s);
-                const sc = scoreFor(s, trail).total;
-                const d = segmentGrade(s, trail);
-                const up = heightsOf(trail, s)?.gain;
-                const picked = picking?.has(s.id);
-                return (
-                  <li key={s.id} className={`flex items-center gap-3 px-4 py-3 ${sel.segmentId === s.id ? "bg-sand" : ""}`}>
-                    <span className={`num grid h-9 w-9 shrink-0 place-items-center rounded-full text-[15px] ${done ? "bg-water text-white" : "bg-sand text-slate"}`} aria-label={done ? `מקטע ${s.n}, הושלם` : `מקטע ${s.n}`}>
-                      {s.n}
-                    </span>
-                    <button className="min-w-0 flex-1 text-start min-h-[44px]" onClick={() => setSel(s.lines.length && sel.segmentId !== s.id ? { trailId: trail.id, segmentId: s.id } : { trailId: null, segmentId: null })}>
-                      <div className="text-[15.5px] font-semibold leading-snug text-ink">{s.nameHe}</div>
-                      <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[13px] text-mute">
-                        {sk != null && (
-                          <span>
-                            {q === "estimate" && "~"}
-                            <span className="num">{formatKm(sk)}</span> ק״מ{q === "estimate" && " (אומדן)"}
-                          </span>
-                        )}
-                        {up != null && (
-                          <span>
-                            · <span className="num">{up.toLocaleString("he-IL")}</span> מ׳ עלייה
-                          </span>
-                        )}
-                        {d && <DifficultyTag grade={d} />}
-                        {done ? (
-                          <span className="font-bold text-olive-ink">· הושלם</span>
-                        ) : (
-                          sc > 0 && (
-                            <span className="inline-flex items-center gap-0.5">
-                              · <span className="num signed">+{sc}</span>
-                              <Backpack size={14} />
-                            </span>
-                          )
-                        )}
-                      </div>
-                    </button>
-                    {picking ? (
-                      <button
-                        onClick={() =>
-                          setPicking((p) => {
-                            const n = new Set(p);
-                            if (n.has(s.id)) n.delete(s.id);
-                            else n.add(s.id);
-                            return n;
-                          })
-                        }
-                        aria-pressed={picked}
-                        aria-label={`בחירה: ${s.nameHe}`}
-                        className={`shrink-0 grid h-11 w-11 place-items-center rounded-full border-2 text-[15px] font-bold ${picked ? "bg-slate border-slate text-white" : "border-slate/25 text-transparent"}`}
-                      >
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
-                      </button>
-                    ) : (
-                      <button
-                        onClick={() => setRecording({ ids: [s.id], whole: false })}
-                        aria-label={`${done ? "רישום טיול חוזר" : "סימון שעשיתי"}: ${s.nameHe}`}
-                        className={`shrink-0 rounded-full px-4 min-h-[44px] min-w-[64px] text-[13px] font-bold ${done ? "bg-sand text-slate" : "bg-slate text-white"}`}
-                      >
-                        {done ? "שוב" : "עשיתי"}
-                      </button>
-                    )}
-                  </li>
-                );
-              })}
+              {trail.segments.map((s, i) => (
+                <SegmentRow
+                  key={s.id}
+                  trail={trail}
+                  s={s}
+                  done={completed.has(s.id)}
+                  heading={trail.region === "national" && s.region !== trail.segments[i - 1]?.region ? REGION_NAMES[s.region!] : null}
+                  picked={picking ? picking.has(s.id) : null}
+                  onPick={() =>
+                    setPicking((p) => {
+                      const n = new Set(p);
+                      if (!n.delete(s.id)) n.add(s.id);
+                      return n;
+                    })
+                  }
+                />
+              ))}
             </ol>
           </section>
         )}
 
-        <TrailDetails trail={trail} loop={loop} />
+        <TrailDetails trail={trail} trails={trails} />
 
       </div>
 
@@ -273,82 +218,55 @@ export default function TrailPage() {
   );
 }
 
-/** Full-bleed photo that melts into the page in the photo's own tone; the title sits on the melt. */
-function Hero({ trail, onBack, children }: { trail: Trail; onBack: () => void; children: React.ReactNode }) {
-  const photo = !!trail.photo;
-  const outline = trail.lines.length ? trail.lines : trail.shape ?? [];
-  const tone = usePhotoTone(trail.photo?.small ?? trail.photo?.url);
-  const [copied, setCopied] = useState(false);
-  async function share() {
-    const url = location.href;
-    try {
-      if (navigator.share) await navigator.share({ title: trail.nameHe, url });
-      else {
-        await navigator.clipboard.writeText(url);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 1600);
-      }
-    } catch {
-      /* dismissed */
-    }
-  }
-  return (
-    <header className="relative lg:-mt-16" style={{ ["--tone" as string]: tone }}>
-      <div className="relative h-[58vh] min-h-[360px] max-h-[620px]" style={{ background: photo ? tone : "var(--tone)" }}>
-        {photo ? (
-          <div data-trail-hero className="absolute inset-0 overflow-hidden">
-            <TrailArt t={trail} className="absolute inset-0" blaze={false} eager />
-          </div>
-        ) : outline.length ? (
-          // No photo found near this route: its own outline — never a stand-in image of another place.
-          <div data-trail-hero className="absolute inset-x-10 top-[calc(var(--safe-top)+4.5rem)] bottom-[30%]" aria-hidden="true">
-            <RouteGlyph lines={outline} stroke="#D34C5B" className="h-full w-full" />
-          </div>
-        ) : null}
-        <div data-trail-ink className="absolute inset-0">
-        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/30 to-transparent" />
-        {/* the melt: transparent → the photo's tone */}
-        <div className="absolute inset-x-0 bottom-0 h-[75%]" style={{ background: `linear-gradient(to bottom, transparent 0%, color-mix(in srgb, ${tone} 18%, transparent) 25%, color-mix(in srgb, ${tone} 52%, transparent) 55%, color-mix(in srgb, ${tone} 85%, transparent) 82%, ${tone} 100%)` }} />
-        <div className="absolute inset-x-4 top-[calc(var(--safe-top)+0.75rem)] lg:top-20 z-[2] flex items-center justify-between">
-          <button onClick={onBack} className="glass-dark grid h-11 w-11 place-items-center rounded-full" aria-label="חזרה">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-          <button onClick={share} className="glass-dark grid h-11 min-w-11 place-items-center rounded-full px-3" aria-label="שיתוף המסלול">
-            {copied ? (
-              <span className="text-[13px] font-semibold">הקישור הועתק</span>
-            ) : (
-              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v6a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-6" />
-              </svg>
-            )}
-          </button>
-        </div>
-        <div className="absolute inset-x-0 bottom-0 z-[1] max-w-3xl mx-auto px-5 lg:px-6 pb-10">{children}</div>
-        </div>
-      </div>
-      {/* tone → water-blue page */}
-      <div aria-hidden="true" className="h-28 -mb-28" style={{ background: `linear-gradient(to bottom, ${tone}, transparent)` }} />
-    </header>
+/** One segment: what kind of day it is, and the way to its own page. While choosing several, it is a checkbox. */
+function SegmentRow({ trail, s, done, heading, picked, onPick }: { trail: Trail; s: Segment; done: boolean; heading?: string | null; picked: boolean | null; onPick?: () => void }) {
+  const go = useSoftNav();
+  const view = segmentTrail(trail, s);
+  const time = durationText(view);
+  const grade = segmentGrade(s, trail);
+  const href = `/trails/${segmentPath(trail, s)}`;
+  const body = (
+    <>
+      <span className={`num grid h-9 w-9 shrink-0 place-items-center rounded-full text-[15px] ${done ? "bg-olive text-white" : "bg-sand text-slate"}`}>{s.n}</span>
+      <span className="min-w-0 flex-1 text-start">
+        <span className="block text-[15.5px] font-semibold leading-snug text-ink">{s.nameHe}</span>
+        <span className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] text-mute">
+          <span>
+            <span className="num">{formatKm(segmentKm(s, trail) ?? 0, 1)}</span> ק״מ
+          </span>
+          {time && <span>{splitFact(time).num} {splitFact(time).unit}</span>}
+          {grade && <DifficultyTag grade={grade} />}
+          {done && <span className="font-bold text-olive-ink">הושלם</span>}
+        </span>
+      </span>
+    </>
   );
-}
-
-function Fact({ label, value, unit, note }: { label: string; value: string | null; unit?: string; note?: string }) {
+  const row = "flex w-full min-h-[68px] items-center gap-3 px-4 py-3";
   return (
-    <div className="min-w-0 border-s border-rule first:border-0 px-1">
-      <dt className="text-[12px] font-medium text-mute">{label}</dt>
-      <dd className="mt-1">
-        {value == null ? (
-          <span className="num text-[1.3rem] text-faint">—</span>
-        ) : (
-          <>
-            <span className="num signed text-[1.3rem] leading-none text-slate">{value}</span>
-            {unit && <span className="ms-1 text-[12px] text-mute">{unit}</span>}
-          </>
-        )}
-        {note && value != null && note !== "רשמי" && <div className="mt-0.5 text-[10.5px] font-semibold text-faint">{note}</div>}
-      </dd>
-    </div>
+    <li>
+      {heading && <h3 className="bg-sand/60 px-4 py-2 text-[13px] font-bold text-mute">{heading}</h3>}
+      {picked != null ? (
+        <button className={row} aria-pressed={picked} onClick={onPick}>
+          {body}
+          <span aria-hidden="true" className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 ${picked ? "border-slate bg-slate text-white" : "border-slate/25 text-transparent"}`}>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+          </span>
+        </button>
+      ) : (
+        <Link
+          href={href}
+          prefetch={false}
+          className={`${row} transition-colors active:bg-sand/60`}
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            go(href, "left");
+          }}
+        >
+          {body}
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-faint"><path d="M15 5l-7 7 7 7" /></svg>
+        </Link>
+      )}
+    </li>
   );
 }

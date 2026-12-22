@@ -1,4 +1,5 @@
 "use client";
+import { validDate } from "./store";
 
 export type CardFormat = "story" | "portrait" | "square";
 export type CardTemplate = "landscape" | "cartographic" | "achievement";
@@ -316,8 +317,13 @@ export function decodeSummary(h: string): PublicSummary | null {
     const bin = atob(b64 + "===".slice((b64.length + 3) % 4));
     const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
     const o = JSON.parse(new TextDecoder().decode(bytes));
-    if (typeof o?.n !== "string" || typeof o?.d !== "string") return null;
-    return o;
+    if (typeof o?.n !== "string" || !validDate(o?.d)) return null;
+    // The link is typed by anyone, so only fields of the right kind are used.
+    const n = (v: unknown, max: number) => (typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= max ? v : undefined);
+    const pair = (p: unknown): p is [number, number] => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 85;
+    const lines = (Array.isArray(o.r) ? o.r.slice(0, 50) : []).map((l: unknown) => (Array.isArray(l) ? l.filter(pair).slice(0, 2000) : [])).filter((l: unknown[]) => l.length > 1);
+    const out = { n: o.n.slice(0, 120), d: o.d, s: typeof o.s === "string" ? o.s.slice(0, 200) : undefined, km: n(o.km, 3000), min: n(o.min, 129600), el: n(o.el, 30000), p: n(o.p, 100000), r: lines.length ? lines : undefined };
+    return Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined)) as unknown as PublicSummary;
   } catch {
     return null;
   }

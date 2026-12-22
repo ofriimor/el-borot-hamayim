@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import { deletePhoto, savePhoto } from "@/lib/photos";
-import { today } from "@/lib/store";
+import { saveErrorText } from "@/lib/saveError";
+import { today, validDate } from "@/lib/store";
 import type { Activity, Trail } from "@/lib/types";
 import { Star } from "./bits";
 import PhotoThumb from "./PhotoThumb";
@@ -55,7 +56,7 @@ export default function ActivityForm({
   function submit(e: React.FormEvent) {
     e.preventDefault();
     setErr(null);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date)) return setErr("יש לבחור תאריך");
+    if (!validDate(d.date)) return setErr("יש לבחור תאריך");
     if (d.date > today()) return setErr("תאריך הטיול לא יכול להיות בעתיד");
     if (!d.segmentIds.length) return setErr("בחרו לפחות שביל אחד");
     const h = hours ? parseInt(hours, 10) : 0,
@@ -63,7 +64,11 @@ export default function ActivityForm({
     if ((hours && (isNaN(h) || h < 0 || h > 720)) || (mins && (isNaN(m) || m < 0 || m > 59))) return setErr("משך הטיול אינו תקין");
     const durationMin = hours || mins ? h * 60 + m : null;
     if (d.distanceKm != null && (isNaN(d.distanceKm) || d.distanceKm < 0 || d.distanceKm > 3000)) return setErr("המרחק אינו תקין");
-    onSubmit({ ...d, durationMin, notes: d.notes.slice(0, 5000), companions: d.companions.slice(0, 300), title: d.title?.trim() ? d.title.trim().slice(0, 120) : null });
+    try {
+      onSubmit({ ...d, durationMin, notes: d.notes.slice(0, 5000), companions: d.companions.slice(0, 300), title: d.title?.trim() ? d.title.trim().slice(0, 120) : null });
+    } catch (x) {
+      setErr(saveErrorText(x));
+    }
   }
 
   return (

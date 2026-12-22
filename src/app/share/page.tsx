@@ -62,7 +62,10 @@ export default function SharePage() {
             </dl>
           </article>
         ) : (
-          <p className="mt-10 text-mute">הקישור אינו תקין או שפג תוקפו.</p>
+          <div className="mt-10">
+            <h1 className="text-[2rem] leading-tight text-slate">הטיול לא נפתח</h1>
+            <p className="mt-2 text-[16px] text-mute">הקישור לא שלם. בקשו מהחבר לשלוח אותו שוב.</p>
+          </div>
         )}
         <Link href="/" className="btn btn-primary mt-10 w-full">
           לגלות את השבילים

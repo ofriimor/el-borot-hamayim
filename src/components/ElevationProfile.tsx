@@ -116,7 +116,6 @@ export default function ElevationProfile({ h, km, title, officialGain }: { h: He
           </div>
         </div>
       </div>
-      <p className="mt-2 text-[12.5px] text-mute">{officialGain ? "סך העלייה מהמקור הרשמי. קו הגובה מחושב ממודל גבהים." : "חישוב לפי מודל גבהים, בכיוון ההליכה המסומן."}</p>
     </section>
   );
 }

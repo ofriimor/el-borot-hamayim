@@ -19,6 +19,7 @@ export default function FallbackMap({
   focus,
   onlyMine = false,
   showPoints = true,
+  pointsOnly = false,
   onRetry,
   reason,
   endpoints,
@@ -31,6 +32,7 @@ export default function FallbackMap({
   focus?: BBox | null;
   onlyMine?: boolean;
   showPoints?: boolean;
+  pointsOnly?: boolean;
   onRetry?: () => void;
   reason?: string | null;
   endpoints?: { start?: [number, number] | null; end?: [number, number] | null } | null;
@@ -43,7 +45,8 @@ export default function FallbackMap({
   const cb = useRef({ onSelect, onViewChange });
   cb.current = { onSelect, onViewChange };
 
-  const lines = useMemo(() => lineFeatures(trails, completed, onlyMine), [trails, completed, onlyMine]);
+  const picked = selection?.trailId ?? null;
+  const lines = useMemo(() => lineFeatures(pointsOnly ? trails.filter((t) => t.id === picked) : trails, completed, onlyMine), [trails, completed, onlyMine, pointsOnly, picked]);
   const points = useMemo(() => (showPoints ? pointFeatures(trails, completed, onlyMine) : null), [trails, completed, onlyMine, showPoints]);
 
   useEffect(() => {
@@ -84,33 +87,31 @@ export default function FallbackMap({
       group = layerRef.current;
     if (!ready || !Lmod || !group) return;
     group.clearLayers();
-    const sel = selection?.trailId;
     for (const f of lines.features) {
-      const p = f.properties as { trailId: string; segId: string; status: Status };
-      const isSel = sel && (selection?.segmentId ? p.segId === selection.segmentId : p.trailId === sel);
+      const p = f.properties as { trailId: string; segId: string; c: string };
+      const dim = !!selection?.segmentId && lines.features.length > 1 && p.segId !== selection.segmentId;
       const coords = (f.geometry as GeoJSON.MultiLineString).coordinates.map((l) => l.map(([x, y]) => [y, x] as [number, number]));
-      Lmod.polyline(coords, { color: "#fff", weight: isSel ? 9 : 6, opacity: 0.9, interactive: false }).addTo(group);
-      const line = Lmod.polyline(coords, { color: isSel ? SELECTED_COLOUR : STATUS_COLOUR[p.status], weight: isSel ? 5 : 3 });
+      Lmod.polyline(coords, { color: "#fff", weight: 8, opacity: dim ? 0.3 : 0.95, interactive: false }).addTo(group);
+      const line = Lmod.polyline(coords, { color: p.c, weight: 4.5, opacity: dim ? 0.3 : 1 });
       line.on("click", (e) => {
         Lmod.DomEvent.stopPropagation(e);
         cb.current.onSelect?.({ trailId: p.trailId, segmentId: p.segId || null });
       });
       line.addTo(group);
     }
-    for (const f of points?.features ?? []) {
-      const p = f.properties as { trailId: string; status: Status; major: number };
+    for (const f of [...(points?.features ?? [])].sort((a, b) => Number(a.properties!.status === "done") - Number(b.properties!.status === "done"))) {
+      const p = f.properties as { trailId: string; segId: string; status: Status; major: number };
       const [x, y] = (f.geometry as GeoJSON.Point).coordinates;
-      const isSel = p.trailId === sel;
       const m = Lmod.circleMarker([y, x], {
-        radius: isSel ? 10 : p.major ? 7 : 5.5,
+        radius: (p.major ? 7 : 5.5) + (p.status === "done" ? 1.5 : 0),
         color: "#fff",
         weight: 2.5,
-        fillColor: isSel ? SELECTED_COLOUR : STATUS_COLOUR[p.status],
+        fillColor: STATUS_COLOUR[p.status],
         fillOpacity: 1,
       });
       m.on("click", (e) => {
         Lmod.DomEvent.stopPropagation(e);
-        cb.current.onSelect?.({ trailId: p.trailId, segmentId: null });
+        cb.current.onSelect?.({ trailId: p.trailId, segmentId: p.segId || null });
       });
       m.addTo(group);
     }

@@ -5,7 +5,7 @@ import { useOpenTrail } from "@/lib/openTrail";
 import { trailGrade } from "@/lib/difficulty";
 import { warmTone } from "@/lib/photoTone";
 import { potentialPoints, scoreFor } from "@/lib/rewards";
-import { hoursText } from "@/lib/trailFacts";
+import { hoursText, trailMinutes } from "@/lib/trailFacts";
 import type { Trail } from "@/lib/types";
 import { regionText, TrailArt } from "./bits";
 import { Backpack } from "./brand";
@@ -21,7 +21,7 @@ export default function TrailCard({ t, p, completed, featured = false }: { t: Tr
   const diff = trailGrade(t);
   const done = !!p && p.total > 0 && p.done === p.total;
   const reward = potentialPoints(t, completed);
-  const hours = hoursText(t.segments.reduce((a, s) => a + scoreFor(s, t).hours, 0));
+  const hours = hoursText(t.segments.length > 1 ? t.segments.reduce((a, s) => a + scoreFor(s, t).hours, 0) : (trailMinutes(t) ?? 0) / 60);
   const pct = p && p.total ? p.done / p.total : 0;
   const meta = [km ? `${km} ק״מ` : null, hours ? `${hours}` : null].filter(Boolean).join(" · ");
   return (

@@ -2,7 +2,7 @@
 import { computeAchievements } from "./achievements";
 import type { Progress } from "./data";
 import { sb, syncStats } from "./social";
-import { actions, getState, validActivity } from "./store";
+import { actions, cleanActivities, cleanDeleted, getState } from "./store";
 import type { Activity, Region, Trail } from "./types";
 
 /**
@@ -35,7 +35,18 @@ const slim = (j: Journal): Journal => ({ activities: j.activities.map((x) => ({ 
 const local = (): Journal => ({ activities: getState().activities, deleted: getState().deleted ?? {} });
 
 const OWNER = "ebh:journal-owner";
+/** The journal of someone who used this device before, kept until they sign in here again. */
+const keep = (id: string) => `ebh:journal-kept:${id}`;
 let pushed = "";
+
+function kept(id: string): Journal {
+  try {
+    const j = JSON.parse(localStorage.getItem(keep(id)) ?? "null") as Partial<Journal> | null;
+    return { activities: cleanActivities(j?.activities), deleted: cleanDeleted(j?.deleted) };
+  } catch {
+    return { activities: [], deleted: {} };
+  }
+}
 
 /** Pull, merge, and write back what changed. Returns false when the network or the server said no. */
 export async function syncJournal(userId: string): Promise<boolean> {
@@ -44,17 +55,22 @@ export async function syncJournal(userId: string): Promise<boolean> {
   const { data, error } = await c.from("journals").select("data").eq("user_id", userId).maybeSingle();
   if (error) return false;
   const raw = (data?.data ?? {}) as Partial<Journal>;
-  const remote: Journal = { activities: (raw.activities ?? []).filter(validActivity), deleted: raw.deleted ?? {} };
-  // Someone else's journal on a shared device is not mixed into this account (it is already in theirs).
+  const remote: Journal = { activities: cleanActivities(raw.activities), deleted: cleanDeleted(raw.deleted) };
+  // Someone else's journal on a shared device is not mixed into this account. It is set aside, not dropped:
+  // it may hold hikes that never reached their backup.
   const owner = localStorage.getItem(OWNER);
-  const mine = !owner || owner === userId ? local() : { activities: [], deleted: {} };
+  const other = owner && owner !== userId;
+  if (other && local().activities.length) localStorage.setItem(keep(owner), JSON.stringify(local()));
+  const mine = other ? kept(userId) : local();
   const merged = mergeJournals(mine, remote);
   if (JSON.stringify(merged) !== JSON.stringify(local())) actions.setJournal(merged.activities, merged.deleted);
   localStorage.setItem(OWNER, userId);
+  if (other) localStorage.removeItem(keep(userId));
   const next = JSON.stringify(slim(merged));
-  if (next === pushed || next === JSON.stringify(slim(remote))) return true;
+  const mark = userId + next;
+  if (mark === pushed || next === JSON.stringify(slim(remote))) return true;
   const { error: e2 } = await c.from("journals").upsert({ user_id: userId, data: JSON.parse(next), updated_at: new Date().toISOString() });
-  if (!e2) pushed = next;
+  if (!e2) pushed = mark;
   return !e2;
 }
 

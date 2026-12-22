@@ -12,7 +12,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: https://upload.wikimedia.org https://tiles.openfreemap.org https://tile.openstreetmap.org ${db}`,
   "font-src 'self'",
-  `connect-src 'self' blob: data: https://tiles.openfreemap.org https://tile.openstreetmap.org https://upload.wikimedia.org https://api.openstreetmap.org https://overpass-api.de https://overpass.private.coffee ${db} ${dbWs}${dev ? " ws:" : ""}`,
+  `connect-src 'self' blob: data: https://tiles.openfreemap.org https://tile.openstreetmap.org https://upload.wikimedia.org ${db} ${dbWs}${dev ? " ws:" : ""}`,
   "worker-src 'self' blob:",
   "manifest-src 'self'",
   "object-src 'none'",

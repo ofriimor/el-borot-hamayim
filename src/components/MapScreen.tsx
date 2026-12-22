@@ -2,12 +2,13 @@
 import { useEffect, useMemo, useState } from "react";
 import BottomSheet from "@/components/BottomSheet";
 import FilterBar from "@/components/FilterBar";
+import Signature from "./Signature";
 import SelectionPanel from "@/components/SelectionPanel";
 import TrailRow from "@/components/TrailRow";
-import { BackpackCount, DataNotice, TrailMap } from "@/components/bits";
+import { BackpackCount, TrailMap } from "@/components/bits";
 import type { MapSelection } from "@/components/TrailMap";
 import { useProgress, useTrailData } from "@/lib/data";
-import { applyFilters, EMPTY_FILTERS, type Filters } from "@/lib/filters";
+import { applyFilters, isLoop, EMPTY_FILTERS, type Filters } from "@/lib/filters";
 import { bboxIntersects } from "@/lib/geo";
 import { loadGeometry } from "@/lib/geometry";
 import { useAppState } from "@/lib/store";
@@ -95,6 +96,7 @@ export default function MapScreen({ active }: { active: boolean }) {
           <TrailRow key={t.id} t={t} p={progress.byTrail.get(t.id)} completed={progress.completedSegments} onClick={() => select({ trailId: t.id, segmentId: null }, true)} />
         ))}
       </ul>
+      <Signature />
     </div>
   );
 
@@ -124,14 +126,13 @@ export default function MapScreen({ active }: { active: boolean }) {
   return (
     <div inert={!active} aria-hidden={!active} className={`fixed inset-0 overflow-hidden lg:top-16 ${active ? "" : "invisible"} [--map-controls-top:calc(var(--safe-top)+4.4rem)] lg:[--map-controls-top:5rem]`}>
       <h1 className="sr-only">מפת השבילים</h1>
-      <TrailMap className="absolute inset-0 z-map map-full" trails={filtered} completed={progress.completedSegments} selection={sel} onSelect={(s) => select(s)} onViewChange={setView} focus={focus} fitPadding={fitPadding} />
+      <TrailMap className="absolute inset-0 z-map map-full" trails={filtered} completed={progress.completedSegments} selection={sel} onSelect={(s) => select(s)} onViewChange={setView} focus={focus} fitPadding={fitPadding} pointsOnly endpoints={selTrail && !sel.segmentId ? { start: selTrail.start, end: isLoop(selTrail) ? null : selTrail.end } : null} />
 
       {/* Soft fades that tie the map into the app chrome */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-32 z-map-ui bg-gradient-to-b from-[#C6E3F1]/60 via-[#C6E3F1]/20 to-transparent lg:hidden" />
 
       {/* The only two controls on the map: search and the backpack counter */}
-      <div className="absolute inset-x-0 top-0 z-map-ui pointer-events-none pt-[calc(var(--safe-top)+0.6rem)] px-3 lg:pt-4 lg:ps-5 lg:pe-[460px]">
-        <DataNotice data={data} />
+      <div className="absolute inset-x-0 top-0 z-map-ui pointer-events-none pt-[calc(var(--safe-top)+0.6rem)] px-3 lg:pt-4 lg:pe-5 lg:ps-[460px]">
         <div className="flex items-start gap-2 lg:max-w-[520px]">
           <div className="pointer-events-auto flex-1 min-w-0">
             <FilterBar value={filters} onChange={setFilters} regions={regions} resultCount={filtered.length} compact />

@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import FilterBar from "@/components/FilterBar";
 import TrailCard from "@/components/TrailCard";
-import { BackpackCount, EmptyState } from "@/components/bits";
+import { BackpackCount, EmptyState, LoadFailed } from "@/components/bits";
 import { REGION_LABEL, useProgress, useTrailData } from "@/lib/data";
 import { applyFilters, EMPTY_FILTERS, isDayRoute, TABS, tabFilter, trailKm, type Filters, type Tab } from "@/lib/filters";
 import { REGION_ORDER } from "@/lib/regions";
@@ -13,7 +13,7 @@ const PAGE = 24;
 const memory: { f: Filters; tab: Tab; shown: number } = { f: EMPTY_FILTERS, tab: "day", shown: PAGE };
 
 export default function TrailsPage() {
-  const { data, error, loading } = useTrailData();
+  const { data, error, loading, retry } = useTrailData();
   const { activities } = useAppState();
   const trails = useMemo(() => data?.trails ?? [], [data]);
   const progress = useProgress(trails, activities);
@@ -51,7 +51,7 @@ export default function TrailsPage() {
         <div role="tablist" aria-label="סוג מסלול" className="relative grid grid-cols-2 rounded-full bg-cream/60 p-1 lg:max-w-sm">
           <span aria-hidden="true" className="absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-olive shadow-[0_2px_8px_-2px_rgba(126,144,106,.45)] transition-[inset-inline-start] duration-300" style={{ insetInlineStart: tab === "day" ? 4 : "calc(50%)" }} />
           {TABS.map((t) => (
-            <button key={t.v} role="tab" aria-selected={tab === t.v} className={`relative min-h-[42px] rounded-full text-[14.5px] font-semibold transition-colors ${tab === t.v ? "text-white" : "text-slate/65"}`} onClick={() => (setTab(t.v), setShown(PAGE))}>
+            <button key={t.v} role="tab" aria-selected={tab === t.v} className={`relative min-h-[42px] rounded-full text-[14.5px] font-semibold transition-colors ${tab === t.v ? "text-white" : "text-slate/80"}`} onClick={() => (setTab(t.v), setShown(PAGE))}>
               {t.l}
             </button>
           ))}
@@ -65,7 +65,7 @@ export default function TrailsPage() {
           ))}
         </ul>
       )}
-      {error && <p className="px-[var(--page-x)] py-10 text-danger">טעינת השבילים נכשלה.</p>}
+      {error && <LoadFailed retry={retry} />}
 
       {featured.length > 0 && (
         <section className="mt-6" aria-labelledby="feat-h">

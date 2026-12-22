@@ -109,6 +109,7 @@ export async function signUp(name: string, email: string, password: string): Pro
   if (status === 409) throw new Error("already registered");
   if (status === 403) throw new Error("phone only");
   if (status === 429) throw new Error("rate");
+  if (status && status !== 404) throw new Error("unavailable");
   const { data, error } = await c.auth.signUp({
     email: mail,
     password,
@@ -137,17 +138,53 @@ export async function signIn(email: string, password: string) {
   if (error) throw error;
 }
 /**
- * Phone sign-in turns itself on once the project has an SMS provider (docs/social-setup.md), so no release is needed.
- * "Autoconfirm" would let anyone claim any number, so that setting counts as off.
+ * What this project's sign-in offers right now (docs/social-setup.md). Each way in turns itself on when it is
+ * enabled in the dashboard, so no release is needed. Phone "autoconfirm" would let anyone claim any number, so it counts as off.
  */
-let methods: Promise<{ phone: boolean }> | null = null;
-export function authMethods(): Promise<{ phone: boolean }> {
-  methods ??= fetch(`${URL}/auth/v1/settings`, { headers: { apikey: KEY! } })
+export interface AuthMethods {
+  phone: boolean;
+  google: boolean;
+  passkey: boolean;
+}
+let methods: Promise<AuthMethods> | null = null;
+export function authMethods(): Promise<AuthMethods> {
+  const none = { phone: false, google: false, passkey: false };
+  methods ??= fetch(`${URL}/auth/v1/settings`, { headers: { apikey: KEY! }, signal: AbortSignal.timeout(5000) })
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-    .then((s) => ({ phone: s?.external?.phone === true && s?.phone_autoconfirm !== true }))
-    .catch(() => ((methods = null), { phone: false }));
+    .then((s) => ({
+      phone: s?.external?.phone === true && s?.phone_autoconfirm !== true,
+      google: s?.external?.google === true,
+      passkey: s?.passkeys_enabled === true && typeof PublicKeyCredential !== "undefined",
+    }))
+    .catch(() => ((methods = null), none));
   return methods;
 }
+/** Leaves for Google and comes back to where the person was, invitation included. */
+export async function signInGoogle() {
+  const { error } = await sb()!.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname + location.search } });
+  if (error) throw error;
+}
+/** Face, fingerprint or the phone's code, instead of a password. Free: nothing is sent to anyone. */
+export async function signInPasskey() {
+  const { error } = await sb()!.auth.signInWithPasskey();
+  if (error) throw error;
+}
+export async function addPasskey() {
+  const { error } = await sb()!.auth.registerPasskey();
+  if (error) throw error;
+}
+export async function myPasskeys(): Promise<{ id: string; name: string; at: string }[]> {
+  const { data, error } = await sb()!.auth.passkey.list();
+  if (error) throw error;
+  return (data ?? []).map((k) => ({ id: k.id, name: k.friendly_name || "", at: k.created_at }));
+}
+export async function removePasskey(passkeyId: string) {
+  const { error } = await sb()!.auth.passkey.delete({ passkeyId });
+  if (error) throw error;
+}
+/** The person closed the phone's own dialog; that is not an error. */
+export const cancelled = (e: unknown) => /notallowed|abort|cancel/i.test(`${(e as Error)?.name} ${(e as { code?: string })?.code} ${(e as Error)?.message}`);
+
 /** Texts a one-time code. Opens the account if the number is new. */
 export async function sendCode(phone: string, link = false) {
   const c = sb()!;
@@ -162,6 +199,7 @@ export async function verifyCode(phone: string, token: string, link = false) {
 /** Hebrew text for the auth errors people actually hit. */
 export function authErrorText(e: unknown): string {
   const m = String((e as { message?: string })?.message ?? e).toLowerCase();
+  if (m.includes("fetch") || m.includes("network") || m.includes("load failed") || m.includes("timed out") || m.includes("timeout")) return "אין חיבור לשרת. בדקו את הרשת ונסו שוב.";
   if (m.includes("token") && (m.includes("expired") || m.includes("invalid"))) return "הקוד לא נכון או שפג תוקפו.";
   if (m.includes("phone") && m.includes("already")) return "המספר הזה כבר מחובר לחשבון אחר.";
   if (m.includes("sms") || m.includes("phone provider")) return "לא הצלחנו לשלוח הודעה. נסו שוב בעוד דקה.";
@@ -170,12 +208,31 @@ export function authErrorText(e: unknown): string {
   if (m.includes("different from the old")) return "זו כבר הסיסמה שלכם. בחרו סיסמה אחרת.";
   if (m.includes("already registered") || m.includes("already been registered")) return "כבר יש חשבון עם המייל הזה. התחברו, או בחרו סיסמה חדשה.";
   if (m.includes("password") && (m.includes("6") || m.includes("short") || m.includes("weak"))) return "הסיסמה קצרה מדי. צריך לפחות 8 תווים.";
-  if (m.includes("phone only")) return "ההרשמה עברה למספר טלפון. רעננו את הדף ונסו שוב.";
+  if (m.includes("phone only")) return "דרך ההרשמה התחלפה. רעננו את הדף ונסו שוב.";
   if (m.includes("rate") || m.includes("security purposes") || m.includes("too many")) return "יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.";
+  if (m.includes("passkey") || m.includes("credential") || m.includes("webauthn")) return "הכניסה בלי סיסמה לא הצליחה. נסו שוב, או היכנסו עם אימייל.";
   return "משהו השתבש. נסו שוב.";
 }
 export async function signOut() {
-  await sb()?.auth.signOut();
+  const c = sb();
+  if (!c) return;
+  const { error } = await c.auth.signOut();
+  if (error) await c.auth.signOut({ scope: "local" }); // no network: leave on this device at least
+}
+/** Removes the account and everything stored with it. The journal on this device stays. */
+export async function deleteAccount() {
+  const c = sb()!;
+  const id = session.user!.id;
+  const { data: files } = await c.storage.from("avatars").list(id);
+  if (files?.length) await c.storage.from("avatars").remove(files.map((f) => `${id}/${f.name}`));
+  const { error } = await c.rpc("delete_my_account");
+  if (error) throw error;
+  try {
+    localStorage.removeItem("ebh:journal-owner"); // the hikes here can join another account later
+  } catch {
+    /* storage blocked */
+  }
+  await c.auth.signOut({ scope: "local" });
 }
 
 // ---------- profile ----------
@@ -380,6 +437,32 @@ export async function setAvatar(file: File): Promise<string> {
     /* storage full: still show it this session */
   }
   return dataUrl;
+}
+
+/** One of the five portraits instead of a photo. A replaced photo is removed from storage. */
+export async function setPortrait(n: number): Promise<string> {
+  const v = `naomi:${n}`;
+  const c = sb();
+  if (c && session.user) {
+    const old = session.profile?.avatar_url?.split("/avatars/")[1];
+    await saveProfile({ avatar_url: v });
+    if (old) await c.storage.from("avatars").remove([old]);
+    return v;
+  }
+  localStorage.setItem(LOCAL_AVATAR, v);
+  return v;
+}
+
+/** Without an account, the portrait is dealt once per device. */
+export function avatarSeed(): string {
+  const K = "ebh:avatar-seed";
+  try {
+    let s = localStorage.getItem(K);
+    if (!s) localStorage.setItem(K, (s = crypto.randomUUID()));
+    return s;
+  } catch {
+    return "guest";
+  }
 }
 
 export function localAvatar(): string | null {

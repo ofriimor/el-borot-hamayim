@@ -7,7 +7,7 @@ import { Backpack } from "./brand";
 import { REGION_LABEL } from "@/lib/data";
 import { trailKm } from "@/lib/filters";
 import { formatKm } from "@/lib/geo";
-import type { Trail, TrailData } from "@/lib/types";
+import type { Trail } from "@/lib/types";
 
 export const TrailMap = dynamic(() => import("./TrailMap"), {
   ssr: false,
@@ -49,30 +49,24 @@ export function ProgressBar({ value, tone = "olive" }: { value: number; tone?: "
   );
 }
 
-export function DataNotice({ data }: { data: TrailData | null }) {
-  if (!data) return null;
-  if (data.demo)
-    return (
-      <div className="bg-sienna text-white text-[13px] font-bold px-4 py-2 text-center" role="note">
-        נתוני הדגמה — לא מסלולים אמיתיים
-      </div>
-    );
-  if (!data.report.ok && data.trails.every((t) => !t.lines.length))
-    return (
-      <div className="bg-sand text-slate text-[13px] px-4 py-2 text-center" role="note">
-        קווי השבילים יתעדכנו בקרוב
-      </div>
-    );
-  return null;
-}
-
 export function EmptyState({ title, body, children }: { title: string; body: string; children?: React.ReactNode }) {
   return (
     <div className="py-14 text-center max-w-sm mx-auto">
-      <h3 className="text-2xl text-slate">{title}</h3>
+      <h2 className="text-2xl text-slate">{title}</h2>
       <p className="mt-2 text-mute leading-relaxed">{body}</p>
       {children && <div className="mt-6 flex flex-wrap justify-center gap-3">{children}</div>}
     </div>
+  );
+}
+
+/** The trails could not be loaded: say so, and offer the one thing that helps. */
+export function LoadFailed({ retry }: { retry: () => void }) {
+  return (
+    <EmptyState title="המסלולים לא נטענו" body="בדקו את החיבור לרשת ונסו שוב.">
+      <button className="btn btn-primary" onClick={retry}>
+        ניסיון נוסף
+      </button>
+    </EmptyState>
   );
 }
 
@@ -164,11 +158,11 @@ export function BackpackCount({ points, className = "", compact = false }: { poi
     <Link
       href="/profile"
       className={`glass inline-flex shrink-0 items-center gap-1.5 rounded-full ps-2 pe-3.5 min-h-[50px] ${className}`}
-      aria-label={`${points.toLocaleString("he-IL")} מוצ׳ילות`}
+      aria-label={`${points.toLocaleString("he-IL")} מוצ׳ילות, לדרכון`}
     >
       <Backpack size={compact ? 30 : 28} />
       <span className="num text-[1.15rem] leading-none text-slate whitespace-nowrap">{points.toLocaleString("he-IL")}</span>
-      {!compact && <span className="text-[12px] font-bold text-mute whitespace-nowrap">מוצ׳ילות</span>}
+      {!compact && <span className="hidden whitespace-nowrap text-[12px] font-bold text-mute min-[360px]:inline">{" "}מוצ׳ילות</span>}
     </Link>
   );
 }

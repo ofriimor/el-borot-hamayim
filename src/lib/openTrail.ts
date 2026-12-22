@@ -88,3 +88,34 @@ export function useOpenTrail() {
   );
   return { open, close };
 }
+
+let busy = false;
+
+/**
+ * Moving between screens: the old one dissolves into the new one while it slides a little, and only once the new
+ * screen is really there, so there is never an empty frame. `way` is the side the new screen comes from.
+ */
+export function useSoftNav() {
+  const router = useRouter();
+  return useCallback(
+    (url: string, way: "left" | "right" | "up" = "up", replace = false) => {
+      const move = () => (replace ? router.replace(url) : router.push(url));
+      if (busy || !can()) return move();
+      busy = true;
+      const root = document.documentElement;
+      root.dataset.nav = way;
+      const vt = (document as Doc).startViewTransition!(async () => {
+        flushSync(move);
+        await appears(`[data-path="${CSS.escape(url.split("?")[0])}"]`, 500);
+        await painted(120);
+      });
+      vt.finished
+        .catch(() => {})
+        .finally(() => {
+          busy = false;
+          delete root.dataset.nav;
+        });
+    },
+    [router],
+  );
+}
