@@ -28,3 +28,5 @@
 
 ## Photos
 `scripts/geo-photos.mjs` looks for a photo taken near each route and rejects signs, maps, objects, people and close-ups. A route without one shows its own line.
+
+Every segment of a long trail has a photo taken on or near it: usually within 2 km of its line, chosen by eye from Commons files with a camera location. `distanceKm` in `data/photos.json` is the distance from the line.

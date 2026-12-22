@@ -2454,5 +2454,1069 @@
   "ratio": 1.333,
   "page": "https://commons.wikimedia.org/wiki/File:Nahal_Amud_Trails_-_panoramio_%282%29.jpg",
   "distanceKm": 0.35
+ },
+ "seg:israel-national-trail-s4": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Kedesh_Stream1.jpg/960px-Kedesh_Stream1.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Kedesh_Stream1.jpg/500px-Kedesh_Stream1.jpg",
+  "credit": "Netanel h · CC BY-SA 4.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Kedesh_Stream1.jpg",
+  "distanceKm": 0.03
+ },
+ "seg:israel-national-trail-s9": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Looking_East_through_the_Arbel_Pass_(5806699434).jpg/960px-Looking_East_through_the_Arbel_Pass_(5806699434).jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Looking_East_through_the_Arbel_Pass_(5806699434).jpg/500px-Looking_East_through_the_Arbel_Pass_(5806699434).jpg",
+  "credit": "Ian Scott · CC BY-SA 2.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Looking_East_through_the_Arbel_Pass_%285806699434%29.jpg",
+  "distanceKm": 0.21
+ },
+ "seg:israel-national-trail-s10": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE_%D0%9A%D0%B8%D0%BD%D0%B5%D1%80%D0%B5%D1%82_-_panoramio.jpg/960px-%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE_%D0%9A%D0%B8%D0%BD%D0%B5%D1%80%D0%B5%D1%82_-_panoramio.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE_%D0%9A%D0%B8%D0%BD%D0%B5%D1%80%D0%B5%D1%82_-_panoramio.jpg/500px-%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE_%D0%9A%D0%B8%D0%BD%D0%B5%D1%80%D0%B5%D1%82_-_panoramio.jpg",
+  "credit": "Вячеслав Ребров · CC BY 3.0",
+  "ratio": 1.936,
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE_%D0%9A%D0%B8%D0%BD%D0%B5%D1%80%D0%B5%D1%82_-_panoramio.jpg",
+  "distanceKm": 0.21
+ },
+ "seg:osm-364191-s4": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Nahal_Amud_Trails_-_panoramio_(2).jpg/960px-Nahal_Amud_Trails_-_panoramio_(2).jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Nahal_Amud_Trails_-_panoramio_(2).jpg/500px-Nahal_Amud_Trails_-_panoramio_(2).jpg",
+  "credit": "yfrimer · CC BY-SA 3.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Nahal_Amud_Trails_-_panoramio_%282%29.jpg",
+  "distanceKm": 0.35
+ },
+ "seg:israel-national-trail-s2": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Jordan_river_next_to_Amir.jpg/960px-Jordan_river_next_to_Amir.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Jordan_river_next_to_Amir.jpg/500px-Jordan_river_next_to_Amir.jpg",
+  "credit": "De Roaster · CC BY-SA 4.0",
+  "ratio": 1.778,
+  "page": "https://commons.wikimedia.org/wiki/File:Jordan_river_next_to_Amir.jpg",
+  "distanceKm": 0.83
+ },
+ "seg:israel-national-trail-s3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Naftali_Mountains_Scenic_Road_2.JPG/960px-Naftali_Mountains_Scenic_Road_2.JPG",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Naftali_Mountains_Scenic_Road_2.JPG/500px-Naftali_Mountains_Scenic_Road_2.JPG",
+  "credit": "Jotpe · CC BY-SA 4.0",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:Naftali_Mountains_Scenic_Road_2.JPG",
+  "distanceKm": 0.0
+ },
+ "seg:israel-national-trail-s5": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/%D0%9D%D0%B0%D1%85%D0%B0%D0%BB%D1%8C_%D0%94%D0%B8%D1%88%D0%BE%D0%BD_-_panoramio.jpg/960px-%D0%9D%D0%B0%D1%85%D0%B0%D0%BB%D1%8C_%D0%94%D0%B8%D1%88%D0%BE%D0%BD_-_panoramio.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/%D0%9D%D0%B0%D1%85%D0%B0%D0%BB%D1%8C_%D0%94%D0%B8%D1%88%D0%BE%D0%BD_-_panoramio.jpg/500px-%D0%9D%D0%B0%D1%85%D0%B0%D0%BB%D1%8C_%D0%94%D0%B8%D1%88%D0%BE%D0%BD_-_panoramio.jpg",
+  "credit": "Вячеслав Ребров · CC BY 3.0",
+  "ratio": 1.778,
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B0%D1%85%D0%B0%D0%BB%D1%8C_%D0%94%D0%B8%D1%88%D0%BE%D0%BD_-_panoramio.jpg",
+  "distanceKm": 0.03
+ },
+ "seg:israel-national-trail-s12": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/ZIPORI_AERIAL.JPG/960px-ZIPORI_AERIAL.JPG",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/ZIPORI_AERIAL.JPG/500px-ZIPORI_AERIAL.JPG",
+  "credit": "AVRAMGR · CC BY-SA 4.0",
+  "ratio": 1.503,
+  "page": "https://commons.wikimedia.org/wiki/File:ZIPORI_AERIAL.JPG",
+  "distanceKm": 0.28
+ },
+ "seg:israel-national-trail-s13": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/%D7%A0%D7%97%D7%9C_%D7%A6%D7%99%D7%A4%D7%95%D7%A8%D7%99_%D7%91%D7%95%D7%90%D7%9B%D7%94_%D7%98%D7%97%D7%A0%D7%AA_%D7%94%D7%A0%D7%96%D7%99%D7%A8%D7%99%D7%9D.jpg/960px-%D7%A0%D7%97%D7%9C_%D7%A6%D7%99%D7%A4%D7%95%D7%A8%D7%99_%D7%91%D7%95%D7%90%D7%9B%D7%94_%D7%98%D7%97%D7%A0%D7%AA_%D7%94%D7%A0%D7%96%D7%99%D7%A8%D7%99%D7%9D.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/%D7%A0%D7%97%D7%9C_%D7%A6%D7%99%D7%A4%D7%95%D7%A8%D7%99_%D7%91%D7%95%D7%90%D7%9B%D7%94_%D7%98%D7%97%D7%A0%D7%AA_%D7%94%D7%A0%D7%96%D7%99%D7%A8%D7%99%D7%9D.jpg/500px-%D7%A0%D7%97%D7%9C_%D7%A6%D7%99%D7%A4%D7%95%D7%A8%D7%99_%D7%91%D7%95%D7%90%D7%9B%D7%94_%D7%98%D7%97%D7%A0%D7%AA_%D7%94%D7%A0%D7%96%D7%99%D7%A8%D7%99%D7%9D.jpg",
+  "credit": "Rochyl · CC BY-SA 3.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%A0%D7%97%D7%9C_%D7%A6%D7%99%D7%A4%D7%95%D7%A8%D7%99_%D7%91%D7%95%D7%90%D7%9B%D7%94_%D7%98%D7%97%D7%A0%D7%AA_%D7%94%D7%A0%D7%96%D7%99%D7%A8%D7%99%D7%9D.jpg",
+  "distanceKm": 0.05
+ },
+ "seg:israel-national-trail-s14": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/MountCarmel9.JPG/960px-MountCarmel9.JPG",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/MountCarmel9.JPG/500px-MountCarmel9.JPG",
+  "credit": "user:netanel_h · CC BY-SA 3.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:MountCarmel9.JPG",
+  "distanceKm": 0.01
+ },
+ "seg:israel-national-trail-s15": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/%D7%A0%D7%97%D7%9C_%D7%9E%D7%A2%D7%A8%D7%95%D7%AA_1.jpg/960px-%D7%A0%D7%97%D7%9C_%D7%9E%D7%A2%D7%A8%D7%95%D7%AA_1.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/%D7%A0%D7%97%D7%9C_%D7%9E%D7%A2%D7%A8%D7%95%D7%AA_1.jpg/500px-%D7%A0%D7%97%D7%9C_%D7%9E%D7%A2%D7%A8%D7%95%D7%AA_1.jpg",
+  "credit": "יגאל דקל · CC BY-SA 4.0",
+  "ratio": 1.495,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%A0%D7%97%D7%9C_%D7%9E%D7%A2%D7%A8%D7%95%D7%AA_1.jpg",
+  "distanceKm": 0.68
+ },
+ "seg:israel-national-trail-s17": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Gdor_Reserve_Chineese_Lagoon_2.jpg/960px-Gdor_Reserve_Chineese_Lagoon_2.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Gdor_Reserve_Chineese_Lagoon_2.jpg/500px-Gdor_Reserve_Chineese_Lagoon_2.jpg",
+  "credit": "Yagilalter · CC BY-SA 4.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Gdor_Reserve_Chineese_Lagoon_2.jpg",
+  "distanceKm": 1.89
+ },
+ "seg:israel-national-trail-s19": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Apolonia_the_sea.jpg/960px-Apolonia_the_sea.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Apolonia_the_sea.jpg/500px-Apolonia_the_sea.jpg",
+  "credit": "Jkronenf · CC BY-SA 4.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Apolonia_the_sea.jpg",
+  "distanceKm": 0.54
+ },
+ "seg:israel-national-trail-s20": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Winter_poll_near_Tel_Afek.jpg/960px-Winter_poll_near_Tel_Afek.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Winter_poll_near_Tel_Afek.jpg/500px-Winter_poll_near_Tel_Afek.jpg",
+  "credit": "AgmonPi · CC BY-SA 4.0",
+  "ratio": 1.778,
+  "page": "https://commons.wikimedia.org/wiki/File:Winter_poll_near_Tel_Afek.jpg",
+  "distanceKm": 0.71
+ },
+ "seg:israel-national-trail-s31": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Tel_Arad-_Amasa_Mt._Yatir_%2813521590934%29.jpg/960px-Tel_Arad-_Amasa_Mt._Yatir_%2813521590934%29.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Tel_Arad-_Amasa_Mt._Yatir_%2813521590934%29.jpg/500px-Tel_Arad-_Amasa_Mt._Yatir_%2813521590934%29.jpg",
+  "credit": "Sarah Murray from South Bend, IN, USA · CC BY-SA 2.0",
+  "ratio": 1.506,
+  "page": "https://commons.wikimedia.org/wiki/File:Tel_Arad-_Amasa_Mt._Yatir_%2813521590934%29.jpg",
+  "distanceKm": 0.54
+ },
+ "seg:israel-national-trail-s46": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/93493_ruin_of_moa_PikiWiki_Israel.jpg/960px-93493_ruin_of_moa_PikiWiki_Israel.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/93493_ruin_of_moa_PikiWiki_Israel.jpg/500px-93493_ruin_of_moa_PikiWiki_Israel.jpg",
+  "credit": "israel zeller ישראל זלר · CC BY 2.5",
+  "ratio": 1.778,
+  "page": "https://commons.wikimedia.org/wiki/File:93493_ruin_of_moa_PikiWiki_Israel.jpg",
+  "distanceKm": 0.17
+ },
+ "seg:golan-trail-7": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Einot_Pekham_2.jpg/960px-Einot_Pekham_2.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Einot_Pekham_2.jpg/500px-Einot_Pekham_2.jpg",
+  "credit": "Yotam Nachum · CC BY-SA 4.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Einot_Pekham_2.jpg",
+  "distanceKm": 0.05
+ },
+ "seg:golan-trail-8": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/%D7%94%D7%A9%D7%91%D7%99%D7%9C_%D7%9C%D7%A8%D7%95%D7%92%27%D7%95%D7%9D_%D7%90%D7%9C_%D7%94%D7%99%D7%A8%D7%99.jpg/960px-%D7%94%D7%A9%D7%91%D7%99%D7%9C_%D7%9C%D7%A8%D7%95%D7%92%27%D7%95%D7%9D_%D7%90%D7%9C_%D7%94%D7%99%D7%A8%D7%99.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/%D7%94%D7%A9%D7%91%D7%99%D7%9C_%D7%9C%D7%A8%D7%95%D7%92%27%D7%95%D7%9D_%D7%90%D7%9C_%D7%94%D7%99%D7%A8%D7%99.jpg/500px-%D7%94%D7%A9%D7%91%D7%99%D7%9C_%D7%9C%D7%A8%D7%95%D7%92%27%D7%95%D7%9D_%D7%90%D7%9C_%D7%94%D7%99%D7%A8%D7%99.jpg",
+  "credit": "Liorca · CC BY-SA 4.0",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%A9%D7%91%D7%99%D7%9C_%D7%9C%D7%A8%D7%95%D7%92%27%D7%95%D7%9D_%D7%90%D7%9C_%D7%94%D7%99%D7%A8%D7%99.jpg",
+  "distanceKm": 0.17
+ },
+ "seg:jerusalem-trail-s2": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Blick_auf_den_j%C3%BCdischen_Friedhof_und_die_Altstadt_von_Jerusalem._-_panoramio.jpg/960px-Blick_auf_den_j%C3%BCdischen_Friedhof_und_die_Altstadt_von_Jerusalem._-_panoramio.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Blick_auf_den_j%C3%BCdischen_Friedhof_und_die_Altstadt_von_Jerusalem._-_panoramio.jpg/500px-Blick_auf_den_j%C3%BCdischen_Friedhof_und_die_Altstadt_von_Jerusalem._-_panoramio.jpg",
+  "credit": "Martin Furtschegger · CC BY 3.0",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:Blick_auf_den_j%C3%BCdischen_Friedhof_und_die_Altstadt_von_Jerusalem._-_panoramio.jpg",
+  "distanceKm": 0.41
+ },
+ "seg:osm-11518999-s1": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/KfarSabaForest.jpg/960px-KfarSabaForest.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/KfarSabaForest.jpg/500px-KfarSabaForest.jpg",
+  "credit": "כובש המלפפונים · CC BY-SA 4.0",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:KfarSabaForest.jpg",
+  "distanceKm": 0.8
+ },
+ "seg:israel-national-trail-s24": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/%D7%9E%D7%95%D7%A1%D7%A7%D7%95%D7%91%D7%99%D7%94_%D7%A2%D7%99%D7%9F_%D7%9B%D7%A8%D7%9D.JPG/960px-%D7%9E%D7%95%D7%A1%D7%A7%D7%95%D7%91%D7%99%D7%94_%D7%A2%D7%99%D7%9F_%D7%9B%D7%A8%D7%9D.JPG",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/%D7%9E%D7%95%D7%A1%D7%A7%D7%95%D7%91%D7%99%D7%94_%D7%A2%D7%99%D7%9F_%D7%9B%D7%A8%D7%9D.JPG/500px-%D7%9E%D7%95%D7%A1%D7%A7%D7%95%D7%91%D7%99%D7%94_%D7%A2%D7%99%D7%9F_%D7%9B%D7%A8%D7%9D.JPG",
+  "credit": "AVRAM GRAICER · CC BY-SA 3.0",
+  "ratio": 1.384,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%9E%D7%95%D7%A1%D7%A7%D7%95%D7%91%D7%99%D7%94_%D7%A2%D7%99%D7%9F_%D7%9B%D7%A8%D7%9D.JPG",
+  "distanceKm": 0.62
+ },
+ "seg:israel-national-trail-s26": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/%D7%9B%D7%9C%D7%A0%D7%99%D7%95%D7%AA_%D7%91%D7%97%D7%95%D7%A8%D7%91%D7%AA_%D7%9E%D7%93%D7%A8%D7%A1_-_panoramio.jpg/960px-%D7%9B%D7%9C%D7%A0%D7%99%D7%95%D7%AA_%D7%91%D7%97%D7%95%D7%A8%D7%91%D7%AA_%D7%9E%D7%93%D7%A8%D7%A1_-_panoramio.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/%D7%9B%D7%9C%D7%A0%D7%99%D7%95%D7%AA_%D7%91%D7%97%D7%95%D7%A8%D7%91%D7%AA_%D7%9E%D7%93%D7%A8%D7%A1_-_panoramio.jpg/500px-%D7%9B%D7%9C%D7%A0%D7%99%D7%95%D7%AA_%D7%91%D7%97%D7%95%D7%A8%D7%91%D7%AA_%D7%9E%D7%93%D7%A8%D7%A1_-_panoramio.jpg",
+  "credit": "ekeidar · CC BY-SA 3.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%9B%D7%9C%D7%A0%D7%99%D7%95%D7%AA_%D7%91%D7%97%D7%95%D7%A8%D7%91%D7%AA_%D7%9E%D7%93%D7%A8%D7%A1_-_panoramio.jpg",
+  "distanceKm": 1.03
+ },
+ "seg:israel-national-trail-s32": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Negev_Dead_Sea%2C_Driving_to_Masada_%28469321540%29.jpg/960px-Negev_Dead_Sea%2C_Driving_to_Masada_%28469321540%29.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Negev_Dead_Sea%2C_Driving_to_Masada_%28469321540%29.jpg/500px-Negev_Dead_Sea%2C_Driving_to_Masada_%28469321540%29.jpg",
+  "credit": "brewbooks from near Seattle, USA · CC BY-SA 2.0",
+  "ratio": 1.448,
+  "page": "https://commons.wikimedia.org/wiki/File:Negev_Dead_Sea,_Driving_to_Masada_%28469321540%29.jpg",
+  "distanceKm": 0.51
+ },
+ "seg:israel-national-trail-s33": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/The_Dead_Sea%2C_as_seen_from_Masada%2C_Israel.jpg/960px-The_Dead_Sea%2C_as_seen_from_Masada%2C_Israel.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/The_Dead_Sea%2C_as_seen_from_Masada%2C_Israel.jpg/500px-The_Dead_Sea%2C_as_seen_from_Masada%2C_Israel.jpg",
+  "credit": ". Ray in Manila · CC BY 2.0",
+  "ratio": 3.078,
+  "page": "https://commons.wikimedia.org/wiki/File:The_Dead_Sea,_as_seen_from_Masada,_Israel.jpg",
+  "distanceKm": 0.87
+ },
+ "seg:israel-national-trail-s35": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/%D0%93%D0%BE%D1%80%D1%8B-%D0%BF%D1%83%D1%81%D1%82%D1%8B%D0%BD%D1%8F_-_panoramio.jpg/960px-%D0%93%D0%BE%D1%80%D1%8B-%D0%BF%D1%83%D1%81%D1%82%D1%8B%D0%BD%D1%8F_-_panoramio.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/%D0%93%D0%BE%D1%80%D1%8B-%D0%BF%D1%83%D1%81%D1%82%D1%8B%D0%BD%D1%8F_-_panoramio.jpg/500px-%D0%93%D0%BE%D1%80%D1%8B-%D0%BF%D1%83%D1%81%D1%82%D1%8B%D0%BD%D1%8F_-_panoramio.jpg",
+  "credit": "vivali · CC BY 3.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D1%80%D1%8B-%D0%BF%D1%83%D1%81%D1%82%D1%8B%D0%BD%D1%8F_-_panoramio.jpg",
+  "distanceKm": 0.61
+ },
+ "seg:israel-national-trail-s39": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/PikiWiki_Israel_34106_Geography_of_Israel.jpg/960px-PikiWiki_Israel_34106_Geography_of_Israel.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/PikiWiki_Israel_34106_Geography_of_Israel.jpg/500px-PikiWiki_Israel_34106_Geography_of_Israel.jpg",
+  "credit": "ראובן שמעיה · CC BY 2.5",
+  "ratio": 1.61,
+  "page": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_34106_Geography_of_Israel.jpg",
+  "distanceKm": 0.72
+ },
+ "seg:israel-national-trail-s43": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/%D7%9E%D7%9B%D7%AA%D7%A9_%D7%A8%D7%9E%D7%95%D7%9F_%D7%A4%D7%A0%D7%95%D7%A8%D7%9E%D7%99.jpg/960px-%D7%9E%D7%9B%D7%AA%D7%A9_%D7%A8%D7%9E%D7%95%D7%9F_%D7%A4%D7%A0%D7%95%D7%A8%D7%9E%D7%99.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/%D7%9E%D7%9B%D7%AA%D7%A9_%D7%A8%D7%9E%D7%95%D7%9F_%D7%A4%D7%A0%D7%95%D7%A8%D7%9E%D7%99.jpg/500px-%D7%9E%D7%9B%D7%AA%D7%A9_%D7%A8%D7%9E%D7%95%D7%9F_%D7%A4%D7%A0%D7%95%D7%A8%D7%9E%D7%99.jpg",
+  "credit": "Tomer hu · CC BY-SA 4.0",
+  "ratio": 2.516,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%9E%D7%9B%D7%AA%D7%A9_%D7%A8%D7%9E%D7%95%D7%9F_%D7%A4%D7%A0%D7%95%D7%A8%D7%9E%D7%99.jpg",
+  "distanceKm": 1.05
+ },
+ "seg:sovev-kinneret-s1": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/106062_the_waterfall_in_the_sea_of_galilee_at_tavaha_beac_PikiWiki_Israel.jpg/960px-106062_the_waterfall_in_the_sea_of_galilee_at_tavaha_beac_PikiWiki_Israel.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/106062_the_waterfall_in_the_sea_of_galilee_at_tavaha_beac_PikiWiki_Israel.jpg/500px-106062_the_waterfall_in_the_sea_of_galilee_at_tavaha_beac_PikiWiki_Israel.jpg",
+  "credit": "שלמה רודד · CC BY 2.5",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:106062_the_waterfall_in_the_sea_of_galilee_at_tavaha_beac_PikiWiki_Israel.jpg",
+  "distanceKm": 0.0
+ },
+ "seg:israel-national-trail-s38": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/%D7%A0%D7%97%D7%9C_%D7%99%D7%9E%D7%99%D7%9F_-_panoramio.jpg/960px-%D7%A0%D7%97%D7%9C_%D7%99%D7%9E%D7%99%D7%9F_-_panoramio.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/%D7%A0%D7%97%D7%9C_%D7%99%D7%9E%D7%99%D7%9F_-_panoramio.jpg/500px-%D7%A0%D7%97%D7%9C_%D7%99%D7%9E%D7%99%D7%9F_-_panoramio.jpg",
+  "credit": "Orit Kislev · CC BY 3.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%A0%D7%97%D7%9C_%D7%99%D7%9E%D7%99%D7%9F_-_panoramio.jpg",
+  "distanceKm": 1.17
+ },
+ "seg:israel-national-trail-s53": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Trail_in_Timna_Park.jpg/960px-Trail_in_Timna_Park.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Trail_in_Timna_Park.jpg/500px-Trail_in_Timna_Park.jpg",
+  "credit": "Tiia Monto · CC BY-SA 3.0",
+  "ratio": 1.502,
+  "page": "https://commons.wikimedia.org/wiki/File:Trail_in_Timna_Park.jpg",
+  "distanceKm": 0.51
+ },
+ "seg:golan-trail-1": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/%D7%97%D7%A8%D7%9E%D7%95%D7%9F_-_panoramio.jpg/960px-%D7%97%D7%A8%D7%9E%D7%95%D7%9F_-_panoramio.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/%D7%97%D7%A8%D7%9E%D7%95%D7%9F_-_panoramio.jpg/500px-%D7%97%D7%A8%D7%9E%D7%95%D7%9F_-_panoramio.jpg",
+  "credit": "usbiat · CC BY-SA 3.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%97%D7%A8%D7%9E%D7%95%D7%9F_-_panoramio.jpg",
+  "distanceKm": 0.69
+ },
+ "seg:golan-trail-4": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Merom_Golan_from_Mt_Bental.jpg/960px-Merom_Golan_from_Mt_Bental.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Merom_Golan_from_Mt_Bental.jpg/500px-Merom_Golan_from_Mt_Bental.jpg",
+  "credit": "Arjoopy · CC BY-SA 4.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Merom_Golan_from_Mt_Bental.jpg",
+  "distanceKm": 0.33
+ },
+ "seg:golan-trail-6": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Ramthaniyya_Reservoir_3.jpg/960px-Ramthaniyya_Reservoir_3.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Ramthaniyya_Reservoir_3.jpg/500px-Ramthaniyya_Reservoir_3.jpg",
+  "credit": "Shayshal2 · CC BY-SA 4.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Ramthaniyya_Reservoir_3.jpg",
+  "distanceKm": 0.9
+ },
+ "seg:sovev-kinneret-s4": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Duga_beach_on_Kinneret_lake_-_02.jpg/960px-Duga_beach_on_Kinneret_lake_-_02.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Duga_beach_on_Kinneret_lake_-_02.jpg/500px-Duga_beach_on_Kinneret_lake_-_02.jpg",
+  "credit": "Юкатан · CC BY-SA 4.0",
+  "ratio": 1.778,
+  "page": "https://commons.wikimedia.org/wiki/File:Duga_beach_on_Kinneret_lake_-_02.jpg",
+  "distanceKm": 0.05
+ },
+ "seg:jerusalem-trail-s4": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/%D7%A0%D7%95%D7%A3_%D7%9E%D7%AA%D7%9C_%D7%A6%D7%95%D7%91%D7%94.jpg/960px-%D7%A0%D7%95%D7%A3_%D7%9E%D7%AA%D7%9C_%D7%A6%D7%95%D7%91%D7%94.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/%D7%A0%D7%95%D7%A3_%D7%9E%D7%AA%D7%9C_%D7%A6%D7%95%D7%91%D7%94.jpg/500px-%D7%A0%D7%95%D7%A3_%D7%9E%D7%AA%D7%9C_%D7%A6%D7%95%D7%91%D7%94.jpg",
+  "credit": "Maayan Priel · CC BY-SA 4.0",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%A0%D7%95%D7%A3_%D7%9E%D7%AA%D7%9C_%D7%A6%D7%95%D7%91%D7%94.jpg",
+  "distanceKm": 0.88
+ },
+ "seg:gospel-trail-s3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Horns_of_Hattin_crater_west.jpg/960px-Horns_of_Hattin_crater_west.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Horns_of_Hattin_crater_west.jpg/500px-Horns_of_Hattin_crater_west.jpg",
+  "credit": "Shayshal2 · CC BY-SA 4.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Horns_of_Hattin_crater_west.jpg",
+  "distanceKm": 0.07
+ },
+ "seg:osm-364191-s3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/KARNEI_HITTIN_%26_ARBEL_MT.jpg/960px-KARNEI_HITTIN_%26_ARBEL_MT.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/KARNEI_HITTIN_%26_ARBEL_MT.jpg/500px-KARNEI_HITTIN_%26_ARBEL_MT.jpg",
+  "credit": "AVRAMGR · CC BY-SA 4.0",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:KARNEI_HITTIN_%26_ARBEL_MT.jpg",
+  "distanceKm": 0.11
+ },
+ "seg:osm-2193374-s2": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/View_from_Adir_mountain_top_towards_East_and_Dovev..jpg/960px-View_from_Adir_mountain_top_towards_East_and_Dovev..jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/View_from_Adir_mountain_top_towards_East_and_Dovev..jpg/500px-View_from_Adir_mountain_top_towards_East_and_Dovev..jpg",
+  "credit": "Yazmir Boris · CC BY-SA 3.0",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:View_from_Adir_mountain_top_towards_East_and_Dovev..jpg",
+  "distanceKm": 0.43
+ },
+ "seg:osm-2193374-s3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/%D7%9E%D7%A6%D7%A4%D7%94_%D7%94%D7%A8_%D7%94%D7%90%D7%A8%D7%99.jpg/960px-%D7%9E%D7%A6%D7%A4%D7%94_%D7%94%D7%A8_%D7%94%D7%90%D7%A8%D7%99.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/%D7%9E%D7%A6%D7%A4%D7%94_%D7%94%D7%A8_%D7%94%D7%90%D7%A8%D7%99.jpg/500px-%D7%9E%D7%A6%D7%A4%D7%94_%D7%94%D7%A8_%D7%94%D7%90%D7%A8%D7%99.jpg",
+  "credit": "Talz17 · CC BY-SA 4.0",
+  "ratio": 1.332,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%9E%D7%A6%D7%A4%D7%94_%D7%94%D7%A8_%D7%94%D7%90%D7%A8%D7%99.jpg",
+  "distanceKm": 0.81
+ },
+ "seg:osm-3734116-s1": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/%D7%94%D7%92%D7%A0%D7%99%D7%9D.JPG/960px-%D7%94%D7%92%D7%A0%D7%99%D7%9D.JPG",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/%D7%94%D7%92%D7%A0%D7%99%D7%9D.JPG/500px-%D7%94%D7%92%D7%A0%D7%99%D7%9D.JPG",
+  "credit": "DANAMR · CC BY-SA 3.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%92%D7%A0%D7%99%D7%9D.JPG",
+  "distanceKm": 0.41
+ },
+ "seg:osm-3734116-s2": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Front_views_of_the_Bah%C3%A1%27%C3%AD_Terraces%2C_Haifa%2C_8_September_2025_03.jpg/960px-Front_views_of_the_Bah%C3%A1%27%C3%AD_Terraces%2C_Haifa%2C_8_September_2025_03.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Front_views_of_the_Bah%C3%A1%27%C3%AD_Terraces%2C_Haifa%2C_8_September_2025_03.jpg/500px-Front_views_of_the_Bah%C3%A1%27%C3%AD_Terraces%2C_Haifa%2C_8_September_2025_03.jpg",
+  "credit": "מקף־עברי · CC BY-SA 4.0",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:Front_views_of_the_Bah%C3%A1%27%C3%AD_Terraces,_Haifa,_8_September_2025_03.jpg",
+  "distanceKm": 1.65
+ },
+ "seg:osm-3734116-s4": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/%D7%A4%D7%90%D7%A8%D7%A7_%D7%94%D7%9B%D7%A8%D7%9E%D7%9C_6_-_%D7%92%D7%A0%D7%99%D7%9D_%D7%9C%D7%90%D7%95%D7%9E%D7%99%D7%99%D7%9D_%D7%91%D7%A6%D7%A4%D7%95%D7%9F_%D7%94%D7%90%D7%A8%D7%A5_-_%D7%90%D7%AA%D7%A8%D7%99_%D7%9E%D7%95%D7%A8%D7%A9%D7%AA_2016_%28366%29.jpg/960px-%D7%A4%D7%90%D7%A8%D7%A7_%D7%94%D7%9B%D7%A8%D7%9E%D7%9C_6_-_%D7%92%D7%A0%D7%99%D7%9D_%D7%9C%D7%90%D7%95%D7%9E%D7%99%D7%99%D7%9D_%D7%91%D7%A6%D7%A4%D7%95%D7%9F_%D7%94%D7%90%D7%A8%D7%A5_-_%D7%90%D7%AA%D7%A8%D7%99_%D7%9E%D7%95%D7%A8%D7%A9%D7%AA_2016_%28366%29.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/%D7%A4%D7%90%D7%A8%D7%A7_%D7%94%D7%9B%D7%A8%D7%9E%D7%9C_6_-_%D7%92%D7%A0%D7%99%D7%9D_%D7%9C%D7%90%D7%95%D7%9E%D7%99%D7%99%D7%9D_%D7%91%D7%A6%D7%A4%D7%95%D7%9F_%D7%94%D7%90%D7%A8%D7%A5_-_%D7%90%D7%AA%D7%A8%D7%99_%D7%9E%D7%95%D7%A8%D7%A9%D7%AA_2016_%28366%29.jpg/500px-%D7%A4%D7%90%D7%A8%D7%A7_%D7%94%D7%9B%D7%A8%D7%9E%D7%9C_6_-_%D7%92%D7%A0%D7%99%D7%9D_%D7%9C%D7%90%D7%95%D7%9E%D7%99%D7%99%D7%9D_%D7%91%D7%A6%D7%A4%D7%95%D7%9F_%D7%94%D7%90%D7%A8%D7%A5_-_%D7%90%D7%AA%D7%A8%D7%99_%D7%9E%D7%95%D7%A8%D7%A9%D7%AA_2016_%28366%29.jpg",
+  "credit": "Chenspec · CC BY-SA 4.0",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%A4%D7%90%D7%A8%D7%A7_%D7%94%D7%9B%D7%A8%D7%9E%D7%9C_6_-_%D7%92%D7%A0%D7%99%D7%9D_%D7%9C%D7%90%D7%95%D7%9E%D7%99%D7%99%D7%9D_%D7%91%D7%A6%D7%A4%D7%95%D7%9F_%D7%94%D7%90%D7%A8%D7%A5_-_%D7%90%D7%AA%D7%A8%D7%99_%D7%9E%D7%95%D7%A8%D7%A9%D7%AA_2016_%28366%29.jpg",
+  "distanceKm": 0.12
+ },
+ "seg:osm-6148296-s1": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Makhtesh_Ramon_during_sunset_in_summer_2011_%286%29.JPG/960px-Makhtesh_Ramon_during_sunset_in_summer_2011_%286%29.JPG",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Makhtesh_Ramon_during_sunset_in_summer_2011_%286%29.JPG/500px-Makhtesh_Ramon_during_sunset_in_summer_2011_%286%29.JPG",
+  "credit": "Chmee2 · CC BY 3.0",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:Makhtesh_Ramon_during_sunset_in_summer_2011_%286%29.JPG",
+  "distanceKm": 0.07
+ },
+ "seg:osm-6148296-s3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/%D7%9E%D7%91%D7%98_%D7%9E%D7%94%D7%A8_%D7%9C%D7%95%D7%A5.jpg/960px-%D7%9E%D7%91%D7%98_%D7%9E%D7%94%D7%A8_%D7%9C%D7%95%D7%A5.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/%D7%9E%D7%91%D7%98_%D7%9E%D7%94%D7%A8_%D7%9C%D7%95%D7%A5.jpg/500px-%D7%9E%D7%91%D7%98_%D7%9E%D7%94%D7%A8_%D7%9C%D7%95%D7%A5.jpg",
+  "credit": "yandud , Hamal Photography · CC BY-SA 4.0",
+  "ratio": 2.414,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%9E%D7%91%D7%98_%D7%9E%D7%94%D7%A8_%D7%9C%D7%95%D7%A5.jpg",
+  "distanceKm": 0.16
+ },
+ "seg:osm-6148296-s6": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/ISR-2016-Makhtesh_Ramon-Ein_Saharonim_01.jpg/960px-ISR-2016-Makhtesh_Ramon-Ein_Saharonim_01.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/ISR-2016-Makhtesh_Ramon-Ein_Saharonim_01.jpg/500px-ISR-2016-Makhtesh_Ramon-Ein_Saharonim_01.jpg",
+  "credit": "Godot13 · CC BY-SA 4.0",
+  "ratio": 1.666,
+  "page": "https://commons.wikimedia.org/wiki/File:ISR-2016-Makhtesh_Ramon-Ein_Saharonim_01.jpg",
+  "distanceKm": 0.14
+ },
+ "seg:osm-6148296-s7": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Ramon_140222_Cone_Hill_01.jpg/960px-Ramon_140222_Cone_Hill_01.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Ramon_140222_Cone_Hill_01.jpg/500px-Ramon_140222_Cone_Hill_01.jpg",
+  "credit": "Oren Rozen · CC BY-SA 4.0",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:Ramon_140222_Cone_Hill_01.jpg",
+  "distanceKm": 0.0
+ },
+ "seg:osm-7121629-s1": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/%D7%A0%D7%97%D7%9C_%D7%94%D7%A7%D7%99%D7%91%D7%95%D7%A6%D7%99%D7%9D.jpg/960px-%D7%A0%D7%97%D7%9C_%D7%94%D7%A7%D7%99%D7%91%D7%95%D7%A6%D7%99%D7%9D.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/%D7%A0%D7%97%D7%9C_%D7%94%D7%A7%D7%99%D7%91%D7%95%D7%A6%D7%99%D7%9D.jpg/500px-%D7%A0%D7%97%D7%9C_%D7%94%D7%A7%D7%99%D7%91%D7%95%D7%A6%D7%99%D7%9D.jpg",
+  "credit": "א. ינאי · CC BY-SA 4.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%A0%D7%97%D7%9C_%D7%94%D7%A7%D7%99%D7%91%D7%95%D7%A6%D7%99%D7%9D.jpg",
+  "distanceKm": 0.06
+ },
+ "seg:osm-7121629-s5": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/%D7%94%D7%9E%D7%A4%D7%9C_%D7%95%D7%A1%D7%9C%D7%A2%D7%99_%D7%94%D7%91%D7%96%D7%9C%D7%AA.jpg/960px-%D7%94%D7%9E%D7%A4%D7%9C_%D7%95%D7%A1%D7%9C%D7%A2%D7%99_%D7%94%D7%91%D7%96%D7%9C%D7%AA.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/%D7%94%D7%9E%D7%A4%D7%9C_%D7%95%D7%A1%D7%9C%D7%A2%D7%99_%D7%94%D7%91%D7%96%D7%9C%D7%AA.jpg/500px-%D7%94%D7%9E%D7%A4%D7%9C_%D7%95%D7%A1%D7%9C%D7%A2%D7%99_%D7%94%D7%91%D7%96%D7%9C%D7%AA.jpg",
+  "credit": "Natour.n · CC BY-SA 4.0",
+  "ratio": 1.506,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%9E%D7%A4%D7%9C_%D7%95%D7%A1%D7%9C%D7%A2%D7%99_%D7%94%D7%91%D7%96%D7%9C%D7%AA.jpg",
+  "distanceKm": 0.04
+ },
+ "seg:osm-10816954-s5": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/KARNEI_HITTIN_%26_ARBEL_MT.jpg/960px-KARNEI_HITTIN_%26_ARBEL_MT.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/KARNEI_HITTIN_%26_ARBEL_MT.jpg/500px-KARNEI_HITTIN_%26_ARBEL_MT.jpg",
+  "credit": "AVRAMGR · CC BY-SA 4.0",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:KARNEI_HITTIN_%26_ARBEL_MT.jpg",
+  "distanceKm": 0.24
+ },
+ "seg:osm-10816954-s6": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Looking_towards_the_Golan_Heights_-_panoramio.jpg/960px-Looking_towards_the_Golan_Heights_-_panoramio.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Looking_towards_the_Golan_Heights_-_panoramio.jpg/500px-Looking_towards_the_Golan_Heights_-_panoramio.jpg",
+  "credit": "Alistair Cunningham · CC BY 3.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Looking_towards_the_Golan_Heights_-_panoramio.jpg",
+  "distanceKm": 0.01
+ },
+ "seg:israel-national-trail-s18": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Sironit.jpg/960px-Sironit.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Sironit.jpg/500px-Sironit.jpg",
+  "credit": "Ariel12345 · CC BY-SA 4.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Sironit.jpg",
+  "distanceKm": 0.02
+ },
+ "seg:israel-national-trail-s30": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/%D7%97%D7%95%D7%A8%D7%91%D7%AA_%D7%99%D7%AA%D7%99%D7%A8.jpg/960px-%D7%97%D7%95%D7%A8%D7%91%D7%AA_%D7%99%D7%AA%D7%99%D7%A8.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/%D7%97%D7%95%D7%A8%D7%91%D7%AA_%D7%99%D7%AA%D7%99%D7%A8.jpg/500px-%D7%97%D7%95%D7%A8%D7%91%D7%AA_%D7%99%D7%AA%D7%99%D7%A8.jpg",
+  "credit": "Shaofr · CC BY-SA 3.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%97%D7%95%D7%A8%D7%91%D7%AA_%D7%99%D7%AA%D7%99%D7%A8.jpg",
+  "distanceKm": 0.17
+ },
+ "seg:golan-trail-5": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Har_Bnei_Rasan_07.jpg/960px-Har_Bnei_Rasan_07.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Har_Bnei_Rasan_07.jpg/500px-Har_Bnei_Rasan_07.jpg",
+  "credit": "Staselnik · CC BY-SA 3.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Har_Bnei_Rasan_07.jpg",
+  "distanceKm": 0.01
+ },
+ "seg:osm-364191-s1": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/%D7%A6%D7%99%D7%A4%D7%95%D7%A8%D7%99_%D7%A0%D7%95%D7%A3_2.JPG/960px-%D7%A6%D7%99%D7%A4%D7%95%D7%A8%D7%99_%D7%A0%D7%95%D7%A3_2.JPG",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/%D7%A6%D7%99%D7%A4%D7%95%D7%A8%D7%99_%D7%A0%D7%95%D7%A3_2.JPG/500px-%D7%A6%D7%99%D7%A4%D7%95%D7%A8%D7%99_%D7%A0%D7%95%D7%A3_2.JPG",
+  "credit": "Mishmish2200 · CC BY-SA 3.0",
+  "ratio": 1.781,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%A6%D7%99%D7%A4%D7%95%D7%A8%D7%99_%D7%A0%D7%95%D7%A3_2.JPG",
+  "distanceKm": 1.12
+ },
+ "seg:israel-national-trail-s23": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/136438_observation_hill_over_the_area_of_operation_maccab_PikiWiki_Israel.jpg/960px-136438_observation_hill_over_the_area_of_operation_maccab_PikiWiki_Israel.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/136438_observation_hill_over_the_area_of_operation_maccab_PikiWiki_Israel.jpg/500px-136438_observation_hill_over_the_area_of_operation_maccab_PikiWiki_Israel.jpg",
+  "credit": "ישראל פרקר · CC BY 2.5",
+  "ratio": 1.371,
+  "page": "https://commons.wikimedia.org/wiki/File:136438_observation_hill_over_the_area_of_operation_maccab_PikiWiki_Israel.jpg",
+  "distanceKm": 0.02
+ },
+ "seg:israel-national-trail-s25": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/%D7%A9%D7%91%D7%99%D7%9C_%D7%9C%D7%A0%D7%97%D7%9C_%D7%96%D7%A0%D7%95%D7%97_04.jpg/960px-%D7%A9%D7%91%D7%99%D7%9C_%D7%9C%D7%A0%D7%97%D7%9C_%D7%96%D7%A0%D7%95%D7%97_04.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/%D7%A9%D7%91%D7%99%D7%9C_%D7%9C%D7%A0%D7%97%D7%9C_%D7%96%D7%A0%D7%95%D7%97_04.jpg/500px-%D7%A9%D7%91%D7%99%D7%9C_%D7%9C%D7%A0%D7%97%D7%9C_%D7%96%D7%A0%D7%95%D7%97_04.jpg",
+  "credit": "דג קטן · CC BY-SA 4.0",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%A9%D7%91%D7%99%D7%9C_%D7%9C%D7%A0%D7%97%D7%9C_%D7%96%D7%A0%D7%95%D7%97_04.jpg",
+  "distanceKm": 0.61
+ },
+ "seg:israel-national-trail-s27": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/%D7%AA%D7%9C_%D7%9C%D7%9B%D7%99%D7%A9%2C_%D7%A9%D7%91%D7%99%D7%9C_%D7%99%D7%A9%D7%A8%D7%90%D7%9C_2011.JPG/960px-%D7%AA%D7%9C_%D7%9C%D7%9B%D7%99%D7%A9%2C_%D7%A9%D7%91%D7%99%D7%9C_%D7%99%D7%A9%D7%A8%D7%90%D7%9C_2011.JPG",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/%D7%AA%D7%9C_%D7%9C%D7%9B%D7%99%D7%A9%2C_%D7%A9%D7%91%D7%99%D7%9C_%D7%99%D7%A9%D7%A8%D7%90%D7%9C_2011.JPG/500px-%D7%AA%D7%9C_%D7%9C%D7%9B%D7%99%D7%A9%2C_%D7%A9%D7%91%D7%99%D7%9C_%D7%99%D7%A9%D7%A8%D7%90%D7%9C_2011.JPG",
+  "credit": "Avnerniv · CC BY-SA 3.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%AA%D7%9C_%D7%9C%D7%9B%D7%99%D7%A9,_%D7%A9%D7%91%D7%99%D7%9C_%D7%99%D7%A9%D7%A8%D7%90%D7%9C_2011.JPG",
+  "distanceKm": 0.26
+ },
+ "seg:israel-national-trail-s34": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Dead_sea_-_panoramio_%281%29.jpg/960px-Dead_sea_-_panoramio_%281%29.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Dead_sea_-_panoramio_%281%29.jpg/500px-Dead_sea_-_panoramio_%281%29.jpg",
+  "credit": "Yuri Raysper · CC BY 3.0",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:Dead_sea_-_panoramio_%281%29.jpg",
+  "distanceKm": 0.15
+ },
+ "seg:israel-national-trail-s52": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Timna_740_2023-01-26_Gichon_Photo_003_Selected.jpg/960px-Timna_740_2023-01-26_Gichon_Photo_003_Selected.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Timna_740_2023-01-26_Gichon_Photo_003_Selected.jpg/500px-Timna_740_2023-01-26_Gichon_Photo_003_Selected.jpg",
+  "credit": "EshcharG · CC BY-SA 4.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Timna_740_2023-01-26_Gichon_Photo_003_Selected.jpg",
+  "distanceKm": 0.19
+ },
+ "seg:golan-trail-2": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Ram_Pool_from_Mount_Kramim.jpg/960px-Ram_Pool_from_Mount_Kramim.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Ram_Pool_from_Mount_Kramim.jpg/500px-Ram_Pool_from_Mount_Kramim.jpg",
+  "credit": "Shayshal2 · CC BY-SA 4.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Ram_Pool_from_Mount_Kramim.jpg",
+  "distanceKm": 0.78
+ },
+ "seg:golan-trail-3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Mount_Odem_from_the_west.jpg/960px-Mount_Odem_from_the_west.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Mount_Odem_from_the_west.jpg/500px-Mount_Odem_from_the_west.jpg",
+  "credit": "Shayshal2 · CC BY-SA 4.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Mount_Odem_from_the_west.jpg",
+  "distanceKm": 0.38
+ },
+ "seg:yam-le-yam-s2": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/122149_a_view_from_elkosh_to_the_galilee_PikiWiki_Israel.jpg/960px-122149_a_view_from_elkosh_to_the_galilee_PikiWiki_Israel.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/122149_a_view_from_elkosh_to_the_galilee_PikiWiki_Israel.jpg/500px-122149_a_view_from_elkosh_to_the_galilee_PikiWiki_Israel.jpg",
+  "credit": "שלמה רודד · CC BY 2.5",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:122149_a_view_from_elkosh_to_the_galilee_PikiWiki_Israel.jpg",
+  "distanceKm": 1.16
+ },
+ "seg:sovev-kinneret-s2": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/128942_tiberias_-_view_from_the_hills_of_tiberias_PikiWiki_Israel.jpg/960px-128942_tiberias_-_view_from_the_hills_of_tiberias_PikiWiki_Israel.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/128942_tiberias_-_view_from_the_hills_of_tiberias_PikiWiki_Israel.jpg/500px-128942_tiberias_-_view_from_the_hills_of_tiberias_PikiWiki_Israel.jpg",
+  "credit": "שלמה רודד · CC BY 2.5",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:128942_tiberias_-_view_from_the_hills_of_tiberias_PikiWiki_Israel.jpg",
+  "distanceKm": 0.08
+ },
+ "seg:sovev-kinneret-s3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/%D0%A2%D0%B8%D0%B2%D0%B5%D1%80%D0%B8%D0%B0%D0%B4%D1%81%D0%BA%D0%BE%D0%B5_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE_%28%D7%99%D7%9D_%D7%9B%D7%A0%D7%A8%D7%AA%29_-_panoramio.jpg/960px-%D0%A2%D0%B8%D0%B2%D0%B5%D1%80%D0%B8%D0%B0%D0%B4%D1%81%D0%BA%D0%BE%D0%B5_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE_%28%D7%99%D7%9D_%D7%9B%D7%A0%D7%A8%D7%AA%29_-_panoramio.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/%D0%A2%D0%B8%D0%B2%D0%B5%D1%80%D0%B8%D0%B0%D0%B4%D1%81%D0%BA%D0%BE%D0%B5_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE_%28%D7%99%D7%9D_%D7%9B%D7%A0%D7%A8%D7%AA%29_-_panoramio.jpg/500px-%D0%A2%D0%B8%D0%B2%D0%B5%D1%80%D0%B8%D0%B0%D0%B4%D1%81%D0%BA%D0%BE%D0%B5_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE_%28%D7%99%D7%9D_%D7%9B%D7%A0%D7%A8%D7%AA%29_-_panoramio.jpg",
+  "credit": "Вячеслав Ребров · CC BY 3.0",
+  "ratio": 1.463,
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%A2%D0%B8%D0%B2%D0%B5%D1%80%D0%B8%D0%B0%D0%B4%D1%81%D0%BA%D0%BE%D0%B5_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE_%28%D7%99%D7%9D_%D7%9B%D7%A0%D7%A8%D7%AA%29_-_panoramio.jpg",
+  "distanceKm": 0.14
+ },
+ "seg:jerusalem-trail-s3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Ruins_of_Lifta_%D7%A9%D7%A8%D7%99%D7%93%D7%99_%D7%94%D7%9B%D7%A4%D7%A8_%D7%9C%D7%99%D7%A4%D7%AA%D7%90_-_panoramio_%282%29.jpg/960px-Ruins_of_Lifta_%D7%A9%D7%A8%D7%99%D7%93%D7%99_%D7%94%D7%9B%D7%A4%D7%A8_%D7%9C%D7%99%D7%A4%D7%AA%D7%90_-_panoramio_%282%29.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Ruins_of_Lifta_%D7%A9%D7%A8%D7%99%D7%93%D7%99_%D7%94%D7%9B%D7%A4%D7%A8_%D7%9C%D7%99%D7%A4%D7%AA%D7%90_-_panoramio_%282%29.jpg/500px-Ruins_of_Lifta_%D7%A9%D7%A8%D7%99%D7%93%D7%99_%D7%94%D7%9B%D7%A4%D7%A8_%D7%9C%D7%99%D7%A4%D7%AA%D7%90_-_panoramio_%282%29.jpg",
+  "credit": "ekeidar · CC BY-SA 3.0",
+  "ratio": 1.6,
+  "page": "https://commons.wikimedia.org/wiki/File:Ruins_of_Lifta_%D7%A9%D7%A8%D7%99%D7%93%D7%99_%D7%94%D7%9B%D7%A4%D7%A8_%D7%9C%D7%99%D7%A4%D7%AA%D7%90_-_panoramio_%282%29.jpg",
+  "distanceKm": 0.01
+ },
+ "seg:osm-2193374-s1": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Nahal_Dishon_01.jpg/960px-Nahal_Dishon_01.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Nahal_Dishon_01.jpg/500px-Nahal_Dishon_01.jpg",
+  "credit": "Daniel Baránek · CC BY-SA 4.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Nahal_Dishon_01.jpg",
+  "distanceKm": 1.51
+ },
+ "seg:osm-2193374-s4": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/127434_rock_park_near_kisra_PikiWiki_Israel.jpg/960px-127434_rock_park_near_kisra_PikiWiki_Israel.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/127434_rock_park_near_kisra_PikiWiki_Israel.jpg/500px-127434_rock_park_near_kisra_PikiWiki_Israel.jpg",
+  "credit": "שלמה רודד · CC BY 2.5",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:127434_rock_park_near_kisra_PikiWiki_Israel.jpg",
+  "distanceKm": 0.67
+ },
+ "seg:osm-6991124-s1": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/PikiWiki_Israel_67385_the_negev_monument.jpg/960px-PikiWiki_Israel_67385_the_negev_monument.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/PikiWiki_Israel_67385_the_negev_monument.jpg/500px-PikiWiki_Israel_67385_the_negev_monument.jpg",
+  "credit": "זאב שטיין · CC BY 2.5",
+  "ratio": 1.781,
+  "page": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_67385_the_negev_monument.jpg",
+  "distanceKm": 0.11
+ },
+ "seg:osm-7121629-s6": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/97426_the_turkish_railway_bridge_over_nahal_issachar_PikiWiki_Israel.jpg/960px-97426_the_turkish_railway_bridge_over_nahal_issachar_PikiWiki_Israel.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/97426_the_turkish_railway_bridge_over_nahal_issachar_PikiWiki_Israel.jpg/500px-97426_the_turkish_railway_bridge_over_nahal_issachar_PikiWiki_Israel.jpg",
+  "credit": "זאב שטיין · CC BY 2.5",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:97426_the_turkish_railway_bridge_over_nahal_issachar_PikiWiki_Israel.jpg",
+  "distanceKm": 1.75
+ },
+ "seg:osm-11518999-s3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/%D7%91%D7%99%D7%AA_%D7%94%D7%9E%D7%97%D7%A0%D7%94_%D7%95%D7%9E%D7%92%D7%93%D7%9C_%D7%94%D7%9E%D7%99%D7%9D_%D7%91%D7%AA%D7%9C_%D7%9E%D7%95%D7%A0%D7%93.JPG/960px-%D7%91%D7%99%D7%AA_%D7%94%D7%9E%D7%97%D7%A0%D7%94_%D7%95%D7%9E%D7%92%D7%93%D7%9C_%D7%94%D7%9E%D7%99%D7%9D_%D7%91%D7%AA%D7%9C_%D7%9E%D7%95%D7%A0%D7%93.JPG",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/%D7%91%D7%99%D7%AA_%D7%94%D7%9E%D7%97%D7%A0%D7%94_%D7%95%D7%9E%D7%92%D7%93%D7%9C_%D7%94%D7%9E%D7%99%D7%9D_%D7%91%D7%AA%D7%9C_%D7%9E%D7%95%D7%A0%D7%93.JPG/500px-%D7%91%D7%99%D7%AA_%D7%94%D7%9E%D7%97%D7%A0%D7%94_%D7%95%D7%9E%D7%92%D7%93%D7%9C_%D7%94%D7%9E%D7%99%D7%9D_%D7%91%D7%AA%D7%9C_%D7%9E%D7%95%D7%A0%D7%93.JPG",
+  "credit": "Naamag95 · CC BY-SA 3.0",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%91%D7%99%D7%AA_%D7%94%D7%9E%D7%97%D7%A0%D7%94_%D7%95%D7%9E%D7%92%D7%93%D7%9C_%D7%94%D7%9E%D7%99%D7%9D_%D7%91%D7%AA%D7%9C_%D7%9E%D7%95%D7%A0%D7%93.JPG",
+  "distanceKm": 0.07
+ },
+ "seg:osm-11518999-s4": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/PikiWiki_Israel_78152_the_ruin_of_burgata.jpg/960px-PikiWiki_Israel_78152_the_ruin_of_burgata.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/PikiWiki_Israel_78152_the_ruin_of_burgata.jpg/500px-PikiWiki_Israel_78152_the_ruin_of_burgata.jpg",
+  "credit": "israel zeller · CC BY 2.5",
+  "ratio": 1.774,
+  "page": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_78152_the_ruin_of_burgata.jpg",
+  "distanceKm": 1.49
+ },
+ "seg:osm-15787317-s3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Ruins_of_a_flour_mill_near_Nahal_Shelef_%28IMG_20210331_090350Z%29.jpg/960px-Ruins_of_a_flour_mill_near_Nahal_Shelef_%28IMG_20210331_090350Z%29.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Ruins_of_a_flour_mill_near_Nahal_Shelef_%28IMG_20210331_090350Z%29.jpg/500px-Ruins_of_a_flour_mill_near_Nahal_Shelef_%28IMG_20210331_090350Z%29.jpg",
+  "credit": "DmitTrix · CC BY 4.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Ruins_of_a_flour_mill_near_Nahal_Shelef_%28IMG_20210331_090350Z%29.jpg",
+  "distanceKm": 0.01
+ },
+ "seg:osm-15787317-s4": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/%D7%94%D7%94%D7%A8_%D7%94%D7%A2%D7%92%D7%95%D7%9C_%D7%95%D7%A2%D7%9E%D7%99%D7%A7%D7%9D_%D7%91%D7%A8%D7%A7%D7%A2.jpg/960px-%D7%94%D7%94%D7%A8_%D7%94%D7%A2%D7%92%D7%95%D7%9C_%D7%95%D7%A2%D7%9E%D7%99%D7%A7%D7%9D_%D7%91%D7%A8%D7%A7%D7%A2.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/%D7%94%D7%94%D7%A8_%D7%94%D7%A2%D7%92%D7%95%D7%9C_%D7%95%D7%A2%D7%9E%D7%99%D7%A7%D7%9D_%D7%91%D7%A8%D7%A7%D7%A2.jpg/500px-%D7%94%D7%94%D7%A8_%D7%94%D7%A2%D7%92%D7%95%D7%9C_%D7%95%D7%A2%D7%9E%D7%99%D7%A7%D7%9D_%D7%91%D7%A8%D7%A7%D7%A2.jpg",
+  "credit": "Galkin75 · CC BY-SA 4.0",
+  "ratio": 1.778,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%94%D7%A8_%D7%94%D7%A2%D7%92%D7%95%D7%9C_%D7%95%D7%A2%D7%9E%D7%99%D7%A7%D7%9D_%D7%91%D7%A8%D7%A7%D7%A2.jpg",
+  "distanceKm": 1.49
+ },
+ "seg:israel-national-trail-s44": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Ardon_Creek%2C_Ramon_Makhtesh%2C_Negev%2C_Israel_%D7%9E%D7%A2%D7%9C%D7%94_%D7%93%D7%A7%D7%9C%D7%99%D7%9D%2C_%D7%9E%D7%9B%D7%AA%D7%A9_%D7%A8%D7%9E%D7%95%D7%9F%2C_%D7%94%D7%A8_%D7%94%D7%A0%D7%92%D7%91_-_panoramio.jpg/960px-Ardon_Creek%2C_Ramon_Makhtesh%2C_Negev%2C_Israel_%D7%9E%D7%A2%D7%9C%D7%94_%D7%93%D7%A7%D7%9C%D7%99%D7%9D%2C_%D7%9E%D7%9B%D7%AA%D7%A9_%D7%A8%D7%9E%D7%95%D7%9F%2C_%D7%94%D7%A8_%D7%94%D7%A0%D7%92%D7%91_-_panoramio.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Ardon_Creek%2C_Ramon_Makhtesh%2C_Negev%2C_Israel_%D7%9E%D7%A2%D7%9C%D7%94_%D7%93%D7%A7%D7%9C%D7%99%D7%9D%2C_%D7%9E%D7%9B%D7%AA%D7%A9_%D7%A8%D7%9E%D7%95%D7%9F%2C_%D7%94%D7%A8_%D7%94%D7%A0%D7%92%D7%91_-_panoramio.jpg/500px-Ardon_Creek%2C_Ramon_Makhtesh%2C_Negev%2C_Israel_%D7%9E%D7%A2%D7%9C%D7%94_%D7%93%D7%A7%D7%9C%D7%99%D7%9D%2C_%D7%9E%D7%9B%D7%AA%D7%A9_%D7%A8%D7%9E%D7%95%D7%9F%2C_%D7%94%D7%A8_%D7%94%D7%A0%D7%92%D7%91_-_panoramio.jpg",
+  "credit": "ekeidar · CC BY-SA 3.0",
+  "ratio": 1.778,
+  "page": "https://commons.wikimedia.org/wiki/File:Ardon_Creek,_Ramon_Makhtesh,_Negev,_Israel_%D7%9E%D7%A2%D7%9C%D7%94_%D7%93%D7%A7%D7%9C%D7%99%D7%9D,_%D7%9E%D7%9B%D7%AA%D7%A9_%D7%A8%D7%9E%D7%95%D7%9F,_%D7%94%D7%A8_%D7%94%D7%A0%D7%92%D7%91_-_panoramio.jpg",
+  "distanceKm": 0.5
+ },
+ "seg:israel-national-trail-s56": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Eilat_Mountains._Hevel_Eilot_Regional_Council._.%D7%9E%D7%95%D7%A2%D7%A6%D7%94_%D7%90%D7%96%D7%95%D7%A8%D7%99%D7%AA_%D7%97%D7%91%D7%9C_%D7%90%D7%99%D7%9C%D7%95%D7%AA_-_panoramio.jpg/960px-Eilat_Mountains._Hevel_Eilot_Regional_Council._.%D7%9E%D7%95%D7%A2%D7%A6%D7%94_%D7%90%D7%96%D7%95%D7%A8%D7%99%D7%AA_%D7%97%D7%91%D7%9C_%D7%90%D7%99%D7%9C%D7%95%D7%AA_-_panoramio.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Eilat_Mountains._Hevel_Eilot_Regional_Council._.%D7%9E%D7%95%D7%A2%D7%A6%D7%94_%D7%90%D7%96%D7%95%D7%A8%D7%99%D7%AA_%D7%97%D7%91%D7%9C_%D7%90%D7%99%D7%9C%D7%95%D7%AA_-_panoramio.jpg/500px-Eilat_Mountains._Hevel_Eilot_Regional_Council._.%D7%9E%D7%95%D7%A2%D7%A6%D7%94_%D7%90%D7%96%D7%95%D7%A8%D7%99%D7%AA_%D7%97%D7%91%D7%9C_%D7%90%D7%99%D7%9C%D7%95%D7%AA_-_panoramio.jpg",
+  "credit": "Yuri Raysper · CC BY 3.0",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:Eilat_Mountains._Hevel_Eilot_Regional_Council._.%D7%9E%D7%95%D7%A2%D7%A6%D7%94_%D7%90%D7%96%D7%95%D7%A8%D7%99%D7%AA_%D7%97%D7%91%D7%9C_%D7%90%D7%99%D7%9C%D7%95%D7%AA_-_panoramio.jpg",
+  "distanceKm": 0.35
+ },
+ "seg:golan-trail-9": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Stream_in_spring_-_panoramio_%281%29.jpg/960px-Stream_in_spring_-_panoramio_%281%29.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Stream_in_spring_-_panoramio_%281%29.jpg/500px-Stream_in_spring_-_panoramio_%281%29.jpg",
+  "credit": "Mujaddara · CC BY-SA 3.0",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:Stream_in_spring_-_panoramio_%281%29.jpg",
+  "distanceKm": 0.47
+ },
+ "seg:golan-trail-10": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/%D7%90%D7%95%D7%9D_%D7%90%D7%9C-%D7%A7%D7%90%D7%A0%D7%98%D7%99%D7%A8.jpg/960px-%D7%90%D7%95%D7%9D_%D7%90%D7%9C-%D7%A7%D7%90%D7%A0%D7%98%D7%99%D7%A8.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/%D7%90%D7%95%D7%9D_%D7%90%D7%9C-%D7%A7%D7%90%D7%A0%D7%98%D7%99%D7%A8.jpg/500px-%D7%90%D7%95%D7%9D_%D7%90%D7%9C-%D7%A7%D7%90%D7%A0%D7%98%D7%99%D7%A8.jpg",
+  "credit": "Moranaviv · CC BY-SA 4.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%90%D7%95%D7%9D_%D7%90%D7%9C-%D7%A7%D7%90%D7%A0%D7%98%D7%99%D7%A8.jpg",
+  "distanceKm": 0.13
+ },
+ "seg:osm-17752845-s1": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/%D7%A9%D7%A7%D7%99%D7%A2%D7%94_%D7%91%D7%97%D7%92_%D7%94%D7%A4%D7%A1%D7%97_%D7%94%D7%90%D7%97%D7%A8%D7%95%D7%9F_%D7%91%D7%97%D7%95%D7%A3_%D7%90%D7%9B%D7%96%D7%99%D7%91.jpg/960px-%D7%A9%D7%A7%D7%99%D7%A2%D7%94_%D7%91%D7%97%D7%92_%D7%94%D7%A4%D7%A1%D7%97_%D7%94%D7%90%D7%97%D7%A8%D7%95%D7%9F_%D7%91%D7%97%D7%95%D7%A3_%D7%90%D7%9B%D7%96%D7%99%D7%91.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/%D7%A9%D7%A7%D7%99%D7%A2%D7%94_%D7%91%D7%97%D7%92_%D7%94%D7%A4%D7%A1%D7%97_%D7%94%D7%90%D7%97%D7%A8%D7%95%D7%9F_%D7%91%D7%97%D7%95%D7%A3_%D7%90%D7%9B%D7%96%D7%99%D7%91.jpg/500px-%D7%A9%D7%A7%D7%99%D7%A2%D7%94_%D7%91%D7%97%D7%92_%D7%94%D7%A4%D7%A1%D7%97_%D7%94%D7%90%D7%97%D7%A8%D7%95%D7%9F_%D7%91%D7%97%D7%95%D7%A3_%D7%90%D7%9B%D7%96%D7%99%D7%91.jpg",
+  "credit": "Tomeryy11 · CC BY-SA 4.0",
+  "ratio": 1.778,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%A9%D7%A7%D7%99%D7%A2%D7%94_%D7%91%D7%97%D7%92_%D7%94%D7%A4%D7%A1%D7%97_%D7%94%D7%90%D7%97%D7%A8%D7%95%D7%9F_%D7%91%D7%97%D7%95%D7%A3_%D7%90%D7%9B%D7%96%D7%99%D7%91.jpg",
+  "distanceKm": 0.01
+ },
+ "seg:osm-17752845-s2": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/91363_a_water_tower_in_the_aqueduct_to_old_acre_PikiWiki_Israel.jpg/960px-91363_a_water_tower_in_the_aqueduct_to_old_acre_PikiWiki_Israel.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/91363_a_water_tower_in_the_aqueduct_to_old_acre_PikiWiki_Israel.jpg/500px-91363_a_water_tower_in_the_aqueduct_to_old_acre_PikiWiki_Israel.jpg",
+  "credit": "אריאל הדרי · CC BY 2.5",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:91363_a_water_tower_in_the_aqueduct_to_old_acre_PikiWiki_Israel.jpg",
+  "distanceKm": 1.48
+ },
+ "seg:osm-17752845-s4": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Habonim-Dor_Beach.jpg/960px-Habonim-Dor_Beach.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Habonim-Dor_Beach.jpg/500px-Habonim-Dor_Beach.jpg",
+  "credit": "טל שמע · CC BY-SA 4.0",
+  "ratio": 1.501,
+  "page": "https://commons.wikimedia.org/wiki/File:Habonim-Dor_Beach.jpg",
+  "distanceKm": 0.01
+ },
+ "seg:osm-17752845-s5": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/%D7%A0%D7%97%D7%9C_%D7%94%D7%AA%D7%A0%D7%99%D7%A0%D7%99%D7%9D_%D7%A9%D7%9E%D7%95%D7%A8%D7%94.jpg/960px-%D7%A0%D7%97%D7%9C_%D7%94%D7%AA%D7%A0%D7%99%D7%A0%D7%99%D7%9D_%D7%A9%D7%9E%D7%95%D7%A8%D7%94.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/%D7%A0%D7%97%D7%9C_%D7%94%D7%AA%D7%A0%D7%99%D7%A0%D7%99%D7%9D_%D7%A9%D7%9E%D7%95%D7%A8%D7%94.jpg/500px-%D7%A0%D7%97%D7%9C_%D7%94%D7%AA%D7%A0%D7%99%D7%A0%D7%99%D7%9D_%D7%A9%D7%9E%D7%95%D7%A8%D7%94.jpg",
+  "credit": "יגאל דקל · CC BY-SA 4.0",
+  "ratio": 1.573,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%A0%D7%97%D7%9C_%D7%94%D7%AA%D7%A0%D7%99%D7%A0%D7%99%D7%9D_%D7%A9%D7%9E%D7%95%D7%A8%D7%94.jpg",
+  "distanceKm": 0.91
+ },
+ "seg:osm-19769351-s1": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/%D7%94%D7%A8_%D7%90%D7%A8%D7%93.jpg/960px-%D7%94%D7%A8_%D7%90%D7%A8%D7%93.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/%D7%94%D7%A8_%D7%90%D7%A8%D7%93.jpg/500px-%D7%94%D7%A8_%D7%90%D7%A8%D7%93.jpg",
+  "credit": "German.reidel · CC BY-SA 4.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%A8_%D7%90%D7%A8%D7%93.jpg",
+  "distanceKm": 0.54
+ },
+ "seg:osm-19769351-s2": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/%D7%92%D7%9F_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%A0%D7%97%D7%9C_%D7%A6%D7%9C%D7%9E%D7%95%D7%9F_04.jpg/960px-%D7%92%D7%9F_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%A0%D7%97%D7%9C_%D7%A6%D7%9C%D7%9E%D7%95%D7%9F_04.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/%D7%92%D7%9F_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%A0%D7%97%D7%9C_%D7%A6%D7%9C%D7%9E%D7%95%D7%9F_04.jpg/500px-%D7%92%D7%9F_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%A0%D7%97%D7%9C_%D7%A6%D7%9C%D7%9E%D7%95%D7%9F_04.jpg",
+  "credit": "Dr. Anat Avital · CC BY-SA 4.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%92%D7%9F_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%A0%D7%97%D7%9C_%D7%A6%D7%9C%D7%9E%D7%95%D7%9F_04.jpg",
+  "distanceKm": 0.01
+ },
+ "seg:osm-7121629-s3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Tavor_-_panoramio.jpg/960px-Tavor_-_panoramio.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Tavor_-_panoramio.jpg/500px-Tavor_-_panoramio.jpg",
+  "credit": "ekstijn · CC BY-SA 3.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Tavor_-_panoramio.jpg",
+  "distanceKm": 0.68
+ },
+ "seg:osm-7121629-s8": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/PikiWiki_Israel_27957_Geography_of_Israel.JPG/960px-PikiWiki_Israel_27957_Geography_of_Israel.JPG",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/PikiWiki_Israel_27957_Geography_of_Israel.JPG/500px-PikiWiki_Israel_27957_Geography_of_Israel.JPG",
+  "credit": "שלומי מישלי · CC BY 2.5",
+  "ratio": 1.339,
+  "page": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_27957_Geography_of_Israel.JPG",
+  "distanceKm": 0.01
+ },
+ "seg:osm-7121629-s9": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/%D7%A9%D7%93%D7%A8%D7%AA_%D7%94%D7%93%D7%A7%D7%9C%D7%99%D7%9D_%D7%91%D7%98%D7%99%D7%A8%D7%AA_%D7%A6%D7%91%D7%99.jpg/960px-%D7%A9%D7%93%D7%A8%D7%AA_%D7%94%D7%93%D7%A7%D7%9C%D7%99%D7%9D_%D7%91%D7%98%D7%99%D7%A8%D7%AA_%D7%A6%D7%91%D7%99.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/%D7%A9%D7%93%D7%A8%D7%AA_%D7%94%D7%93%D7%A7%D7%9C%D7%99%D7%9D_%D7%91%D7%98%D7%99%D7%A8%D7%AA_%D7%A6%D7%91%D7%99.jpg/500px-%D7%A9%D7%93%D7%A8%D7%AA_%D7%94%D7%93%D7%A7%D7%9C%D7%99%D7%9D_%D7%91%D7%98%D7%99%D7%A8%D7%AA_%D7%A6%D7%91%D7%99.jpg",
+  "credit": "דניאל וינטר · CC BY-SA 4.0",
+  "ratio": 1.506,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%A9%D7%93%D7%A8%D7%AA_%D7%94%D7%93%D7%A7%D7%9C%D7%99%D7%9D_%D7%91%D7%98%D7%99%D7%A8%D7%AA_%D7%A6%D7%91%D7%99.jpg",
+  "distanceKm": 0.37
+ },
+ "seg:osm-10816954-s3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/PikiWiki_Israel_35745_Sheep_grazing.JPG/960px-PikiWiki_Israel_35745_Sheep_grazing.JPG",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/PikiWiki_Israel_35745_Sheep_grazing.JPG/500px-PikiWiki_Israel_35745_Sheep_grazing.JPG",
+  "credit": "Noa Steiner · CC BY 2.5",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_35745_Sheep_grazing.JPG",
+  "distanceKm": 0.03
+ },
+ "seg:israel-national-trail-s36": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Israel_-_desert_view.jpg/960px-Israel_-_desert_view.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Israel_-_desert_view.jpg/500px-Israel_-_desert_view.jpg",
+  "credit": "Tiia Monto · CC BY-SA 3.0",
+  "ratio": 2.811,
+  "page": "https://commons.wikimedia.org/wiki/File:Israel_-_desert_view.jpg",
+  "distanceKm": 1.65
+ },
+ "seg:israel-national-trail-s42": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Israel-2013-Aerial_04-Negev-Makhtesh_Ramon.jpg/960px-Israel-2013-Aerial_04-Negev-Makhtesh_Ramon.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Israel-2013-Aerial_04-Negev-Makhtesh_Ramon.jpg/500px-Israel-2013-Aerial_04-Negev-Makhtesh_Ramon.jpg",
+  "credit": "Godot13 · CC BY-SA 4.0",
+  "ratio": 1.878,
+  "page": "https://commons.wikimedia.org/wiki/File:Israel-2013-Aerial_04-Negev-Makhtesh_Ramon.jpg",
+  "distanceKm": 0.32
+ },
+ "seg:osm-6148296-s2": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/%D7%A9%D7%A7%D7%99%D7%A2%D7%94_%D7%91%D7%A0%D7%95%D7%A3_%D7%90%D7%95%D7%A4%D7%99%D7%99%D7%A0%D7%99_%D7%9C%D7%94%D7%A8_%D7%94%D7%A0%D7%92%D7%91.jpg/960px-%D7%A9%D7%A7%D7%99%D7%A2%D7%94_%D7%91%D7%A0%D7%95%D7%A3_%D7%90%D7%95%D7%A4%D7%99%D7%99%D7%A0%D7%99_%D7%9C%D7%94%D7%A8_%D7%94%D7%A0%D7%92%D7%91.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/%D7%A9%D7%A7%D7%99%D7%A2%D7%94_%D7%91%D7%A0%D7%95%D7%A3_%D7%90%D7%95%D7%A4%D7%99%D7%99%D7%A0%D7%99_%D7%9C%D7%94%D7%A8_%D7%94%D7%A0%D7%92%D7%91.jpg/500px-%D7%A9%D7%A7%D7%99%D7%A2%D7%94_%D7%91%D7%A0%D7%95%D7%A3_%D7%90%D7%95%D7%A4%D7%99%D7%99%D7%A0%D7%99_%D7%9C%D7%94%D7%A8_%D7%94%D7%A0%D7%92%D7%91.jpg",
+  "credit": "Noamdahary · CC BY-SA 4.0",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%A9%D7%A7%D7%99%D7%A2%D7%94_%D7%91%D7%A0%D7%95%D7%A3_%D7%90%D7%95%D7%A4%D7%99%D7%99%D7%A0%D7%99_%D7%9C%D7%94%D7%A8_%D7%94%D7%A0%D7%92%D7%91.jpg",
+  "distanceKm": 0.19
+ },
+ "seg:israel-national-trail-s21": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Shilo_stream_modern_railway_bridge.jpg/960px-Shilo_stream_modern_railway_bridge.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Shilo_stream_modern_railway_bridge.jpg/500px-Shilo_stream_modern_railway_bridge.jpg",
+  "credit": "McKaby · CC BY-SA 4.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Shilo_stream_modern_railway_bridge.jpg",
+  "distanceKm": 0.14
+ },
+ "seg:israel-national-trail-s40": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/IHM_%D7%A0%D7%97%D7%9C_%D7%AA%D7%9C%D7%95%D7%9C_1.jpeg/960px-IHM_%D7%A0%D7%97%D7%9C_%D7%AA%D7%9C%D7%95%D7%9C_1.jpeg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/IHM_%D7%A0%D7%97%D7%9C_%D7%AA%D7%9C%D7%95%D7%9C_1.jpeg/500px-IHM_%D7%A0%D7%97%D7%9C_%D7%AA%D7%9C%D7%95%D7%9C_1.jpeg",
+  "credit": "bentzy · CC BY-SA 4.0",
+  "ratio": 1.501,
+  "page": "https://commons.wikimedia.org/wiki/File:IHM_%D7%A0%D7%97%D7%9C_%D7%AA%D7%9C%D7%95%D7%9C_1.jpeg",
+  "distanceKm": 1.19
+ },
+ "seg:israel-national-trail-s47": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/IHM_%D7%A9%D7%99%D7%98%D7%94_1.jpeg/960px-IHM_%D7%A9%D7%99%D7%98%D7%94_1.jpeg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/IHM_%D7%A9%D7%99%D7%98%D7%94_1.jpeg/500px-IHM_%D7%A9%D7%99%D7%98%D7%94_1.jpeg",
+  "credit": "חיליק אגמון · CC BY-SA 4.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:IHM_%D7%A9%D7%99%D7%98%D7%94_1.jpeg",
+  "distanceKm": 0.43
+ },
+ "seg:israel-national-trail-s48": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/%D7%A9%D7%91%D7%99%D7%9C_%D7%99%D7%A9%D7%A8%D7%90%D7%9C_%D7%9E%D7%A0%D7%97%D7%9C_%D7%A6%D7%99%D7%97%D7%95%D7%A8_%D7%9C%D7%A0%D7%97%D7%9C_%D7%95%D7%A8%D7%93%D7%99%D7%AA_4.jpg/960px-%D7%A9%D7%91%D7%99%D7%9C_%D7%99%D7%A9%D7%A8%D7%90%D7%9C_%D7%9E%D7%A0%D7%97%D7%9C_%D7%A6%D7%99%D7%97%D7%95%D7%A8_%D7%9C%D7%A0%D7%97%D7%9C_%D7%95%D7%A8%D7%93%D7%99%D7%AA_4.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/%D7%A9%D7%91%D7%99%D7%9C_%D7%99%D7%A9%D7%A8%D7%90%D7%9C_%D7%9E%D7%A0%D7%97%D7%9C_%D7%A6%D7%99%D7%97%D7%95%D7%A8_%D7%9C%D7%A0%D7%97%D7%9C_%D7%95%D7%A8%D7%93%D7%99%D7%AA_4.jpg/500px-%D7%A9%D7%91%D7%99%D7%9C_%D7%99%D7%A9%D7%A8%D7%90%D7%9C_%D7%9E%D7%A0%D7%97%D7%9C_%D7%A6%D7%99%D7%97%D7%95%D7%A8_%D7%9C%D7%A0%D7%97%D7%9C_%D7%95%D7%A8%D7%93%D7%99%D7%AA_4.jpg",
+  "credit": "מכון אבשלום · CC BY 4.0",
+  "ratio": 1.776,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%A9%D7%91%D7%99%D7%9C_%D7%99%D7%A9%D7%A8%D7%90%D7%9C_%D7%9E%D7%A0%D7%97%D7%9C_%D7%A6%D7%99%D7%97%D7%95%D7%A8_%D7%9C%D7%A0%D7%97%D7%9C_%D7%95%D7%A8%D7%93%D7%99%D7%AA_4.jpg",
+  "distanceKm": 0.16
+ },
+ "seg:israel-national-trail-s49": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Israel_Hiking_Map_%D7%97%D7%A0%D7%99%D7%95%D7%9F_%D7%9C%D7%99%D7%9C%D7%94_%D7%A6%D7%95%D7%9E%D7%AA_%D7%A6%D7%99%D7%97%D7%95%D7%A8.jpeg/960px-Israel_Hiking_Map_%D7%97%D7%A0%D7%99%D7%95%D7%9F_%D7%9C%D7%99%D7%9C%D7%94_%D7%A6%D7%95%D7%9E%D7%AA_%D7%A6%D7%99%D7%97%D7%95%D7%A8.jpeg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Israel_Hiking_Map_%D7%97%D7%A0%D7%99%D7%95%D7%9F_%D7%9C%D7%99%D7%9C%D7%94_%D7%A6%D7%95%D7%9E%D7%AA_%D7%A6%D7%99%D7%97%D7%95%D7%A8.jpeg/500px-Israel_Hiking_Map_%D7%97%D7%A0%D7%99%D7%95%D7%9F_%D7%9C%D7%99%D7%9C%D7%94_%D7%A6%D7%95%D7%9E%D7%AA_%D7%A6%D7%99%D7%97%D7%95%D7%A8.jpeg",
+  "credit": "posix99 · CC BY-SA 4.0",
+  "ratio": 1.778,
+  "page": "https://commons.wikimedia.org/wiki/File:Israel_Hiking_Map_%D7%97%D7%A0%D7%99%D7%95%D7%9F_%D7%9C%D7%99%D7%9C%D7%94_%D7%A6%D7%95%D7%9E%D7%AA_%D7%A6%D7%99%D7%97%D7%95%D7%A8.jpeg",
+  "distanceKm": 0.38
+ },
+ "seg:israel-national-trail-s54": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/IHM_%D7%AA%D7%A6%D7%A4%D7%99%D7%AA_%D7%9C%D7%A2%D7%9E%D7%A7_%D7%94%D7%A0%D7%A2%D7%9C%D7%9D.jpeg/960px-IHM_%D7%AA%D7%A6%D7%A4%D7%99%D7%AA_%D7%9C%D7%A2%D7%9E%D7%A7_%D7%94%D7%A0%D7%A2%D7%9C%D7%9D.jpeg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/IHM_%D7%AA%D7%A6%D7%A4%D7%99%D7%AA_%D7%9C%D7%A2%D7%9E%D7%A7_%D7%94%D7%A0%D7%A2%D7%9C%D7%9D.jpeg/500px-IHM_%D7%AA%D7%A6%D7%A4%D7%99%D7%AA_%D7%9C%D7%A2%D7%9E%D7%A7_%D7%94%D7%A0%D7%A2%D7%9C%D7%9D.jpeg",
+  "credit": "mosherf · CC BY-SA 4.0",
+  "ratio": 1.502,
+  "page": "https://commons.wikimedia.org/wiki/File:IHM_%D7%AA%D7%A6%D7%A4%D7%99%D7%AA_%D7%9C%D7%A2%D7%9E%D7%A7_%D7%94%D7%A0%D7%A2%D7%9C%D7%9D.jpeg",
+  "distanceKm": 1.03
+ },
+ "seg:golan-trail-11": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/The_Kinneret_from_Ophir_Overlook_1.JPG/960px-The_Kinneret_from_Ophir_Overlook_1.JPG",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/The_Kinneret_from_Ophir_Overlook_1.JPG/500px-The_Kinneret_from_Ophir_Overlook_1.JPG",
+  "credit": "Hanay · CC BY-SA 3.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:The_Kinneret_from_Ophir_Overlook_1.JPG",
+  "distanceKm": 0.03
+ },
+ "seg:golan-trail-12": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Israel_Hiking_Map_%D7%AA%D7%A6%D7%A4%D7%99%D7%AA_%D7%9E%D7%A4%D7%9C_%D7%9E%D7%99%D7%A6%D7%A8.jpeg/960px-Israel_Hiking_Map_%D7%AA%D7%A6%D7%A4%D7%99%D7%AA_%D7%9E%D7%A4%D7%9C_%D7%9E%D7%99%D7%A6%D7%A8.jpeg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Israel_Hiking_Map_%D7%AA%D7%A6%D7%A4%D7%99%D7%AA_%D7%9E%D7%A4%D7%9C_%D7%9E%D7%99%D7%A6%D7%A8.jpeg/500px-Israel_Hiking_Map_%D7%AA%D7%A6%D7%A4%D7%99%D7%AA_%D7%9E%D7%A4%D7%9C_%D7%9E%D7%99%D7%A6%D7%A8.jpeg",
+  "credit": "Onzd · CC BY-SA 4.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Israel_Hiking_Map_%D7%AA%D7%A6%D7%A4%D7%99%D7%AA_%D7%9E%D7%A4%D7%9C_%D7%9E%D7%99%D7%A6%D7%A8.jpeg",
+  "distanceKm": 0.96
+ },
+ "seg:golan-trail-13": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/IHM_%D7%AA%D7%A6%D7%A4%D7%99%D7%AA_%D7%94%D7%A8_%D7%A0%D7%9E%D7%A8%D7%95%D7%9F.jpeg/960px-IHM_%D7%AA%D7%A6%D7%A4%D7%99%D7%AA_%D7%94%D7%A8_%D7%A0%D7%9E%D7%A8%D7%95%D7%9F.jpeg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/IHM_%D7%AA%D7%A6%D7%A4%D7%99%D7%AA_%D7%94%D7%A8_%D7%A0%D7%9E%D7%A8%D7%95%D7%9F.jpeg/500px-IHM_%D7%AA%D7%A6%D7%A4%D7%99%D7%AA_%D7%94%D7%A8_%D7%A0%D7%9E%D7%A8%D7%95%D7%9F.jpeg",
+  "credit": "zstadler · CC BY-SA 4.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:IHM_%D7%AA%D7%A6%D7%A4%D7%99%D7%AA_%D7%94%D7%A8_%D7%A0%D7%9E%D7%A8%D7%95%D7%9F.jpeg",
+  "distanceKm": 0.02
+ },
+ "seg:israel-national-trail-s16": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/ZikhronYaakovCarmelView3.jpg/960px-ZikhronYaakovCarmelView3.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/ZikhronYaakovCarmelView3.jpg/500px-ZikhronYaakovCarmelView3.jpg",
+  "credit": "כובש המלפפונים · CC BY-SA 4.0",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:ZikhronYaakovCarmelView3.jpg",
+  "distanceKm": 0.0
+ },
+ "seg:israel-national-trail-s22": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/IHM_%D7%9B%D7%9C%D7%A0%D7%99%D7%95%D7%AA_5.jpeg/960px-IHM_%D7%9B%D7%9C%D7%A0%D7%99%D7%95%D7%AA_5.jpeg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/IHM_%D7%9B%D7%9C%D7%A0%D7%99%D7%95%D7%AA_5.jpeg/500px-IHM_%D7%9B%D7%9C%D7%A0%D7%99%D7%95%D7%AA_5.jpeg",
+  "credit": "Yitzchak M · Public domain",
+  "ratio": 2.03,
+  "page": "https://commons.wikimedia.org/wiki/File:IHM_%D7%9B%D7%9C%D7%A0%D7%99%D7%95%D7%AA_5.jpeg",
+  "distanceKm": 0.2
+ },
+ "seg:osm-3734116-s3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Cave_on_Giv%27at_Ha-Izim%2C_Haifa_%28DSC0400%29.jpg/960px-Cave_on_Giv%27at_Ha-Izim%2C_Haifa_%28DSC0400%29.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Cave_on_Giv%27at_Ha-Izim%2C_Haifa_%28DSC0400%29.jpg/500px-Cave_on_Giv%27at_Ha-Izim%2C_Haifa_%28DSC0400%29.jpg",
+  "credit": "DmitTrix · CC BY 4.0",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:Cave_on_Giv%27at_Ha-Izim,_Haifa_%28DSC0400%29.jpg",
+  "distanceKm": 0.1
+ },
+ "seg:osm-7121629-s7": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/%D7%A7%D7%99%D7%91%D7%95%D7%A5_%D7%A0%D7%95%D7%95%D7%94_%D7%90%D7%99%D7%AA%D7%9F.jpg/960px-%D7%A7%D7%99%D7%91%D7%95%D7%A5_%D7%A0%D7%95%D7%95%D7%94_%D7%90%D7%99%D7%AA%D7%9F.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/%D7%A7%D7%99%D7%91%D7%95%D7%A5_%D7%A0%D7%95%D7%95%D7%94_%D7%90%D7%99%D7%AA%D7%9F.jpg/500px-%D7%A7%D7%99%D7%91%D7%95%D7%A5_%D7%A0%D7%95%D7%95%D7%94_%D7%90%D7%99%D7%AA%D7%9F.jpg",
+  "credit": "קיבוץ נווה איתן · CC BY-SA 4.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%A7%D7%99%D7%91%D7%95%D7%A5_%D7%A0%D7%95%D7%95%D7%94_%D7%90%D7%99%D7%AA%D7%9F.jpg",
+  "distanceKm": 1.24
+ },
+ "seg:osm-10816954-s1": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/%D7%98%D7%97%D7%A0%D7%AA_%D7%94%D7%A0%D7%96%D7%99%D7%A8%D7%99%D7%9D_%D7%91%D7%A0%D7%97%D7%9C_%D7%A6%D7%99%D7%A4%D7%95%D7%A8%D7%99.JPG/960px-%D7%98%D7%97%D7%A0%D7%AA_%D7%94%D7%A0%D7%96%D7%99%D7%A8%D7%99%D7%9D_%D7%91%D7%A0%D7%97%D7%9C_%D7%A6%D7%99%D7%A4%D7%95%D7%A8%D7%99.JPG",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/%D7%98%D7%97%D7%A0%D7%AA_%D7%94%D7%A0%D7%96%D7%99%D7%A8%D7%99%D7%9D_%D7%91%D7%A0%D7%97%D7%9C_%D7%A6%D7%99%D7%A4%D7%95%D7%A8%D7%99.JPG/500px-%D7%98%D7%97%D7%A0%D7%AA_%D7%94%D7%A0%D7%96%D7%99%D7%A8%D7%99%D7%9D_%D7%91%D7%A0%D7%97%D7%9C_%D7%A6%D7%99%D7%A4%D7%95%D7%A8%D7%99.JPG",
+  "credit": "Cesar Yeudkin · CC BY-SA 3.0",
+  "ratio": 1.494,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%98%D7%97%D7%A0%D7%AA_%D7%94%D7%A0%D7%96%D7%99%D7%A8%D7%99%D7%9D_%D7%91%D7%A0%D7%97%D7%9C_%D7%A6%D7%99%D7%A4%D7%95%D7%A8%D7%99.JPG",
+  "distanceKm": 0.11
+ },
+ "seg:osm-10816954-s2": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Israel_Hiking_Map_%D7%9E%D7%92%D7%93%D7%9C_%D7%AA%D7%A6%D7%A4%D7%99%D7%AA_%D7%A7%D7%A7%22%D7%9C.jpeg/960px-Israel_Hiking_Map_%D7%9E%D7%92%D7%93%D7%9C_%D7%AA%D7%A6%D7%A4%D7%99%D7%AA_%D7%A7%D7%A7%22%D7%9C.jpeg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Israel_Hiking_Map_%D7%9E%D7%92%D7%93%D7%9C_%D7%AA%D7%A6%D7%A4%D7%99%D7%AA_%D7%A7%D7%A7%22%D7%9C.jpeg/500px-Israel_Hiking_Map_%D7%9E%D7%92%D7%93%D7%9C_%D7%AA%D7%A6%D7%A4%D7%99%D7%AA_%D7%A7%D7%A7%22%D7%9C.jpeg",
+  "credit": "דותן דני · CC BY-SA 4.0",
+  "ratio": 1.525,
+  "page": "https://commons.wikimedia.org/wiki/File:Israel_Hiking_Map_%D7%9E%D7%92%D7%93%D7%9C_%D7%AA%D7%A6%D7%A4%D7%99%D7%AA_%D7%A7%D7%A7%22%D7%9C.jpeg",
+  "distanceKm": 0.19
+ },
+ "seg:osm-11518999-s2": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/124515_kfar_saba_gan_menashe_PikiWiki_Israel.jpg/960px-124515_kfar_saba_gan_menashe_PikiWiki_Israel.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/124515_kfar_saba_gan_menashe_PikiWiki_Israel.jpg/500px-124515_kfar_saba_gan_menashe_PikiWiki_Israel.jpg",
+  "credit": "israel zeller ישראל זלר · CC BY 2.5",
+  "ratio": 1.778,
+  "page": "https://commons.wikimedia.org/wiki/File:124515_kfar_saba_gan_menashe_PikiWiki_Israel.jpg",
+  "distanceKm": 1.66
+ },
+ "seg:osm-11518999-s5": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/105168_eucalyptus_grove_-_kfar_haim_PikiWiki_Israel.jpg/960px-105168_eucalyptus_grove_-_kfar_haim_PikiWiki_Israel.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/105168_eucalyptus_grove_-_kfar_haim_PikiWiki_Israel.jpg/500px-105168_eucalyptus_grove_-_kfar_haim_PikiWiki_Israel.jpg",
+  "credit": "סתיו קונשטיק · CC BY 2.5",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:105168_eucalyptus_grove_-_kfar_haim_PikiWiki_Israel.jpg",
+  "distanceKm": 0.93
+ },
+ "seg:osm-15787317-s2": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/94772_green_hills_nahal_hasofet_PikiWiki_Israel.jpg/960px-94772_green_hills_nahal_hasofet_PikiWiki_Israel.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/94772_green_hills_nahal_hasofet_PikiWiki_Israel.jpg/500px-94772_green_hills_nahal_hasofet_PikiWiki_Israel.jpg",
+  "credit": "דוידי ורדי · CC BY 2.5",
+  "ratio": 1.778,
+  "page": "https://commons.wikimedia.org/wiki/File:94772_green_hills_nahal_hasofet_PikiWiki_Israel.jpg",
+  "distanceKm": 0.79
+ },
+ "seg:osm-17752845-s3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/%D7%9E%D7%91%D7%A6%D7%A8_%D7%93%D7%98%D7%A8%D7%95%D7%90_-_%D7%90%D7%AA%D7%A8%D7%99_%D7%9E%D7%95%D7%A8%D7%A9%D7%AA_%D7%A2%D7%AA%D7%9C%D7%99%D7%AA_2016_%2813%29.jpg/960px-%D7%9E%D7%91%D7%A6%D7%A8_%D7%93%D7%98%D7%A8%D7%95%D7%90_-_%D7%90%D7%AA%D7%A8%D7%99_%D7%9E%D7%95%D7%A8%D7%A9%D7%AA_%D7%A2%D7%AA%D7%9C%D7%99%D7%AA_2016_%2813%29.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/%D7%9E%D7%91%D7%A6%D7%A8_%D7%93%D7%98%D7%A8%D7%95%D7%90_-_%D7%90%D7%AA%D7%A8%D7%99_%D7%9E%D7%95%D7%A8%D7%A9%D7%AA_%D7%A2%D7%AA%D7%9C%D7%99%D7%AA_2016_%2813%29.jpg/500px-%D7%9E%D7%91%D7%A6%D7%A8_%D7%93%D7%98%D7%A8%D7%95%D7%90_-_%D7%90%D7%AA%D7%A8%D7%99_%D7%9E%D7%95%D7%A8%D7%A9%D7%AA_%D7%A2%D7%AA%D7%9C%D7%99%D7%AA_2016_%2813%29.jpg",
+  "credit": "Chenspec · CC BY-SA 4.0",
+  "ratio": 1.497,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%9E%D7%91%D7%A6%D7%A8_%D7%93%D7%98%D7%A8%D7%95%D7%90_-_%D7%90%D7%AA%D7%A8%D7%99_%D7%9E%D7%95%D7%A8%D7%A9%D7%AA_%D7%A2%D7%AA%D7%9C%D7%99%D7%AA_2016_%2813%29.jpg",
+  "distanceKm": 0.04
+ },
+ "seg:osm-7121629-s2": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Tel_Bet_She%27an_and_Scythopolis_%286%29.JPG/960px-Tel_Bet_She%27an_and_Scythopolis_%286%29.JPG",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Tel_Bet_She%27an_and_Scythopolis_%286%29.JPG/500px-Tel_Bet_She%27an_and_Scythopolis_%286%29.JPG",
+  "credit": "Hanay · CC BY-SA 3.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Tel_Bet_She%27an_and_Scythopolis_%286%29.JPG",
+  "distanceKm": 0.28
+ },
+ "seg:osm-6148296-s5": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/ISR-2016-Makhtesh_Ramon-View_within_the_crater_01.jpg/960px-ISR-2016-Makhtesh_Ramon-View_within_the_crater_01.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/ISR-2016-Makhtesh_Ramon-View_within_the_crater_01.jpg/500px-ISR-2016-Makhtesh_Ramon-View_within_the_crater_01.jpg",
+  "credit": "Godot13 · CC BY-SA 4.0",
+  "ratio": 2.007,
+  "page": "https://commons.wikimedia.org/wiki/File:ISR-2016-Makhtesh_Ramon-View_within_the_crater_01.jpg",
+  "distanceKm": 1.08
+ },
+ "seg:osm-15787317-s5": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Jezreel_Valley_0673_%28520316951%29.jpg/960px-Jezreel_Valley_0673_%28520316951%29.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Jezreel_Valley_0673_%28520316951%29.jpg/500px-Jezreel_Valley_0673_%28520316951%29.jpg",
+  "credit": "James Emery from Douglasville, United States · CC BY 2.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Jezreel_Valley_0673_%28520316951%29.jpg",
+  "distanceKm": 1.12
+ },
+ "seg:israel-national-trail-s37": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Oh%2C_look%21_A_Nubian_Ibex%21_%28264256927%29.jpg/960px-Oh%2C_look%21_A_Nubian_Ibex%21_%28264256927%29.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Oh%2C_look%21_A_Nubian_Ibex%21_%28264256927%29.jpg/500px-Oh%2C_look%21_A_Nubian_Ibex%21_%28264256927%29.jpg",
+  "credit": "Amir Yalon from Ganei Tikva, Israel · CC BY-SA 2.0",
+  "ratio": 1.498,
+  "page": "https://commons.wikimedia.org/wiki/File:Oh,_look%21_A_Nubian_Ibex%21_%28264256927%29.jpg",
+  "distanceKm": 0.02
+ },
+ "seg:israel-national-trail-s45": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/IHM_%D7%A2%D7%9E%D7%95%D7%93_%D7%A1%D7%9C%D7%A2_2.jpeg/960px-IHM_%D7%A2%D7%9E%D7%95%D7%93_%D7%A1%D7%9C%D7%A2_2.jpeg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/IHM_%D7%A2%D7%9E%D7%95%D7%93_%D7%A1%D7%9C%D7%A2_2.jpeg/500px-IHM_%D7%A2%D7%9E%D7%95%D7%93_%D7%A1%D7%9C%D7%A2_2.jpeg",
+  "credit": "GorALexeY · Public domain",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:IHM_%D7%A2%D7%9E%D7%95%D7%93_%D7%A1%D7%9C%D7%A2_2.jpeg",
+  "distanceKm": 0.19
+ },
+ "seg:israel-national-trail-s7": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Har_Shammai_as_seen_on_the_way_down_to_nahal_amud_-_panoramio.jpg/960px-Har_Shammai_as_seen_on_the_way_down_to_nahal_amud_-_panoramio.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Har_Shammai_as_seen_on_the_way_down_to_nahal_amud_-_panoramio.jpg/500px-Har_Shammai_as_seen_on_the_way_down_to_nahal_amud_-_panoramio.jpg",
+  "credit": "yfrimer · CC BY-SA 3.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Har_Shammai_as_seen_on_the_way_down_to_nahal_amud_-_panoramio.jpg",
+  "distanceKm": 0.16
+ },
+ "seg:osm-6991124-s2": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/%D7%92%D7%A9%D7%A8_%D7%94%D7%A8%D7%9B%D7%91%D7%AA_%D7%94%D7%98%D7%95%D7%A8%D7%A7%D7%99_%D7%94%D7%99%D7%A9%D7%A0%D7%94_The_old_Turkish_railway_bridge.jpg/960px-%D7%92%D7%A9%D7%A8_%D7%94%D7%A8%D7%9B%D7%91%D7%AA_%D7%94%D7%98%D7%95%D7%A8%D7%A7%D7%99_%D7%94%D7%99%D7%A9%D7%A0%D7%94_The_old_Turkish_railway_bridge.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/%D7%92%D7%A9%D7%A8_%D7%94%D7%A8%D7%9B%D7%91%D7%AA_%D7%94%D7%98%D7%95%D7%A8%D7%A7%D7%99_%D7%94%D7%99%D7%A9%D7%A0%D7%94_The_old_Turkish_railway_bridge.jpg/500px-%D7%92%D7%A9%D7%A8_%D7%94%D7%A8%D7%9B%D7%91%D7%AA_%D7%94%D7%98%D7%95%D7%A8%D7%A7%D7%99_%D7%94%D7%99%D7%A9%D7%A0%D7%94_The_old_Turkish_railway_bridge.jpg",
+  "credit": "Roei alahedp · CC BY-SA 4.0",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%92%D7%A9%D7%A8_%D7%94%D7%A8%D7%9B%D7%91%D7%AA_%D7%94%D7%98%D7%95%D7%A8%D7%A7%D7%99_%D7%94%D7%99%D7%A9%D7%A0%D7%94_The_old_Turkish_railway_bridge.jpg",
+  "distanceKm": 0.1
+ },
+ "seg:israel-national-trail-s51": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/IHM_%D7%92%D7%91_%D7%A2%D7%A9%D7%A8%D7%95%D7%9F_4.jpeg/960px-IHM_%D7%92%D7%91_%D7%A2%D7%A9%D7%A8%D7%95%D7%9F_4.jpeg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/IHM_%D7%92%D7%91_%D7%A2%D7%A9%D7%A8%D7%95%D7%9F_4.jpeg/500px-IHM_%D7%92%D7%91_%D7%A2%D7%A9%D7%A8%D7%95%D7%9F_4.jpeg",
+  "credit": "GorALexeY · CC BY-SA 4.0",
+  "ratio": 1.501,
+  "page": "https://commons.wikimedia.org/wiki/File:IHM_%D7%92%D7%91_%D7%A2%D7%A9%D7%A8%D7%95%D7%9F_4.jpeg",
+  "distanceKm": 0.11
+ },
+ "seg:israel-national-trail-s55": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/102629_black_canyon%2C_eilat_mountains_PikiWiki_Israel.jpg/960px-102629_black_canyon%2C_eilat_mountains_PikiWiki_Israel.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/102629_black_canyon%2C_eilat_mountains_PikiWiki_Israel.jpg/500px-102629_black_canyon%2C_eilat_mountains_PikiWiki_Israel.jpg",
+  "credit": "אילן גיא · CC BY 2.5",
+  "ratio": 1.778,
+  "page": "https://commons.wikimedia.org/wiki/File:102629_black_canyon,_eilat_mountains_PikiWiki_Israel.jpg",
+  "distanceKm": 0.0
+ },
+ "seg:jerusalem-trail-s1": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Ein_Karem_%D7%A2%D7%99%D7%9F_%D7%9B%D7%A8%D7%9D_-_panoramio.jpg/960px-Ein_Karem_%D7%A2%D7%99%D7%9F_%D7%9B%D7%A8%D7%9D_-_panoramio.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Ein_Karem_%D7%A2%D7%99%D7%9F_%D7%9B%D7%A8%D7%9D_-_panoramio.jpg/500px-Ein_Karem_%D7%A2%D7%99%D7%9F_%D7%9B%D7%A8%D7%9D_-_panoramio.jpg",
+  "credit": "ekeidar · CC BY-SA 3.0",
+  "ratio": 1.6,
+  "page": "https://commons.wikimedia.org/wiki/File:Ein_Karem_%D7%A2%D7%99%D7%9F_%D7%9B%D7%A8%D7%9D_-_panoramio.jpg",
+  "distanceKm": 0.05
+ },
+ "seg:gospel-trail-s1": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/%D7%94%D7%A8_%D7%AA%D7%91%D7%95%D7%A8_%D7%91%D7%9E%D7%91%D7%98_%D7%9E%D7%93%D7%A8%D7%95%D7%9D_%D7%9E%D7%A2%D7%A8%D7%91.jpg/960px-%D7%94%D7%A8_%D7%AA%D7%91%D7%95%D7%A8_%D7%91%D7%9E%D7%91%D7%98_%D7%9E%D7%93%D7%A8%D7%95%D7%9D_%D7%9E%D7%A2%D7%A8%D7%91.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/%D7%94%D7%A8_%D7%AA%D7%91%D7%95%D7%A8_%D7%91%D7%9E%D7%91%D7%98_%D7%9E%D7%93%D7%A8%D7%95%D7%9D_%D7%9E%D7%A2%D7%A8%D7%91.jpg/500px-%D7%94%D7%A8_%D7%AA%D7%91%D7%95%D7%A8_%D7%91%D7%9E%D7%91%D7%98_%D7%9E%D7%93%D7%A8%D7%95%D7%9D_%D7%9E%D7%A2%D7%A8%D7%91.jpg",
+  "credit": "Noamdahary · CC BY-SA 4.0",
+  "ratio": 1.777,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%A8_%D7%AA%D7%91%D7%95%D7%A8_%D7%91%D7%9E%D7%91%D7%98_%D7%9E%D7%93%D7%A8%D7%95%D7%9D_%D7%9E%D7%A2%D7%A8%D7%91.jpg",
+  "distanceKm": 3.11
+ },
+ "seg:gospel-trail-s2": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/98585_tel_goval_PikiWiki_Israel.jpg/960px-98585_tel_goval_PikiWiki_Israel.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/98585_tel_goval_PikiWiki_Israel.jpg/500px-98585_tel_goval_PikiWiki_Israel.jpg",
+  "credit": "ישראל פרקר · CC BY 2.5",
+  "ratio": 1.641,
+  "page": "https://commons.wikimedia.org/wiki/File:98585_tel_goval_PikiWiki_Israel.jpg",
+  "distanceKm": 0.0
+ },
+ "seg:osm-3734116-s5": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Nahal_Kelah_2.jpg/960px-Nahal_Kelah_2.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Nahal_Kelah_2.jpg/500px-Nahal_Kelah_2.jpg",
+  "credit": "Gideon Pisanty ( Gidip ) גדעון פיזנטי · CC BY 3.0",
+  "ratio": 1.494,
+  "page": "https://commons.wikimedia.org/wiki/File:Nahal_Kelah_2.jpg",
+  "distanceKm": 0.88
+ },
+ "seg:osm-6148296-s4": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/IHM_%D7%94%D7%A8_%D7%A2%D7%99%D7%93%D7%95_2.jpeg/960px-IHM_%D7%94%D7%A8_%D7%A2%D7%99%D7%93%D7%95_2.jpeg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/IHM_%D7%94%D7%A8_%D7%A2%D7%99%D7%93%D7%95_2.jpeg/500px-IHM_%D7%94%D7%A8_%D7%A2%D7%99%D7%93%D7%95_2.jpeg",
+  "credit": "GorALexeY · CC BY-SA 4.0",
+  "ratio": 1.501,
+  "page": "https://commons.wikimedia.org/wiki/File:IHM_%D7%94%D7%A8_%D7%A2%D7%99%D7%93%D7%95_2.jpeg",
+  "distanceKm": 1.44
+ },
+ "seg:osm-6148296-s8": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/IHM_%D7%9E%D7%A2%D7%9C%D7%94_%D7%9E%D7%97%D7%9E%D7%9C.jpeg/960px-IHM_%D7%9E%D7%A2%D7%9C%D7%94_%D7%9E%D7%97%D7%9E%D7%9C.jpeg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/IHM_%D7%9E%D7%A2%D7%9C%D7%94_%D7%9E%D7%97%D7%9E%D7%9C.jpeg/500px-IHM_%D7%9E%D7%A2%D7%9C%D7%94_%D7%9E%D7%97%D7%9E%D7%9C.jpeg",
+  "credit": "zstadler · CC BY-SA 4.0",
+  "ratio": 1.814,
+  "page": "https://commons.wikimedia.org/wiki/File:IHM_%D7%9E%D7%A2%D7%9C%D7%94_%D7%9E%D7%97%D7%9E%D7%9C.jpeg",
+  "distanceKm": 0.21
+ },
+ "seg:osm-6991124-s3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/%D7%A9%D7%95%D7%97%D7%94_%D7%A2%D7%95%D7%AA%27%D7%9E%D7%90%D7%A0%D7%99%D7%AA_%D7%91%D7%90%D7%96%D7%95%D7%A8_%D7%91%D7%90%D7%A8_%D7%A9%D7%91%D7%A2.jpg/960px-%D7%A9%D7%95%D7%97%D7%94_%D7%A2%D7%95%D7%AA%27%D7%9E%D7%90%D7%A0%D7%99%D7%AA_%D7%91%D7%90%D7%96%D7%95%D7%A8_%D7%91%D7%90%D7%A8_%D7%A9%D7%91%D7%A2.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/%D7%A9%D7%95%D7%97%D7%94_%D7%A2%D7%95%D7%AA%27%D7%9E%D7%90%D7%A0%D7%99%D7%AA_%D7%91%D7%90%D7%96%D7%95%D7%A8_%D7%91%D7%90%D7%A8_%D7%A9%D7%91%D7%A2.jpg/500px-%D7%A9%D7%95%D7%97%D7%94_%D7%A2%D7%95%D7%AA%27%D7%9E%D7%90%D7%A0%D7%99%D7%AA_%D7%91%D7%90%D7%96%D7%95%D7%A8_%D7%91%D7%90%D7%A8_%D7%A9%D7%91%D7%A2.jpg",
+  "credit": "Shayshal2 · CC BY-SA 4.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%A9%D7%95%D7%97%D7%94_%D7%A2%D7%95%D7%AA%27%D7%9E%D7%90%D7%A0%D7%99%D7%AA_%D7%91%D7%90%D7%96%D7%95%D7%A8_%D7%91%D7%90%D7%A8_%D7%A9%D7%91%D7%A2.jpg",
+  "distanceKm": 0.26
+ },
+ "seg:osm-7121629-s4": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%B3%D0%BE%D1%80%D1%83_%D0%A4%D0%B0%D0%B2%D0%BE%D1%80_-_panoramio.jpg/960px-%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%B3%D0%BE%D1%80%D1%83_%D0%A4%D0%B0%D0%B2%D0%BE%D1%80_-_panoramio.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%B3%D0%BE%D1%80%D1%83_%D0%A4%D0%B0%D0%B2%D0%BE%D1%80_-_panoramio.jpg/500px-%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%B3%D0%BE%D1%80%D1%83_%D0%A4%D0%B0%D0%B2%D0%BE%D1%80_-_panoramio.jpg",
+  "credit": "Вячеслав Ребров · CC BY 3.0",
+  "ratio": 2.306,
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%B3%D0%BE%D1%80%D1%83_%D0%A4%D0%B0%D0%B2%D0%BE%D1%80_-_panoramio.jpg",
+  "distanceKm": 1.0
+ },
+ "seg:osm-10816954-s4": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%A5%D0%BE%D1%88%D0%B0%D0%B9%D1%8F_-_panoramio.jpg/960px-%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%A5%D0%BE%D1%88%D0%B0%D0%B9%D1%8F_-_panoramio.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%A5%D0%BE%D1%88%D0%B0%D0%B9%D1%8F_-_panoramio.jpg/500px-%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%A5%D0%BE%D1%88%D0%B0%D0%B9%D1%8F_-_panoramio.jpg",
+  "credit": "Вячеслав Ребров · CC BY 3.0",
+  "ratio": 2.238,
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%A5%D0%BE%D1%88%D0%B0%D0%B9%D1%8F_-_panoramio.jpg",
+  "distanceKm": 0.0
+ },
+ "seg:osm-364191-s2": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/IHM_%D7%A9%D7%91%D7%99%D7%9C_%D7%94%D7%A1%D7%A0%D7%94%D7%93%D7%A8%D7%99%D7%9F_1.jpeg/960px-IHM_%D7%A9%D7%91%D7%99%D7%9C_%D7%94%D7%A1%D7%A0%D7%94%D7%93%D7%A8%D7%99%D7%9F_1.jpeg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/IHM_%D7%A9%D7%91%D7%99%D7%9C_%D7%94%D7%A1%D7%A0%D7%94%D7%93%D7%A8%D7%99%D7%9F_1.jpeg/500px-IHM_%D7%A9%D7%91%D7%99%D7%9C_%D7%94%D7%A1%D7%A0%D7%94%D7%93%D7%A8%D7%99%D7%9F_1.jpeg",
+  "credit": "דותן דני · CC BY-SA 4.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:IHM_%D7%A9%D7%91%D7%99%D7%9C_%D7%94%D7%A1%D7%A0%D7%94%D7%93%D7%A8%D7%99%D7%9F_1.jpeg",
+  "distanceKm": 1.34
+ },
+ "seg:israel-national-trail-s28": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Hevel_Lakhish%2C_2022_-_Flickr_-_RG_in_TLV.jpg/960px-Hevel_Lakhish%2C_2022_-_Flickr_-_RG_in_TLV.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Hevel_Lakhish%2C_2022_-_Flickr_-_RG_in_TLV.jpg/500px-Hevel_Lakhish%2C_2022_-_Flickr_-_RG_in_TLV.jpg",
+  "credit": "RG in TLV · CC BY 2.0",
+  "ratio": 1.341,
+  "page": "https://commons.wikimedia.org/wiki/File:Hevel_Lakhish,_2022_-_Flickr_-_RG_in_TLV.jpg",
+  "distanceKm": 0.0
+ },
+ "seg:osm-15787317-s1": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/%D7%AA%D7%9C_%D7%9E%D7%92%D7%99%D7%93%D7%95.JPG/960px-%D7%AA%D7%9C_%D7%9E%D7%92%D7%99%D7%93%D7%95.JPG",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/%D7%AA%D7%9C_%D7%9E%D7%92%D7%99%D7%93%D7%95.JPG/500px-%D7%AA%D7%9C_%D7%9E%D7%92%D7%99%D7%93%D7%95.JPG",
+  "credit": "AVRAM GRAICER · CC BY-SA 3.0",
+  "ratio": 1.694,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%AA%D7%9C_%D7%9E%D7%92%D7%99%D7%93%D7%95.JPG",
+  "distanceKm": 0.16
+ },
+ "seg:osm-19769351-s3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Mapeak_Netofa_valley_lookout.jpeg/960px-Mapeak_Netofa_valley_lookout.jpeg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Mapeak_Netofa_valley_lookout.jpeg/500px-Mapeak_Netofa_valley_lookout.jpeg",
+  "credit": "Tsur Halamish · Public domain",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Mapeak_Netofa_valley_lookout.jpeg",
+  "distanceKm": 0.63
+ },
+ "seg:israel-national-trail-s29": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Lahav019.JPG/960px-Lahav019.JPG",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Lahav019.JPG/500px-Lahav019.JPG",
+  "credit": "Stéphanie Gromann · Attribution",
+  "ratio": 1.494,
+  "page": "https://commons.wikimedia.org/wiki/File:Lahav019.JPG",
+  "distanceKm": 0.77
+ },
+ "seg:osm-7121629-s10": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Ein_Hanatziv.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Ein_Hanatziv.jpg/500px-Ein_Hanatziv.jpg",
+  "credit": "Moshfeu · CC0",
+  "ratio": 1.781,
+  "page": "https://commons.wikimedia.org/wiki/File:Ein_Hanatziv.jpg",
+  "distanceKm": 0.36
  }
 }

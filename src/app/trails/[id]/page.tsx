@@ -9,6 +9,7 @@ import { Backpack } from "@/components/brand";
 import CompletionSheet from "@/components/CompletionSheet";
 import type { MapSelection } from "@/components/TrailMap";
 import TrailDetails from "@/components/TrailDetails";
+import Picture from "@/components/Picture";
 import { HeartButton } from "@/components/Heart";
 import { useProgress, useTrailData } from "@/lib/data";
 import { heightsOf, segmentGrade, trailGrade } from "@/lib/difficulty";
@@ -264,6 +265,11 @@ function SegmentRow({ trail, s, done, heading, picked, onPick }: { trail: Trail;
           }}
         >
           {body}
+          {s.photo && (
+            <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[16px] bg-sand max-[359px]:hidden">
+              <Picture photo={s.photo} alt="" sharp={false} />
+            </span>
+          )}
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-faint"><path d="M15 5l-7 7 7 7" /></svg>
         </Link>
       )}
