@@ -27,7 +27,7 @@ export default function AuthCard({ invited, badLink }: { invited?: boolean; badL
   return (
     <section className="relative mt-5 overflow-hidden rounded-[34px] tile-deep p-6">
       <Backpack size={112} className="absolute -left-4 -top-2 rotate-[-10deg]" />
-      <h2 className="max-w-[64%] text-[2rem] leading-[1.08] text-cream">{invited ? "חבר מחכה לכם" : "שומרים הכול"}</h2>
+      <h2 className="max-w-[64%] text-[2rem] leading-[1.08] text-cream">{invited ? "מוצ׳ילר מחכה לכם" : "שומרים הכול"}</h2>
       <p className="mb-6 mt-2 max-w-[64%] text-[15.5px] leading-snug text-cream/85">מספר טלפון, קוד קצר, ואתם בפנים.</p>
       <Quick m={m} />
       <PhoneForm />
@@ -115,9 +115,9 @@ function EmailCard({ invited, badLink, existingOnly, quick, onPhone }: { invited
   return (
     <section className="relative mt-5 overflow-hidden rounded-[34px] tile-deep p-6">
       <Backpack size={128} className="absolute -left-5 -top-3 rotate-[-10deg]" />
-      <h2 className="max-w-[62%] text-[2rem] leading-[1.08] text-cream">{invited ? "חבר מחכה לכם" : mode === "reset" ? "סיסמה חדשה" : "שומרים הכול"}</h2>
+      <h2 className="max-w-[62%] text-[2rem] leading-[1.08] text-cream">{invited ? "מוצ׳ילר מחכה לכם" : mode === "reset" ? "סיסמה חדשה" : "שומרים הכול"}</h2>
       <p className="mt-2 max-w-[64%] text-[15.5px] leading-snug text-cream/85">
-        {mode === "reset" ? "נשלח לכם קישור למייל." : "התחברו כדי לשמור את כל הטיולים ולראות כמה מוצ׳ילות החברים אספו."}
+        {mode === "reset" ? "נשלח לכם קישור למייל." : "התחברו כדי לשמור את כל הטיולים ולראות כמה אספו המוצ׳ילרים שלכם."}
       </p>
 
       {mode !== "reset" && quick}
@@ -188,7 +188,7 @@ export function AskName() {
       }}
     >
       <h2 className="text-[1.9rem] leading-tight text-cream">איך לקרוא לכם?</h2>
-      <p className="mt-1.5 text-[15.5px] text-cream/85">כך החברים יזהו אתכם.</p>
+      <p className="mt-1.5 text-[15.5px] text-cream/85">כך המוצ׳ילרים יזהו אתכם.</p>
       <input required maxLength={40} autoComplete="nickname" aria-label="שם" className="field mt-4 !min-h-[52px] !bg-cream" placeholder="שם" value={name} onChange={(e) => setName(e.target.value)} />
       {err && <p className="mt-2.5 rounded-2xl bg-cream px-4 py-3 text-[14.5px] font-semibold text-danger" role="alert">השמירה נכשלה. נסו שוב.</p>}
       <button className="btn btn-primary mt-2.5 min-h-[54px] w-full text-[1.05rem]" disabled={busy}>

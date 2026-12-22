@@ -314,9 +314,9 @@ export async function friendCards(): Promise<FriendCard[]> {
 export type RequestResult = "sent" | "accepted" | "not-found" | "self" | "exists";
 export const REQUEST_TEXT: Record<RequestResult, string> = {
   sent: "הבקשה נשלחה. ברגע שיאשרו, הדרכון שלהם יופיע כאן.",
-  accepted: "אתם חברים!",
-  exists: "כבר יש ביניכם בקשה או חברות.",
-  self: "זה הקישור שלכם. שלחו אותו לחברים.",
+  accepted: "אתם מוצ׳ילרים!",
+  exists: "כבר יש ביניכם בקשה, או שאתם כבר מוצ׳ילרים.",
+  self: "זה הקישור שלכם. שלחו אותו למוצ׳ילרים שלכם.",
   "not-found": "לא מצאנו מישהו עם הכינוי הזה.",
 };
 export async function requestFriend(handle: string): Promise<RequestResult> {
@@ -384,7 +384,7 @@ export async function roomDetails(roomId: string): Promise<{ room: Room; members
   return {
     room: room as Room,
     members: ids.map((id) => ({ user_id: id, profile: P.get(id) ?? null, stats: S.get(id) ?? null })),
-    activities: ((acts as SharedActivity[] | null) ?? []).map((a) => ({ ...a, who: P.get(a.user_id)?.display_name || "חבר/ה" })),
+    activities: ((acts as SharedActivity[] | null) ?? []).map((a) => ({ ...a, who: P.get(a.user_id)?.display_name || "מוצ׳ילר/ית" })),
   };
 }
 

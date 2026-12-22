@@ -29,12 +29,12 @@ export default function RoomPage() {
     <div className="max-w-2xl mx-auto">
       <header className="tile-sky text-slate rounded-b-[34px] px-[var(--page-x)] pt-[calc(var(--safe-top)+1.25rem)] lg:pt-8 pb-6 lg:rounded-b-[28px]">
         <Link href="/social" className="text-[14px] font-bold text-slate/65 min-h-[44px] inline-flex items-center">
-          חברים וחדרים
+          מוצ׳ילרים וחדרים
         </Link>
         {q.loading ? (
           <div className="mt-2 h-10 w-40 rounded-xl bg-white/60" />
         ) : !d ? (
-          <p className="mt-2">החדר לא נמצא, או שאינכם חברים בו.</p>
+          <p className="mt-2">החדר לא נמצא, או שאתם לא חלק ממנו.</p>
         ) : (
           <>
             <h1 className="text-[2.2rem] leading-tight">{d.room.name}</h1>
@@ -64,7 +64,7 @@ export default function RoomPage() {
       {d && (
         <div className="px-[var(--page-x)] lg:px-8">
           <section className="mt-6">
-            <h2 className="text-[1.45rem] text-slate">חברי החדר ({d.members.length})</h2>
+            <h2 className="text-[1.45rem] text-slate">מוצ׳ילרים בחדר ({d.members.length})</h2>
             <ul className="mt-3 grid gap-2">
               {[...d.members]
                 .sort((a, b) => (b.stats?.total_points ?? -1) - (a.stats?.total_points ?? -1))
