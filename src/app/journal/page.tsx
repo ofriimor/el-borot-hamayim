@@ -44,7 +44,7 @@ export default function JournalPage() {
     return [...m.entries()];
   }, [hikes]);
 
-  if (!activities.length) return <Empty photos={[...(data?.covers ?? []), ...trails.flatMap((t) => (t.kind !== "local" && t.photo ? [t.photo] : []))].slice(0, 3)} />;
+  if (!activities.length) return <Empty photos={[...(data?.covers ?? []), ...trails.flatMap((t) => (t.kind !== "local" && t.photo ? [t.photo] : []))].slice(0, 4)} />;
 
   const totalKm = hikes.reduce((x, h) => x + (h.km ?? 0), 0);
   return (
@@ -67,12 +67,12 @@ export default function JournalPage() {
         </div>
         <div className="flex flex-col justify-between rounded-[26px] bg-olive p-4 text-white">
           <div className="num text-[2rem] leading-none">{hikes.length.toLocaleString("he-IL")}</div>
-          <div className="text-[14px] text-white/85">{hikes.length === 1 ? "טיול" : "טיולים"}</div>
+          <div className="text-[14px] font-semibold text-white">{hikes.length === 1 ? "טיול" : "טיולים"}</div>
         </div>
         <Link href="/profile" className="relative flex flex-col justify-between overflow-hidden rounded-[26px] bg-red p-4 text-white">
           <Backpack size={64} className="absolute -bottom-2 -left-2 rotate-[-10deg]" />
           <div className="num text-[2rem] leading-none">{progress.totalPoints.toLocaleString("he-IL")}</div>
-          <div className="text-[14px] text-white/90">מוצ׳ילות</div>
+          <div className="text-[14px] font-semibold text-white">מוצ׳ילות</div>
         </Link>
       </section>
 
@@ -140,11 +140,12 @@ function Empty({ photos }: { photos: Photo[] }) {
       <section className="mt-5 overflow-hidden rounded-[34px] tile-deep px-6 pb-6 pt-9">
         <div className="relative mx-auto h-[210px] max-w-[320px]" aria-hidden="true">
           {[
-            { r: 8, x: "52%", y: 26 },
-            { r: -9, x: "0%", y: 18 },
-            { r: -1, x: "25%", y: 0 },
+            { r: 9, x: "57%", y: 34 },
+            { r: -10, x: "-3%", y: 30 },
+            { r: 4, x: "38%", y: 6 },
+            { r: -4, x: "15%", y: 0 },
           ].map((p, i) => (
-            <span key={i} className="absolute block h-[176px] w-[50%] overflow-hidden rounded-[20px] border-[5px] border-cream bg-olive shadow-[0_18px_30px_-14px_rgba(0,0,0,.6)]" style={{ insetInlineStart: p.x, top: p.y, transform: `rotate(${p.r}deg)` }}>
+            <span key={i} className="absolute block h-[172px] w-[46%] overflow-hidden rounded-[20px] border-[5px] border-cream bg-olive shadow-[0_18px_30px_-14px_rgba(0,0,0,.6)]" style={{ insetInlineStart: p.x, top: p.y, transform: `rotate(${p.r}deg)` }}>
               {photos[i] && <Picture photo={photos[i]} alt="" eager />}
             </span>
           ))}

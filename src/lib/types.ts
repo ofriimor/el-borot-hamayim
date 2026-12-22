@@ -6,9 +6,15 @@ export type Region =
   | "coast"
   | "jerusalem"
   | "shfela"
+  | "deadsea"
   | "negev"
   | "arava"
   | "national";
+
+/** A painted trail mark by its middle stripe; the Israel and Golan trails have their own. null: no marking. */
+export type MarkKey = "red" | "blue" | "green" | "black" | "orange" | "purple" | "int" | "golan" | null;
+/** One stretch of a route in walking order: [marking, km]. */
+export type FlowPart = [MarkKey, number];
 
 export type Line = [number, number][];
 export type BBox = [number, number, number, number];
@@ -44,7 +50,17 @@ export interface Segment {
   kmQuality?: "official" | "geometry" | "estimate";
   photo?: Photo | null;
   hgt?: Heights | null;
+  region?: Region;
+  /** Names of the two ends. */
+  from?: string;
+  to?: string;
+  /** What is on the way: [kind, name, km from the start]. */
+  way?: [WayKind, string, number][];
+  /** Mapped drinking-water taps; past a handful they are counted here and not listed. */
+  taps?: number;
+  safety?: string;
 }
+export type WayKind = "spring" | "pool" | "fall" | "peak" | "cave" | "beach" | "view" | "camp" | "museum" | "site" | "water";
 
 export interface Official {
   distanceKm: number | null;
@@ -71,12 +87,19 @@ export interface Trail {
   official: Official;
   sources: Source[];
   safety: string | null;
-  osm: { id: number; name: string | null; network: string | null } | null;
+  /** `id` also names the route's line file. */
+  osm: { id: number | string; name: string | null; network: string | null } | null;
   computedKm: number | null;
   bbox: BBox | null;
   lines: Line[];
   segmentsNote: string | null;
   segments: Segment[];
+  /** Set when this is one segment of a long trail shown as a route (lib/segmentTrail.ts). */
+  part?: { of: string; n: number; total: number };
+  way?: Segment["way"];
+  taps?: number;
+  /** Before a long trail was divided, all of it was one record under this id. Old journals still use it. */
+  wholeId?: string;
   verifiedAt: string;
   /** First point of the imported line (or null). */
   start?: [number, number] | null;
@@ -100,10 +123,15 @@ export interface Trail {
   startKind?: "access" | "start" | "onroute" | null;
   /** Far end of a linear route, from the mapped geometry. Loops have none. */
   end?: [number, number] | null;
-  /** Description written by mappers in OpenStreetMap (Hebrew only). */
+  /** A line or two about the route, in our own words. */
   description?: string | null;
-  /** Summary of the route's own Hebrew Wikipedia article, with its source (CC BY-SA). */
-  wiki?: { t: string; src: string } | null;
+  /** The markings you follow, in walking order. */
+  flow?: FlowPart[] | null;
+  /** Other ways to walk the same place (trail ids). */
+  variants?: string[];
+  /** Only part of the trail is marked on the ground or mapped. */
+  partial?: { mapped: number; of: number; note?: string } | null;
+  dogs?: boolean;
   /** Light outline for thumbnails and low-zoom display. */
   shape?: Line[] | null;
   /** Ids of duplicate records merged into this one. */
@@ -128,7 +156,7 @@ export interface Photo {
 
 /** Compact record for a marked local route; its line is fetched on demand. */
 export interface LocalRoute {
-  id: number;
+  id: number | string;
   n: string;
   c: [number, number];
   km: number | null;
@@ -145,35 +173,22 @@ export interface LocalRoute {
   hgt?: Heights | null;
   reg?: Region;
   dup?: number[];
-  /** v1 legacy fields */
-  en?: string | null;
-  col?: string | null;
-  img?: string | null;
   e?: [number, number] | null;
   d?: string | null;
-  w?: { t: string; src: string } | null;
-}
-
-export interface IngestReport {
-  generatedAt: string;
-  source: string;
-  license: string;
-  ok: boolean;
-  endpoint: string | null;
-  osmRelations: number;
-  catalogMatched: { id: string; osm: { id: number; name: string | null } | null }[];
-  catalogUnmatched: { id: string }[];
-  notImported: { nameHe: string; reason: string }[];
-  routes: number;
-  segments: number;
-  segmentsWithGeometry: number;
-  error: string | null;
+  fl?: FlowPart[];
+  var?: string[];
+  /** Published grade, seasons, starting point and safety note. */
+  df?: Difficulty;
+  se?: string[];
+  st?: string;
+  sf?: string;
+  /** Dogs are allowed. */
+  dog?: 0 | 1;
 }
 
 export interface TrailData {
   demo: boolean;
   version?: string;
-  report: IngestReport;
   trails: Trail[];
   local?: LocalRoute[];
   /** Three views of the country for the empty journal. */

@@ -23,6 +23,7 @@ export function labelActivity(a: Activity, index: Map<string, SegmentIndexEntry>
   if (trailIds.length > 1) return { trail: entries[0].trail, title: a.title || `${trailIds.length} מסלולים`, sub: entries.map((e) => e.trail.nameHe).slice(0, 3).join(" · ") };
   const t = entries[0].trail;
   if (t.segments.length === 1) return { trail: t, title: t.nameHe, sub: null };
+  if (entries.some((e) => e.all)) return { trail: t, title: t.nameHe, sub: null };
   if (entries.length === 1) return { trail: t, title: t.nameHe, sub: `מקטע ${entries[0].seg.n} · ${entries[0].seg.nameHe}` };
   if (entries.length === t.segments.length) return { trail: t, title: t.nameHe, sub: null };
   const ns = entries.map((e) => e.seg.n).sort((x, y) => x - y);

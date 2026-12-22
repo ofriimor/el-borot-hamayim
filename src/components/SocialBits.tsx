@@ -1,4 +1,5 @@
 "use client";
+import { avatarSrc } from "@/lib/avatars";
 import { REGION_LABEL } from "@/lib/data";
 import { formatKm } from "@/lib/geo";
 import { REGION_TONE } from "@/lib/regions";
@@ -7,17 +8,10 @@ import type { SharedActivity, Stats } from "@/lib/social";
 import type { Region } from "@/lib/types";
 import { Backpack } from "./brand";
 
-const TONES = ["#D34C5B", "#7E906A", "#253C40", "#9A6A44", "#3E7596"];
-
-export function Avatar({ name, url, size = 44 }: { name: string; url: string | null; size?: number }) {
-  if (url)
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={url} alt="" className="shrink-0 rounded-full object-cover" style={{ width: size, height: size }} />;
-  return (
-    <span className="grid shrink-0 place-items-center rounded-full font-display font-extrabold text-white" style={{ width: size, height: size, fontSize: size * 0.42, background: TONES[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % TONES.length] }} aria-hidden="true">
-      {name.trim().charAt(0) || "?"}
-    </span>
-  );
+/** A person's photo, or the portrait dealt to them. The name is always written next to it, so it is decorative. */
+export function Avatar({ id, url, size = 44 }: { id: string; url: string | null; size?: number }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={avatarSrc(url, id)} alt="" width={size} height={size} className="shrink-0 rounded-full object-cover" style={{ width: size, height: size }} />;
 }
 
 /** Regions by routes walked, on a dark tile. */

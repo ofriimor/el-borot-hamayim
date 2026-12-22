@@ -10,6 +10,7 @@ import { formatKm } from "@/lib/geo";
 import { heDate } from "@/lib/shareCard";
 import { friendCards, useSession, type FriendCard } from "@/lib/social";
 import { regionTotals } from "@/lib/sync";
+import InstallRow from "@/components/InstallRow";
 import AvatarPicker from "@/components/AvatarPicker";
 import CountryDots from "@/components/CountryDots";
 import { useAppState } from "@/lib/store";
@@ -31,7 +32,7 @@ export default function ProfilePage() {
   return (
     <div className="max-w-3xl mx-auto px-[var(--page-x)] lg:px-8 pt-[calc(var(--safe-top)+1.25rem)] lg:pt-8">
       <header className="flex items-center gap-3">
-        <AvatarPicker name={name} url={session.profile?.avatar_url ?? null} />
+        <AvatarPicker userId={session.user?.id} url={session.profile?.avatar_url ?? null} />
         <div className="min-w-0 flex-1">
           <h1 className="text-[2rem] leading-none text-slate">הדרכון</h1>
           <p className="mt-1 truncate text-[14px] text-mute">{name}</p>
@@ -106,6 +107,8 @@ export default function ProfilePage() {
         </div>
       </section>
 
+      <InstallRow />
+
       {/* How backpacks are counted — explained once, here, instead of on every route */}
       <details className="group mt-8 card px-5 py-1">
         <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between text-[16px] font-semibold text-slate">
@@ -122,6 +125,10 @@ export default function ProfilePage() {
             נתוני המסלולים מ־OpenStreetMap, הגבהים ממודל גובה לווייני.{" "}
             <Link href="/credits" className="underline underline-offset-4">
               מקורות ותודות
+            </Link>
+            {" · "}
+            <Link href="/privacy" className="underline underline-offset-4">
+              מה אנחנו שומרים
             </Link>
           </p>
         </div>
@@ -165,7 +172,7 @@ function FriendsRow() {
         <Link href="/social" className="flex min-h-[76px] items-center gap-3.5 rounded-[24px] bg-olive px-5 py-3 text-white shadow-[0_12px_24px_-16px_rgba(126,144,106,.9)]">
           <span className="min-w-0 flex-1">
             <span className="block text-[16.5px] font-bold">{session.user ? "הזמינו חברים" : "התחברו"}</span>
-            <span className="mt-0.5 block text-[13.5px] text-white/85">{session.user ? "וראו כמה מוצ׳ילות הם אספו" : "לשמור הכול ולראות כמה מוצ׳ילות החברים אספו"}</span>
+            <span className="mt-0.5 block text-[13.5px] text-white">{session.user ? "וראו כמה מוצ׳ילות הם אספו" : "לשמור הכול ולראות כמה מוצ׳ילות החברים אספו"}</span>
           </span>
           {Arrow}
         </Link>
@@ -181,7 +188,7 @@ function FriendsRow() {
             {friends.map((f) => (
               <li key={f.friendship_id} className="shrink-0">
                 <Link href={`/social/p/${f.other}`} className="flex w-[72px] flex-col items-center">
-                  <Avatar name={f.display_name} url={f.avatar_url} size={60} />
+                  <Avatar id={f.other} url={f.avatar_url} size={60} />
                   <span className="mt-1.5 w-full truncate text-center text-[13px] font-semibold text-slate">{f.display_name || "חבר/ה"}</span>
                   {f.total_points != null && (
                     <span className="flex items-center gap-0.5">

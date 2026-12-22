@@ -9,15 +9,15 @@
 
 ## Map
 - `TrailMap` → MapLibre (WebGL2) or `FallbackMap` (Leaflet + OSM raster) when WebGL2 is missing or the style fails, with a retry.
-- Two states: `todo` (Eugenia Red) / `done` (Galilee Green). Clusters sum `done` via `clusterProperties`; fully done clusters turn green, mixed clusters get a green core sized by the done share.
+- The map opens with start points only: one per day route and one per segment, red until walked and green after. Nearby points gather into clusters. A line is drawn once its trail is chosen.
 - On the map screen only search (with filters inside it) and the backpack counter float; the sheet has peek/half/full with drag, flick velocity and spring settle.
 
 ## Data and scoring
 - Difficulty (`src/lib/difficulty.ts`): a published grade wins; otherwise effort km = distance + climb / 100. Four grades: under 8, 8–16, 16–25, 25 and up. It measures effort only, not exposure or water.
-- Climb: elevation profiles sampled along each line (`scripts/lib/elevation.mjs`), summed per segment and per trail. An official total replaces the computed one when it exists.
-- The Golan Trail is cut into its 13 official segments at catalogued boundary points (`scripts/lib/split.mjs`, by Rani Giterman).
-- Build-time pipeline `scripts/ingest.mjs` (OSM, Wikimedia, OpenTopoData) → `public/data/trails.json` + per-route geometry; committed snapshots in `data/snapshot/` when sources are down.
-- New per-route fields: `end` (linear routes), `description` (OSM `description:he`), `wiki` (Hebrew Wikipedia summary + link), fragments under 300 m excluded and reported.
+- Data is compiled ahead of time by `scripts/compile` and committed in `data/compiled`; `scripts/publish-data.mjs` copies it to `public/data` before a build. No network at build time.
+- `trails.json` holds every trail with light lines; the exact line of a day route or a segment is in `geo/<id>.json` and `geo/seg-<segment id>.json`, loaded when its page opens.
+- **Segments**: each of the long trails is divided. `/trails/[id]/[n]` shows one as a route of its own through `segmentTrail()`, so the day-route components are reused, and `/walk/[id]/[n]` follows it. Rules for each trail's division are at the top of `scripts/compile/segments.py`.
+- A trail that used to be one record keeps that id in `wholeId`. Old journal entries with it count as all its segments, with the backpacks they earned then.
 - Scoring v3 (`src/lib/rewards.ts`): `(km×5 + estHours×6 + gain/50) × terrain`; provisional when data is missing; awards stored on the activity with inputs and version; first completion only.
 - Completion: `CompletionSheet` (date, optional duration/notes/photos, expected reward, whole-trail mode). Journal naming in `src/lib/journal.ts` — the segment is the unit of completion.
 

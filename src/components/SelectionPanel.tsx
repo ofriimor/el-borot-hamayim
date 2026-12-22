@@ -7,11 +7,12 @@ import { formatKm } from "@/lib/geo";
 import { potentialPoints, scoreFor, segmentKm } from "@/lib/rewards";
 import { heightsOf, segmentGrade, trailGrade } from "@/lib/difficulty";
 import { DifficultyTag } from "./Difficulty";
-import { durationText, gainFact, hoursText, splitFact } from "@/lib/trailFacts";
+import { durationText, gainFact, hoursText, splitFact, trailMinutes } from "@/lib/trailFacts";
+import { segmentTrail } from "@/lib/segmentTrail";
 import type { Trail } from "@/lib/types";
 import { usePhotoTone } from "@/lib/photoTone";
 import { Blaze, regionText, TrailArt } from "./bits";
-import TrailDetails, { trailLoop } from "./TrailDetails";
+import TrailDetails from "./TrailDetails";
 import { HeartButton } from "./Heart";
 import { Backpack } from "./brand";
 import CompletionSheet from "./CompletionSheet";
@@ -44,8 +45,9 @@ export default function SelectionPanel({
   const km = seg && !single ? segmentKm(seg, trail) : trailKm(trail);
   const diff = seg ? segmentGrade(seg, trail) : trailGrade(trail);
   const gain = (seg && !single ? heightsOf(trail, seg)?.gain : gainFact(trail)?.m) ?? null;
-  const hours = seg ? scoreFor(seg, trail).hours : trail.segments.reduce((a, s) => a + scoreFor(s, trail).hours, 0);
+  const hours = single ? (trailMinutes(trail) ?? 0) / 60 : seg ? scoreFor(seg, trail).hours : trail.segments.reduce((a, s) => a + scoreFor(s, trail).hours, 0);
   const photoTrail = seg && !single && seg.photo ? { ...trail, photo: seg.photo } : trail;
+  const view = seg && !single ? segmentTrail(trail, seg) : trail;
   const [recording, setRecording] = useState(false);
 
   const tone = usePhotoTone(photoTrail.photo?.small ?? photoTrail.photo?.url);
@@ -54,7 +56,7 @@ export default function SelectionPanel({
     <div className="pb-6 sheet-in">
       {/* The photo runs behind the title, numbers and actions, dissolving into its own tone and then into the sheet. */}
       <div className="relative -mt-5 overflow-hidden" style={{ background: tone, transition: "background-color .6s ease" }}>
-        <TrailArt t={photoTrail} className="zoom-settle absolute inset-x-0 top-0 h-[min(78vw,400px)] w-full" eager blaze={false} />
+        <TrailArt t={photoTrail} className="zoom-settle absolute inset-x-0 top-0 h-[min(78vw,400px)] w-full" eager blaze={false} tone={photoTrail.photo ? undefined : { bg: "#253C40", fg: "#C6E3F1" }} />
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-[min(78vw,400px)]"
           style={{
@@ -71,20 +73,20 @@ export default function SelectionPanel({
         <div className="settle relative px-4 pt-[min(48vw,250px)] pb-5 text-white">
           {seg && !single && (
             <p className="text-[13px] font-semibold text-white/80">
-              מקטע {seg.n} · {seg.nameHe}
+              {trail.nameHe} · מקטע {seg.n}
             </p>
           )}
-          <h2 className="text-[1.75rem] leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,.35)] line-clamp-2">{trail.nameHe}</h2>
+          <h2 className="text-[1.75rem] leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,.35)] line-clamp-2">{view.nameHe}</h2>
           <div className="mt-1 flex items-center gap-2 text-[13px] text-white/85">
             <Blaze t={trail} className="h-3 w-[18px]" />
-            <span className="truncate">{regionText(trail)}</span>
+            <span className="truncate">{regionText(view)}</span>
             {diff && <span className="shrink-0 rounded-full bg-white/15 px-2.5 py-0.5 text-[12px] font-semibold text-white backdrop-blur"><DifficultyTag grade={diff} light /></span>}
           </div>
 
           <dl className="mt-4 grid grid-cols-3 rounded-[20px] bg-white/12 py-3 text-center backdrop-blur-md shadow-[inset_0_0_0_1px_rgba(255,255,255,.18)]">
             <Fact label="אורך" value={km != null ? `${estimate ? "~" : ""}${formatKm(km, km < 20 ? 1 : 0)}` : "—"} unit="ק״מ" />
             <Fact label="עלייה" value={gain != null ? gain.toLocaleString("he-IL") : "—"} unit={gain != null ? "מ׳" : ""} />
-            <Fact label="זמן משוער" value={(seg && !single ? hoursText(hours) : durationText(trail)) ?? hoursText(hours) ?? "—"} />
+            <Fact label="זמן משוער" value={durationText(view) ?? hoursText(hours) ?? "—"} />
           </dl>
           {loadingLine && <p className="mt-2 px-1 text-[12px] text-white/70">טוען את קו המסלול…</p>}
 
@@ -102,7 +104,12 @@ export default function SelectionPanel({
                 {done ? "רישום טיול חוזר" : "סימון שעשיתי"}
               </button>
             )}
-            <HeartButton trailId={trail.id} className={seg ? "" : "flex-1"} />
+            {!seg && (
+              <Link href={`/trails/${trail.id}`} className="btn btn-primary min-h-[52px] flex-1">
+                לכל {trail.segments.length} המקטעים
+              </Link>
+            )}
+            <HeartButton trailId={trail.id} />
           </div>
         </div>
       </div>
@@ -131,9 +138,9 @@ export default function SelectionPanel({
           כל המקטעים של {trail.nameHe}
         </button>
       )}
-      <TrailDetails trail={trail} loop={trailLoop(trail)} />
-      <Link href={`/trails/${trail.id}`} className="btn btn-dark mt-7 flex min-h-[52px] w-full text-[15px]">
-        מפה מלאה ומקטעים
+      <TrailDetails trail={view} trails={trails} />
+      <Link href={`/trails/${view.id}`} className="btn btn-dark mt-7 flex min-h-[52px] w-full text-[15px]">
+        {seg && !single ? "לעמוד המקטע" : single ? "לעמוד המסלול" : "לעמוד השביל"}
       </Link>
       </div>
       {recording && seg && <CompletionSheet trail={trail} trails={trails} segmentIds={[seg.id]} completed={progress.completedSegments} onClose={() => setRecording(false)} />}

@@ -20,8 +20,10 @@
 
 | | |
 |---|---|
-| **המפה** | כ־300 מסלולים מסומנים, מקטעי שבילים ארוכים, שנצבעים לפי מה שהלכתם. |
-| **עמוד מסלול** | אורך, סך העלייה, זמן ודרגת קושי, פרופיל גובה שאפשר להחליק עליו, וניווט לנקודת ההתחלה. |
+| **המפה** | נקודת התחלה לכל מסלול ולכל מקטע, ירוקה אחרי שהלכתם. הקו נפתח בבחירה. |
+| **מסלולי יום** | 241 מסלולים: אורך, עלייה, זמן, דרגת קושי, קווי או מעגלי, סדר הסימונים לאורך הדרך וניווט להתחלה. |
+| **שבילים ארוכים** | 18 שבילים ובהם שביל ישראל, מחולקים ל־142 מקטעים. לכל מקטע עמוד מלא כמו למסלול יום, עם מה שיש בדרך: מעיינות, תצפיות, חניוני לילה ומים. |
+| **לכו לפי הצבע** | בזמן ההליכה כל המסך הופך לסימון שצריך לחפש עכשיו, ומתחלף יחד עם השביל. עובד גם בלי רשת. |
 | **היומן** | ציר זמן של הטיולים, וכרטיס מוכן לסטורי, לפוסט או לריבוע. |
 | **הדרכון** | מוצ׳ילות, ק״מ, אזורים ושישה הישגים. |
 | **חברים** | קישור הזמנה אחד, והדרכון של כל אחד: כמה מוצ׳ילות אסף, כמה ק״מ הלך ובאילו אזורים. |
@@ -32,9 +34,11 @@
 
 ```mermaid
 flowchart RL
-  OSM[(OpenStreetMap)] -->|ingest.mjs בזמן build| DATA[מסלולים, מקטעים<br/>וגבהים]
-  DEM[(מודל גבהים)] --> DATA
-  WC[(Wikimedia Commons)] -->|geo-photos.mjs| DATA
+  OSM[(OpenStreetMap)] --> CMP[scripts/compile<br/>הצלבה, מדידה, חלוקה]
+  DEM[(SRTM · גבהים)] --> CMP
+  PUB[(פרסומים רשמיים)] --> CMP
+  CMP --> DATA[data/compiled<br/>שמור במאגר]
+  WC[(Wikimedia Commons)] --> DATA
   DATA --> APP[Next.js 15 · React 19<br/>Vercel]
   TILES[(OpenFreeMap)] --> APP
   APP <--> LOCAL[(המכשיר<br/>יומן · תמונות · GPS)]
@@ -43,11 +47,11 @@ flowchart RL
 
 | שכבה | מה ואיך |
 |---|---|
-| **נתוני מסלולים** | `scripts/ingest.mjs` רץ לפני כל build ושולף מ־OpenStreetMap את מסלולי ההליכה המסומנים בישראל. כפילויות, שברים ושבילי אופניים מסוננים. אם המקור לא זמין, נעשה שימוש בעותק השמור ב־`data/snapshot`. |
-| **עלייה וגובה** | דגימת גבהים לאורך כל קו, וסיכום העלייה לכל מקטע ולכל השביל. נתון רשמי, כשיש כזה, גובר על החישוב. |
+| **נתוני מסלולים** | נבנו מראש ב־`scripts/compile`, נבדקו ונשמרו ב־`data/compiled`. ה־build רק מעתיק אותם ולא מוריד דבר. על מה כל מסלול נשען, ומה הושמט ולמה: `data/compiled/checked.json`. |
+| **עלייה וגובה** | נמדדים לאורך כל קו, לכל מסלול ולכל מקטע. |
 | **מפה** | MapLibre GL עם אריחי וקטור של OpenFreeMap. ללא WebGL נטען Leaflet. |
 | **היומן** | נשמר קודם כול במכשיר. למי שמחובר נשמר גם גיבוי פרטי שרק הוא יכול לקרוא. תמונות ומסלולי GPS לא עולים לשרת. |
-| **חברתי** | Supabase. כניסה עם אימייל, ועם קוד ב־SMS ברגע שמחברים ספק הודעות. חברים רואים סיכומים בלבד. |
+| **חברתי** | Supabase. כניסה עם אימייל וסיסמה, עם טביעת אצבע או זיהוי פנים (passkey) ועם Google, לפי מה שמופעל בפרויקט. חברים רואים סיכומים בלבד. |
 | **אבטחה** | Row Level Security והרשאות מצומצמות בכל טבלה אישית, ו־Content Security Policy באתר. |
 
 ### דרגות קושי
@@ -69,7 +73,6 @@ flowchart RL
 ```bash
 npm install
 cp .env.example .env.local   # פרטי Supabase, לא חובה
-npm run ingest               # נתוני המסלולים
 npm run dev
 ```
 
@@ -77,7 +80,7 @@ npm run dev
 |---|---|
 | `npm test` | בדיקות (Vitest) |
 | `npm run typecheck` · `npm run lint` | בדיקת טיפוסים וסגנון |
-| `npm run build` | בניית production, כולל משיכת הנתונים |
+| `npm run build` | בניית production |
 
 כל push ל־`main` נבדק ב־GitHub Actions ונפרס אוטומטית ב־Vercel.
 
@@ -87,12 +90,12 @@ npm run dev
 
 ## מקורות ורישיונות
 
-מסלולים © תורמי [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL) · מפה [OpenFreeMap](https://openfreemap.org) / OpenMapTiles · תמונות [Wikimedia Commons](https://commons.wikimedia.org) ברישיונות פתוחים · תיאורים מוויקיפדיה (CC BY-SA) · ספרות [Montserrat](https://github.com/JulietaUla/Montserrat) (SIL OFL). הקרדיט לכל צילום מופיע ב[עמוד הקרדיטים](https://el-borot-hamayim.vercel.app/credits).
+מסלולים © תורמי [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL) · מפה [OpenFreeMap](https://openfreemap.org) / OpenMapTiles · תמונות [Wikimedia Commons](https://commons.wikimedia.org) ברישיונות פתוחים · ספרות [Montserrat](https://github.com/JulietaUla/Montserrat) (SIL OFL). הקרדיט לכל צילום מופיע ב[עמוד הקרדיטים](https://el-borot-hamayim.vercel.app/credits).
 
 תודה ל־Rani Giterman על חלוקת שביל הגולן למקטעים ועל רעיון פרופיל הגובה ([#1](https://github.com/ofriimor/el-borot-hamayim/pull/1)).
 
 ---
 
-<sub>© אופרי מור</sub>
+<sub>© עופרי מור</sub>
 
 </div>

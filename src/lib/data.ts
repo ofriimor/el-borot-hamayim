@@ -1,7 +1,8 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
-import { getGeo, getKnownKm, useGeoVersion } from "./geometry";
-import type { Activity, LocalRoute, Region, Trail, TrailData } from "./types";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { getGeo, useGeoVersion } from "./geometry";
+import { MARKS } from "./marks";
+import type { Activity, LocalRoute, Region, Segment, Trail, TrailData } from "./types";
 import { buildLedger, type RewardTx, type SegmentIndexEntry, segmentKm } from "./rewards";
 
 let cache: TrailData | null = null;
@@ -21,35 +22,23 @@ export function loadTrails(): Promise<TrailData> {
   return inflight;
 }
 
-export function regionOfPoint([lon, lat]: [number, number]): Region {
-  if (lat > 32.7 && lon > 35.62) return "golan";
-  if (lat > 32.75) return "galilee";
-  if (lat > 32.3 && lon >= 35.05) return "valleys";
-  if (lat > 31.85 && lon < 35.05) return "coast";
-  if (lat > 31.6 && lon >= 35.0) return "jerusalem";
-  if (lat > 31.15) return "shfela";
-  if (lat > 30.0) return "negev";
-  return "arava";
-}
-
-const LEGACY_COL: Record<string, string> = { red: "#DA525D", blue: "#3E7CB1", green: "#4E8A3E", black: "#2A2F31", orange: "#E08A2B", purple: "#8B5CB8", yellow: "#E6B422" };
-const LEGACY_HE: Record<string, string> = { red: "אדום", blue: "כחול", green: "ירוק", black: "שחור", orange: "כתום", purple: "סגול", yellow: "צהוב" };
-
 export function localToTrail(l: LocalRoute): Trail {
   const g = getGeo(l.id);
-  const km = g?.km ?? l.km ?? getKnownKm(l.id) ?? null;
-  const marking = l.mk ?? (l.col && LEGACY_COL[l.col] ? { s: ["#FFFFFF", LEGACY_COL[l.col], "#FFFFFF"], he: `לבן-${LEGACY_HE[l.col]}-לבן` } : null);
+  const km = l.km ?? g?.km ?? null;
   const multiDay = (km ?? 0) > 30;
+  // The marking shown on small cards: the one you follow for most of the way.
+  const main = l.fl?.filter(([m]) => m).sort((a, b) => b[1] - a[1])[0]?.[0];
+  const marking = main ? { s: MARKS[main].s, he: MARKS[main].he } : l.mk ?? null;
   return {
     id: `osm-${l.id}`,
     nameHe: l.n,
-    nameEn: l.en ?? null,
+    nameEn: null,
     kind: multiDay ? "regional" : "local",
     curated: false,
-    region: l.reg ?? regionOfPoint(l.c),
-    official: { distanceKm: null, circular: l.rt ? true : null },
+    region: l.reg ?? null,
+    official: { distanceKm: null, circular: !!l.rt, difficulty: l.df ?? null, seasons: l.se ?? null, start: l.st?.replace(/"/g, "״") ?? null },
     sources: [],
-    safety: null,
+    safety: l.sf ?? null,
     osm: { id: l.id, name: l.n, network: "lwn" },
     computedKm: km,
     bbox: g?.bbox ?? l.bbox ?? null,
@@ -73,11 +62,9 @@ export function localToTrail(l: LocalRoute): Trail {
     verifiedAt: "",
     start: l.sk ? l.c : null,
     startKind: l.sk ?? null,
-    end: l.e ?? null,
+    end: l.rt ? null : l.e ?? null,
     description: l.d ?? null,
-    wiki: l.w ?? null,
     center: l.c,
-    // Legacy (v1) images carried no licence or author and were not vetted — not shown.
     photo: l.photo ?? null,
     lazy: true,
     marking,
@@ -87,19 +74,27 @@ export function localToTrail(l: LocalRoute): Trail {
     hgt: l.hgt ?? null,
     shape: l.shape ?? null,
     aliases: (l.dup ?? []).map((d) => `osm-${d}-1`),
+    flow: l.fl ?? null,
+    variants: l.var ?? [],
+    dogs: l.dog === 1,
   };
 }
-
-/** Same rule as the build pipeline: vehicle, jeep and bike routes are not walking routes. */
-export const NOT_WALKING = /(רכב|ג['׳]?יפ|4x4|אופני|רכיבה|סינגל|טרקטורון|atv|mtb|bike|cycl)/i;
 
 /** All trails: long-distance/regional with full geometry, plus every marked local route. */
 export function useTrailData() {
   const [data, setData] = useState<TrailData | null>(cache);
   const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const retry = useCallback(() => (setError(null), setAttempt((n) => n + 1)), []);
   const geoVersion = useGeoVersion();
+  // Back online: try again by itself.
   useEffect(() => {
-    if (cache) return;
+    if (!error) return;
+    addEventListener("online", retry);
+    return () => removeEventListener("online", retry);
+  }, [error, retry]);
+  useEffect(() => {
+    if (cache) return setData(cache);
     let alive = true;
     loadTrails()
       .then((d) => alive && setData(d))
@@ -107,15 +102,25 @@ export function useTrailData() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [attempt]);
   const merged = useMemo<TrailData | null>(() => {
     if (!data) return null;
-    const main = data.trails.map((t) => ({ ...t, start: t.start ?? t.lines[0]?.[0] ?? null }));
-    return { ...data, trails: [...main, ...(data.local ?? []).filter((l) => !NOT_WALKING.test(l.n)).map(localToTrail)] };
+    // A divided trail keeps its line in its segments.
+    const main = data.trails.map((t) => {
+      const lines = t.lines.length ? t.lines : t.segments.flatMap((s) => s.lines);
+      return { ...t, lines, start: t.start ?? lines[0]?.[0] ?? null };
+    });
+    return { ...data, trails: [...main, ...(data.local ?? []).map(localToTrail)] };
     // geoVersion re-merges when a route's line finishes loading
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, geoVersion]);
-  return { data: merged, error, loading: !data && !error };
+  return { data: merged, error, loading: !data && !error, retry };
+}
+
+/** The undivided trail as one segment, for hikes recorded before it was divided. */
+function wholeOf(t: Trail): Segment {
+  const km = t.official.distanceKm ?? t.computedKm;
+  return { id: t.wholeId!, n: 0, nameHe: "השביל כולו", difficulty: t.official.difficulty ?? null, difficultyNote: null, officialKm: t.official.distanceKm, computedKm: km, lines: t.lines, bbox: t.bbox, geometrySource: "osm-relation", kmQuality: "geometry", hgt: t.hgt ?? null };
 }
 
 export function buildIndex(trails: Trail[]): Map<string, SegmentIndexEntry> {
@@ -124,21 +129,12 @@ export function buildIndex(trails: Trail[]): Map<string, SegmentIndexEntry> {
     for (const s of t.segments) m.set(s.id, { seg: s, trail: t });
     // merged duplicate records keep pointing at the surviving route
     if (t.segments.length === 1) for (const a of t.aliases ?? []) if (!m.has(a)) m.set(a, { seg: t.segments[0], trail: t });
+    if (t.wholeId) m.set(t.wholeId, { seg: wholeOf(t), trail: t, all: t.segments });
   }
   return m;
 }
 
-export const REGION_LABEL: Record<Region, string> = {
-  golan: "רמת הגולן והחרמון",
-  galilee: "הגליל והכרמל",
-  valleys: "העמקים",
-  coast: "החוף והשרון",
-  jerusalem: "ירושלים והרי יהודה",
-  shfela: "השפלה וצפון הנגב",
-  negev: "הנגב",
-  arava: "הערבה ואילת",
-  national: "לאורך הארץ",
-};
+export { REGION_NAMES as REGION_LABEL } from "./regions";
 
 export interface Progress {
   ledger: RewardTx[];

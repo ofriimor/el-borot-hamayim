@@ -19,7 +19,7 @@ export default function CreditsPage() {
 
   return (
     <div className="max-w-3xl mx-auto px-[var(--page-x)] lg:px-8 pt-[calc(var(--safe-top)+1.25rem)] lg:pt-8">
-      <Link href="/profile" className="text-[14px] font-semibold text-slate/70">
+      <Link href="/profile" className="inline-flex min-h-[44px] items-center text-[14px] font-semibold text-slate">
         → הדרכון
       </Link>
       <h1 className="mt-3 text-[2rem] leading-none text-slate">קרדיטים</h1>
@@ -39,13 +39,13 @@ export default function CreditsPage() {
           <a className="link" href="https://openmaptiles.org" target="_blank" rel="noreferrer">
             OpenMapTiles
           </a>
-          . תיאורי שבילים מוויקיפדיה ברישיון CC BY-SA.
+          .
         </p>
       </section>
 
       <section className="mt-4 card p-5">
         <h2 className="text-[1.1rem] text-slate">צילומים</h2>
-        <p className="mt-1 text-[13.5px] text-mute">כל התמונות מ־Wikimedia Commons, ברישיונות פתוחים. הספרות בגופן: Montserrat, ברישיון SIL OFL.</p>
+        <p className="mt-1 text-[13.5px] text-mute">כל התמונות מ־Wikimedia Commons, ברישיונות פתוחים. הספרות בגופן: Montserrat, ברישיון SIL OFL. האיורים של נעמי שמר לפי צילום מהארכיון שלה, הספרייה הלאומית.</p>
         <ul className="mt-3 divide-y divide-rule">
           {photos.map(({ photo, name }) => (
             <li key={photo.url} className="py-2.5 text-[13.5px]">

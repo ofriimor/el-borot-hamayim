@@ -38,6 +38,8 @@ interface Props {
   interactive?: boolean;
   showControls?: boolean;
   showPoints?: boolean;
+  /** The browsing map: only starting points, and the line of the route you picked. */
+  pointsOnly?: boolean;
   className?: string;
   /** Show only routes the user has started or completed. */
   onlyCompleted?: boolean;
@@ -78,8 +80,6 @@ function summerStyle(style: maplibregl.StyleSpecification): maplibregl.StyleSpec
   return style;
 }
 
-const statusColour: maplibregl.ExpressionSpecification = ["match", ["get", "status"], "done", STATUS_COLOUR.done, STATUS_COLOUR.todo];
-
 export default function TrailMap(props: Props) {
   const [mode, setMode] = useState<"probe" | "vector" | "fallback">("probe");
   const [reason, setReason] = useState<string | null>(null);
@@ -108,6 +108,7 @@ export default function TrailMap(props: Props) {
           focus={props.focus}
           onlyMine={props.onlyCompleted}
           showPoints={props.showPoints}
+          pointsOnly={props.pointsOnly}
           endpoints={props.endpoints}
           reason={reason}
           onRetry={() => (hasWebGL2() ? setMode("vector") : setReason("המכשיר עדיין לא תומך במפה המלאה — מוצגת מפה בסיסית"))}
@@ -143,6 +144,7 @@ function VectorMap({
   interactive = true,
   showControls = false,
   showPoints = true,
+  pointsOnly = false,
   className = "",
   onlyCompleted = false,
   fitPadding = { top: 40, bottom: 40, left: 40, right: 40 },
@@ -160,8 +162,13 @@ function VectorMap({
   const cb = useRef({ onSelect, onViewChange, onFail });
   cb.current = { onSelect, onViewChange, onFail };
 
-  const lines = useMemo(() => lineFeatures(trails, completed, onlyCompleted), [trails, completed, onlyCompleted]);
-  const points = useMemo(() => (showPoints ? pointFeatures(trails, completed, onlyCompleted) : { type: "FeatureCollection" as const, features: [] }), [trails, completed, showPoints, onlyCompleted]);
+  const picked = selection?.trailId ?? null;
+  const lines = useMemo(() => lineFeatures(pointsOnly ? trails.filter((t) => t.id === picked) : trails, completed, onlyCompleted), [trails, completed, onlyCompleted, pointsOnly, picked]);
+  const points = useMemo(() => {
+    const f = showPoints ? pointFeatures(trails, completed, onlyCompleted).features : [];
+    const of = (s: string) => ({ type: "FeatureCollection" as const, features: f.filter((x) => x.properties!.status === s) });
+    return { todo: of("todo"), done: of("done") };
+  }, [trails, completed, showPoints, onlyCompleted]);
 
   useEffect(() => {
     if (!ref.current) return;
@@ -215,64 +222,32 @@ function VectorMap({
 
       map.addSource("trails", { type: "geojson", data: lines });
       const width = (thin: number, thick: number): maplibregl.ExpressionSpecification => ["interpolate", ["linear"], ["zoom"], 7, thin, 13, thick];
-      const visible: maplibregl.FilterSpecification = ["any", ["==", ["get", "outline"], 0], [">=", ["zoom"], 9]];
-      map.addLayer({ id: "trails-casing", type: "line", source: "trails", filter: visible, layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#FFFFFF", "line-opacity": 0.85, "line-width": width(2.6, 7) } });
-      map.addLayer({ id: "trails-line", type: "line", source: "trails", filter: visible, layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": statusColour, "line-opacity": ["interpolate", ["linear"], ["zoom"], 6, 0.75, 11, 1], "line-width": width(1.4, 4) } });
-      map.addLayer({ id: "trails-glow", type: "line", source: "trails", filter: ["==", ["get", "segId"], "__none__"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#FFFFFF", "line-width": width(7, 13), "line-opacity": 0.95 } });
-      map.addLayer({ id: "trails-selected", type: "line", source: "trails", filter: ["==", ["get", "segId"], "__none__"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": SELECTED_COLOUR, "line-width": width(3.6, 7) } });
-      map.addLayer({ id: "trails-hit", type: "line", source: "trails", paint: { "line-color": "#000", "line-opacity": 0, "line-width": 20 } });
+      const round = { "line-cap": "round", "line-join": "round" } as const;
+      map.addLayer({ id: "trails-casing", type: "line", source: "trails", layout: round, paint: { "line-color": "#FFFFFF", "line-width": width(6, 11), "line-opacity": 0.95 } });
+      map.addLayer({ id: "trails-line", type: "line", source: "trails", layout: round, paint: { "line-color": ["get", "c"], "line-width": width(3, 6) } });
+      map.addLayer({ id: "trails-hit", type: "line", source: "trails", paint: { "line-color": "#000", "line-opacity": 0, "line-width": 22 } });
 
-      map.addSource("points", {
-        type: "geojson",
-        data: points,
-        cluster: true,
-        clusterRadius: 38,
-        clusterMaxZoom: 10,
-        clusterProperties: { done: ["+", ["case", ["==", ["get", "status"], "done"], 1, 0]] },
-      });
+      map.addSource("points", { type: "geojson", data: points.todo, cluster: true, clusterRadius: 38, clusterMaxZoom: 10 });
       map.addLayer({
         id: "clusters",
         type: "circle",
         source: "points",
         filter: ["has", "point_count"],
         paint: {
-          // Green when every route inside is complete; otherwise red.
-          "circle-color": ["case", ["==", ["get", "done"], ["get", "point_count"]], STATUS_COLOUR.done, STATUS_COLOUR.todo],
+          "circle-color": STATUS_COLOUR.todo,
           "circle-radius": ["step", ["get", "point_count"], 11, 10, 13, 50, 16, 200, 19],
           "circle-stroke-color": "#FFFFFF",
           "circle-stroke-width": 2,
           "circle-opacity": 0.92,
         },
       });
-      // Mixed clusters: a green core in proportion to how much is done — partial, without a legend.
-      map.addLayer({
-        id: "cluster-done",
-        type: "circle",
-        source: "points",
-        filter: ["all", ["has", "point_count"], [">", ["get", "done"], 0], ["<", ["get", "done"], ["get", "point_count"]]],
-        paint: {
-          "circle-color": STATUS_COLOUR.done,
-          "circle-radius": ["*", ["step", ["get", "point_count"], 11, 10, 13, 50, 16, 200, 19], ["max", 0.35, ["sqrt", ["/", ["get", "done"], ["get", "point_count"]]]]],
-          "circle-stroke-color": "#FFFFFF",
-          "circle-stroke-width": 1,
-        },
-      });
       map.addLayer({ id: "cluster-count", type: "symbol", source: "points", filter: ["has", "point_count"], layout: { "text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Bold"], "text-size": 11.5, "text-allow-overlap": true }, paint: { "text-color": "#FFFFFF", "text-halo-color": "rgba(0,0,0,.15)", "text-halo-width": 0.6 } });
-      map.addLayer({
-        id: "point",
-        type: "circle",
-        source: "points",
-        filter: ["!", ["has", "point_count"]],
-        paint: {
-          "circle-color": statusColour,
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 7, ["case", ["==", ["get", "major"], 1], 5.5, 4], 14, ["case", ["==", ["get", "major"], 1], 8, 6.5]],
-          "circle-stroke-color": "#FFFFFF",
-          "circle-stroke-width": 2,
-        },
-      });
-      map.addLayer({ id: "point-selected", type: "circle", source: "points", filter: ["==", ["get", "trailId"], "__none__"], paint: { "circle-color": SELECTED_COLOUR, "circle-radius": 9, "circle-stroke-color": "#FFFFFF", "circle-stroke-width": 3 } });
-
-      map.addSource("ends", { type: "geojson", data: endsGeo(endpoints) });
+      const dot = (k: number): maplibregl.ExpressionSpecification => ["interpolate", ["linear"], ["zoom"], 7, ["case", ["==", ["get", "major"], 1], 5.5 + k, 4 + k], 14, ["case", ["==", ["get", "major"], 1], 8 + k, 6.5 + k]];
+      map.addLayer({ id: "point", type: "circle", source: "points", filter: ["!", ["has", "point_count"]], paint: { "circle-color": STATUS_COLOUR.todo, "circle-radius": dot(0), "circle-stroke-color": "#FFFFFF", "circle-stroke-width": 2 } });
+      // What you walked is never folded into a group: always its own green point, on top, at every zoom.
+      map.addSource("points-done", { type: "geojson", data: points.done });
+      map.addLayer({ id: "point-done", type: "circle", source: "points-done", paint: { "circle-color": STATUS_COLOUR.done, "circle-radius": dot(2.5), "circle-stroke-color": "#FFFFFF", "circle-stroke-width": 2.5 } });
+      map.addSource("ends", { type: "geojson", data: ends });
       map.addLayer({ id: "ends", type: "circle", source: "ends", paint: { "circle-radius": 7, "circle-color": ["match", ["get", "k"], "end", "#253C40", "#FFFFFF"], "circle-stroke-color": "#253C40", "circle-stroke-width": 3 } });
       map.addLayer({ id: "ends-label", type: "symbol", source: "ends", layout: { "text-field": ["get", "l"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-offset": [0, 1.4], "text-anchor": "top" }, paint: { "text-color": "#253C40", "text-halo-color": "#FFFFFF", "text-halo-width": 1.6 } });
 
@@ -283,22 +258,22 @@ function VectorMap({
         const pick = (trailId: string, segId: string | null) => cb.current.onSelect?.({ trailId, segmentId: segId || null });
         map.on("click", "trails-hit", (e) => {
           const p = e.features?.[0]?.properties as { trailId: string; segId: string } | undefined;
+          if (p && !map.queryRenderedFeatures(e.point, { layers: ["point", "point-done"] }).length) pick(p.trailId, p.segId);
+        });
+        map.on("click", ["point", "point-done"], (e) => {
+          const p = e.features?.[0]?.properties as { trailId: string; segId: string } | undefined;
           if (p) pick(p.trailId, p.segId);
         });
-        map.on("click", "point", (e) => {
-          const p = e.features?.[0]?.properties as { trailId: string } | undefined;
-          if (p) pick(p.trailId, null);
-        });
-        map.on("click", ["clusters", "cluster-done"], async (e) => {
+        map.on("click", "clusters", async (e) => {
           const f = e.features?.[0];
           if (!f) return;
           const zoom = await (map.getSource("points") as GeoJSONSource).getClusterExpansionZoom(f.properties!.cluster_id);
           map.easeTo({ center: (f.geometry as GeoJSON.Point).coordinates as [number, number], zoom: zoom + 0.3, duration: 600 });
         });
         map.on("click", (e) => {
-          if (!map.queryRenderedFeatures(e.point, { layers: ["trails-hit", "point", "clusters", "cluster-done"] }).length) cb.current.onSelect?.({ trailId: null, segmentId: null });
+          if (!map.queryRenderedFeatures(e.point, { layers: ["trails-hit", "point", "point-done", "clusters"] }).length) cb.current.onSelect?.({ trailId: null, segmentId: null });
         });
-        for (const layer of ["trails-hit", "point", "clusters", "cluster-done"]) {
+        for (const layer of ["trails-hit", "point", "point-done", "clusters"]) {
           map.on("mouseenter", layer, () => (map.getCanvas().style.cursor = "pointer"));
           map.on("mouseleave", layer, () => (map.getCanvas().style.cursor = ""));
         }
@@ -323,18 +298,24 @@ function VectorMap({
     if (ready) (mapRef.current?.getSource("trails") as GeoJSONSource | undefined)?.setData(lines);
   }, [lines, ready]);
   useEffect(() => {
-    if (ready) (mapRef.current?.getSource("points") as GeoJSONSource | undefined)?.setData(points);
+    if (!ready) return;
+    (mapRef.current?.getSource("points") as GeoJSONSource | undefined)?.setData(points.todo);
+    (mapRef.current?.getSource("points-done") as GeoJSONSource | undefined)?.setData(points.done);
   }, [points, ready]);
+  const ends = useMemo(() => endsGeo(endpoints), [endpoints?.start?.[0], endpoints?.start?.[1], endpoints?.end?.[0], endpoints?.end?.[1]]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (ready) (mapRef.current?.getSource("ends") as GeoJSONSource | undefined)?.setData(ends);
+  }, [ends, ready]);
 
   useEffect(() => {
     const m = mapRef.current;
     if (!ready || !m) return;
-    const s = selection;
-    const f: maplibregl.FilterSpecification = !s?.trailId ? ["==", ["get", "segId"], "__none__"] : s.segmentId ? ["==", ["get", "segId"], s.segmentId] : ["==", ["get", "trailId"], s.trailId];
-    m.setFilter("trails-selected", f);
-    m.setFilter("trails-glow", f);
-    m.setFilter("point-selected", ["==", ["get", "trailId"], s?.trailId ?? "__none__"]);
-  }, [selection, ready]);
+    // One segment picked: the rest of the trail steps back.
+    const seg = selection?.segmentId;
+    const on = seg && lines.features.length > 1 ? (["case", ["==", ["get", "segId"], seg], 1, 0.28] as maplibregl.ExpressionSpecification) : 1;
+    m.setPaintProperty("trails-line", "line-opacity", on);
+    m.setPaintProperty("trails-casing", "line-opacity", on);
+  }, [selection, ready, lines]);
 
   useEffect(() => {
     const m = mapRef.current;

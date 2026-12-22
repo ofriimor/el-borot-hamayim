@@ -5,8 +5,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useAppState, useHydrated } from "@/lib/store";
 import { LogoMark } from "./brand";
 import AchievementToast from "./AchievementToast";
+import Signature from "./Signature";
 import Onboarding from "./Onboarding";
 import Splash from "./Splash";
+import { useSoftNav } from "@/lib/openTrail";
 import dynamic from "next/dynamic";
 
 const Sync = dynamic(() => import("./Sync"), { ssr: false });
@@ -17,8 +19,26 @@ const NAV = [
   { href: "/", label: "המפה", match: (p: string) => p === "/" },
   { href: "/trails", label: "השבילים", match: (p: string) => p.startsWith("/trails") },
   { href: "/journal", label: "היומן", match: (p: string) => p.startsWith("/journal") },
-  { href: "/profile", label: "הדרכון", match: (p: string) => p.startsWith("/profile") || p.startsWith("/social") || p.startsWith("/credits") },
+  { href: "/profile", label: "הדרכון", match: (p: string) => p.startsWith("/profile") || p.startsWith("/social") || p.startsWith("/credits") || p.startsWith("/privacy") },
 ];
+
+/**
+ * The first visit runs before the service worker does, so the parts loaded on demand (the map above all) would be
+ * missing without a network. Once things are quiet, load them and tell the worker to keep whatever this visit used.
+ */
+function keepForOffline() {
+  if (!("serviceWorker" in navigator) || process.env.NODE_ENV !== "production") return;
+  const t = setTimeout(async () => {
+    await Promise.all([import("./MapScreen"), import("./TrailMap"), import("./Sync")]).catch(() => {});
+    const reg = await navigator.serviceWorker.ready.catch(() => null);
+    const used = performance.getEntriesByType("resource").map((e) => e.name).filter((u) => u.startsWith(`${location.origin}/_next/static/`) || u.startsWith(`${location.origin}/maplibre/`));
+    reg?.active?.postMessage({ keep: [...new Set(used)] });
+  }, 4000);
+  return () => clearTimeout(t);
+}
+
+/** The main screens end with the signature; the map has it at the end of its list. */
+const SIGNED = new Set(["/trails", "/journal", "/profile"]);
 
 const SPLASH_KEY = "ebh:splash-seen";
 
@@ -37,6 +57,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       setSplash(true);
     }
     if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") navigator.serviceWorker.register("/sw.js").catch(() => {});
+    return keepForOffline();
   }, []);
   const [mapOpened, setMapOpened] = useState(path === "/");
   if (path === "/" && !mapOpened) setMapOpened(true);
@@ -68,10 +89,19 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           </header>
 
           {/* Every scrolling screen clears the bottom bar so its last item stays reachable; the map docks to it itself. */}
-          {mapOpened && <MapScreen active={path === "/"} />}
-          <main key={path} className={path === "/" ? "" : "page-bottom lg:pt-16"}>
-            {children}
-          </main>
+          {mapOpened && (
+            <div role={path === "/" ? "main" : undefined}>
+              <MapScreen active={path === "/"} />
+            </div>
+          )}
+          {path === "/" ? (
+            <div data-path="/">{children}</div>
+          ) : (
+            <main key={path} data-path={path} className="page-bottom flex min-h-dvh flex-col lg:pt-16">
+              <div className="w-full flex-1">{children}</div>
+              {SIGNED.has(path) && <Signature />}
+            </main>
+          )}
 
           {/* Mobile: a full-width bar docked to the bottom edge, above the home indicator */}
           <nav aria-label="ניווט ראשי" className="lg:hidden tabbar glass z-nav">
@@ -92,6 +122,7 @@ function NavTabs({ path }: { path: string }) {
   const routeActive = Math.max(0, NAV.findIndex((n) => n.match(path)));
   const [active, setActive] = useState(routeActive);
   const drop = useRef<HTMLLIElement>(null);
+  const go = useSoftNav();
   const shown = useRef(routeActive);
 
   const moveTo = useCallback((i: number) => {
@@ -132,8 +163,13 @@ function NavTabs({ path }: { path: string }) {
             href={n.href}
             aria-current={i === active ? "page" : undefined}
             onPointerDown={() => moveTo(i)}
-            onClick={() => moveTo(i)}
-            className={`flex h-full items-center justify-center text-[15px] lg:text-[14px] font-semibold transition-colors duration-200 ${i === active ? "text-white" : "text-slate/75 hover:text-slate"}`}
+            onClick={(e) => {
+              moveTo(i);
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || n.href === path) return;
+              e.preventDefault();
+              go(n.href, i > routeActive ? "left" : "right");
+            }}
+            className={`flex h-full items-center justify-center text-[15px] lg:text-[14px] font-semibold transition-colors duration-200 ${i === active ? "text-white" : "text-slate/85 hover:text-slate"}`}
           >
             {n.label}
           </Link>

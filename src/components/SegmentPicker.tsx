@@ -24,6 +24,7 @@ export default function SegmentPicker({
   const byId = useMemo(() => {
     const m = new Map<string, { trail: Trail; name: string }>();
     for (const t of trails) for (const s of t.segments) m.set(s.id, { trail: t, name: t.segments.length > 1 ? `${t.nameHe} · ${s.n}. ${s.nameHe}` : t.nameHe });
+    for (const t of trails) if (t.wholeId) m.set(t.wholeId, { trail: t, name: t.nameHe });
     return m;
   }, [trails]);
 

@@ -58,7 +58,7 @@ const PALETTES: Record<string, { sky: string; sun: string; layers: string[] }> =
 };
 
 export function paletteForRegion(region: string | null | undefined): keyof typeof PALETTES {
-  if (region === "negev" || region === "arava") return "desert";
+  if (region === "deadsea" || region === "negev" || region === "arava") return "desert";
   if (region === "golan" || region === "galilee") return "north";
   if (region === "national") return "dusk";
   return "center";
