@@ -321,43 +321,48 @@ textarea:focus-visible {
 }
 
 /* ---------- Splash ---------- */
-.sp { position: fixed; inset: 0; --line: 43dvh; --t: 1.45s; --d: .6s; --e: cubic-bezier(.5,0,.18,1); --tile: 440px; transition: transform .7s cubic-bezier(.6,0,.2,1); }
-.sp > * { position: absolute; inset: 0; display: block; }
-.sp-sky { overflow: hidden; background: var(--color-sky); }
-.sp-name { position: absolute; inset-inline: 0; top: calc(var(--line) + 6dvh); display: grid; justify-items: center; font-weight: 800; font-size: min(14.5vw, 9.5dvh, 100px); line-height: 1.04; }
+/* --k is the scale at which the 1600 × 900 scene covers the screen; the water is 131 units above the bottom edge. */
+@property --hole { syntax: "<length>"; inherits: true; initial-value: 0px; }
+.sp { position: fixed; inset: 0; overflow: hidden; --k: max(.0625vw, .11112dvh); --water: calc(100dvh - 131 * var(--k)); --hole: 0px; }
+.sp-scene { position: absolute; inset: 0; display: block; background: linear-gradient(180deg, #b5d9ea, var(--color-sky) 45%, #e3f0f0 75%); }
+.sp-scene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sp-name { position: absolute; inset-inline: 0; top: calc((100dvh - 470 * var(--k)) / 2 + var(--safe-top) / 2); translate: 0 -50%; display: grid; justify-items: center; font-weight: 800; font-size: min(13.5vw, 15vh, 92px, calc((100dvh - 470 * var(--k)) * .34)); line-height: 1.04; color: var(--color-slate); }
 .sp-name > span { display: block; overflow: hidden; padding-block: .1em .16em; margin-block-end: -.2em; }
-.sp-name i { display: block; font-style: normal; animation: sp-word .7s .04s var(--ease-out-soft) both; }
-.sp-name > span + span i { animation-delay: .13s; }
+.sp-name i { display: block; font-style: normal; animation: sp-word .7s .1s var(--ease-out-soft) both; }
+.sp-name > span + span i { animation-delay: .19s; }
 @keyframes sp-word { from { transform: translateY(112%); } to { transform: none; } }
-/* Water: the outer span rises, the inner one drifts sideways by one wave. Inside the front layer two more spans cancel both, so the name stands still. */
-.sp .sp-rise { top: var(--line); inset-block-end: 0; animation: sp-rise var(--t) var(--d) var(--e) both; }
-.sp-rise > span {
-  position: absolute; inset-block: 0; left: 0; width: calc(100vw + var(--tile)); display: block;
-  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20Q100-14 200 20T400 20V41H0Z'/%3E%3C/svg%3E");
-  -webkit-mask: var(--wave) 0 0 / var(--tile) 30px repeat-x, linear-gradient(#000 0 0) 0 29px / 100% 100% no-repeat;
-  mask: var(--wave) 0 0 / var(--tile) 30px repeat-x, linear-gradient(#000 0 0) 0 29px / 100% 100% no-repeat;
-  animation: sp-flow 3.4s linear infinite;
+.sp-hill { animation: sp-hill .8s var(--ease-out-soft) both; }
+@keyframes sp-hill { from { transform: translateY(170px); } to { transform: none; } }
+.sp-sun { animation: sp-sun 2.4s .1s var(--ease-out-soft) both; }
+@keyframes sp-sun { from { transform: translateY(90px); } to { transform: translateY(-62px); } }
+.sp-path { stroke-dasharray: 1 1; animation: sp-path 1.25s .3s cubic-bezier(.45,.1,.4,1) both; }
+@keyframes sp-path { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.sp-walk { animation: sp-walk 1.35s .48s cubic-bezier(.45,.1,.4,1) both, sp-fade .2s .42s both; }
+@keyframes sp-fade { from { opacity: 0; } }
+@keyframes sp-walk { 0% { transform: translate(905px, 540px) scale(0.34) rotate(0deg); } 6.25% { transform: translate(880px, 554px) scale(0.39) rotate(4deg); } 12.5% { transform: translate(853px, 565px) scale(0.42) rotate(-4deg); } 18.75% { transform: translate(821px, 571px) scale(0.45) rotate(-4deg); } 25% { transform: translate(793px, 579px) scale(0.47) rotate(4deg); } 31.25% { transform: translate(765px, 585px) scale(0.49) rotate(4deg); } 37.5% { transform: translate(741px, 601px) scale(0.54) rotate(-4deg); } 43.75% { transform: translate(742px, 624px) scale(0.62) rotate(-4deg); } 50% { transform: translate(767px, 640px) scale(0.66) rotate(4deg); } 56.25% { transform: translate(795px, 645px) scale(0.69) rotate(4deg); } 62.5% { transform: translate(824px, 655px) scale(0.71) rotate(-4deg); } 68.75% { transform: translate(854px, 660px) scale(0.74) rotate(-4deg); } 75% { transform: translate(877px, 678px) scale(0.78) rotate(4deg); } 81.25% { transform: translate(872px, 700px) scale(0.87) rotate(4deg); } 87.5% { transform: translate(848px, 718px) scale(0.91) rotate(-4deg); } 93.75% { transform: translate(819px, 722px) scale(0.94) rotate(-4deg); } 100% { transform: translate(800px, 745px) scale(1.00) rotate(0deg); } }
+.sp-ring { transform-box: fill-box; transform-origin: center; animation: sp-ring .9s 1.78s ease-out both; }
+@keyframes sp-ring { from { transform: scale(.25); opacity: 0; } 25% { opacity: .9; } to { transform: scale(1.12); opacity: 0; } }
+/* The water opens: a growing hole in the scene, with two waves running at its edge. */
+.sp-open { pointer-events: none; }
+.sp-open .sp-scene { animation: sp-hole .74s cubic-bezier(.55,0,.3,1) both; -webkit-mask-image: radial-gradient(circle at 50% var(--water), transparent var(--hole), #000 calc(var(--hole) + 1px)); mask-image: radial-gradient(circle at 50% var(--water), transparent var(--hole), #000 calc(var(--hole) + 1px)); }
+@keyframes sp-hole { from { --hole: 0px; } to { --hole: 130vmax; } }
+.sp-wave { position: absolute; left: 50%; top: var(--water); width: 260vmax; height: 260vmax; margin: -130vmax; border-radius: 50%; display: none; border: 5vmax solid rgba(143, 195, 216, .55); }
+.sp-wave-2 { border: 2vmax solid rgba(244, 240, 230, .8); }
+.sp-open .sp-wave { display: block; animation: sp-wave .74s cubic-bezier(.55,0,.3,1) both; }
+@keyframes sp-wave { from { transform: scale(0); } 70% { opacity: 1; } to { transform: scale(1.04); opacity: 0; } }
+
+/* ---------- Passport stamps ---------- */
+.passport-paper {
+  background-color: #fbfaf6;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='36' fill='none' stroke='%237E906A' stroke-opacity='.2'%3E%3Cpath d='M0 9Q30-7 60 9T120 9M0 18Q30 2 60 18T120 18M0 27Q30 11 60 27T120 27M0 36Q30 20 60 36T120 36M0 0Q30-16 60 0T120 0'/%3E%3C/svg%3E");
 }
-.sp-back { margin-top: -34px; }
-.sp-back > span { background: #8fc3d8; animation-duration: 5.4s; animation-direction: reverse; }
-.sp-mid { margin-top: -15px; }
-.sp-mid > span { background: #4c8b9d; animation-duration: 4.3s; animation-delay: -1.7s; }
-.sp > .sp-front { inset-block-end: -4px; }
-.sp-front > span { background: linear-gradient(180deg, #2c626f 0%, #264a52 34%, #253c40 70%); }
-.sp-still-x { position: absolute; inset-block: 0; left: 0; width: 100vw; display: block; animation: sp-unflow 3.4s linear infinite; }
-.sp-still-y { position: absolute; inset-inline: 0; top: calc(var(--line) * -1); height: 100dvh; display: block; animation: sp-unrise var(--t) var(--d) var(--e) both; }
-@keyframes sp-rise { from { transform: translateY(64dvh); } to { transform: none; } }
-@keyframes sp-unrise { from { transform: translateY(-64dvh); } to { transform: none; } }
-@keyframes sp-flow { to { transform: translateX(calc(var(--tile) * -1)); } }
-@keyframes sp-unflow { to { transform: translateX(var(--tile)); } }
-/* The pack stands above the name; when the water arrives it lifts and floats, a little under the surface. */
-.sp > .sp-pack { --s: min(38vw, 20dvh); inset: auto; left: calc(50% - var(--s) / 2); top: calc(var(--line) + 30px - var(--s)); width: var(--s); height: var(--s); transform-origin: 50% 80%; animation: sp-in .6s var(--ease-out-soft) both, sp-float 1.9s 1.45s cubic-bezier(.35,0,.3,1) both; }
-@keyframes sp-in { from { opacity: 0; transform: translateY(-8px) scale(.94); } to { opacity: 1; transform: translateY(-8px); } }
-@keyframes sp-float { 0% { transform: translateY(-8px); } 28% { transform: translateY(-15px) rotate(-4deg); } 58% { transform: translateY(2px) rotate(2.6deg); } 82% { transform: translateY(-4px) rotate(-1.4deg); } 100% { transform: none; } }
-/* Leaving: everything slides up, trailing a wave. */
-.sp > .sp-lip { inset: auto 0; top: calc(100% - 3px); height: 40px; background: #253c40; --lip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V20Q300-14 200 20T0 20Z'/%3E%3C/svg%3E"); -webkit-mask: var(--lip) 0 0 / var(--tile) 40px repeat-x; mask: var(--lip) 0 0 / var(--tile) 40px repeat-x; }
-.sp:not(.sp-leave) > .sp-lip { visibility: hidden; }
-.sp-leave { transform: translateY(calc(-100% - 42px)); pointer-events: none; }
+.stamp-link { transition: transform .3s var(--ease-out-soft); }
+.stamp-link:active { transform: scale(.95); }
+/* Saving a hike: the stamp comes down, the page gives a little. */
+.stamp-down { animation: stamp-down .5s .22s cubic-bezier(.5,0,.75,.4) both; }
+@keyframes stamp-down { 0% { transform: scale(2.1) rotate(9deg); opacity: 0; } 45% { opacity: .85; } 72% { transform: scale(.96); opacity: 1; } 100% { transform: none; } }
+.stamp-page { animation: stamp-page .34s .56s ease-out both; }
+@keyframes stamp-page { 30% { transform: translateY(3px) scale(.985); } }
 
 /* ---------- Opening a trail: the card's photo grows into the page ---------- */
 /* Pages themselves have no entrance animation: any animation that starts from "invisible" reads as a flash. */

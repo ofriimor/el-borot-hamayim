@@ -28,7 +28,7 @@ export default function FriendProfile() {
   const regions = useMemo(
     () =>
       Object.entries(st?.regions ?? {})
-        .filter(([r]) => r in REGION_TONE)
+        .filter(([r, v]) => Object.hasOwn(REGION_TONE, r) && Number.isFinite(v?.routes) && Number.isFinite(Number(v?.km)))
         .map(([r, v]) => ({ r: r as Region, routes: v!.routes, km: Number(v!.km) }))
         .sort((a, b) => b.routes - a.routes || b.km - a.km),
     [st],
