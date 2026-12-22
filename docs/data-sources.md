@@ -12,7 +12,7 @@
 ## Rules
 - A length is measured on the line that is drawn. A published grade is kept only when the published length agrees with it.
 - A route needs about half an hour of walking or more. Shorter ones were removed.
-- No route lies in Judea and Samaria or Gaza (`tests/data.test.ts`, `tests/segments.test.ts`). The official Israel Trail follows the line itself for about 1.5 km near Latrun and Meitar, within the precision of the outlines (under 200 m).
+- No route lies in Judea and Samaria or Gaza (`tests/data.test.ts`, `tests/segments.test.ts`). The one exception is the official Israel Trail, which crosses the Green Line for about 0.5 km near Latrun, up to 170 m beyond it, and runs along it before Meitar. The pages of those segments say so (`scripts/compile/border.py`).
 - What is not known is left out, not guessed.
 
 ## Segments of the long trails

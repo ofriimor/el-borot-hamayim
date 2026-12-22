@@ -39,6 +39,7 @@ export function segmentTrail(t: Trail, s: Segment, geo?: Geo | null): Trail {
     variants: [],
     aliases: [],
     part: { of: t.id, n: s.n, total: t.segments.length },
+    border: s.border,
     way: s.way,
     taps: s.taps,
   };

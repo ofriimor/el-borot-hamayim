@@ -1,13 +1,22 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { useProgress, useTrailData } from "@/lib/data";
+import { usePathname, useRouter } from "next/navigation";
 import { useSession } from "@/lib/social";
 import { useAppState } from "@/lib/store";
 import { publishStats, syncJournal } from "@/lib/sync";
 
 /** Runs quietly for signed-in people: keeps the private backup and the totals friends see up to date. */
 export default function Sync() {
-  const { user } = useSession();
+  const { user, recovery, badLink } = useSession();
+  const router = useRouter();
+  const path = usePathname();
+  // An emailed link may open on any page; choosing a password (or asking for a new link) happens in one place.
+  const link = recovery || badLink;
+  useEffect(() => {
+    if (link && path !== "/social") router.replace("/social");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [link]);
   return user ? <Running userId={user.id} /> : null;
 }
 
