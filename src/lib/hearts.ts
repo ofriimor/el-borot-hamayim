@@ -71,6 +71,18 @@ export async function toggleHeart(trailId: string) {
     const fixed = new Map(state.counts);
     fixed.set(trailId, data);
     set({ counts: fixed });
+  } else if (error?.code === "54000" || error?.code === "22023") {
+    // The server said no: show what is really there.
+    const back = new Set(state.mine);
+    if (on) back.delete(trailId);
+    const fixed = new Map(state.counts);
+    fixed.set(trailId, Math.max(0, (fixed.get(trailId) ?? 0) - 1));
+    set({ mine: back, counts: fixed });
+    try {
+      localStorage.setItem(MINE_KEY, JSON.stringify([...back]));
+    } catch {
+      /* ignore */
+    }
   }
 }
 
