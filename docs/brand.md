@@ -26,7 +26,7 @@ The whole app, the launch screen and the share images are set in one Hebrew type
 Israeli trail-marking colours are data and are never recoloured.
 
 ## Motion
-- **Launch** (`Splash.tsx`, 2.6 s, once per session, tap to skip): like the title of a film. First light over the Eilat mountains, the name in the open sky, one slow settling move, a soft change to the app. The view is the real terrain, rendered from measured heights by `scripts/opening.py`. No cartoon, no effects.
+- **Launch** (`Splash.tsx`, 2.6 s, once per session, tap to skip): like the title of a film. First light over the Eilat mountains, the pack standing on the ridge with the scene's own light and shadow, the name in the open sky, one slow settling move, a soft change to the app. The view is the real terrain, rendered from measured heights by `scripts/opening.py`. The pack is the point of the picture: nothing competes with it.
 - **Achievements** (`Badge.tsx`): a small window onto the trail for each, in the hand of the pack: dark outline, flat colour. Not earned yet: a sketch, with the colour rising in it like water. Harder ones are later in the day, morning to starry night.
 - **Stamps** (`Stamp.tsx`, `lib/stamps.ts`): every route walked is a stamp in the passport, with its own line, date, and the ink and frame of its region. Worked out from the journal, nothing is stored. The worn spots touch only the frame and the line, never the words. Saving a hike stamps the page.
 - **Opening a trail** (`src/lib/openTrail.ts`): the card's photo grows into the page (View Transitions; browsers without support navigate normally). Photos are decoded before the move starts, so no frame is blank.
