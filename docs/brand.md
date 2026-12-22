@@ -26,7 +26,8 @@ The whole app, the launch screen and the share images are set in one Hebrew type
 Israeli trail-marking colours are data and are never recoloured.
 
 ## Motion
-- **Launch** (`Splash.tsx`, about 2.9 s, once per session, tap to skip): the hills rise, a path is drawn down them and the pack walks it to the water hole. The water ripples, opens, and the app is inside. One scene of 1600 × 900 stands on the bottom edge, so the water is at a known place on every screen.
+- **Launch** (`Splash.tsx`, `lib/pool.ts`, about 2.9 s, once per session): a drop falls, its ripple turns the sky into a pool with the name lying in it, and a second ripple opens the pool into the app. Real refraction, drawn by the graphics chip in a worker, so loading the app never holds a frame. A tap opens the water under the finger. Without WebGL or with reduced motion the same picture appears and fades.
+- **Achievements** (`Badge.tsx`): a small window onto the trail for each, in the hand of the pack: dark outline, flat colour. Not earned yet: a sketch, with the colour rising in it like water. Harder ones are later in the day, morning to starry night.
 - **Stamps** (`Stamp.tsx`, `lib/stamps.ts`): every route walked is a stamp in the passport, with its own line, date, and the ink and frame of its region. Worked out from the journal, nothing is stored. The worn spots touch only the frame and the line, never the words. Saving a hike stamps the page.
 - **Opening a trail** (`src/lib/openTrail.ts`): the card's photo grows into the page (View Transitions; browsers without support navigate normally). Photos are decoded before the move starts, so no frame is blank.
 - **The map** stays alive behind the other tabs (`MapScreen.tsx`), so returning to it is instant.

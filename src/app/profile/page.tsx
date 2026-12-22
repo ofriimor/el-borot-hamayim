@@ -72,7 +72,7 @@ export default function ProfilePage() {
 
       <StampPage stamps={stamps} className="mt-9 min-w-0 lg:order-last lg:col-span-2 lg:mt-4" />
 
-      {/* Achievements — always six medals. Finishing them brings six new ones, with no word about how many there are */}
+      {/* Achievements — always six pictures. Finishing them brings six new ones, with no word about how many there are */}
       <section className="mt-8 min-w-0 lg:mt-5" aria-labelledby="ach-h">
         <div className="flex items-baseline justify-between">
           <h2 id="ach-h" className="text-[1.45rem] text-slate">
@@ -85,8 +85,8 @@ export default function ProfilePage() {
         <ul key={achievements[0].id} className="mt-4 grid grid-cols-3 gap-x-3 gap-y-6 rise sm:grid-cols-6 lg:grid-cols-3">
           {achievements.map((a) => (
             <li key={a.id} className="flex flex-col items-center text-center" title={a.requirement}>
-              <Badge a={a} size={88} />
-              <div className={`mt-2 text-[13.5px] font-semibold leading-tight ${a.earned ? "text-slate" : "text-mute"}`}>{a.title}</div>
+              <Badge a={a} size={92} />
+              <div className={`mt-2.5 text-[14px] font-bold leading-tight ${a.earned ? "text-slate" : "text-mute"}`}>{a.title}</div>
               <div className="mt-0.5 text-[12px] text-mute">{a.earned ? (a.date ? heDate(a.date) : "הושג") : a.target > 1 ? `${Math.min(a.current, a.target).toLocaleString("he-IL")}/${a.target.toLocaleString("he-IL")}` : a.requirement}</div>
             </li>
           ))}
