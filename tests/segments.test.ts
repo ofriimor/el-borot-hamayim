@@ -4,6 +4,7 @@ import { buildIndex, computeProgress } from "../src/lib/data";
 import { haversineKm, lineKm } from "../src/lib/geo";
 import { awardsFor, scoreFor } from "../src/lib/rewards";
 import { labelActivity } from "../src/lib/journal";
+import { regionTotals } from "../src/lib/sync";
 import { segmentTrail } from "../src/lib/segmentTrail";
 import { durationText } from "../src/lib/trailFacts";
 import type { Activity, Line, Trail } from "../src/lib/types";
@@ -88,5 +89,19 @@ describe("segments of the long trails", () => {
     const p = computeProgress(trails, [act([t.segments[0].id])]);
     expect(p.byTrail.get(t.id)).toMatchObject({ done: 1, total: 4 });
     expect(p.completedTrails).toEqual([]);
+  });
+  it("walking the Israel Trail lights up every region it crosses, however it was recorded", () => {
+    const t = trails.find((x) => x.id === "israel-national-trail")!;
+    const want = [...new Set(t.segments.map((s) => s.region!))].sort();
+    for (const ids of [t.segments.map((s) => s.id), [t.wholeId!]]) {
+      const p = computeProgress(trails, [act(ids)]);
+      const regions = regionTotals(trails, p);
+      expect(regions.map((x) => x.r).sort()).toEqual(want);
+      expect([...p.regionsVisited].sort()).toEqual(want);
+      expect(regions.reduce((n, x) => n + x.km, 0)).toBeCloseTo(p.completedKm, 1);
+      expect(p.completedSegments.size).toBeGreaterThanOrEqual(t.segments.length);
+    }
+    const one = computeProgress(trails, [act([t.segments[0].id])]);
+    expect(regionTotals(trails, one)).toMatchObject([{ r: t.segments[0].region, routes: 1 }]);
   });
 });

@@ -77,10 +77,47 @@ export function formatPace(p: number | null): string {
   return `${m}:${String(s === 60 ? 0 : s).padStart(2, "0")}`;
 }
 
+/** The longest time a hike can have: a year. */
+export const MAX_DURATION_MIN = 366 * 24 * 60;
+
+export interface DurationParts {
+  d: string;
+  h: string;
+  m: string;
+}
+
+const split = (min: number) => {
+  const t = Math.round(min);
+  return { d: Math.floor(t / 1440), h: Math.floor((t % 1440) / 60), m: t % 60 };
+};
+
+/** Minutes as the three fields people fill in; an empty field means none. */
+export function durationParts(min: number | null | undefined): DurationParts {
+  if (!min) return { d: "", h: "", m: "" };
+  const { d, h, m } = split(min);
+  return { d: d ? String(d) : "", h: h ? String(h) : "", m: m ? String(m) : "" };
+}
+
+/** Any mix is fine: 1,400 hours is 58 days and 8 hours. Null when nothing was filled in. */
+export function durationFrom(p: DurationParts): number | null {
+  const t = (Number(p.d) || 0) * 1440 + (Number(p.h) || 0) * 60 + (Number(p.m) || 0);
+  return t > 0 ? t : null;
+}
+
+const count = (n: number, one: string, many: string) => (n === 1 ? one : `${n} ${many}`);
+
+/** A duration as one large number, its unit, and what is left over. Only the parts that exist are named. */
+export function durationStat(min: number): { value: string; unit: string; rest: string | null } {
+  const { d, h, m } = split(min);
+  if (d) return { value: String(d), unit: d === 1 ? "יום" : "ימים", rest: [h && count(h, "שעה", "שעות"), m && count(m, "דקה", "דק׳")].filter(Boolean).join(" ") || null };
+  if (h) return { value: m ? `${h}:${String(m).padStart(2, "0")}` : String(h), unit: h === 1 && !m ? "שעה" : "שעות", rest: null };
+  return { value: String(m), unit: m === 1 ? "דקה" : "דקות", rest: null };
+}
+
 export function formatDuration(min: number | null | undefined): string {
   if (min == null) return "—";
-  const h = Math.floor(min / 60);
-  const m = Math.round(min % 60);
+  const { d, h, m } = split(min);
+  if (d) return [count(d, "יום", "ימים"), h && count(h, "שעה", "שעות"), m && count(m, "דקה", "דק׳")].filter(Boolean).join(" ");
   if (h === 0) return `${m} דק׳`;
   return m ? `${h}:${String(m).padStart(2, "0")} ש׳` : `${h} ש׳`;
 }

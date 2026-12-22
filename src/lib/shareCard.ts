@@ -1,4 +1,5 @@
 "use client";
+import { durationStat, MAX_DURATION_MIN } from "./geo";
 import { validDate } from "./store";
 
 export type CardFormat = "story" | "portrait" | "square";
@@ -40,12 +41,6 @@ const P = { paper: "#F4F0E6", ivory: "#F4F0E6", sienna: "#D34C5B", olive: "#7E90
 export function heDate(d: string) {
   const [y, m, day] = d.split("-");
   return `${Number(day)}.${Number(m)}.${y}`;
-}
-
-function fmtDuration(min: number) {
-  const h = Math.floor(min / 60),
-    m = Math.round(min % 60);
-  return h ? `${h}:${String(m).padStart(2, "0")}` : `${m}`;
 }
 
 async function ensureFonts() {
@@ -233,9 +228,12 @@ export async function renderCard(data: CardData, o: CardOptions, backpackSvg?: s
   y += Math.round(tpx * 0.5);
 
   // Stats row
-  const stats: { v: string; l: string; pack?: boolean }[] = [];
+  const stats: { v: string; l: string; more?: string | null; pack?: boolean }[] = [];
   if (o.showDistance && data.distanceKm != null) stats.push({ v: data.distanceKm < 20 ? data.distanceKm.toFixed(1) : String(Math.round(data.distanceKm)), l: "ק״מ" });
-  if (o.showDuration && data.durationMin) stats.push({ v: fmtDuration(data.durationMin), l: "משך" });
+  if (o.showDuration && data.durationMin) {
+    const t = durationStat(data.durationMin);
+    stats.push({ v: t.value, l: t.unit, more: t.rest });
+  }
   if (o.showElevation && data.elevationM) stats.push({ v: data.elevationM.toLocaleString("he-IL"), l: "מ׳ עלייה" });
   if (o.showPoints && data.points) stats.push({ v: `${data.points}+`, l: "מוצ׳ילות", pack: true });
   const sy = H - safeBottom - 76;
@@ -253,6 +251,10 @@ export async function renderCard(data: CardData, o: CardOptions, backpackSvg?: s
     ctx.font = '600 38px "Borot"';
     ctx.fillStyle = dark ? "rgba(250,248,244,0.78)" : P.mute;
     ctx.fillText(st.l, xr, sy + 60);
+    if (st.more) {
+      fitText(ctx, st.more, (px) => `600 ${px}px "Borot"`, colW - 24, 32, 22);
+      ctx.fillText(st.more, xr, sy + 104);
+    }
   });
 
   brand(ctx, W, M, safeTop, dark, pack);
@@ -322,7 +324,7 @@ export function decodeSummary(h: string): PublicSummary | null {
     const n = (v: unknown, max: number) => (typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= max ? v : undefined);
     const pair = (p: unknown): p is [number, number] => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 85;
     const lines = (Array.isArray(o.r) ? o.r.slice(0, 50) : []).map((l: unknown) => (Array.isArray(l) ? l.filter(pair).slice(0, 2000) : [])).filter((l: unknown[]) => l.length > 1);
-    const out = { n: o.n.slice(0, 120), d: o.d, s: typeof o.s === "string" ? o.s.slice(0, 200) : undefined, km: n(o.km, 3000), min: n(o.min, 129600), el: n(o.el, 30000), p: n(o.p, 100000), r: lines.length ? lines : undefined };
+    const out = { n: o.n.slice(0, 120), d: o.d, s: typeof o.s === "string" ? o.s.slice(0, 200) : undefined, km: n(o.km, 3000), min: n(o.min, MAX_DURATION_MIN), el: n(o.el, 30000), p: n(o.p, 100000), r: lines.length ? lines : undefined };
     return Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined)) as unknown as PublicSummary;
   } catch {
     return null;

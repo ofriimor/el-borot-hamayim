@@ -10,7 +10,7 @@ import PhotoThumb from "@/components/PhotoThumb";
 import ShareStudio from "@/components/ShareStudio";
 import { buildIndex, computeProgress, useProgress, useTrailData } from "@/lib/data";
 import { computeAchievements } from "@/lib/achievements";
-import { bboxOf, formatKm, trackDistanceKm } from "@/lib/geo";
+import { bboxOf, durationStat, formatKm, trackDistanceKm } from "@/lib/geo";
 import { loadGeometry } from "@/lib/geometry";
 import { deletePhoto } from "@/lib/photos";
 import { segmentElevationGain, segmentKm } from "@/lib/rewards";
@@ -66,6 +66,7 @@ function ActivityView() {
   const focus: BBox | null = useMemo(() => bboxOf(trackLL ? [trackLL] : segLines) as BBox | null, [trackLL, segLines]);
 
   const segKm = segs.reduce((s, x) => s + (segmentKm(x.seg, x.trail) ?? 0), 0);
+  const time = a?.durationMin ? durationStat(a.durationMin) : null;
   const distance = a?.distanceKm ?? (a?.track ? +trackDistanceKm(a.track).toFixed(2) : segKm || null);
   const elev = segs.length === 1 ? segmentElevationGain(segs[0].seg, segs[0].trail) : null;
 
@@ -151,7 +152,7 @@ function ActivityView() {
         {/* Only what is known gets a tile */}
         <dl className="grid auto-cols-[minmax(0,1fr)] grid-flow-col gap-1.5 min-[360px]:gap-2">
           {distance != null && <JStat label="ק״מ" value={formatKm(distance, distance < 20 ? 1 : 0)} tone="bg-slate" />}
-          {!!a.durationMin && <JStat label="שעות" value={`${Math.floor(a.durationMin / 60)}:${String(Math.round(a.durationMin % 60)).padStart(2, "0")}`} tone="bg-[#7d5432]" />}
+          {time && <JStat label={time.unit} more={time.rest} value={time.value} tone="bg-[#7d5432]" />}
           {elev != null && <JStat label="מ׳ עלייה" value={elev.toLocaleString("he-IL")} tone="bg-olive" />}
           {(points > 0 || segs.length > 0) && <JStat label={points ? "מוצ׳ילות" : "ביקור חוזר"} value={points ? `+${points}` : "שוב"} tone="bg-red" />}
         </dl>
@@ -247,10 +248,13 @@ function ActivityView() {
   );
 }
 
-function JStat({ label, value, tone }: { label: string; value: string; tone: string }) {
+function JStat({ label, more, value, tone }: { label: string; more?: string | null; value: string; tone: string }) {
   return (
     <div className={`flex min-w-0 flex-col-reverse rounded-[22px] px-1 py-3.5 text-center text-white ${tone}`}>
-      <dt className="mt-1.5 text-[12px] min-[360px]:text-[12.5px] text-white">{label}</dt>
+      <dt className="mt-1.5 text-[12px] min-[360px]:text-[12.5px] text-white">
+        {label}
+        {more && <span className="block text-[11.5px] leading-snug">{more}</span>}
+      </dt>
       <dd className="num signed text-[1.4rem] leading-none">{value}</dd>
     </div>
   );

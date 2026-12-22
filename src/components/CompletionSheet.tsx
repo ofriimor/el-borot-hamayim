@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { buildIndex } from "@/lib/data";
-import { formatKm } from "@/lib/geo";
+import { durationFrom, durationParts, formatKm, MAX_DURATION_MIN } from "@/lib/geo";
 import { savePhoto } from "@/lib/photos";
 import { awardsFor, segmentKm } from "@/lib/rewards";
 import { actions, today, validDate } from "@/lib/store";
@@ -11,6 +11,7 @@ import { saveErrorText } from "@/lib/saveError";
 import { useBackCloses } from "@/lib/useBackCloses";
 import type { Trail } from "@/lib/types";
 import { Backpack } from "./brand";
+import DurationFields from "./DurationFields";
 
 /**
  * Recording a hike. One screen: confirm what was walked, when, and (optionally) how long,
@@ -44,8 +45,7 @@ export default function CompletionSheet({
   const km = segs.reduce((a, s) => a + (segmentKm(s, trail) ?? 0), 0);
 
   const [date, setDate] = useState(today());
-  const [hours, setHours] = useState(minutes >= 60 ? String(Math.floor(minutes / 60)) : "");
-  const [mins, setMins] = useState(minutes ? String(minutes % 60) : "");
+  const [time, setTime] = useState(durationParts(minutes));
   const [notes, setNotes] = useState("");
   const [files, setFiles] = useState<File[]>([]);
   const [saving, setSaving] = useState(false);
@@ -93,18 +93,18 @@ export default function CompletionSheet({
   async function save() {
     if (saving || saved) return;
     if (!validDate(date) || date > today()) return setErr("בחרו תאריך עד היום.");
-    if (Number(mins) > 59) return setErr("בדקות אפשר לרשום עד 59.");
+    const dur = durationFrom(time);
+    if (dur != null && dur > MAX_DURATION_MIN) return setErr("משך הטיול יכול להיות עד שנה.");
     setSaving(true);
     setErr(null);
     try {
       const photoIds: string[] = [];
       for (const f of files.slice(0, 6)) photoIds.push(await savePhoto(f));
-      const dur = (Number(hours) || 0) * 60 + (Number(mins) || 0);
       const a = actions.addActivity({
         date,
         title: null,
         segmentIds: ids,
-        durationMin: dur > 0 ? dur : null,
+        durationMin: dur,
         distanceKm: null,
         notes: notes.trim(),
         rating: null,
@@ -187,14 +187,9 @@ export default function CompletionSheet({
                 <span className="text-[15px] font-semibold text-slate">תאריך</span>
                 <input id="c-date" type="date" className="date-plain ms-auto" value={date} max={today()} onChange={(e) => setDate(e.target.value)} />
               </label>
-              <div className="flex min-h-[56px] items-center gap-3 border-t border-rule px-4">
+              <div className="flex items-center gap-3 border-t border-rule px-4 py-2.5">
                 <span className="text-[15px] font-semibold text-slate">משך</span>
-                <div className="ms-auto flex items-center gap-1.5" dir="rtl">
-                  <input aria-label="שעות" inputMode="numeric" className="h-10 w-14 rounded-xl bg-cream text-center text-[16px] text-slate outline-none" placeholder="0" value={hours} onChange={(e) => setHours(e.target.value.replace(/\D/g, "").slice(0, 2))} />
-                  <span className="text-[13px] text-mute">ש׳</span>
-                  <input aria-label="דקות" inputMode="numeric" className="ms-2 h-10 w-14 rounded-xl bg-cream text-center text-[16px] text-slate outline-none" placeholder="00" value={mins} onChange={(e) => setMins(e.target.value.replace(/\D/g, "").slice(0, 2))} />
-                  <span className="text-[13px] text-mute">דק׳</span>
-                </div>
+                <DurationFields value={time} onChange={setTime} className="ms-auto w-[12.5rem] !gap-1.5" input="h-10 rounded-xl bg-cream text-[16px] text-slate outline-none" />
               </div>
               <div className="border-t border-rule px-4 py-3">
                 <label className="text-[15px] font-semibold text-slate" htmlFor="c-notes">
