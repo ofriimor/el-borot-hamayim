@@ -4,7 +4,7 @@ import type { Activity, AppState } from "./types";
 
 const KEY = "ebh:state:v1";
 
-export const initialState: AppState = { version: 1, onboarded: false, profileName: "", activities: [] };
+export const initialState: AppState = { version: 1, profileName: "", activities: [] };
 
 let state: AppState = initialState;
 let loaded = false;
@@ -31,7 +31,6 @@ export function migrate(raw: unknown): AppState {
   const r = (raw ?? {}) as Partial<AppState>;
   return {
     version: 1,
-    onboarded: !!r.onboarded,
     profileName: str(r.profileName, 60),
     activities: cleanActivities(r.activities),
     deleted: cleanDeleted(r.deleted),
@@ -131,7 +130,7 @@ export function useAppState(): AppState {
   return useSyncExternalStore(subscribe, getState, () => initialState);
 }
 
-/** True once the client store has been read (avoids onboarding flash). */
+/** True once the client store has been read (avoids a flash of the empty state). */
 export function useHydrated(): boolean {
   return useSyncExternalStore(
     subscribe,
@@ -152,12 +151,6 @@ export const today = () => {
 
 // ---------- actions ----------
 export const actions = {
-  completeOnboarding(name?: string) {
-    set({ ...getState(), onboarded: true, profileName: name?.trim() || getState().profileName });
-  },
-  resetOnboarding() {
-    set({ ...getState(), onboarded: false });
-  },
   setName(profileName: string) {
     set({ ...getState(), profileName: profileName.slice(0, 60) });
   },

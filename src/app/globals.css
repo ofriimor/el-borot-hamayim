@@ -367,15 +367,18 @@ textarea:focus-visible {
 ::view-transition-new(trail-ink) { animation-duration: .34s; animation-delay: .14s; }
 .tabbar { view-transition-name: tabbar; }
 ::view-transition-group(tabbar) { z-index: 5; }
-/* Between tabs: a soft dissolve with a small slide, towards the tab you tapped. */
-:root[data-nav]::view-transition-old(root) { animation: nav-out .3s ease both; }
-:root[data-nav]::view-transition-new(root) { animation: nav-in .3s ease both, nav-slide .46s cubic-bezier(.22,1,.36,1) both; }
-:root[data-nav="left"] { --nav-x: -18px; }
-:root[data-nav="right"] { --nav-x: 18px; }
-:root[data-nav="up"] { --nav-y: 22px; }
-@keyframes nav-out { to { opacity: 0; } }
-@keyframes nav-in { from { opacity: 0; } }
-@keyframes nav-slide { from { transform: translate(var(--nav-x, 0), var(--nav-y, 0)); } }
+/* The bar does not take part: one still picture of it, in its own round shape, with no cross-fade of two. */
+::view-transition-group(tabbar) { border-radius: 999px; overflow: clip; animation: none; }
+::view-transition-old(tabbar) { display: none; }
+::view-transition-new(tabbar) { animation: none; opacity: 1; }
+/* Between screens: the old one dims at the tap, the new one brightens in its place and slides in a little. */
+[data-leaving] { animation: screen-dim .14s ease-out both; }
+:root[data-nav] [data-screen]:not([data-leaving]) { animation: screen-in .3s ease-out both; }
+:root[data-nav="left"] main[data-screen]:not([data-leaving]) { --nav-x: -14px; animation: screen-in .3s ease-out both, screen-slide .42s cubic-bezier(.22,1,.36,1) both; }
+:root[data-nav="right"] main[data-screen]:not([data-leaving]) { --nav-x: 14px; animation: screen-in .3s ease-out both, screen-slide .42s cubic-bezier(.22,1,.36,1) both; }
+@keyframes screen-dim { to { opacity: .4; } }
+@keyframes screen-in { from { opacity: .4; } }
+@keyframes screen-slide { from { transform: translateX(var(--nav-x)); } }
 /* Page content follows in small steps. */
 .settle > * { animation: settle .6s cubic-bezier(.22,1,.36,1) both; }
 .settle > :nth-child(2) { animation-delay: .05s; }
@@ -452,7 +455,7 @@ textarea:focus-visible {
 }
 
 /* ---------- Navigation ---------- */
-/* Phones: a floating glass tab bar. The selected tab sits in a תכלת bubble that glides. */
+/* Phones: a floating glass tab bar. The selected tab sits in a red drop that flows. */
 .tabbar {
   position: fixed;
   inset-inline: 14px;
@@ -467,20 +470,22 @@ textarea:focus-visible {
   border: 1px solid rgba(255, 255, 255, 0.7) !important;
   box-shadow: 0 10px 30px -12px rgba(37, 60, 64, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
 }
-.nav-indicator {
+/* The red drop: two round ends and a middle. It swells a little under the finger. */
+.nav-drop {
   position: absolute;
-  top: 6px;
-  bottom: 6px;
-  width: calc((100% - 12px) / 4);
-  border-radius: 999px;
-  /* the red drop: stretches across to the new tab, then settles there */
-  background: var(--color-red);
-  box-shadow: 0 6px 14px -6px rgba(211, 76, 91, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  inset: 1px 0;
+  direction: ltr;
   pointer-events: none;
-  inset-inline-start: 6px;
-  transform-origin: right center;
-  will-change: transform;
+  filter: drop-shadow(0 5px 7px rgba(211, 76, 91, 0.32));
+  transition: scale 0.38s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
+.nav-drop[data-press] { scale: 1 1.1; transition-duration: 0.16s; }
+.nav-drop > i { position: absolute; left: 0; top: 0; height: 100%; background: var(--color-red); will-change: transform; }
+.nav-end { aspect-ratio: 1; border-radius: 999px; }
+.nav-mid { width: 1px; transform-origin: left center; }
+/* A label turns white as the drop reaches it, and dark only once the drop has left. */
+.nav-label { transition: color 0.09s linear 0.05s; }
+.nav-label[aria-current] { transition-delay: 0.06s; }
 .nav-surface-top {
   background: rgba(198, 227, 241, 0.85);
   -webkit-backdrop-filter: blur(20px) saturate(170%);
