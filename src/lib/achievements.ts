@@ -9,8 +9,12 @@ import { segmentElevationGain } from "./rewards";
  */
 export interface Achievement {
   id: string;
-  /** 0..5: its place on screen, and with it its colour */
+  /** 0..5: its place on screen */
   slot: number;
+  /** What is counted, and with it the picture */
+  rule: Rule;
+  /** The light in the picture: morning first, a starry night last */
+  hour: number;
   title: string;
   requirement: string;
   /** current / target, in the unit of the rule */
@@ -36,7 +40,7 @@ function crossing(p: Progress, target: number, value: (acc: number, tx: Progress
 /** How many achievements are on screen at once. */
 export const STAGE = 6;
 
-type Rule = "walks" | "routes" | "km" | "trails" | "regions" | "climb" | "points";
+export type Rule = "walks" | "routes" | "km" | "trails" | "regions" | "climb" | "points";
 
 /**
  * Achievements come six at a time, always in the same six places and colours. Finishing all six opens the
@@ -123,10 +127,12 @@ export function allStages(trails: Trail[], p: Progress): Achievement[][] {
     if (rule === "points") return crossing(p, target, (a, tx) => a + tx.points);
     return undefined;
   };
-  return STAGES.map((six) =>
+  return STAGES.map((six, hour) =>
     six.map(([id, rule, target, title, requirement], slot) => ({
       id,
       slot,
+      rule,
+      hour,
       title,
       requirement,
       current: Math.min(target, Math.floor(now[rule])),

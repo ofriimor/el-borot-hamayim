@@ -321,35 +321,19 @@ textarea:focus-visible {
 }
 
 /* ---------- Splash ---------- */
-/* --k is the scale at which the 1600 × 900 scene covers the screen; the water is 131 units above the bottom edge. */
-@property --hole { syntax: "<length>"; inherits: true; initial-value: 0px; }
-.sp { position: fixed; inset: 0; overflow: hidden; --k: max(.0625vw, .11112dvh); --water: calc(100dvh - 131 * var(--k)); --hole: 0px; }
-.sp-scene { position: absolute; inset: 0; display: block; background: linear-gradient(180deg, #b5d9ea, var(--color-sky) 45%, #e3f0f0 75%); }
-.sp-scene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.sp-name { position: absolute; inset-inline: 0; top: calc((100dvh - 470 * var(--k)) / 2 + var(--safe-top) / 2); translate: 0 -50%; display: grid; justify-items: center; font-weight: 800; font-size: min(13.5vw, 15vh, 92px, calc((100dvh - 470 * var(--k)) * .34)); line-height: 1.04; color: var(--color-slate); }
-.sp-name > span { display: block; overflow: hidden; padding-block: .1em .16em; margin-block-end: -.2em; }
-.sp-name i { display: block; font-style: normal; animation: sp-word .7s .1s var(--ease-out-soft) both; }
-.sp-name > span + span i { animation-delay: .19s; }
-@keyframes sp-word { from { transform: translateY(112%); } to { transform: none; } }
-.sp-hill { animation: sp-hill .8s var(--ease-out-soft) both; }
-@keyframes sp-hill { from { transform: translateY(170px); } to { transform: none; } }
-.sp-sun { animation: sp-sun 2.4s .1s var(--ease-out-soft) both; }
-@keyframes sp-sun { from { transform: translateY(90px); } to { transform: translateY(-62px); } }
-.sp-path { stroke-dasharray: 1 1; animation: sp-path 1.25s .3s cubic-bezier(.45,.1,.4,1) both; }
-@keyframes sp-path { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-.sp-walk { animation: sp-walk 1.35s .48s cubic-bezier(.45,.1,.4,1) both, sp-fade .2s .42s both; }
+.sp { position: fixed; inset: 0; overflow: hidden; background: var(--color-sky); }
+.sp[data-phase="water"], .sp[data-phase="open"] { background: transparent; }
+.sp[data-phase="open"], .sp[data-phase="fade"] { pointer-events: none; }
+.sp-water { position: absolute; inset: 0; display: block; }
+.sp-water canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sp-plain { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; background: radial-gradient(circle at 50% 47%, #32768a, #1e3c43 78%); color: var(--color-cream); font-weight: 800; font-size: min(13.5vw, 13vh, 84px); line-height: 1; animation: sp-fade .3s both; }
+.sp[data-phase="fade"] .sp-plain { animation: sp-fade .34s reverse both; }
 @keyframes sp-fade { from { opacity: 0; } }
-@keyframes sp-walk { 0% { transform: translate(905px, 540px) scale(0.34) rotate(0deg); } 6.25% { transform: translate(880px, 554px) scale(0.39) rotate(4deg); } 12.5% { transform: translate(853px, 565px) scale(0.42) rotate(-4deg); } 18.75% { transform: translate(821px, 571px) scale(0.45) rotate(-4deg); } 25% { transform: translate(793px, 579px) scale(0.47) rotate(4deg); } 31.25% { transform: translate(765px, 585px) scale(0.49) rotate(4deg); } 37.5% { transform: translate(741px, 601px) scale(0.54) rotate(-4deg); } 43.75% { transform: translate(742px, 624px) scale(0.62) rotate(-4deg); } 50% { transform: translate(767px, 640px) scale(0.66) rotate(4deg); } 56.25% { transform: translate(795px, 645px) scale(0.69) rotate(4deg); } 62.5% { transform: translate(824px, 655px) scale(0.71) rotate(-4deg); } 68.75% { transform: translate(854px, 660px) scale(0.74) rotate(-4deg); } 75% { transform: translate(877px, 678px) scale(0.78) rotate(4deg); } 81.25% { transform: translate(872px, 700px) scale(0.87) rotate(4deg); } 87.5% { transform: translate(848px, 718px) scale(0.91) rotate(-4deg); } 93.75% { transform: translate(819px, 722px) scale(0.94) rotate(-4deg); } 100% { transform: translate(800px, 745px) scale(1.00) rotate(0deg); } }
-.sp-ring { transform-box: fill-box; transform-origin: center; animation: sp-ring .9s 1.78s ease-out both; }
-@keyframes sp-ring { from { transform: scale(.25); opacity: 0; } 25% { opacity: .9; } to { transform: scale(1.12); opacity: 0; } }
-/* The water opens: a growing hole in the scene, with two waves running at its edge. */
-.sp-open { pointer-events: none; }
-.sp-open .sp-scene { animation: sp-hole .74s cubic-bezier(.55,0,.3,1) both; -webkit-mask-image: radial-gradient(circle at 50% var(--water), transparent var(--hole), #000 calc(var(--hole) + 1px)); mask-image: radial-gradient(circle at 50% var(--water), transparent var(--hole), #000 calc(var(--hole) + 1px)); }
-@keyframes sp-hole { from { --hole: 0px; } to { --hole: 130vmax; } }
-.sp-wave { position: absolute; left: 50%; top: var(--water); width: 260vmax; height: 260vmax; margin: -130vmax; border-radius: 50%; display: none; border: 5vmax solid rgba(143, 195, 216, .55); }
-.sp-wave-2 { border: 2vmax solid rgba(244, 240, 230, .8); }
-.sp-open .sp-wave { display: block; animation: sp-wave .74s cubic-bezier(.55,0,.3,1) both; }
-@keyframes sp-wave { from { transform: scale(0); } 70% { opacity: 1; } to { transform: scale(1.04); opacity: 0; } }
+
+/* ---------- Achievements ---------- */
+.badge-sketch { filter: grayscale(1) contrast(.55) brightness(1.42); opacity: .62; }
+.badge-level { animation: badge-level 1.1s var(--ease-out-soft) both; }
+@keyframes badge-level { from { clip-path: inset(100% 0 0 0); } }
 
 /* ---------- Passport stamps ---------- */
 .passport-paper {
