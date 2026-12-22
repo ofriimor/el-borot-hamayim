@@ -64,7 +64,7 @@ function Social() {
       ) : s.loading ? (
         <div className="skeleton mt-5 h-[380px] rounded-[34px]" />
       ) : !s.user ? (
-        <AuthCard invited={invited} />
+        <AuthCard invited={invited} badLink={s.badLink} />
       ) : s.profile && !s.profile.display_name ? (
         <AskName />
       ) : (

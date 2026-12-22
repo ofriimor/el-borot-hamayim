@@ -20,6 +20,17 @@ export default function TrailDetails({ trail, trails }: { trail: Trail; trails: 
   const loop = isLoop(trail);
   return (
     <>
+      {trail.border && (
+        <section className="mt-6 rounded-[22px] bg-cream px-5 py-4 text-slate" aria-label="הקו הירוק">
+          <div className="flex items-center gap-3">
+            <svg viewBox="0 0 30 12" width="30" height="12" aria-hidden="true" className="shrink-0">
+              <path d="M1 6h28" stroke="#7E906A" strokeWidth="4" strokeLinecap="round" strokeDasharray="6 6" />
+            </svg>
+            <h2 className="text-[1.05rem] leading-snug">{trail.border.title}</h2>
+          </div>
+          <p className="mt-1.5 text-[15px] leading-relaxed text-ink">{trail.border.text}</p>
+        </section>
+      )}
       <WalkCard trail={trail} />
       {trail.flow && trail.flow.length > 1 ? (
         <section className="mt-7">

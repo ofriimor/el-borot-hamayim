@@ -18,6 +18,8 @@ export const socialConfigured = Boolean(URL && KEY);
 let client: SupabaseClient | null = null;
 /** Tokens that arrived in an emailed link (#access_token=…&type=recovery), read once and removed from the address bar. */
 let fromLink: { access_token: string; refresh_token: string; recovery: boolean } | null = null;
+/** An emailed link that was already used or is too old comes back with an error instead (#error_code=…). */
+let badLink = false;
 export function sb(): SupabaseClient | null {
   if (!socialConfigured || typeof window === "undefined") return null;
   if (!client) {
@@ -26,6 +28,10 @@ export function sb(): SupabaseClient | null {
       refresh_token = h.get("refresh_token");
     if (access_token && refresh_token) {
       fromLink = { access_token, refresh_token, recovery: h.get("type") === "recovery" };
+      history.replaceState(history.state, "", location.pathname + location.search);
+    }
+    if (h.get("error_code") || h.get("error_description")) {
+      badLink = true;
       history.replaceState(history.state, "", location.pathname + location.search);
     }
     client = createBrowserClient(URL!, KEY!);
@@ -53,8 +59,8 @@ export interface Stats {
 }
 
 // ---------- session (shared across components) ----------
-type Session = { user: User | null; profile: Profile | null; loading: boolean; /** Came from a "reset password" link: ask for a new one. */ recovery: boolean };
-let session: Session = { user: null, profile: null, loading: true, recovery: false };
+type Session = { user: User | null; profile: Profile | null; loading: boolean; /** Came from a "reset password" link: ask for a new one. */ recovery: boolean; /** Came from an emailed link that no longer works. */ badLink: boolean };
+let session: Session = { user: null, profile: null, loading: true, recovery: false, badLink: false };
 const subs = new Set<() => void>();
 const emit = (s: Partial<Session>) => {
   session = { ...session, ...s };
@@ -71,6 +77,7 @@ function start() {
   started = true;
   const c = sb();
   if (!c) return emit({ loading: false });
+  if (badLink) emit({ badLink });
   c.auth.onAuthStateChange((e, s) => {
     if (e === "PASSWORD_RECOVERY") emit({ recovery: true });
     // Not awaited inside the callback: supabase-js holds its auth lock while it runs.
@@ -78,7 +85,7 @@ function start() {
   });
   if (fromLink) {
     const { recovery, ...tokens } = fromLink;
-    c.auth.setSession(tokens).then(({ error }) => !error && emit({ recovery }));
+    c.auth.setSession(tokens).then(({ error }) => emit(error ? { badLink: true, loading: false } : { recovery }));
   } else c.auth.getSession().then(({ data }) => !data.session && emit({ loading: false }));
 }
 export function useSession(): Session {

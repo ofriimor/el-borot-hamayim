@@ -39,6 +39,7 @@ export function localToTrail(l: LocalRoute): Trail {
     official: { distanceKm: null, circular: !!l.rt, difficulty: l.df ?? null, seasons: l.se ?? null, start: l.st?.replace(/"/g, "״") ?? null },
     sources: [],
     safety: l.sf ?? null,
+    border: l.bd,
     osm: { id: l.id, name: l.n, network: "lwn" },
     computedKm: km,
     bbox: g?.bbox ?? l.bbox ?? null,
