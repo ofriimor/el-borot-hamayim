@@ -42,6 +42,9 @@ describe("published trail data", () => {
   it("the markings add up to the whole route", () => {
     for (const l of local) if (l.fl) expect(Math.abs(l.fl.reduce((a, [, km]) => a + km, 0) - l.km!), l.n).toBeLessThan(0.1);
   });
+  it("every day route has its own credited photo", () => {
+    expect(local.filter((l) => !l.photo?.url || !l.photo.small || !/ · \S/.test(l.photo.credit) || !l.photo.page).map((l) => l.id)).toEqual([]);
+  });
   it("regions and linked routes exist", () => {
     const ids = new Set(local.map((l) => `osm-${l.id}`));
     for (const l of local) {
