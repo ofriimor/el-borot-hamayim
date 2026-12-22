@@ -1,14 +1,14 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-/** The view in three layers of one frame: before the sun, with the sun, and the pack. */
-const LAYERS = ["dawn", "day", "pack"] as const;
+/** One view, before the sun and with it. */
+const LAYERS = ["dawn", "day"] as const;
 
 /**
- * Launch screen, like the title of a film: the sun comes up over the Eilat mountains, the pack waits by the path on the
- * nearest ridge, and the name stands in the open sky. Then a soft change to the app. 2.9 s, once per session; a tap
- * goes straight in. The view is the real terrain, rendered from measured heights (scripts/opening.py). Its sky begins
- * in the app's own blue, so it opens and closes without a cut.
+ * Launch screen, like the title of a film: the pack stands by the trail on a spring morning in the Golan, over Nahal
+ * Samakh and the Kinneret, and the sun reaches it. The name stands in the open sky. Then a soft change to the app.
+ * 2.9 s, once per session; a tap goes straight in. The hills are the real terrain (scripts/opening). The sky begins in
+ * the app's own blue, so it opens and closes without a cut.
  */
 export default function Splash({ onDone }: { onDone: () => void }) {
   const view = useRef<HTMLSpanElement>(null);
