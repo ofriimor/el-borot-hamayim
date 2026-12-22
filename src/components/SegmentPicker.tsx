@@ -41,9 +41,9 @@ export default function SegmentPicker({
       {value.length > 0 && (
         <ul className="mb-3 flex flex-wrap gap-2" aria-label="מקטעים שנבחרו">
           {value.map((id) => (
-            <li key={id}>
-              <button type="button" onClick={() => toggle(id)} className="chip" aria-pressed="true" title="הסרה" aria-label={`הסרת ${byId.get(id)?.name ?? id}`}>
-                {byId.get(id)?.name ?? "מקטע שאינו בקטלוג"} <span className="ms-2 opacity-70">הסרה</span>
+            <li key={id} className="max-w-full">
+              <button type="button" onClick={() => toggle(id)} className="chip max-w-full !whitespace-normal py-2 text-start leading-snug" aria-pressed="true" title="הסרה" aria-label={`הסרת ${byId.get(id)?.name ?? id}`}>
+                {byId.get(id)?.name ?? "מקטע שאינו בקטלוג"} <span className="ms-2 shrink-0 opacity-70">הסרה</span>
               </button>
             </li>
           ))}

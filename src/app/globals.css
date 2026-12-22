@@ -79,6 +79,9 @@
 .page-bottom { padding-bottom: calc(var(--nav-total) + 1.5rem); }
 @media (min-width: 1024px) { .page-bottom { padding-bottom: 3rem; } }
 
+/* A long name inside a grid never pushes the page wider than the screen. */
+:where(.grid) > * { min-width: 0; }
+
 html,
 body {
   background-color: var(--color-paper);
