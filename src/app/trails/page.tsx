@@ -36,7 +36,7 @@ export default function TrailsPage() {
   const rest = featured.length ? list.filter((t) => !featured.includes(t)) : list;
 
   return (
-    <div className="max-w-6xl mx-auto">
+    <div className="mx-auto max-w-6xl 2xl:max-w-[96rem]">
       <header className="px-[var(--page-x)] lg:px-8 pt-[calc(var(--safe-top)+1.25rem)] lg:pt-8 pb-4 flex items-center justify-between gap-3">
         <h1 className="text-[2.3rem] leading-none text-slate">השבילים</h1>
         <BackpackCount points={progress.totalPoints} />
@@ -59,7 +59,7 @@ export default function TrailsPage() {
       </div>
 
       {loading && (
-        <ul className="px-[var(--page-x)] mt-6 grid gap-5" aria-busy="true">
+        <ul className="px-[var(--page-x)] mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:px-8" aria-busy="true">
           {Array.from({ length: 3 }, (_, i) => (
             <li key={i} className="skeleton aspect-[16/10] rounded-[24px]" />
           ))}
@@ -91,7 +91,7 @@ export default function TrailsPage() {
           {!list.length ? (
             <EmptyState title="לא נמצאו מסלולים" body="נסו מילה אחרת או נקו את הסינון." />
           ) : (
-            <ul className="mt-3 grid gap-x-4 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-3 grid gap-x-4 gap-y-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
               {rest.slice(0, shown).map((t) => (
                 <TrailCard key={t.id} t={t} p={progress.byTrail.get(t.id)} completed={progress.completedSegments} />
               ))}

@@ -94,8 +94,11 @@ export default function TrailPage() {
       </TrailHero>
 
       <div className="relative z-[1]">
-       <div className="settle max-w-3xl mx-auto px-5 lg:px-6">
-        <KeyFacts trail={trail} />
+       <div className="settle mx-auto max-w-3xl px-5 lg:grid lg:max-w-6xl lg:grid-cols-2 lg:items-start lg:gap-x-8 lg:px-8">
+        <div className="lg:col-span-2">
+          <KeyFacts trail={trail} />
+        </div>
+        <div className="min-w-0">
 
         {/* Backpacks: expected vs earned, and how it's computed */}
         <section aria-label="מוצ׳ילות" className="mt-4 rounded-[26px] tile-deep p-5">
@@ -150,7 +153,9 @@ export default function TrailPage() {
           )}
         </section>
 
-       {/* Segments */}
+        </div>
+        <div className="min-w-0 lg:[&>:first-child]:mt-4">
+        {/* Segments */}
         {!single && (
           <section className="mt-8">
             <div className="flex items-center justify-between gap-3">
@@ -188,13 +193,14 @@ export default function TrailPage() {
         )}
 
         <TrailDetails trail={trail} trails={trails} />
+        </div>
 
       </div>
 
        </div>
       {/* Primary action, docked above the bottom navigation so it is never covered */}
-      <div className="fixed inset-x-3 z-sheet lg:static lg:max-w-3xl lg:mx-auto lg:px-6 lg:pt-6" style={{ bottom: "var(--nav-total)" }}>
-       <div className="glass flex gap-2 rounded-full p-1.5 lg:bg-none lg:shadow-none lg:border-0 lg:p-0">
+      <div className="dock z-sheet">
+       <div className="glass flex gap-2 rounded-full p-1.5">
         {picking ? (
           <button className="btn btn-primary flex-1 min-h-[54px]" disabled={!picking.size} onClick={() => (setRecording({ ids: [...picking], whole: false }), setPicking(null))}>
             {picking.size ? `סימון ${picking.size} מקטעים כטיול אחד` : "בחרו מקטעים"}

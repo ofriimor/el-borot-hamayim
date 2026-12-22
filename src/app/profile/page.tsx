@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Badge from "@/components/Badge";
 import { Avatar, RegionBars } from "@/components/SocialBits";
 import { Backpack } from "@/components/brand";
-import { computeAchievements } from "@/lib/achievements";
+import { openStages, STAGE_COUNT } from "@/lib/achievements";
 import { useProgress, useTrailData } from "@/lib/data";
 import { formatKm } from "@/lib/geo";
 import { heDate } from "@/lib/shareCard";
@@ -15,13 +15,16 @@ import AvatarPicker from "@/components/AvatarPicker";
 import CountryDots from "@/components/CountryDots";
 import { useAppState } from "@/lib/store";
 
-/** The passport: what you've collected, your six achievements, and where in the country you walk. */
+/** The passport: what you've collected, six achievements at a time, and where in the country you walk. */
 export default function ProfilePage() {
   const { data } = useTrailData();
   const { activities } = useAppState();
   const trails = useMemo(() => data?.trails ?? [], [data]);
   const p = useProgress(trails, activities);
-  const achievements = useMemo(() => computeAchievements(trails, activities, p), [trails, activities, p]);
+  const stages = useMemo(() => openStages(trails, p), [trails, p]);
+  const [picked, setPicked] = useState<number | null>(null);
+  const at = Math.min(picked ?? stages.length - 1, stages.length - 1);
+  const achievements = stages[at];
   const session = useSession();
   const name = session.profile?.display_name || "הדרכון שלי";
 
@@ -30,7 +33,7 @@ export default function ProfilePage() {
   const earned = achievements.filter((a) => a.earned).length;
 
   return (
-    <div className="max-w-3xl mx-auto px-[var(--page-x)] lg:px-8 pt-[calc(var(--safe-top)+1.25rem)] lg:pt-8">
+    <div className="mx-auto max-w-3xl px-[var(--page-x)] lg:max-w-6xl lg:px-8 pt-[calc(var(--safe-top)+1.25rem)] lg:pt-8">
       <header className="flex items-center gap-3">
         <AvatarPicker userId={session.user?.id} url={session.profile?.avatar_url ?? null} />
         <div className="min-w-0 flex-1">
@@ -42,6 +45,8 @@ export default function ProfilePage() {
         </Link>
       </header>
 
+      <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-10">
+      <div className="min-w-0">
       {/* What you've collected */}
       <section aria-label="סיכום" className="relative mt-5 overflow-hidden rounded-[32px] tile-deep p-5">
         <svg aria-hidden="true" viewBox="0 0 400 120" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-24 w-full">
@@ -63,9 +68,10 @@ export default function ProfilePage() {
       </section>
 
       <FriendsRow />
+      </div>
 
-      {/* Achievements — six medals */}
-      <section className="mt-8" aria-labelledby="ach-h">
+      {/* Achievements — always six medals; finishing them opens the next six */}
+      <section className="mt-8 min-w-0 lg:mt-5" aria-labelledby="ach-h">
         <div className="flex items-baseline justify-between">
           <h2 id="ach-h" className="text-[1.45rem] text-slate">
             הישגים
@@ -74,7 +80,16 @@ export default function ProfilePage() {
             <span className="num">{earned}</span> מתוך {achievements.length}
           </span>
         </div>
-        <ul className="mt-4 grid grid-cols-3 gap-x-3 gap-y-6">
+        {stages.length > 1 && (
+          <div className="mt-3 flex gap-1.5" role="group" aria-label="שלבי ההישגים">
+            {stages.map((six, i) => (
+              <button key={i} type="button" className="chip !min-h-[44px] max-w-24 flex-1 justify-center !px-0" aria-pressed={i === at} onClick={() => setPicked(i)}>
+                שלב <span className="num ms-1">{i + 1}</span>
+              </button>
+            ))}
+          </div>
+        )}
+        <ul key={at} className="mt-4 grid grid-cols-3 gap-x-3 gap-y-6 rise sm:grid-cols-6 lg:grid-cols-3">
           {achievements.map((a) => (
             <li key={a.id} className="flex flex-col items-center text-center" title={a.requirement}>
               <Badge a={a} size={88} />
@@ -83,6 +98,9 @@ export default function ProfilePage() {
             </li>
           ))}
         </ul>
+        {at === stages.length - 1 && stages.length < STAGE_COUNT && (
+          <p className="mt-5 text-center text-[13px] text-mute">השלימו את השישה, ושישה חדשים ייפתחו.</p>
+        )}
       </section>
 
       {/* Where you walk */}
@@ -107,6 +125,7 @@ export default function ProfilePage() {
         </div>
       </section>
 
+      <div className="min-w-0">
       <InstallRow />
 
       {/* How backpacks are counted — explained once, here, instead of on every route */}
@@ -133,6 +152,8 @@ export default function ProfilePage() {
           </p>
         </div>
       </details>
+      </div>
+      </div>
 
     </div>
   );
