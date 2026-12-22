@@ -61,6 +61,10 @@ describe("segments of the long trails", () => {
     });
     expect(bad.map((s) => s.nameHe)).toEqual([]);
   });
+  it("every segment has its own credited photo", () => {
+    const all = split.flatMap((t) => t.segments);
+    expect(all.filter((s) => !s.photo?.url || !s.photo.small || !/ · \S/.test(s.photo.credit) || !s.photo.page).map((s) => s.id)).toEqual([]);
+  });
   it("a segment that goes past the Green Line says so", () => {
     const past = split.flatMap((t) => t.segments).filter((s) => geo[`seg-${s.id}`].lines.flat().filter((q) => closed.some((r) => inside(q, r)) && edge(q) > 0.05).length > 0);
     expect(past.length).toBeGreaterThan(0);
