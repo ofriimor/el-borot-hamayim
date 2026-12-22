@@ -44,7 +44,7 @@ export default function JournalPage() {
     return [...m.entries()];
   }, [hikes]);
 
-  if (!activities.length) return <Empty photos={[...(data?.covers ?? []), ...trails.flatMap((t) => (t.kind !== "local" && t.photo ? [t.photo] : []))].slice(0, 4)} />;
+  if (!activities.length) return <Empty photos={[...(data?.covers ?? []), ...trails.flatMap((t) => (t.kind !== "local" && t.photo ? [t.photo] : []))].slice(0, 3)} />;
 
   const totalKm = hikes.reduce((x, h) => x + (h.km ?? 0), 0);
   return (
@@ -140,18 +140,17 @@ function Empty({ photos }: { photos: Photo[] }) {
       <section className="mt-5 overflow-hidden rounded-[34px] tile-deep px-6 pb-6 pt-9">
         <div className="relative mx-auto h-[210px] max-w-[320px]" aria-hidden="true">
           {[
-            { r: 9, x: "57%", y: 34 },
-            { r: -10, x: "-3%", y: 30 },
-            { r: 4, x: "38%", y: 6 },
-            { r: -4, x: "15%", y: 0 },
+            { r: -8, x: "54%", y: 26 },
+            { r: 8, x: "0%", y: 24 },
+            { r: -2, x: "27%", y: 0 },
           ].map((p, i) => (
             <span key={i} className="absolute block h-[172px] w-[46%] overflow-hidden rounded-[20px] border-[5px] border-cream bg-olive shadow-[0_18px_30px_-14px_rgba(0,0,0,.6)]" style={{ insetInlineStart: p.x, top: p.y, transform: `rotate(${p.r}deg)` }}>
               {photos[i] && <Picture photo={photos[i]} alt="" eager />}
             </span>
           ))}
         </div>
-        <h2 className="mt-6 text-[1.9rem] leading-tight text-cream">הטיול הראשון שלכם מתחיל כאן</h2>
-        <p className="mt-2 text-[16px] leading-relaxed text-cream/85">רשמו טיול שכבר עשיתם, או מצאו את הבא.</p>
+        <h2 className="mt-6 text-[1.9rem] leading-tight text-cream">השביל הזה מתחיל כאן</h2>
+        <p className="mt-2 text-[16px] leading-relaxed text-cream/85">לך עליו, לך עליו עכשיו.</p>
         <div className="mt-5 grid gap-2.5">
           <Link href="/journal/new" className="btn btn-primary min-h-[54px] text-[1.05rem]">
             <Plus />
