@@ -93,6 +93,6 @@ npm run dev
 
 ---
 
-<sub>© אופרי מור</sub>
+<sub>© עופרי מור</sub>
 
 </div>
