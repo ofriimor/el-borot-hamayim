@@ -1,4 +1,4 @@
-/** The maker's hand signature, traced from her own drawing, at the very end of every page. */
+/** The maker's hand signature, traced from her own drawing, at the very end of the four main screens. */
 export default function Signature({ className = "" }: { className?: string }) {
   return (
     <footer className={`flex flex-col items-center gap-2 pb-2 pt-12 text-slate ${className}`}>

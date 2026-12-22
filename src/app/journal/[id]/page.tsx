@@ -97,7 +97,7 @@ function ActivityView() {
 
   if (mode === "edit")
     return (
-      <div className="max-w-2xl mx-auto px-5 lg:px-8">
+      <div className="max-w-2xl mx-auto px-5 lg:px-8 pb-24">
         <h1 className="pt-[calc(var(--safe-top)+1.5rem)] lg:pt-10 pb-6 text-[2rem] text-slate">עריכת טיול</h1>
         <ActivityForm
           trails={trails}
@@ -117,7 +117,7 @@ function ActivityView() {
   const heroTrail = segs.find((x) => x.trail.photo)?.trail ?? segs[0]?.trail ?? null;
 
   return (
-    <article className="max-w-3xl mx-auto">
+    <article className="max-w-3xl mx-auto pb-24">
       {/* Hero: the trail's photo melting into the page, the date and name on it */}
       <JournalHero trail={heroTrail} onBack={() => router.push("/journal")}>
         <div className="text-[13px] font-semibold text-white/80">{heDate(a.date)}</div>

@@ -25,7 +25,7 @@ function NewActivity() {
   if (loading) return <p className="p-8 text-mute">טוען…</p>;
 
   return (
-    <div className="max-w-2xl mx-auto lg:px-8">
+    <div className="max-w-2xl mx-auto lg:px-8 pb-24">
       <PageHeader title="רישום טיול" />
       <div className="px-5 lg:px-0">
         <ActivityForm

@@ -37,6 +37,9 @@ function keepForOffline() {
   return () => clearTimeout(t);
 }
 
+/** The main screens end with the signature; the map has it at the end of its list. */
+const SIGNED = new Set(["/trails", "/journal", "/profile"]);
+
 const SPLASH_KEY = "ebh:splash-seen";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
@@ -96,8 +99,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           ) : (
             <main key={path} data-path={path} className="page-bottom flex min-h-dvh flex-col lg:pt-16">
               <div className="w-full flex-1">{children}</div>
-              {/* On a trail the action button floats above the bar; the signature ends above it. */}
-              {!path.startsWith("/walk") && <Signature className={/^\/trails\/./.test(path) ? "max-lg:pb-20" : ""} />}
+              {SIGNED.has(path) && <Signature />}
             </main>
           )}
 
