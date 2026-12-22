@@ -109,6 +109,7 @@ export async function signUp(name: string, email: string, password: string): Pro
   if (status === 409) throw new Error("already registered");
   if (status === 403) throw new Error("phone only");
   if (status === 429) throw new Error("rate");
+  if (status && status !== 404) throw new Error("unavailable");
   const { data, error } = await c.auth.signUp({
     email: mail,
     password,
@@ -199,7 +200,6 @@ export async function verifyCode(phone: string, token: string, link = false) {
 export function authErrorText(e: unknown): string {
   const m = String((e as { message?: string })?.message ?? e).toLowerCase();
   if (m.includes("fetch") || m.includes("network") || m.includes("load failed") || m.includes("timed out") || m.includes("timeout")) return "אין חיבור לשרת. בדקו את הרשת ונסו שוב.";
-  if (m.includes("passkey") || m.includes("credential") || m.includes("webauthn")) return "הכניסה בלי סיסמה לא הצליחה. נסו שוב, או היכנסו עם אימייל.";
   if (m.includes("token") && (m.includes("expired") || m.includes("invalid"))) return "הקוד לא נכון או שפג תוקפו.";
   if (m.includes("phone") && m.includes("already")) return "המספר הזה כבר מחובר לחשבון אחר.";
   if (m.includes("sms") || m.includes("phone provider")) return "לא הצלחנו לשלוח הודעה. נסו שוב בעוד דקה.";
@@ -210,6 +210,7 @@ export function authErrorText(e: unknown): string {
   if (m.includes("password") && (m.includes("6") || m.includes("short") || m.includes("weak"))) return "הסיסמה קצרה מדי. צריך לפחות 8 תווים.";
   if (m.includes("phone only")) return "דרך ההרשמה התחלפה. רעננו את הדף ונסו שוב.";
   if (m.includes("rate") || m.includes("security purposes") || m.includes("too many")) return "יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.";
+  if (m.includes("passkey") || m.includes("credential") || m.includes("webauthn")) return "הכניסה בלי סיסמה לא הצליחה. נסו שוב, או היכנסו עם אימייל.";
   return "משהו השתבש. נסו שוב.";
 }
 export async function signOut() {

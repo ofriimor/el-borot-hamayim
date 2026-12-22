@@ -2,7 +2,7 @@
 const V = "ebh-dev";
 /** Stands for any trail in the two shells below; replaced with the real id when a trail is opened offline. */
 const ANY = "ebh-any-trail";
-const PAGES = ["/", "/trails", "/journal", "/journal/new", "/profile", "/social", `/trails/${ANY}`, `/walk/${ANY}`];
+const PAGES = ["/", "/trails", "/journal", "/journal/new", "/profile", "/social", "/privacy", "/credits", `/trails/${ANY}`, `/walk/${ANY}`];
 const FILES = ["/manifest.webmanifest", "/icons/icon-192.png", "/fonts/borot-400.woff2", "/fonts/borot-600.woff2", "/fonts/borot-800.woff2", "/fonts/numbers-400.woff2", "/fonts/numbers-600.woff2", "/fonts/numbers-800.woff2", "/brand/pack-512.png", "/data/trails.json", "/avatars/naomi-1.webp", "/avatars/naomi-2.webp", "/avatars/naomi-3.webp", "/avatars/naomi-4.webp", "/avatars/naomi-5.webp"];
 const STATIC = /^\/(_next\/static|icons|fonts|brand|avatars|data|maplibre)\//;
 const PAGE_MS = 6000;
@@ -39,6 +39,12 @@ self.addEventListener("activate", (e) => {
       .then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => carryLines(k).catch(() => {}).then(() => caches.delete(k)))))
       .then(() => self.clients.claim()),
   );
+});
+
+self.addEventListener("message", (e) => {
+  const list = e.data && Array.isArray(e.data.keep) ? e.data.keep : [];
+  const mine = list.filter((u) => typeof u === "string" && u.startsWith(location.origin + "/") && STATIC.test(new URL(u).pathname)).slice(0, 200);
+  e.waitUntil(caches.open(V).then((c) => Promise.all(mine.map(async (u) => (await c.match(u)) || c.add(u).catch(() => {})))));
 });
 
 async function offlinePage(url) {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildIndex, computeProgress } from "../src/lib/data";
 import { decodeSummary, encodeSummary } from "../src/lib/shareCard";
+import { authErrorText } from "../src/lib/social";
 import { cleanActivity, migrate, validDate } from "../src/lib/store";
 import { mergeJournals } from "../src/lib/sync";
 import type { Activity } from "../src/lib/types";
@@ -50,5 +51,14 @@ describe("merging two copies of the journal", () => {
     const a = cleanActivity(hike({ id: "a", updatedAt: 5 }))!, b = cleanActivity(hike({ id: "b", updatedAt: 5 }))!;
     expect(mergeJournals({ activities: [a], deleted: {} }, { activities: [b], deleted: {} }).activities).toHaveLength(2);
     expect(mergeJournals({ activities: [a], deleted: {} }, { activities: [], deleted: { a: 9 } }).activities).toHaveLength(0);
+  });
+});
+
+describe("sign-in errors", () => {
+  it("says what happened", () => {
+    expect(authErrorText(new Error("Invalid login credentials"))).toContain("לא נכונים");
+    expect(authErrorText(new TypeError("Failed to fetch"))).toContain("אין חיבור");
+    expect(authErrorText(new Error("Passkey verification failed"))).toContain("בלי סיסמה");
+    expect(authErrorText(new Error("Token has expired or is invalid"))).toContain("הקוד");
   });
 });

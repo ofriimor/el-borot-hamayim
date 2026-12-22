@@ -147,7 +147,7 @@ function ActivityView() {
 
         {/* Only what is known gets a tile */}
         <dl className="grid auto-cols-fr grid-flow-col gap-2">
-          {distance != null && <JStat label="ק״מ" value={formatKm(distance)} tone="bg-slate" />}
+          {distance != null && <JStat label="ק״מ" value={formatKm(distance, distance < 20 ? 1 : 0)} tone="bg-slate" />}
           {!!a.durationMin && <JStat label="שעות" value={`${Math.floor(a.durationMin / 60)}:${String(Math.round(a.durationMin % 60)).padStart(2, "0")}`} tone="bg-[#7d5432]" />}
           {elev != null && <JStat label="מ׳ עלייה" value={elev.toLocaleString("he-IL")} tone="bg-olive" />}
           {(points > 0 || segs.length > 0) && <JStat label={points ? "מוצ׳ילות" : "ביקור חוזר"} value={points ? `+${points}` : "שוב"} tone="bg-red" />}

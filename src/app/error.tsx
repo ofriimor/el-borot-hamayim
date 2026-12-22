@@ -4,7 +4,19 @@ import { Backpack } from "@/components/brand";
 
 /** A screen that failed. The journal is on the device and is not touched. */
 export default function Failed({ error, reset }: { error: Error; reset: () => void }) {
-  useEffect(() => console.error(error), [error]);
+  useEffect(() => {
+    console.error(error);
+    // A new version replaced the files this tab was about to load: open it again, once.
+    if (!/ChunkLoadError|loading chunk|dynamically imported module/i.test(`${error.name} ${error.message}`) || !navigator.onLine) return;
+    try {
+      const last = Number(sessionStorage.getItem("ebh:reloaded") ?? 0);
+      if (Date.now() - last < 60_000) return;
+      sessionStorage.setItem("ebh:reloaded", String(Date.now()));
+      location.reload();
+    } catch {
+      /* storage blocked: the button is there */
+    }
+  }, [error]);
   return (
     <div className="mx-auto grid min-h-[80dvh] max-w-sm content-center justify-items-center px-6 text-center" role="alert">
       <Backpack size={96} />

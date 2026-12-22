@@ -54,6 +54,9 @@ export default function CompletionSheet({
   const first = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
 
+  // A double tap on "save" would land on what replaces the button.
+  const settled = useRef(0);
+  const dismiss = () => Date.now() - settled.current > 600 && onClose();
   useBackCloses(onClose);
   useEffect(() => {
     const from = document.activeElement as HTMLElement | null;
@@ -112,6 +115,7 @@ export default function CompletionSheet({
         wholeTrailId: wholeTrail ? trail.id : undefined,
         awards,
       });
+      settled.current = Date.now();
       setSaved({ id: a.id, gain });
     } catch (e) {
       setErr(saveErrorText(e));
@@ -124,7 +128,7 @@ export default function CompletionSheet({
   // and a modal inside it would sit under the navigation.
   return createPortal(
     <div className="fixed inset-0 z-modal flex items-end justify-center lg:items-center" role="dialog" aria-modal="true" aria-label={saved ? "נשמר ביומן" : "רישום טיול"}>
-      <button className="absolute inset-0 bg-slate/45 backdrop-blur-[3px] dim-in" aria-label="סגירה" onClick={onClose} tabIndex={-1} />
+      <button className="absolute inset-0 bg-slate/45 backdrop-blur-[3px] dim-in" aria-label="סגירה" onClick={dismiss} tabIndex={-1} />
       <div ref={panel} className="relative w-full max-w-md max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-[30px] lg:rounded-[30px] bg-[#FBFAF6] px-5 pt-3 shadow-[0_-12px_40px_-12px_rgba(37,60,64,.35)] pb-[calc(var(--safe-bottom)+1.25rem)] sheet-up">
         {saved ? (
           <div className="text-center py-2">
@@ -149,7 +153,7 @@ export default function CompletionSheet({
                 ליומן
               </Link>
             </div>
-            <button onClick={onClose} className="mt-2 min-h-[44px] w-full text-[14px] font-bold text-mute">
+            <button onClick={dismiss} className="mt-2 min-h-[44px] w-full text-[14px] font-bold text-mute">
               סגירה
             </button>
           </div>

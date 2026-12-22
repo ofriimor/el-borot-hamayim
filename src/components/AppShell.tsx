@@ -21,6 +21,21 @@ const NAV = [
   { href: "/profile", label: "הדרכון", match: (p: string) => p.startsWith("/profile") || p.startsWith("/social") || p.startsWith("/credits") || p.startsWith("/privacy") },
 ];
 
+/**
+ * The first visit runs before the service worker does, so the parts loaded on demand (the map above all) would be
+ * missing without a network. Once things are quiet, load them and tell the worker to keep whatever this visit used.
+ */
+function keepForOffline() {
+  if (!("serviceWorker" in navigator) || process.env.NODE_ENV !== "production") return;
+  const t = setTimeout(async () => {
+    await Promise.all([import("./MapScreen"), import("./TrailMap"), import("./Sync")]).catch(() => {});
+    const reg = await navigator.serviceWorker.ready.catch(() => null);
+    const used = performance.getEntriesByType("resource").map((e) => e.name).filter((u) => u.startsWith(`${location.origin}/_next/static/`) || u.startsWith(`${location.origin}/maplibre/`));
+    reg?.active?.postMessage({ keep: [...new Set(used)] });
+  }, 4000);
+  return () => clearTimeout(t);
+}
+
 const SPLASH_KEY = "ebh:splash-seen";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
@@ -38,6 +53,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       setSplash(true);
     }
     if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") navigator.serviceWorker.register("/sw.js").catch(() => {});
+    return keepForOffline();
   }, []);
   const [mapOpened, setMapOpened] = useState(path === "/");
   if (path === "/" && !mapOpened) setMapOpened(true);
