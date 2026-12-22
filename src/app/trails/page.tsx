@@ -98,8 +98,11 @@ export default function TrailsPage() {
             </ul>
           )}
           {shown < rest.length && (
-            <button className="btn btn-quiet bg-white w-full mt-6 min-h-[50px]" onClick={() => setShown((n) => n + PAGE)}>
+            <button className="btn btn-dark mt-6 min-h-[56px] w-full text-[1.05rem]" onClick={() => setShown((n) => n + PAGE)}>
               עוד מסלולים
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 9l7 7 7-7" />
+              </svg>
             </button>
           )}
         </section>
