@@ -67,7 +67,7 @@ export default function SegmentPage() {
   return (
     <article className="pb-36 lg:pb-12">
       <TrailHero trail={view} onBack={() => (history.length > 1 ? router.back() : router.push(`/trails/${trail.id}`))}>
-        <Link href={`/trails/${trail.id}`} className="inline-flex min-h-[32px] items-center text-[14px] font-semibold text-white/85">
+        <Link href={`/trails/${trail.id}`} className="inline-flex min-h-[40px] items-center text-[14px] font-semibold text-white/85">
           {trail.nameHe} · מקטע <span className="num mx-1">{s.n}</span> מתוך <span className="num ms-1">{trail.segments.length}</span>
         </Link>
         <h1 className="mt-1 text-[2.05rem] leading-[1.08] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,.35)]">{s.nameHe}</h1>

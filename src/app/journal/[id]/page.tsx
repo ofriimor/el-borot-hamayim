@@ -147,7 +147,7 @@ function ActivityView() {
         )}
 
         {/* Only what is known gets a tile */}
-        <dl className="grid auto-cols-fr grid-flow-col gap-2">
+        <dl className="grid auto-cols-[minmax(0,1fr)] grid-flow-col gap-1.5 min-[360px]:gap-2">
           {distance != null && <JStat label="ק״מ" value={formatKm(distance, distance < 20 ? 1 : 0)} tone="bg-slate" />}
           {!!a.durationMin && <JStat label="שעות" value={`${Math.floor(a.durationMin / 60)}:${String(Math.round(a.durationMin % 60)).padStart(2, "0")}`} tone="bg-[#7d5432]" />}
           {elev != null && <JStat label="מ׳ עלייה" value={elev.toLocaleString("he-IL")} tone="bg-olive" />}
@@ -243,8 +243,8 @@ function ActivityView() {
 
 function JStat({ label, value, tone }: { label: string; value: string; tone: string }) {
   return (
-    <div className={`flex min-w-0 flex-col-reverse rounded-[22px] px-2 py-3.5 text-center text-white ${tone}`}>
-      <dt className="mt-1.5 text-[12.5px] text-white/85">{label}</dt>
+    <div className={`flex min-w-0 flex-col-reverse rounded-[22px] px-1 py-3.5 text-center text-white ${tone}`}>
+      <dt className="mt-1.5 text-[12px] min-[360px]:text-[12.5px] text-white">{label}</dt>
       <dd className="num signed text-[1.4rem] leading-none">{value}</dd>
     </div>
   );

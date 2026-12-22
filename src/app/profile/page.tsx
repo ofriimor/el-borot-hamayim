@@ -172,7 +172,7 @@ function FriendsRow() {
         <Link href="/social" className="flex min-h-[76px] items-center gap-3.5 rounded-[24px] bg-olive px-5 py-3 text-white shadow-[0_12px_24px_-16px_rgba(126,144,106,.9)]">
           <span className="min-w-0 flex-1">
             <span className="block text-[16.5px] font-bold">{session.user ? "הזמינו חברים" : "התחברו"}</span>
-            <span className="mt-0.5 block text-[13.5px] text-white/85">{session.user ? "וראו כמה מוצ׳ילות הם אספו" : "לשמור הכול ולראות כמה מוצ׳ילות החברים אספו"}</span>
+            <span className="mt-0.5 block text-[13.5px] text-white">{session.user ? "וראו כמה מוצ׳ילות הם אספו" : "לשמור הכול ולראות כמה מוצ׳ילות החברים אספו"}</span>
           </span>
           {Arrow}
         </Link>

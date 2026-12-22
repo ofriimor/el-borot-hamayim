@@ -7,6 +7,21 @@ Environment (Vercel → Project → Settings → Environment Variables), set for
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY=<publishable key>` (browser-safe; access is enforced by RLS)
 The service-role key is used only inside the `signup` edge function, where Supabase injects it. It is never in the app or in this repository.
 
+## Sign-in without a password (free)
+**Passkeys** (fingerprint or face): Supabase → Authentication → Passkeys → enable, with
+- RP ID `el-borot-hamayim.vercel.app`
+- RP name `אל בורות המים`
+- Origin `https://el-borot-hamayim.vercel.app`
+
+A person signs in once with email or Google, then adds a passkey under "הפרופיל והפרטיות שלי".
+
+**Google**: Authentication → Sign In / Providers → Google, with an OAuth client from Google Cloud. Redirect URI: `https://ookyyfozllqsxtttllhi.supabase.co/auth/v1/callback`. Google verifies the address, so once it is on the app closes new email sign-ups.
+
+Both buttons appear by themselves once enabled; no release is needed.
+
+## Staying awake
+Free Supabase projects pause after a week without use. `vercel.json` calls `/api/alive` once a day, which makes one small database request.
+
 ## Sign-in with a phone number
 The app asks for a number and a 6-digit code sent by SMS **as soon as the project can send texts**. It reads the public `/auth/v1/settings`, so no release is needed. Until then it shows email + password.
 

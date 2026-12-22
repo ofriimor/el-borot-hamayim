@@ -232,8 +232,8 @@ textarea:focus-visible {
 .chip {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
-  padding: 0 0.9rem;
+  min-height: 40px;
+  padding: 0 0.95rem;
   border-radius: 999px;
   font-size: 0.875rem;
   font-weight: 600;
