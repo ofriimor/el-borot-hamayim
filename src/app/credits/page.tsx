@@ -19,7 +19,7 @@ export default function CreditsPage() {
 
   return (
     <div className="max-w-3xl mx-auto px-[var(--page-x)] lg:px-8 pt-[calc(var(--safe-top)+1.25rem)] lg:pt-8">
-      <Link href="/profile" className="text-[14px] font-semibold text-slate/70">
+      <Link href="/profile" className="inline-flex min-h-[44px] items-center text-[14px] font-semibold text-slate">
         → הדרכון
       </Link>
       <h1 className="mt-3 text-[2rem] leading-none text-slate">קרדיטים</h1>

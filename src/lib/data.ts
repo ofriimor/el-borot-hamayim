@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { getGeo, useGeoVersion } from "./geometry";
 import { MARKS } from "./marks";
 import type { Activity, LocalRoute, Region, Trail, TrailData } from "./types";
@@ -84,9 +84,17 @@ export function localToTrail(l: LocalRoute): Trail {
 export function useTrailData() {
   const [data, setData] = useState<TrailData | null>(cache);
   const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const retry = useCallback(() => (setError(null), setAttempt((n) => n + 1)), []);
   const geoVersion = useGeoVersion();
+  // Back online: try again by itself.
   useEffect(() => {
-    if (cache) return;
+    if (!error) return;
+    addEventListener("online", retry);
+    return () => removeEventListener("online", retry);
+  }, [error, retry]);
+  useEffect(() => {
+    if (cache) return setData(cache);
     let alive = true;
     loadTrails()
       .then((d) => alive && setData(d))
@@ -94,7 +102,7 @@ export function useTrailData() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [attempt]);
   const merged = useMemo<TrailData | null>(() => {
     if (!data) return null;
     const main = data.trails.map((t) => ({ ...t, start: t.start ?? t.lines[0]?.[0] ?? null }));
@@ -102,7 +110,7 @@ export function useTrailData() {
     // geoVersion re-merges when a route's line finishes loading
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, geoVersion]);
-  return { data: merged, error, loading: !data && !error };
+  return { data: merged, error, loading: !data && !error, retry };
 }
 
 export function buildIndex(trails: Trail[]): Map<string, SegmentIndexEntry> {
@@ -115,18 +123,7 @@ export function buildIndex(trails: Trail[]): Map<string, SegmentIndexEntry> {
   return m;
 }
 
-export const REGION_LABEL: Record<Region, string> = {
-  golan: "רמת הגולן והחרמון",
-  galilee: "הגליל והכרמל",
-  valleys: "העמקים",
-  coast: "החוף והשרון",
-  jerusalem: "ירושלים והרי יהודה",
-  shfela: "השפלה וצפון הנגב",
-  deadsea: "מדבר יהודה וים המלח",
-  negev: "הנגב",
-  arava: "הערבה ואילת",
-  national: "לאורך הארץ",
-};
+export { REGION_NAMES as REGION_LABEL } from "./regions";
 
 export interface Progress {
   ledger: RewardTx[];

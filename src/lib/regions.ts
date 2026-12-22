@@ -18,3 +18,16 @@ export const REGION_TONE: Record<Region, { bg: string; fg: string }> = {
 };
 
 export const REGION_ORDER: Region[] = ["golan", "galilee", "valleys", "coast", "jerusalem", "shfela", "deadsea", "negev", "arava", "national"];
+
+export const REGION_NAMES: Record<Region, string> = {
+  golan: "רמת הגולן והחרמון",
+  galilee: "הגליל והכרמל",
+  valleys: "העמקים",
+  coast: "החוף והשרון",
+  jerusalem: "ירושלים והרי יהודה",
+  shfela: "השפלה וצפון הנגב",
+  deadsea: "מדבר יהודה וים המלח",
+  negev: "הנגב",
+  arava: "הערבה ואילת",
+  national: "לאורך הארץ",
+};

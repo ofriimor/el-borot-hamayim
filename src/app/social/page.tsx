@@ -7,6 +7,7 @@ import AvatarPicker from "@/components/AvatarPicker";
 import { Backpack } from "@/components/brand";
 import PhoneForm from "@/components/PhoneForm";
 import { Avatar } from "@/components/SocialBits";
+import { heDate } from "@/lib/shareCard";
 import { showPhone } from "@/lib/phone";
 import { useProgress, useTrailData } from "@/lib/data";
 import { formatKm } from "@/lib/geo";
@@ -22,6 +23,11 @@ import {
   REQUEST_TEXT,
   saveProfile,
   signOut,
+  addPasskey,
+  cancelled,
+  deleteAccount,
+  myPasskeys,
+  removePasskey,
   socialConfigured,
   useAsync,
   useSession,
@@ -326,6 +332,7 @@ function Settings() {
             {msg}
           </p>
         )}
+        <PasskeyRow />
         <PhoneRow />
         <button className="min-h-[44px] text-[14.5px] font-semibold text-red-ink" onClick={() => signOut()}>
           התנתקות
@@ -333,8 +340,106 @@ function Settings() {
         <p className="-mt-3 text-center text-[13px] text-mute" dir="ltr">
           {user?.email || (user?.phone ? showPhone(user.phone) : "")}
         </p>
+        <DeleteRow />
       </div>
     </details>
+  );
+}
+
+/** Next time: a look or a finger instead of a password. */
+function PasskeyRow() {
+  const { data: m } = useAsync(authMethods, []);
+  return m?.passkey ? <Passkeys /> : null;
+}
+function Passkeys() {
+  const { data, reload } = useAsync(myPasskeys, []);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+  const run = async (job: () => Promise<void>, done: string) => {
+    setBusy(true);
+    setMsg(null);
+    try {
+      await job();
+      setMsg(done);
+      reload();
+    } catch (e) {
+      if (!cancelled(e)) setMsg("לא הצלחנו. נסו שוב.");
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="rounded-2xl bg-white p-4">
+      <p className="text-[15.5px] font-bold text-slate">כניסה בלי סיסמה</p>
+      <p className="mt-0.5 text-[14px] text-mute">{data?.length ? "במכשירים האלה נכנסים עם פנים או טביעת אצבע." : "בפעם הבאה תיכנסו עם פנים או טביעת אצבע."}</p>
+      {!!data?.length && (
+        <ul className="mt-2 divide-y divide-rule">
+          {data.map((k) => (
+            <li key={k.id} className="flex min-h-[48px] items-center justify-between gap-3 text-[14.5px] text-slate">
+              <span className="min-w-0 truncate">
+                {k.name || "מפתח כניסה"} <span className="text-mute">· {heDate(k.at.slice(0, 10))}</span>
+              </span>
+              <button className="min-h-[44px] shrink-0 px-2 font-semibold text-red-ink" disabled={busy} onClick={() => run(() => removePasskey(k.id), "הוסר")}>
+                הסרה
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <button className="btn mt-3 min-h-[48px] w-full bg-sky text-slate" disabled={busy} onClick={() => run(addPasskey, "מוכן. בפעם הבאה לא צריך סיסמה.")}>
+        {data?.length ? "הוספת מכשיר נוסף" : "הפעלה"}
+      </button>
+      {msg && (
+        <p className="mt-2 text-center text-[14px] font-semibold text-slate" role="status">
+          {msg}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** Two steps, because it can't be undone. */
+function DeleteRow() {
+  const [ask, setAsk] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(false);
+  if (!ask)
+    return (
+      <div className="-mt-2 flex justify-center gap-5 text-[14px] text-mute">
+        <Link href="/privacy" className="inline-flex min-h-[44px] items-center underline underline-offset-4">
+          מה אנחנו שומרים
+        </Link>
+        <button className="min-h-[44px] underline underline-offset-4" onClick={() => setAsk(true)}>
+          מחיקת החשבון
+        </button>
+      </div>
+    );
+  return (
+    <div className="rounded-2xl bg-blush p-4" role="alertdialog" aria-label="אישור מחיקת החשבון">
+      <p className="text-[15px] font-semibold text-slate">למחוק את החשבון?</p>
+      <p className="mt-1 text-[14px] leading-snug text-ink">הפרופיל, החברים, החדרים והגיבוי יימחקו לתמיד. היומן שבמכשיר הזה יישאר.</p>
+      {err && (
+        <p className="mt-2 text-[14px] font-semibold text-danger" role="alert">
+          המחיקה נכשלה. נסו שוב.
+        </p>
+      )}
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <button
+          className="btn btn-primary min-h-[48px]"
+          disabled={busy}
+          onClick={async () => {
+            setBusy(true);
+            setErr(false);
+            await deleteAccount().catch(() => (setErr(true), setBusy(false)));
+          }}
+        >
+          {busy ? "מוחקים…" : "מחיקה"}
+        </button>
+        <button className="btn min-h-[48px] bg-white text-slate" disabled={busy} onClick={() => setAsk(false)}>
+          ביטול
+        </button>
+      </div>
+    </div>
   );
 }
 

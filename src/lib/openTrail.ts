@@ -105,7 +105,7 @@ export function useSoftNav() {
       root.dataset.nav = way;
       const vt = (document as Doc).startViewTransition!(async () => {
         flushSync(() => router.push(url));
-        await appears(`main[data-path="${CSS.escape(url.split("?")[0])}"]`, 500);
+        await appears(`[data-path="${CSS.escape(url.split("?")[0])}"]`, 500);
         await painted(120);
       });
       vt.finished

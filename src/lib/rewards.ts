@@ -144,7 +144,14 @@ export function buildLedger(acts: Activity[], index: Map<string, SegmentIndexEnt
   for (const a of sortActivities(acts)) {
     for (const raw of a.segmentIds) {
       const entry = index.get(raw);
-      if (!entry) continue; // segment no longer in catalog — kept in journal, no reward
+      if (!entry) {
+        // The route is no longer offered. What was earned on it when it was saved stays earned.
+        const old = a.awards?.find((w) => w.segmentId === raw)?.breakdown;
+        if (!old || seen.has(raw)) continue;
+        seen.add(raw);
+        ledger.push({ segmentId: raw, trailId: raw, activityId: a.id, date: a.date, points: old.total, breakdown: old, version: old.version });
+        continue;
+      }
       const sid = entry.seg.id; // merged duplicates resolve to one canonical segment
       if (seen.has(sid)) continue;
       seen.add(sid);

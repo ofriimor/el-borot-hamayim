@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useOpenTrail } from "@/lib/openTrail";
 import { useEffect, useMemo, useState } from "react";
-import { EmptyState, RouteGlyph, TrailArt, TrailMap, regionText } from "@/components/bits";
+import { EmptyState, LoadFailed, RouteGlyph, TrailArt, TrailMap, regionText } from "@/components/bits";
 import { Backpack } from "@/components/brand";
 import CompletionSheet from "@/components/CompletionSheet";
 import type { MapSelection } from "@/components/TrailMap";
@@ -27,7 +27,7 @@ type Recording = { ids: string[]; whole: boolean } | null;
 export default function TrailPage() {
   const { id } = useParams<{ id: string }>();
   const { close } = useOpenTrail();
-  const { data, loading } = useTrailData();
+  const { data, loading, error, retry } = useTrailData();
   const { activities } = useAppState();
   const trails = useMemo(() => data?.trails ?? [], [data]);
   const progress = useProgress(trails, activities);
@@ -53,9 +53,10 @@ export default function TrailPage() {
         </div>
       </div>
     );
+  if (error) return <LoadFailed retry={retry} />;
   if (!trail)
     return (
-      <EmptyState title="המסלול לא נמצא" body="ייתכן שהקישור שגוי.">
+      <EmptyState title="המסלול לא נמצא" body="ייתכן שהקישור שגוי, או שהמסלול הוסר.">
         <Link className="btn btn-accent" href="/trails">
           לכל המסלולים
         </Link>

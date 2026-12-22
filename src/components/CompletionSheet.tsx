@@ -6,7 +6,9 @@ import { buildIndex } from "@/lib/data";
 import { formatKm } from "@/lib/geo";
 import { savePhoto } from "@/lib/photos";
 import { awardsFor, segmentKm } from "@/lib/rewards";
-import { actions, today } from "@/lib/store";
+import { actions, today, validDate } from "@/lib/store";
+import { saveErrorText } from "@/lib/saveError";
+import { useBackCloses } from "@/lib/useBackCloses";
 import type { Trail } from "@/lib/types";
 import { Backpack } from "./brand";
 
@@ -50,10 +52,30 @@ export default function CompletionSheet({
   const [saved, setSaved] = useState<{ id: string; gain: number } | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const first = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
 
+  useBackCloses(onClose);
   useEffect(() => {
-    first.current?.focus();
-    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const from = document.activeElement as HTMLElement | null;
+    return () => from?.focus?.({ preventScroll: true });
+  }, []);
+  useEffect(() => {
+    if (saved) panel.current?.querySelector<HTMLElement>("a, button")?.focus({ preventScroll: true });
+  }, [saved]);
+  useEffect(() => {
+    first.current?.focus({ preventScroll: true });
+    const k = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return onClose();
+      if (e.key !== "Tab" || !panel.current) return;
+      // Tab stays inside the sheet.
+      const all = [...panel.current.querySelectorAll<HTMLElement>("a, button:not(:disabled), input, textarea")];
+      const at = all.indexOf(document.activeElement as HTMLElement);
+      const next = e.shiftKey ? (at <= 0 ? all.length - 1 : at - 1) : at < 0 || at === all.length - 1 ? 0 : at + 1;
+      if (at < 0 || (e.shiftKey ? at === 0 : at === all.length - 1)) {
+        e.preventDefault();
+        all[next]?.focus();
+      }
+    };
     addEventListener("keydown", k);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -66,6 +88,9 @@ export default function CompletionSheet({
   const title = wholeTrail ? trail.nameHe : segs.length === 1 && trail.segments.length > 1 ? `מקטע ${segs[0].n} · ${segs[0].nameHe}` : segs.length > 1 ? `${segs.length} מקטעים` : trail.nameHe;
 
   async function save() {
+    if (saving || saved) return;
+    if (!validDate(date) || date > today()) return setErr("בחרו תאריך עד היום.");
+    if (Number(mins) > 59) return setErr("בדקות אפשר לרשום עד 59.");
     setSaving(true);
     setErr(null);
     try {
@@ -88,8 +113,8 @@ export default function CompletionSheet({
         awards,
       });
       setSaved({ id: a.id, gain });
-    } catch {
-      setErr("השמירה נכשלה. נסו שוב.");
+    } catch (e) {
+      setErr(saveErrorText(e));
     } finally {
       setSaving(false);
     }
@@ -100,7 +125,7 @@ export default function CompletionSheet({
   return createPortal(
     <div className="fixed inset-0 z-modal flex items-end justify-center lg:items-center" role="dialog" aria-modal="true" aria-label={saved ? "נשמר ביומן" : "רישום טיול"}>
       <button className="absolute inset-0 bg-slate/45 backdrop-blur-[3px] dim-in" aria-label="סגירה" onClick={onClose} tabIndex={-1} />
-      <div className="relative w-full max-w-md max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-[30px] lg:rounded-[30px] bg-[#FBFAF6] px-5 pt-3 shadow-[0_-12px_40px_-12px_rgba(37,60,64,.35)] pb-[calc(var(--safe-bottom)+1.25rem)] sheet-up">
+      <div ref={panel} className="relative w-full max-w-md max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-[30px] lg:rounded-[30px] bg-[#FBFAF6] px-5 pt-3 shadow-[0_-12px_40px_-12px_rgba(37,60,64,.35)] pb-[calc(var(--safe-bottom)+1.25rem)] sheet-up">
         {saved ? (
           <div className="text-center py-2">
             <div className="mx-auto w-fit pop">
@@ -117,10 +142,10 @@ export default function CompletionSheet({
             </p>
             <p className="mt-1 text-[14px] text-mute">{saved.gain > 0 ? title : "כבר קיבלתם מוצ׳ילות על המסלול הזה. הטיול נוסף ליומן."}</p>
             <div className="mt-5 grid grid-cols-2 gap-2.5">
-              <Link href={`/journal/${saved.id}?share=1`} className="btn btn-accent min-h-[48px]">
+              <Link replace href={`/journal/${saved.id}?share=1`} className="btn btn-accent min-h-[48px]">
                 שיתוף
               </Link>
-              <Link href={`/journal/${saved.id}`} className="btn btn-dark min-h-[48px]">
+              <Link replace href={`/journal/${saved.id}`} className="btn btn-dark min-h-[48px]">
                 ליומן
               </Link>
             </div>
@@ -189,7 +214,7 @@ export default function CompletionSheet({
               <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => setFiles([...(e.target.files ?? [])].slice(0, 6))} />
             </label>
 
-            {err && <p className="mt-3 text-[14px] text-danger">{err}</p>}
+            {err && <p role="alert" className="mt-3 text-[14px] font-semibold text-danger">{err}</p>}
             <div className="mt-5 grid grid-cols-[1fr_auto] gap-2.5">
               <button ref={first} className="btn btn-primary min-h-[54px] text-[1.05rem]" disabled={saving || !date} onClick={save}>
                 {saving ? "שומר…" : "שמירה"}

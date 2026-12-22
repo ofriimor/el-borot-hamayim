@@ -10,6 +10,7 @@ import { formatKm } from "@/lib/geo";
 import { heDate } from "@/lib/shareCard";
 import { friendCards, useSession, type FriendCard } from "@/lib/social";
 import { regionTotals } from "@/lib/sync";
+import InstallRow from "@/components/InstallRow";
 import AvatarPicker from "@/components/AvatarPicker";
 import CountryDots from "@/components/CountryDots";
 import { useAppState } from "@/lib/store";
@@ -106,6 +107,8 @@ export default function ProfilePage() {
         </div>
       </section>
 
+      <InstallRow />
+
       {/* How backpacks are counted — explained once, here, instead of on every route */}
       <details className="group mt-8 card px-5 py-1">
         <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between text-[16px] font-semibold text-slate">
@@ -122,6 +125,10 @@ export default function ProfilePage() {
             נתוני המסלולים מ־OpenStreetMap, הגבהים ממודל גובה לווייני.{" "}
             <Link href="/credits" className="underline underline-offset-4">
               מקורות ותודות
+            </Link>
+            {" · "}
+            <Link href="/privacy" className="underline underline-offset-4">
+              מה אנחנו שומרים
             </Link>
           </p>
         </div>

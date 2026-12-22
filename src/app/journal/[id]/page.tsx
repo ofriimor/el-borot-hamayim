@@ -106,8 +106,8 @@ function ActivityView() {
           submitLabel="שמירת שינויים"
           onCancel={() => setMode("view")}
           onSubmit={(d) => {
-            a.photoIds.filter((p) => !d.photoIds.includes(p)).forEach((p) => deletePhoto(p));
             actions.updateActivity(a.id, d);
+            a.photoIds.filter((p) => !d.photoIds.includes(p)).forEach((p) => deletePhoto(p));
             setMode("view");
           }}
         />

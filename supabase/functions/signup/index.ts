@@ -30,11 +30,13 @@ Deno.serve(async (req) => {
   if (password.length < 8 || password.length > 72) return reply(400, { error: "password" });
   if (!name) return reply(400, { error: "name" });
 
-  // Once numbers can be verified by SMS, this unverified way in closes by itself.
+  // Once people can prove who they are (SMS or Google), this unverified way in closes by itself. With Google on it
+  // would also be unsafe: someone could open an account on another person's address and wait for them to join it.
   const settings = await fetch(`${Deno.env.get("SUPABASE_URL")}/auth/v1/settings`, { headers: { apikey: Deno.env.get("SUPABASE_ANON_KEY")! } })
     .then((r) => r.json())
     .catch(() => null);
-  if (settings?.external?.phone === true && settings?.phone_autoconfirm !== true) return reply(403, { error: "phone" });
+  if (!settings) return reply(503, { error: "unavailable" });
+  if ((settings.external?.phone === true && settings.phone_autoconfirm !== true) || settings.external?.google === true) return reply(403, { error: "phone" });
 
   const secret = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
   const admin = createClient(Deno.env.get("SUPABASE_URL")!, secret, { auth: { persistSession: false } });

@@ -1,39 +1,88 @@
 "use client";
 import { useEffect, useState } from "react";
-import { authErrorText, authMethods, saveProfile, sendReset, setPassword, signIn, signUp } from "@/lib/social";
+import { authErrorText, authMethods, cancelled, saveProfile, sendReset, setPassword, signIn, signInGoogle, signInPasskey, signUp, type AuthMethods } from "@/lib/social";
 import { Backpack } from "./brand";
 import PhoneForm from "./PhoneForm";
 
 type Mode = "in" | "up" | "reset";
 
-/** Phone number and an SMS code when the project can send texts; otherwise email and password. */
+/**
+ * Email and password always work. Ways that need no password (the phone's own face or fingerprint check, Google)
+ * and phone codes appear above them once the project has them switched on.
+ */
 export default function AuthCard({ invited }: { invited?: boolean }) {
-  const [phone, setPhone] = useState<boolean | null>(null);
+  const [m, setM] = useState<AuthMethods | null>(null);
   const [byEmail, setByEmail] = useState(false);
   useEffect(() => {
     let alive = true;
-    authMethods().then((m) => alive && setPhone(m.phone));
+    authMethods().then((x) => alive && setM(x));
     return () => {
       alive = false;
     };
   }, []);
-  if (phone === null) return <div className="mt-5 h-[420px] rounded-[34px] tile-deep" aria-busy="true" />;
-  if (!phone || byEmail) return <EmailCard invited={invited} existingOnly={phone} onPhone={phone ? () => setByEmail(false) : undefined} />;
+  if (m === null) return <div className="mt-5 h-[420px] rounded-[34px] tile-deep" aria-busy="true" />;
+  // With a verified way in, a new account can't be opened on an address nobody checked.
+  const verified = m.phone || m.google;
+  if (!m.phone || byEmail) return <EmailCard invited={invited} existingOnly={verified} quick={<Quick m={m} />} onPhone={m.phone ? () => setByEmail(false) : undefined} />;
   return (
     <section className="relative mt-5 overflow-hidden rounded-[34px] tile-deep p-6">
       <Backpack size={112} className="absolute -left-4 -top-2 rotate-[-10deg]" />
       <h2 className="max-w-[64%] text-[2rem] leading-[1.08] text-cream">{invited ? "חבר מחכה לכם" : "שומרים הכול"}</h2>
       <p className="mb-6 mt-2 max-w-[64%] text-[15.5px] leading-snug text-cream/85">מספר טלפון, קוד קצר, ואתם בפנים.</p>
+      <Quick m={m} />
       <PhoneForm />
-      <button type="button" className="mt-1.5 min-h-[44px] w-full text-[14.5px] font-semibold text-cream/75" onClick={() => setByEmail(true)}>
+      <button type="button" className="mt-1.5 min-h-[44px] w-full text-[14.5px] font-semibold text-cream/85" onClick={() => setByEmail(true)}>
         נרשמתי עם אימייל
       </button>
     </section>
   );
 }
 
+/** One tap, no password. Nothing here when neither is switched on. */
+function Quick({ m }: { m: AuthMethods }) {
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  if (!m.google && !m.passkey) return null;
+  const run = async (job: () => Promise<void>) => {
+    setErr(null);
+    setBusy(true);
+    try {
+      await job();
+    } catch (x) {
+      if (!cancelled(x)) setErr(authErrorText(x));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="mb-4 mt-6 grid gap-2.5">
+      {m.google && (
+        <button type="button" disabled={busy} className="btn min-h-[54px] bg-white text-[1.02rem] text-slate" onClick={() => run(signInGoogle)}>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.5-.2-2.2H12v4.3h6a5 5 0 0 1-2.2 3.3v2.8h3.6c2-1.9 3.2-4.7 3.2-8.2Z" />
+            <path fill="#34A853" d="M12 23c3 0 5.5-1 7.4-2.6l-3.6-2.8c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.3-2-6.2-4.6H2.1v2.9A11 11 0 0 0 12 23Z" />
+            <path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7H2.1a11 11 0 0 0 0 10l3.7-2.9Z" />
+            <path fill="#EA4335" d="M12 5.3c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7l3.7 2.9C6.7 7.3 9.1 5.3 12 5.3Z" />
+          </svg>
+          המשך עם Google
+        </button>
+      )}
+      {m.passkey && (
+        <button type="button" disabled={busy} className="btn min-h-[54px] bg-sky text-[1.02rem] text-slate" onClick={() => run(signInPasskey)}>
+          כניסה עם פנים או טביעת אצבע
+        </button>
+      )}
+      {err && (
+        <p className="rounded-2xl bg-cream px-4 py-3 text-[14.5px] font-semibold text-danger" role="alert">
+          {err}
+        </p>
+      )}
+    </div>
+  );
+}
+
 /** Sign in, sign up, or get a "new password" link. */
-function EmailCard({ invited, existingOnly, onPhone }: { invited?: boolean; existingOnly?: boolean; onPhone?: () => void }) {
+function EmailCard({ invited, existingOnly, quick, onPhone }: { invited?: boolean; existingOnly?: boolean; quick?: React.ReactNode; onPhone?: () => void }) {
   const [mode, setMode] = useState<Mode>(invited && !existingOnly ? "up" : "in");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -47,6 +96,7 @@ function EmailCard({ invited, existingOnly, onPhone }: { invited?: boolean; exis
     e.preventDefault();
     setErr(null);
     setNote(null);
+    if (busy) return;
     setBusy(true);
     try {
       if (mode === "reset") {
@@ -69,6 +119,8 @@ function EmailCard({ invited, existingOnly, onPhone }: { invited?: boolean; exis
       <p className="mt-2 max-w-[64%] text-[15.5px] leading-snug text-cream/85">
         {mode === "reset" ? "נשלח לכם קישור למייל." : "התחברו כדי לשמור את כל הטיולים ולראות כמה מוצ׳ילות החברים אספו."}
       </p>
+
+      {mode !== "reset" && quick}
 
       {mode !== "reset" && !existingOnly && (
         <div role="tablist" aria-label="כניסה או הרשמה" className="relative mt-6 grid grid-cols-2 rounded-full bg-white/12 p-1">

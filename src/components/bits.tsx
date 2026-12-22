@@ -52,10 +52,21 @@ export function ProgressBar({ value, tone = "olive" }: { value: number; tone?: "
 export function EmptyState({ title, body, children }: { title: string; body: string; children?: React.ReactNode }) {
   return (
     <div className="py-14 text-center max-w-sm mx-auto">
-      <h3 className="text-2xl text-slate">{title}</h3>
+      <h2 className="text-2xl text-slate">{title}</h2>
       <p className="mt-2 text-mute leading-relaxed">{body}</p>
       {children && <div className="mt-6 flex flex-wrap justify-center gap-3">{children}</div>}
     </div>
+  );
+}
+
+/** The trails could not be loaded: say so, and offer the one thing that helps. */
+export function LoadFailed({ retry }: { retry: () => void }) {
+  return (
+    <EmptyState title="המסלולים לא נטענו" body="בדקו את החיבור לרשת ונסו שוב.">
+      <button className="btn btn-primary" onClick={retry}>
+        ניסיון נוסף
+      </button>
+    </EmptyState>
   );
 }
 
@@ -147,7 +158,7 @@ export function BackpackCount({ points, className = "", compact = false }: { poi
     <Link
       href="/profile"
       className={`glass inline-flex shrink-0 items-center gap-1.5 rounded-full ps-2 pe-3.5 min-h-[50px] ${className}`}
-      aria-label={`${points.toLocaleString("he-IL")} מוצ׳ילות`}
+      aria-label={`${points.toLocaleString("he-IL")} מוצ׳ילות, לדרכון`}
     >
       <Backpack size={compact ? 30 : 28} />
       <span className="num text-[1.15rem] leading-none text-slate whitespace-nowrap">{points.toLocaleString("he-IL")}</span>

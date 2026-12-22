@@ -18,7 +18,7 @@ const NAV = [
   { href: "/", label: "המפה", match: (p: string) => p === "/" },
   { href: "/trails", label: "השבילים", match: (p: string) => p.startsWith("/trails") },
   { href: "/journal", label: "היומן", match: (p: string) => p.startsWith("/journal") },
-  { href: "/profile", label: "הדרכון", match: (p: string) => p.startsWith("/profile") || p.startsWith("/social") || p.startsWith("/credits") },
+  { href: "/profile", label: "הדרכון", match: (p: string) => p.startsWith("/profile") || p.startsWith("/social") || p.startsWith("/credits") || p.startsWith("/privacy") },
 ];
 
 const SPLASH_KEY = "ebh:splash-seen";
@@ -69,10 +69,18 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           </header>
 
           {/* Every scrolling screen clears the bottom bar so its last item stays reachable; the map docks to it itself. */}
-          {mapOpened && <MapScreen active={path === "/"} />}
-          <main key={path} data-path={path} className={path === "/" ? "" : "page-bottom lg:pt-16"}>
-            {children}
-          </main>
+          {mapOpened && (
+            <div role={path === "/" ? "main" : undefined}>
+              <MapScreen active={path === "/"} />
+            </div>
+          )}
+          {path === "/" ? (
+            <div data-path="/">{children}</div>
+          ) : (
+            <main key={path} data-path={path} className="page-bottom lg:pt-16">
+              {children}
+            </main>
+          )}
 
           {/* Mobile: a full-width bar docked to the bottom edge, above the home indicator */}
           <nav aria-label="ניווט ראשי" className="lg:hidden tabbar glass z-nav">
@@ -140,7 +148,7 @@ function NavTabs({ path }: { path: string }) {
               e.preventDefault();
               go(n.href, i > routeActive ? "left" : "right");
             }}
-            className={`flex h-full items-center justify-center text-[15px] lg:text-[14px] font-semibold transition-colors duration-200 ${i === active ? "text-white" : "text-slate/75 hover:text-slate"}`}
+            className={`flex h-full items-center justify-center text-[15px] lg:text-[14px] font-semibold transition-colors duration-200 ${i === active ? "text-white" : "text-slate/85 hover:text-slate"}`}
           >
             {n.label}
           </Link>

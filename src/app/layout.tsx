@@ -4,11 +4,13 @@ import "@fontsource/rubik/latin-600.css";
 import "@fontsource/rubik/latin-700.css";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
+import { SITE } from "@/lib/catalog.server";
 import AppShell from "@/components/AppShell";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
   title: { default: "אל בורות המים", template: "%s · אל בורות המים" },
-  description: "דרכון טיולים דיגיטלי לשבילי ישראל — מפה, מקטעים, יומן ומוצ׳ילות.",
+  description: "דרכון טיולים לשבילי ישראל: מוצאים מסלול, הולכים לפי הצבע, וצוברים מוצ׳ילות על כל טיול.",
   manifest: "/manifest.webmanifest",
   applicationName: "אל בורות המים",
   appleWebApp: { capable: true, title: "בורות המים", statusBarStyle: "default" },
@@ -19,6 +21,8 @@ export const metadata: Metadata = {
     ],
     apple: "/icons/apple-touch-icon.png",
   },
+  openGraph: { type: "website", locale: "he_IL", siteName: "אל בורות המים", title: "אל בורות המים", description: "דרכון הטיולים של ישראל", images: [{ url: "/brand/og.png", width: 1200, height: 630, alt: "אל בורות המים" }] },
+  twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false },
 };
 
