@@ -208,7 +208,7 @@ export default function WalkByColour({ trail, parent, trails, route, completed, 
   useEffect(() => {
     if (!lost) return;
     navigator.vibrate?.([300, 120, 300]);
-    speak("יצאתם מהשביל");
+    speak("סטית מהשביל. אל תסטה כדי שתוכל לחזור");
   }, [lost, speak]);
 
   const close = () => {
@@ -251,7 +251,8 @@ export default function WalkByColour({ trail, parent, trails, route, completed, 
         <div className="relative flex h-full flex-col justify-center px-6">
           {lost ? (
             <>
-              <p className="text-[1.05rem] font-semibold opacity-80">יצאתם מהשביל</p>
+              <p className="text-[1.05rem] font-semibold">סטית מהשביל</p>
+              <p className="mb-2 text-[.95rem] opacity-80">אל תסטה כדי שתוכל לחזור.</p>
               <p className="font-display text-[clamp(2rem,9.5vw,3rem)] font-extrabold leading-[1.05]">
                 הקו {say(off).n} {say(off).u} מכם
               </p>
