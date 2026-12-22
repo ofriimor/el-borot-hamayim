@@ -94,7 +94,7 @@ export default function ProfilePage() {
           איפה טיילתם
         </h2>
         <div className="mt-3 flex gap-5 rounded-[28px] tile-deep p-5">
-          <CountryDots trails={trails} walked={new Set([...p.byTrail.entries()].filter(([, b]) => b.done > 0).map(([id]) => id))} />
+          <CountryDots trails={trails} segments={p.completedSegments} walked={new Set([...p.byTrail.entries()].filter(([, b]) => b.done > 0).map(([id]) => id))} />
           <div className="min-w-0 flex-1 py-1">
             {regions.length ? (
               <RegionBars regions={regions} />

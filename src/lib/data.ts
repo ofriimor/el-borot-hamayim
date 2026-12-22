@@ -137,6 +137,12 @@ export function buildIndex(trails: Trail[]): Map<string, SegmentIndexEntry> {
 
 export { REGION_NAMES as REGION_LABEL } from "./regions";
 
+/** The region a segment lies in. A country-long trail has none of its own, but each of its segments does. */
+export function segmentRegion(s: Segment, t: Trail): Region | null {
+  const r = s.region && s.region !== "national" ? s.region : t.region;
+  return r && r !== "national" ? r : null;
+}
+
 export interface Progress {
   ledger: RewardTx[];
   totalPoints: number;
@@ -166,9 +172,10 @@ export function computeProgress(trails: Trail[], activities: Activity[]): Progre
       if (completedSegments.has(s.id)) {
         done++;
         km += k;
+        const r = segmentRegion(s, t);
+        if (r) regionsVisited.add(r);
       }
     }
-    if (done && t.region) regionsVisited.add(t.region);
     completedKm += km;
     byTrail.set(t.id, { done, total: t.segments.length, km, totalKm });
   }

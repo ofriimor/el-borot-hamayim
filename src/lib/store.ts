@@ -1,5 +1,6 @@
 "use client";
 import { useSyncExternalStore } from "react";
+import { MAX_DURATION_MIN } from "./geo";
 import type { Activity, AppState } from "./types";
 
 const KEY = "ebh:state:v1";
@@ -62,7 +63,7 @@ export function cleanActivity(raw: unknown): Activity | null {
     date: x.date,
     title: str(x.title, 120) || null,
     segmentIds: strings(x.segmentIds, 500),
-    durationMin: num(x.durationMin, 0, 60 * 24 * 90),
+    durationMin: num(x.durationMin, 0, MAX_DURATION_MIN),
     distanceKm: num(x.distanceKm, 0, 3000),
     notes: str(x.notes, 5000),
     rating: num(x.rating, 1, 5) == null ? null : Math.round(x.rating!),

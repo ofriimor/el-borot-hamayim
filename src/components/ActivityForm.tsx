@@ -1,10 +1,12 @@
 "use client";
 import { useState } from "react";
+import { durationFrom, durationParts, MAX_DURATION_MIN } from "@/lib/geo";
 import { deletePhoto, savePhoto } from "@/lib/photos";
 import { saveErrorText } from "@/lib/saveError";
 import { today, validDate } from "@/lib/store";
 import type { Activity, Trail } from "@/lib/types";
 import { Star } from "./bits";
+import DurationFields from "./DurationFields";
 import PhotoThumb from "./PhotoThumb";
 import SegmentPicker from "./SegmentPicker";
 
@@ -32,8 +34,7 @@ export default function ActivityForm({
   onCancel: () => void;
 }) {
   const [d, setD] = useState<ActivityDraft>(initial);
-  const [hours, setHours] = useState(initial.durationMin != null ? String(Math.floor(initial.durationMin / 60)) : "");
-  const [mins, setMins] = useState(initial.durationMin != null ? String(Math.round(initial.durationMin % 60)) : "");
+  const [dur, setDur] = useState(durationParts(initial.durationMin));
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const set = <K extends keyof ActivityDraft>(k: K, v: ActivityDraft[K]) => setD((x) => ({ ...x, [k]: v }));
@@ -59,10 +60,8 @@ export default function ActivityForm({
     if (!validDate(d.date)) return setErr("יש לבחור תאריך");
     if (d.date > today()) return setErr("תאריך הטיול לא יכול להיות בעתיד");
     if (!d.segmentIds.length) return setErr("בחרו לפחות שביל אחד");
-    const h = hours ? parseInt(hours, 10) : 0,
-      m = mins ? parseInt(mins, 10) : 0;
-    if ((hours && (isNaN(h) || h < 0 || h > 720)) || (mins && (isNaN(m) || m < 0 || m > 59))) return setErr("משך הטיול אינו תקין");
-    const durationMin = hours || mins ? h * 60 + m : null;
+    const durationMin = durationFrom(dur);
+    if (durationMin != null && durationMin > MAX_DURATION_MIN) return setErr("משך הטיול יכול להיות עד שנה");
     if (d.distanceKm != null && (isNaN(d.distanceKm) || d.distanceKm < 0 || d.distanceKm > 3000)) return setErr("המרחק אינו תקין");
     try {
       onSubmit({ ...d, durationMin, notes: d.notes.slice(0, 5000), companions: d.companions.slice(0, 300), title: d.title?.trim() ? d.title.trim().slice(0, 120) : null });
@@ -94,10 +93,7 @@ export default function ActivityForm({
         </div>
         <div>
           <span className="label">משך בפועל</span>
-          <div className="flex gap-2">
-            <input aria-label="שעות" inputMode="numeric" className="field !bg-white" placeholder="שעות" value={hours} onChange={(e) => setHours(e.target.value.replace(/\D/g, ""))} />
-            <input aria-label="דקות" inputMode="numeric" className="field !bg-white" placeholder="דקות" value={mins} onChange={(e) => setMins(e.target.value.replace(/\D/g, ""))} />
-          </div>
+          <DurationFields value={dur} onChange={setDur} input="field !bg-white !px-2" />
         </div>
         <div>
           <label className="label" htmlFor="f-dist">
