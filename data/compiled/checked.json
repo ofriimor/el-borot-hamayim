@@ -371,6 +371,858 @@
    "checkedAgainst": "https://www.nakeb.co.il/hike/33",
    "publishedKm": 6.7,
    "measuredKm": 6.99
+  },
+  "h1": {
+   "name": "חזורי גובתה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/1",
+   "publishedKm": 4.6,
+   "measuredKm": 4.57
+  },
+  "h4": {
+   "name": "מהחזקה לג׳ויזה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/4",
+   "publishedKm": 6.0,
+   "measuredKm": 5.86
+  },
+  "h8": {
+   "name": "מהר בנטל לעמק הבכא",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/8",
+   "publishedKm": 8.6,
+   "measuredKm": 8.87
+  },
+  "h9": {
+   "name": "מיונתן לחושניה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/9",
+   "publishedKm": 9.1,
+   "measuredKm": 8.92
+  },
+  "h17": {
+   "name": "נחל מיצר",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/17",
+   "publishedKm": 8.7,
+   "measuredKm": 8.74
+  },
+  "h22": {
+   "name": "נחל אלעל",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/22",
+   "publishedKm": 4.5,
+   "measuredKm": 4.84
+  },
+  "h160": {
+   "name": "מהחרמון לנווה אטי״ב",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/160",
+   "publishedKm": 9.7,
+   "measuredKm": 9.47
+  },
+  "h166": {
+   "name": "מעיינות חשק ומימון לנחל חמדל",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/166",
+   "publishedKm": 6.5,
+   "measuredKm": 6.17
+  },
+  "h197": {
+   "name": "מיער אודם לברכת רם",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/197",
+   "publishedKm": 7.7,
+   "measuredKm": 7.68
+  },
+  "h238": {
+   "name": "עין חשק ועין מימון",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/238",
+   "publishedKm": 4.8,
+   "measuredKm": 4.77
+  },
+  "h248": {
+   "name": "מפל עורבים",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/248",
+   "publishedKm": 1.8,
+   "measuredKm": 1.73
+  },
+  "h282": {
+   "name": "נחל סער",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/282",
+   "publishedKm": 5.3,
+   "measuredKm": 5.22
+  },
+  "h309": {
+   "name": "הר שזיף",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/309",
+   "publishedKm": 2.1,
+   "measuredKm": 2.02
+  },
+  "h311": {
+   "name": "תל עסנייה והר קורטם",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/311",
+   "publishedKm": 5.7,
+   "measuredKm": 5.4
+  },
+  "h329": {
+   "name": "משאר ישוב לשדה נחמיה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/329",
+   "publishedKm": 5.1,
+   "measuredKm": 5.09
+  },
+  "h353": {
+   "name": "חצבני תחתון",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/353",
+   "publishedKm": 5.6,
+   "measuredKm": 5.57
+  },
+  "h366": {
+   "name": "טיילת כפר חרוב ומבוא חמה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/366",
+   "publishedKm": 7.8,
+   "measuredKm": 7.8
+  },
+  "h367": {
+   "name": "מגשר הפקק לגשר בנות יעקב",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/367",
+   "publishedKm": 7.3,
+   "measuredKm": 7.37
+  },
+  "h442": {
+   "name": "סובב הר בנטל",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/442",
+   "publishedKm": 6.2,
+   "measuredKm": 6.05
+  },
+  "h474": {
+   "name": "שביל נוחיילה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/474",
+   "publishedKm": 6.9,
+   "measuredKm": 6.99
+  },
+  "h28": {
+   "name": "מכרם בן זמרה לגוש חלב",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/28",
+   "publishedKm": 3.0,
+   "measuredKm": 3.06
+  },
+  "h30": {
+   "name": "מנחל צבעון ליראון",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/30",
+   "publishedKm": 13.3,
+   "measuredKm": 13.32
+  },
+  "h34": {
+   "name": "מהר מצפה הימים לבריכות שכוי",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/34",
+   "publishedKm": 11.0,
+   "measuredKm": 10.73
+  },
+  "h36": {
+   "name": "נחל מורן",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/36",
+   "publishedKm": 7.4,
+   "measuredKm": 7.43
+  },
+  "h38": {
+   "name": "מחניון נחל מירון לבית ג׳ן, הדרך הקצרה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/38",
+   "publishedKm": 8.1,
+   "measuredKm": 8.07
+  },
+  "h39": {
+   "name": "מחניון נחל מירון לבית ג׳ן, הדרך הארוכה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/39",
+   "publishedKm": 9.5,
+   "measuredKm": 9.53
+  },
+  "h40": {
+   "name": "מחניון נחל מירון לחורבת חממה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/40",
+   "publishedKm": 10.5,
+   "measuredKm": 10.81
+  },
+  "h41": {
+   "name": "מחניון נחל מירון למפלי פרוד",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/41",
+   "publishedKm": 9.1,
+   "measuredKm": 9.13
+  },
+  "h42": {
+   "name": "מבית ג׳ן לחורפיש",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/42",
+   "publishedKm": 7.1,
+   "measuredKm": 7.09
+  },
+  "h43": {
+   "name": "מהר חזון לנחל צלמון",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/43",
+   "publishedKm": 11.2,
+   "measuredKm": 11.12
+  },
+  "h45": {
+   "name": "נחל צלמון, מסלמה למאגר",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/45",
+   "publishedKm": 5.7,
+   "measuredKm": 5.71
+  },
+  "h167": {
+   "name": "מאדמית לנחלים בצת ושרך",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/167",
+   "publishedKm": 6.5,
+   "measuredKm": 6.38
+  },
+  "h243": {
+   "name": "ממצודת ישע לקניון הקטן",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/243",
+   "publishedKm": 7.6,
+   "measuredKm": 7.72
+  },
+  "h275": {
+   "name": "האיש שבקיר ומערת המקדש",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/275",
+   "publishedKm": 4.8,
+   "measuredKm": 4.66
+  },
+  "h292": {
+   "name": "שביל האדמוניות, מסלול ארוך",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/292",
+   "publishedKm": 9.7,
+   "measuredKm": 9.61
+  },
+  "h299": {
+   "name": "עין חותם",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/299",
+   "publishedKm": 2.1,
+   "measuredKm": 2.03
+  },
+  "h322": {
+   "name": "הר מירון, נחל מורן ונחל נריה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/322",
+   "publishedKm": 11.8,
+   "measuredKm": 11.71
+  },
+  "h397": {
+   "name": "מגוש חלב לנחל צבעון",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/397",
+   "publishedKm": 9.1,
+   "measuredKm": 8.6
+  },
+  "h443": {
+   "name": "הר כפיר",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/443",
+   "publishedKm": 1.8,
+   "measuredKm": 1.86
+  },
+  "h467": {
+   "name": "ים אל הר",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/467",
+   "publishedKm": 23.1,
+   "measuredKm": 22.95
+  },
+  "h477": {
+   "name": "יער ברעם ועין חלב",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/477",
+   "publishedKm": 6.6,
+   "measuredKm": 6.72
+  },
+  "h66": {
+   "name": "נחל תבור, מכפר קיש לגשר",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/66",
+   "publishedKm": 16.9,
+   "measuredKm": 16.9
+  },
+  "h67": {
+   "name": "משרונה למנחמיה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/67",
+   "publishedKm": 17.2,
+   "measuredKm": 17.26
+  },
+  "h68": {
+   "name": "נחל יבנאל, מיבנאל לאלומות",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/68",
+   "publishedKm": 8.8,
+   "measuredKm": 8.85
+  },
+  "h69": {
+   "name": "הירדנית",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/69",
+   "publishedKm": 2.6,
+   "measuredKm": 2.76
+  },
+  "h71": {
+   "name": "מהושעיה לצומת המוביל",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/71",
+   "publishedKm": 5.8,
+   "measuredKm": 5.69
+  },
+  "h73": {
+   "name": "נחל יצפור ועין שוקק",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/73",
+   "publishedKm": 4.9,
+   "measuredKm": 4.93
+  },
+  "h74": {
+   "name": "נחל ציפורי, מזרזיר לחואלד",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/74",
+   "publishedKm": 11.3,
+   "measuredKm": 11.52
+  },
+  "h75": {
+   "name": "נחל ציפורי, מאלון הגליל לעין יבקע",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/75",
+   "publishedKm": 13.7,
+   "measuredKm": 13.77
+  },
+  "h76": {
+   "name": "נחל ציפורי, מחואלד לטחנת הנזירים",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/76",
+   "publishedKm": 6.2,
+   "measuredKm": 6.15
+  },
+  "h194": {
+   "name": "תל יודפת והר עצמון",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/194",
+   "publishedKm": 4.3,
+   "measuredKm": 4.3
+  },
+  "h232": {
+   "name": "ממצפה אורן למצפה ישי",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/232",
+   "publishedKm": 4.2,
+   "measuredKm": 4.06
+  },
+  "h263": {
+   "name": "יער כפר החורש",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/263",
+   "publishedKm": 5.5,
+   "measuredKm": 5.89
+  },
+  "h265": {
+   "name": "יער הסוללים ומצפה ריש לקיש",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/265",
+   "publishedKm": 7.2,
+   "measuredKm": 7.2
+  },
+  "h286": {
+   "name": "סובב אלון הגליל",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/286",
+   "publishedKm": 8.1,
+   "measuredKm": 8.18
+  },
+  "h290": {
+   "name": "ואדי פטריות ונחל יודפת",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/290",
+   "publishedKm": 4.5,
+   "measuredKm": 4.49
+  },
+  "h312": {
+   "name": "נחל אבוקה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/312",
+   "publishedKm": 6.3,
+   "measuredKm": 6.48
+  },
+  "h327": {
+   "name": "שביל יזרעאל, יער כפר החורש",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/327",
+   "publishedKm": 11.4,
+   "measuredKm": 11.36
+  },
+  "h426": {
+   "name": "מעיינות אבליים",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/426",
+   "publishedKm": 2.6,
+   "measuredKm": 2.5
+  },
+  "h468": {
+   "name": "הר דבורה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/468",
+   "publishedKm": 2.8,
+   "measuredKm": 2.73
+  },
+  "h110": {
+   "name": "מאוניברסיטת חיפה לבית אורן",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/110",
+   "publishedKm": 8.9,
+   "measuredKm": 8.97
+  },
+  "h111": {
+   "name": "השושן הצחור בנחל כלח",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/111",
+   "publishedKm": 1.6,
+   "measuredKm": 1.57
+  },
+  "h112": {
+   "name": "מנחל אלון לנחל אורן",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/112",
+   "publishedKm": 4.5,
+   "measuredKm": 4.52
+  },
+  "h116": {
+   "name": "מג׳סר א־זרקא לאמת המים של קיסריה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/116",
+   "publishedKm": 3.3,
+   "measuredKm": 3.36
+  },
+  "h234": {
+   "name": "נקודת גובה 400",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/234",
+   "publishedKm": 5.0,
+   "measuredKm": 5.01
+  },
+  "h236": {
+   "name": "מחורבת רקית לנחל מערות",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/236",
+   "publishedKm": 12.6,
+   "measuredKm": 12.61
+  },
+  "h237": {
+   "name": "נחל שלף",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/237",
+   "publishedKm": 3.8,
+   "measuredKm": 3.8
+  },
+  "h253": {
+   "name": "נחל רקפת",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/253",
+   "publishedKm": 4.7,
+   "measuredKm": 4.42
+  },
+  "h255": {
+   "name": "מדרגות חיפה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/255",
+   "publishedKm": 7.5,
+   "measuredKm": 7.9
+  },
+  "h258": {
+   "name": "נחל בוסתן ומערת אצבע",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/258",
+   "publishedKm": 7.5,
+   "measuredKm": 7.44
+  },
+  "h260": {
+   "name": "שביל רמות מנשה, בת שלמה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/260",
+   "publishedKm": 5.4,
+   "measuredKm": 5.42
+  },
+  "h266": {
+   "name": "חורבת סומק",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/266",
+   "publishedKm": 5.1,
+   "measuredKm": 4.89
+  },
+  "h295": {
+   "name": "שלוחת איילה ומערת הפעמון",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/295",
+   "publishedKm": 8.3,
+   "measuredKm": 8.53
+  },
+  "h298": {
+   "name": "יער עופר ונחל מערות",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/298",
+   "publishedKm": 9.2,
+   "measuredKm": 8.87
+  },
+  "h307": {
+   "name": "מעיינות נחל תנינים",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/307",
+   "publishedKm": 5.9,
+   "measuredKm": 5.92
+  },
+  "h346": {
+   "name": "מערת אורנית",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/346",
+   "publishedKm": 2.0,
+   "measuredKm": 1.93
+  },
+  "h411": {
+   "name": "ממצפור הסיירים לנחל אורן",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/411",
+   "publishedKm": 4.7,
+   "measuredKm": 4.65
+  },
+  "h483": {
+   "name": "סובב זכרון ומערת החזירים",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/483",
+   "publishedKm": 2.6,
+   "measuredKm": 2.53
+  },
+  "h250": {
+   "name": "שמורת אירוס הארגמן, נתניה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/250",
+   "publishedKm": 2.7,
+   "measuredKm": 2.61
+  },
+  "h471": {
+   "name": "חוצה שרון, מכפר הס לחוף פולג",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/471",
+   "publishedKm": 13.7,
+   "measuredKm": 14.22
+  },
+  "h53": {
+   "name": "מנווה אילן לחורבת עלקת",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/53",
+   "publishedKm": 10.6,
+   "measuredKm": 10.52
+  },
+  "h55": {
+   "name": "מצרעה לצומת נחשון",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/55",
+   "publishedKm": 10.5,
+   "measuredKm": 10.47
+  },
+  "h56": {
+   "name": "מהר יעלה לבר גיורא",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/56",
+   "publishedKm": 7.5,
+   "measuredKm": 7.59
+  },
+  "h57": {
+   "name": "ממבוא ביתר לעין קובי",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/57",
+   "publishedKm": 7.9,
+   "measuredKm": 7.84
+  },
+  "h58": {
+   "name": "מחורבת חנות לבר גיורא",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/58",
+   "publishedKm": 8.3,
+   "measuredKm": 7.86
+  },
+  "h59": {
+   "name": "מבר בהר לנחל המערה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/59",
+   "publishedKm": 7.2,
+   "measuredKm": 7.24
+  },
+  "h60": {
+   "name": "מנס הרים לנחל דולב",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/60",
+   "publishedKm": 6.5,
+   "measuredKm": 6.51
+  },
+  "h173": {
+   "name": "מתל חדיד לגמזו",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/173",
+   "publishedKm": 7.7,
+   "measuredKm": 7.73
+  },
+  "h262": {
+   "name": "נחל כרמילה ומערת בני ברית",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/262",
+   "publishedKm": 5.6,
+   "measuredKm": 5.57
+  },
+  "h267": {
+   "name": "עין כפירה, מסלול מעגלי",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/267",
+   "publishedKm": 2.6,
+   "measuredKm": 2.51
+  },
+  "h301": {
+   "name": "חורבות מדרס, עתרי ובורגין",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/301",
+   "publishedKm": 9.7,
+   "measuredKm": 9.91
+  },
+  "h308": {
+   "name": "מערת התאומים",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/308",
+   "publishedKm": 2.0,
+   "measuredKm": 1.97
+  },
+  "h331": {
+   "name": "מנס הרים לזנוח",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/331",
+   "publishedKm": 9.8,
+   "measuredKm": 9.85
+  },
+  "h352": {
+   "name": "נחל עין כרם",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/352",
+   "publishedKm": 2.1,
+   "measuredKm": 2.15
+  },
+  "h365": {
+   "name": "נחל יתלה ונחל חמישה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/365",
+   "publishedKm": 8.8,
+   "measuredKm": 8.7
+  },
+  "h370": {
+   "name": "עין במבה ועין איתמר",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/370",
+   "publishedKm": 2.0,
+   "measuredKm": 1.89
+  },
+  "h429": {
+   "name": "מצור הדסה להר כתרון",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/429",
+   "publishedKm": 3.0,
+   "measuredKm": 3.04
+  },
+  "h472": {
+   "name": "שביל האלות, פארק בריטניה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/472",
+   "publishedKm": 2.6,
+   "measuredKm": 2.66
+  },
+  "h476": {
+   "name": "הר סנסן",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/476",
+   "publishedKm": 10.1,
+   "measuredKm": 10.05
+  },
+  "h231": {
+   "name": "שפך נחל שורק וחוף פלמחים",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/231",
+   "publishedKm": 3.8,
+   "measuredKm": 3.81
+  },
+  "h341": {
+   "name": "גבעות הכורכר, נס ציונה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/341",
+   "publishedKm": 2.6,
+   "measuredKm": 2.55
+  },
+  "h190": {
+   "name": "גבי הרדוף ונחל צאלים",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/190",
+   "publishedKm": 16.3,
+   "measuredKm": 15.79
+  },
+  "h192": {
+   "name": "עין בוקק",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/192",
+   "publishedKm": 2.1,
+   "measuredKm": 2.06
+  },
+  "h193": {
+   "name": "נחל עזגד ונחל אשלים",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/193",
+   "publishedKm": 9.3,
+   "measuredKm": 9.11
+  },
+  "h296": {
+   "name": "גב רחף",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/296",
+   "publishedKm": 2.9,
+   "measuredKm": 2.75
+  },
+  "h340": {
+   "name": "נחל זוהר",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/340",
+   "publishedKm": 3.9,
+   "measuredKm": 3.73
+  },
+  "h257": {
+   "name": "תל לכיש ומערות סמך",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/257",
+   "publishedKm": 17.2,
+   "measuredKm": 17.09
+  },
+  "h333": {
+   "name": "תל נגילה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/333",
+   "publishedKm": 3.8,
+   "measuredKm": 3.77
+  },
+  "h478": {
+   "name": "סובב אדוריים",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/478",
+   "publishedKm": 14.3,
+   "measuredKm": 14.07
+  },
+  "h332": {
+   "name": "נחל הבשור, גשר החבלים",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/332",
+   "publishedKm": 7.2,
+   "measuredKm": 6.89
+  },
+  "h359": {
+   "name": "שביל הנגב המערבי, מתל גמה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/359",
+   "publishedKm": 16.9,
+   "measuredKm": 17.64
+  },
+  "h360": {
+   "name": "שביל הנגב המערבי, מתל שרוחן",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/360",
+   "publishedKm": 23.6,
+   "measuredKm": 23.06
+  },
+  "h174": {
+   "name": "נחל צפית",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/174",
+   "publishedKm": 15.9,
+   "measuredKm": 16.08
+  },
+  "h180": {
+   "name": "נחל עקרבים",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/180",
+   "publishedKm": 10.2,
+   "measuredKm": 10.21
+  },
+  "h225": {
+   "name": "נחל אשלון",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/225",
+   "publishedKm": 9.6,
+   "measuredKm": 9.79
+  },
+  "h289": {
+   "name": "ימין חתירה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/289",
+   "publishedKm": 9.1,
+   "measuredKm": 9.02
+  },
+  "h372": {
+   "name": "נחל מזר ומעלה חצרה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/372",
+   "publishedKm": 16.6,
+   "measuredKm": 16.71
+  },
+  "h373": {
+   "name": "שער אשמדאי, מעלה עלי ונחל מצלעות",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/373",
+   "publishedKm": 21.9,
+   "measuredKm": 22.05
+  },
+  "h161": {
+   "name": "חלמוניות ירוחם",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/161",
+   "publishedKm": 5.7,
+   "measuredKm": 5.88
+  },
+  "h162": {
+   "name": "מהחולות הצבעוניים לסנפיר הגדול",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/162",
+   "publishedKm": 2.4,
+   "measuredKm": 2.32
+  },
+  "h169": {
+   "name": "נחל חווארים",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/169",
+   "publishedKm": 3.4,
+   "measuredKm": 3.4
+  },
+  "h151": {
+   "name": "נחל גשרון",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/151",
+   "publishedKm": 9.8,
+   "measuredKm": 9.7
+  },
+  "h201": {
+   "name": "הר צפחות",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/201",
+   "publishedKm": 3.5,
+   "measuredKm": 3.42
+  },
+  "h198": {
+   "name": "חלמוניות נחל בוקר",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/198",
+   "publishedKm": 3.8,
+   "measuredKm": 3.59
+  },
+  "h337": {
+   "name": "נחל מדור וגבי עפרן",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/337",
+   "publishedKm": 16.7,
+   "measuredKm": 16.83
+  },
+  "h451": {
+   "name": "סובב ניצנה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/451",
+   "publishedKm": 10.0,
+   "measuredKm": 9.88
+  },
+  "h207": {
+   "name": "הר מסור ונחל מסור",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/207",
+   "publishedKm": 3.2,
+   "measuredKm": 3.18
+  },
+  "h335": {
+   "name": "גב ספיר",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/335",
+   "publishedKm": 9.1,
+   "measuredKm": 9.0
+  },
+  "h418": {
+   "name": "סובב גבעת חרוט",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/418",
+   "publishedKm": 3.5,
+   "measuredKm": 3.54
+  },
+  "h473": {
+   "name": "רמת סהרונים ונחל נקרות",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/473",
+   "publishedKm": 9.6,
+   "measuredKm": 9.74
+  },
+  "h209": {
+   "name": "חציית מכתש רמון בקצה הצר",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/209",
+   "publishedKm": 14.9,
+   "measuredKm": 14.78
+  },
+  "h314": {
+   "name": "מבור חמת לשפת המכתש",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/314",
+   "publishedKm": 4.8,
+   "measuredKm": 4.81
+  },
+  "h450": {
+   "name": "בורות לוץ וראש מעלה לוץ",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/450",
+   "publishedKm": 23.5,
+   "measuredKm": 23.34
+  },
+  "h279": {
+   "name": "חולות כיסוי",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/279",
+   "publishedKm": 2.6,
+   "measuredKm": 2.55
+  },
+  "h150": {
+   "name": "קניון שחורת, נחל רחם ומעלה עמרם",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/150",
+   "publishedKm": 14.4,
+   "measuredKm": 14.41
+  },
+  "h216": {
+   "name": "מקניון שחורת לעין נטפים",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/216",
+   "publishedKm": 11.8,
+   "measuredKm": 11.7
+  },
+  "h223": {
+   "name": "מגבעת יוכבד לנחל צפונות",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/223",
+   "publishedKm": 8.3,
+   "measuredKm": 8.25
+  },
+  "h344": {
+   "name": "גב עישרון",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/344",
+   "publishedKm": 5.7,
+   "measuredKm": 5.62
+  },
+  "h419": {
+   "name": "שדה הבולבוסים של נחל קדר",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/419",
+   "publishedKm": 2.8,
+   "measuredKm": 2.84
+  },
+  "h422": {
+   "name": "נחל סעיפים, מסלול קצר",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/422",
+   "publishedKm": 2.7,
+   "measuredKm": 2.91
+  },
+  "h445": {
+   "name": "נחל גשרון עליון",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/445",
+   "publishedKm": 3.4,
+   "measuredKm": 3.42
+  },
+  "h481": {
+   "name": "סדקי נחל עתק",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/481",
+   "publishedKm": 9.8,
+   "measuredKm": 9.74
   }
  },
  "removed": [
@@ -873,6 +1725,11 @@
    "name": "שביל גולני",
    "km": 1156,
    "why": "runs partly inside Judea and Samaria, and long parts are not mapped"
+  },
+  {
+   "name": "מצד תמר, המכתש הקטן ומפל צנין",
+   "km": 21.0,
+   "why": "a stretch on an unmarked knife-edge ridge"
   }
  ]
 }
