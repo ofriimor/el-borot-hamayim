@@ -25,7 +25,7 @@ export default function CountryDots({ trails, walked, regions, className = "" }:
       {pts
         .filter((x) => walked?.has(x.t.id))
         .map(({ t, a }) => (
-          <circle key={t.id} cx={X(a[0])} cy={Y(a[1])} r="4.2" fill="#D34C5B" stroke="#F4F0E6" strokeWidth="1.6" />
+          <circle key={t.id} cx={X(a[0])} cy={Y(a[1])} r="4.2" fill="#7E906A" stroke="#F4F0E6" strokeWidth="1.6" />
         ))}
     </svg>
   );

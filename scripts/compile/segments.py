@@ -156,6 +156,10 @@ for k,t in T.items():
     t['bbox']=bb([l for s in t['segments'] for l in s['lines']])
 if __name__=='__main__':
     for r in REP:print(*r[:11],'|',' ; '.join(f'{a}:{b}@{c}' for a,b,c in r[11]))
+    P=json.load(open(RP+'data/photos.json'))  # chosen by eye from the photos of day routes on the same path
+    for t in T.values():
+        for s in t['segments']:
+            if P.get('seg:'+s['id']):s['photo']=P['seg:'+s['id']]
     if 'write' in sys.argv:
         w=lambda f,o:open(RP+f,'w').write(json.dumps(o,ensure_ascii=False,separators=(',',':')))
         w('data/compiled/trails.json',D);w('data/compiled/geo.json',G);print('written',os.path.getsize(RP+'data/compiled/trails.json'))

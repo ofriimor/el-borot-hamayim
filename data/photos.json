@@ -2382,5 +2382,77 @@
   "page": "https://commons.wikimedia.org/wiki/File:131726_rama_-_beit_yad_labanim_PikiWiki_Israel.jpg",
   "distanceKm": 0.14
  },
- "seg:osm-19769351-1": null
+ "seg:osm-19769351-1": null,
+ "seg:israel-national-trail-s1": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Nimrod_Fortress_3409700502).jpg/960px-Nimrod_Fortress_3409700502).jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Nimrod_Fortress_3409700502).jpg/500px-Nimrod_Fortress_3409700502).jpg",
+  "credit": "David King from Haifa, Israel · CC BY 2.0",
+  "ratio": 1.504,
+  "page": "https://commons.wikimedia.org/wiki/File:Nimrod_Fortress_3409700502%29.jpg",
+  "distanceKm": 0.27
+ },
+ "seg:israel-national-trail-s6": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/%D7%96%D7%A8%D7%99%D7%97%D7%94_%D7%9E%D7%9E%D7%A6%D7%A4%D7%94_%D7%94%D7%A8_%D7%90%D7%93%D7%99%D7%A8.jpg/960px-%D7%96%D7%A8%D7%99%D7%97%D7%94_%D7%9E%D7%9E%D7%A6%D7%A4%D7%94_%D7%94%D7%A8_%D7%90%D7%93%D7%99%D7%A8.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/%D7%96%D7%A8%D7%99%D7%97%D7%94_%D7%9E%D7%9E%D7%A6%D7%A4%D7%94_%D7%94%D7%A8_%D7%90%D7%93%D7%99%D7%A8.jpg/500px-%D7%96%D7%A8%D7%99%D7%97%D7%94_%D7%9E%D7%9E%D7%A6%D7%A4%D7%94_%D7%94%D7%A8_%D7%90%D7%93%D7%99%D7%A8.jpg",
+  "credit": "ישראל פררה · CC BY-SA 4.0",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%96%D7%A8%D7%99%D7%97%D7%94_%D7%9E%D7%9E%D7%A6%D7%A4%D7%94_%D7%94%D7%A8_%D7%90%D7%93%D7%99%D7%A8.jpg",
+  "distanceKm": 0.37
+ },
+ "seg:israel-national-trail-s8": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Nahal_Amud_Trails_-_panoramio_(2).jpg/960px-Nahal_Amud_Trails_-_panoramio_(2).jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Nahal_Amud_Trails_-_panoramio_(2).jpg/500px-Nahal_Amud_Trails_-_panoramio_(2).jpg",
+  "credit": "yfrimer · CC BY-SA 3.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Nahal_Amud_Trails_-_panoramio_%282%29.jpg",
+  "distanceKm": 0.35
+ },
+ "seg:israel-national-trail-s11": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Panorama_dal_Monte_Tabor_(18305714312).jpg/960px-Panorama_dal_Monte_Tabor_(18305714312).jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Panorama_dal_Monte_Tabor_(18305714312).jpg/500px-Panorama_dal_Monte_Tabor_(18305714312).jpg",
+  "credit": "Miriam Mezzera from Jerusalem · CC BY 2.0",
+  "ratio": 1.779,
+  "page": "https://commons.wikimedia.org/wiki/File:Panorama_dal_Monte_Tabor_%2818305714312%29.jpg",
+  "distanceKm": 0.23
+ },
+ "seg:israel-national-trail-s41": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Ein_Akev_Tahton_01.jpg/960px-Ein_Akev_Tahton_01.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Ein_Akev_Tahton_01.jpg/500px-Ein_Akev_Tahton_01.jpg",
+  "credit": "Daniel Baránek · CC BY-SA 3.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Ein_Akev_Tahton_01.jpg",
+  "distanceKm": 0.21
+ },
+ "seg:israel-national-trail-s50": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/IHM_%D7%97%D7%95%D7%9C%D7%95%D7%AA_%D7%9B%D7%99%D7%A1%D7%95%D7%99.jpeg/960px-IHM_%D7%97%D7%95%D7%9C%D7%95%D7%AA_%D7%9B%D7%99%D7%A1%D7%95%D7%99.jpeg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/IHM_%D7%97%D7%95%D7%9C%D7%95%D7%AA_%D7%9B%D7%99%D7%A1%D7%95%D7%99.jpeg/500px-IHM_%D7%97%D7%95%D7%9C%D7%95%D7%AA_%D7%9B%D7%99%D7%A1%D7%95%D7%99.jpeg",
+  "credit": "GorALexeY · CC BY-SA 4.0",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:IHM_%D7%97%D7%95%D7%9C%D7%95%D7%AA_%D7%9B%D7%99%D7%A1%D7%95%D7%99.jpeg",
+  "distanceKm": 0
+ },
+ "seg:yam-le-yam-s1": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/IHM_%D7%A2%D7%99%D7%9F_%D7%96%D7%99%D7%95.jpeg/960px-IHM_%D7%A2%D7%99%D7%9F_%D7%96%D7%99%D7%95.jpeg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/IHM_%D7%A2%D7%99%D7%9F_%D7%96%D7%99%D7%95.jpeg/500px-IHM_%D7%A2%D7%99%D7%9F_%D7%96%D7%99%D7%95.jpeg",
+  "credit": "חיליק אגמון · CC BY-SA 4.0",
+  "ratio": 1.778,
+  "page": "https://commons.wikimedia.org/wiki/File:IHM_%D7%A2%D7%99%D7%9F_%D7%96%D7%99%D7%95.jpeg",
+  "distanceKm": 0.05
+ },
+ "seg:yam-le-yam-s3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/%D7%96%D7%A8%D7%99%D7%97%D7%94_%D7%9E%D7%9E%D7%A6%D7%A4%D7%94_%D7%94%D7%A8_%D7%90%D7%93%D7%99%D7%A8.jpg/960px-%D7%96%D7%A8%D7%99%D7%97%D7%94_%D7%9E%D7%9E%D7%A6%D7%A4%D7%94_%D7%94%D7%A8_%D7%90%D7%93%D7%99%D7%A8.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/%D7%96%D7%A8%D7%99%D7%97%D7%94_%D7%9E%D7%9E%D7%A6%D7%A4%D7%94_%D7%94%D7%A8_%D7%90%D7%93%D7%99%D7%A8.jpg/500px-%D7%96%D7%A8%D7%99%D7%97%D7%94_%D7%9E%D7%9E%D7%A6%D7%A4%D7%94_%D7%94%D7%A8_%D7%90%D7%93%D7%99%D7%A8.jpg",
+  "credit": "ישראל פררה · CC BY-SA 4.0",
+  "ratio": 1.5,
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%96%D7%A8%D7%99%D7%97%D7%94_%D7%9E%D7%9E%D7%A6%D7%A4%D7%94_%D7%94%D7%A8_%D7%90%D7%93%D7%99%D7%A8.jpg",
+  "distanceKm": 0.37
+ },
+ "seg:yam-le-yam-s4": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Nahal_Amud_Trails_-_panoramio_(2).jpg/960px-Nahal_Amud_Trails_-_panoramio_(2).jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Nahal_Amud_Trails_-_panoramio_(2).jpg/500px-Nahal_Amud_Trails_-_panoramio_(2).jpg",
+  "credit": "yfrimer · CC BY-SA 3.0",
+  "ratio": 1.333,
+  "page": "https://commons.wikimedia.org/wiki/File:Nahal_Amud_Trails_-_panoramio_%282%29.jpg",
+  "distanceKm": 0.35
+ }
 }
