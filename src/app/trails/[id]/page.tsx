@@ -7,18 +7,19 @@ import { EmptyState, RouteGlyph, TrailArt, TrailMap, regionText } from "@/compon
 import { Backpack } from "@/components/brand";
 import CompletionSheet from "@/components/CompletionSheet";
 import type { MapSelection } from "@/components/TrailMap";
-import TrailDetails, { trailLoop } from "@/components/TrailDetails";
+import TrailDetails from "@/components/TrailDetails";
 import { HeartButton } from "@/components/Heart";
 import { useProgress, useTrailData } from "@/lib/data";
 import { heightsOf, segmentGrade, trailGrade } from "@/lib/difficulty";
 import { DifficultyTag } from "@/components/Difficulty";
 import ElevationProfile from "@/components/ElevationProfile";
 import { formatKm } from "@/lib/geo";
+import { isLoop } from "@/lib/filters";
 import { loadGeometry } from "@/lib/geometry";
 import { potentialPoints, scoreFor, segmentKm, trailValue } from "@/lib/rewards";
 import { usePhotoTone } from "@/lib/photoTone";
 import { useAppState } from "@/lib/store";
-import { distanceFact, durationText, gainFact, QUALITY_LABEL, splitFact } from "@/lib/trailFacts";
+import { distanceFact, durationText, gainFact, splitFact } from "@/lib/trailFacts";
 import type { Segment, Trail } from "@/lib/types";
 
 type Recording = { ids: string[]; whole: boolean } | null;
@@ -72,7 +73,7 @@ export default function TrailPage() {
   const selSeg = sel.segmentId ? trail.segments.find((s) => s.id === sel.segmentId) ?? null : null;
   const segHeights = selSeg && !single ? heightsOf(trail, selSeg) : null;
   const heights = segHeights ?? heightsOf(trail);
-  const loop = trailLoop(trail);
+  const loop = isLoop(trail);
   const earned = trail.segments.reduce((a, s) => a + (progress.firstCompletion.get(s.id)?.points ?? 0), 0);
   const potential = potentialPoints(trail, completed);
   const firstSeg = trail.segments[0];
@@ -100,7 +101,7 @@ export default function TrailPage() {
        <div className="settle max-w-3xl mx-auto px-5 lg:px-6">
         {/* Key facts — only what is known */}
         <section aria-label="נתוני המסלול" className="-mt-2 grid grid-cols-3 rounded-[24px] bg-cream py-4 text-center shadow-[0_12px_30px_-14px_rgba(0,0,0,.35)]">
-          <Fact label="אורך" value={dist ? formatKm(dist.km, dist.km < 20 ? 1 : 0) : null} unit="ק״מ" note={dist ? QUALITY_LABEL[dist.q] : undefined} />
+          <Fact label="אורך" value={dist ? formatKm(dist.km, dist.km < 20 ? 1 : 0) : null} unit="ק״מ" />
           <Fact label="עלייה" value={gain ? gain.m.toLocaleString("he-IL") : null} unit="מ׳" />
           <Fact label="זמן הליכה" value={duration ? splitFact(duration).num : null} unit={duration ? splitFact(duration).unit : undefined} />
         </section>
@@ -145,7 +146,7 @@ export default function TrailPage() {
                 onSelect={setSel}
                 focus={sel.segmentId ? trail.segments.find((s) => s.id === sel.segmentId)?.bbox ?? trail.bbox : trail.bbox}
                 showPoints={false}
-                endpoints={{ start: trail.start ?? null, end: trail.end ?? null }}
+                endpoints={{ start: trail.start ?? null, end: loop ? null : trail.end ?? null }}
               />
             ) : (
               <div className="absolute inset-0 grid place-items-center text-mute">{lineState === "loading" ? <span className="skeleton absolute inset-0" /> : "קו המסלול לא זמין כרגע"}</div>
@@ -241,7 +242,7 @@ export default function TrailPage() {
           </section>
         )}
 
-        <TrailDetails trail={trail} loop={loop} />
+        <TrailDetails trail={trail} trails={trails} />
 
       </div>
 
@@ -334,7 +335,7 @@ function Hero({ trail, onBack, children }: { trail: Trail; onBack: () => void; c
   );
 }
 
-function Fact({ label, value, unit, note }: { label: string; value: string | null; unit?: string; note?: string }) {
+function Fact({ label, value, unit }: { label: string; value: string | null; unit?: string; }) {
   return (
     <div className="min-w-0 border-s border-rule first:border-0 px-1">
       <dt className="text-[12px] font-medium text-mute">{label}</dt>
@@ -347,7 +348,6 @@ function Fact({ label, value, unit, note }: { label: string; value: string | nul
             {unit && <span className="ms-1 text-[12px] text-mute">{unit}</span>}
           </>
         )}
-        {note && value != null && note !== "רשמי" && <div className="mt-0.5 text-[10.5px] font-semibold text-faint">{note}</div>}
       </dd>
     </div>
   );

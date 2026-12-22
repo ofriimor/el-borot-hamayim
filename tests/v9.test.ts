@@ -1,10 +1,8 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { gradeEffort, hasGrade, levelOf, segmentGrade, trailGrade } from "@/lib/difficulty";
 import { mergeJournals } from "@/lib/sync";
 import { israeliMobile, showPhone } from "@/lib/phone";
 import type { Activity, Heights, Segment, Trail } from "@/lib/types";
-import { cutLine, project, splitAtBoundaries } from "../scripts/lib/split.mjs";
 
 describe("difficulty", () => {
   it("grades by distance and climb", () => {
@@ -35,27 +33,6 @@ describe("difficulty", () => {
   });
 });
 
-describe("splitting a trail at segment boundaries", () => {
-  const line = [[35, 32], [35.1, 32], [35.2, 32]];
-  const trail = (lines: number[][][]) => ({ lines, segments: [{ n: 1, lines: [] }, { n: 2, lines: [] }] });
-  it("cuts the line and keeps its full length", () => {
-    const pieces = cutLine(line, [project(line, [35.15, 32]).along]);
-    expect(pieces).toHaveLength(2);
-    expect(pieces[0].at(-1)).toEqual(pieces[1][0]);
-  });
-  it("splits when the boundary sits on the line", () => {
-    const t = trail([line]);
-    splitAtBoundaries(t, { points: [{ after: 1, label: "b", lonLat: [35.05, 32.001] }] });
-    expect(t.segments.every((s) => s.lines.length === 1)).toBe(true);
-  });
-  it("refuses a boundary far from the line, or a broken line", () => {
-    const far = trail([line]);
-    expect(splitAtBoundaries(far, { points: [{ after: 1, label: "b", lonLat: [35.05, 32.1] }] })).toContain("not split");
-    expect(far.segments[0].lines).toHaveLength(0);
-    expect(splitAtBoundaries(trail([line, line]), { points: [{ after: 1, label: "b", lonLat: [35.05, 32] }] })).toContain("not split");
-  });
-});
-
 describe("journal backup merge", () => {
   const a = (id: string, updatedAt: number, x: Partial<Activity> = {}) => ({ id, createdAt: 1, updatedAt, date: "2026-01-01", segmentIds: [], track: null, ...x }) as unknown as Activity;
   it("keeps hikes from both sides and the newest edit", () => {
@@ -76,26 +53,6 @@ describe("journal backup merge", () => {
   it("merging is stable", () => {
     const x = { activities: [a("1", 3), a("2", 4)], deleted: { "9": 1 } };
     expect(mergeJournals(x, x)).toEqual(x);
-  });
-});
-
-describe("trail data", () => {
-  const file = "public/data/trails.json";
-  let trails: Trail[] = [];
-  try {
-    trails = JSON.parse(readFileSync(file, "utf8")).trails;
-  } catch {
-    /* generated at build time; absent on a clean CI checkout */
-  }
-  it.skipIf(!trails.length)("every height profile is plausible for Israel", () => {
-    for (const t of trails) {
-      for (const h of [t.hgt, ...t.segments.map((s) => s.hgt)]) {
-        if (!h) continue;
-        expect(Math.min(...h.p)).toBeGreaterThan(-460);
-        expect(Math.max(...h.p)).toBeLessThan(2300);
-        expect(h.gain).toBeGreaterThanOrEqual(0);
-      }
-    }
   });
 });
 

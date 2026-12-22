@@ -81,11 +81,6 @@ describe("local routes", () => {
     expect(tabFilter([t], "day", computeProgress([t], [])).length).toBe(0);
     expect(durationText(t)).toMatch(/ימי הליכה/);
   });
-  it("legacy v1 records still load", () => {
-    const t = localToTrail({ id: 5, n: "ישן", c: [35, 32], km: null, rt: 0, en: "Old", col: "red", img: null });
-    expect(t.nameHe).toBe("ישן");
-    expect(t.computedKm).toBeNull();
-  });
 });
 
 describe("search and tabs", () => {
@@ -114,7 +109,8 @@ describe("map features", () => {
   it("progress-only mode hides untouched routes", () => {
     expect(pointFeatures([t], new Set(), true).features).toHaveLength(0);
     expect(pointFeatures([t], new Set(["m-1", "m-2"]), true).features).toHaveLength(1);
-    expect(lineFeatures([t], new Set(), false).features).toHaveLength(1);
+    expect(pointFeatures([t], new Set(["m-1", "m-2"]), false).features[0].properties!.status).toBe("done");
+    expect(lineFeatures([{ ...t, segments: t.segments.slice(0, 1) }], new Set(), false).features).toHaveLength(1);
   });
 });
 

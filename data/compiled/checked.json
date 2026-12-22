@@ -1,0 +1,878 @@
+{
+ "sources": {
+  "1298758": {
+   "name": "שביל הפסגה הר תבור",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/70",
+   "publishedKm": 2.1,
+   "measuredKm": 1.91
+  },
+  "1352787": {
+   "name": "נחל עיון מסלול ארוך",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/187",
+   "publishedKm": 2.3,
+   "measuredKm": 2.35
+  },
+  "2504605": {
+   "name": "נחל קטלב",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/324",
+   "publishedKm": 2.7,
+   "measuredKm": 2.77
+  },
+  "3640190": {
+   "name": "שביל הפסגה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/35",
+   "publishedKm": 2.4,
+   "measuredKm": 2.38
+  },
+  "h188": {
+   "name": "מפלי דליות וגמלא",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/188",
+   "publishedKm": 7.6,
+   "measuredKm": 7.35
+  },
+  "h484": {
+   "name": "נחל צלמון תחתון, מסלול מעגלי",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/484",
+   "publishedKm": 4.6,
+   "measuredKm": 4.38
+  },
+  "h152": {
+   "name": "הר שלמה, נחל מפלים ונחל נטפים",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/152",
+   "publishedKm": 10.5,
+   "measuredKm": 10.61
+  },
+  "h363": {
+   "name": "הר תמנע ועמודי שלמה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/363",
+   "publishedKm": 7.7,
+   "measuredKm": 7.45
+  },
+  "h191": {
+   "name": "עין נמר",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/191",
+   "publishedKm": 9.9,
+   "measuredKm": 9.34
+  },
+  "h214": {
+   "name": "קניון עדה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/214",
+   "publishedKm": 4.6,
+   "measuredKm": 4.49
+  },
+  "h268": {
+   "name": "נחל ראש פינה ומצפה נמרוד",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/268",
+   "publishedKm": 8.6,
+   "measuredKm": 9.02
+  },
+  "h349": {
+   "name": "הר ארבל",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/349",
+   "publishedKm": 2.4,
+   "measuredKm": 2.37
+  },
+  "h230": {
+   "name": "הר שוכה ותל שוכה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/230",
+   "publishedKm": 5.4,
+   "measuredKm": 5.46
+  },
+  "h208": {
+   "name": "הר ארדון, מסלול מעגלי",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/208",
+   "publishedKm": 6.6,
+   "measuredKm": 6.81
+  },
+  "h217": {
+   "name": "קניון שחורת",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/217",
+   "publishedKm": 4.3,
+   "measuredKm": 4.28
+  },
+  "h186": {
+   "name": "זוויתן תחתון ובריכת המשושים",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/186",
+   "publishedKm": 6.6,
+   "measuredKm": 6.45
+  },
+  "h239": {
+   "name": "קרן ברתות",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/239",
+   "publishedKm": 5.5,
+   "measuredKm": 5.45
+  },
+  "h369": {
+   "name": "נחל תבור",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/369",
+   "publishedKm": 6.7,
+   "measuredKm": 6.73
+  },
+  "h271": {
+   "name": "עין עקב ומעלה דבשון",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/271",
+   "publishedKm": 14.3,
+   "measuredKm": 14.26
+  },
+  "h227": {
+   "name": "חורבת בורגין",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/227",
+   "publishedKm": 2.3,
+   "measuredKm": 2.31
+  },
+  "h165": {
+   "name": "הר צרור וגב צרור",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/165",
+   "publishedKm": 7.8,
+   "measuredKm": 7.54
+  },
+  "h431": {
+   "name": "נחל שניר",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/431",
+   "publishedKm": 2.7,
+   "measuredKm": 2.64
+  },
+  "h184": {
+   "name": "בריכת המשושים",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/184",
+   "publishedKm": 2.3,
+   "measuredKm": 2.18
+  },
+  "h412": {
+   "name": "נחל יבנאל ואום ג׳וני",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/412",
+   "publishedKm": 10.1,
+   "measuredKm": 10.06
+  },
+  "h270": {
+   "name": "מעלה עקרבים ונחל גוב",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/270",
+   "publishedKm": 7.9,
+   "measuredKm": 7.52
+  },
+  "h10": {
+   "name": "נחל גילבון",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/10",
+   "publishedKm": 2.1,
+   "measuredKm": 2.08
+  },
+  "h12": {
+   "name": "בריכת האירוסים",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/12",
+   "publishedKm": 4.2,
+   "measuredKm": 4.2
+  },
+  "h61": {
+   "name": "חורבת קייאפה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/61",
+   "publishedKm": 4.1,
+   "measuredKm": 4.05
+  },
+  "h293": {
+   "name": "נחל נשר",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/293",
+   "publishedKm": 4.0,
+   "measuredKm": 3.96
+  },
+  "h347": {
+   "name": "נחל מערות",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/347",
+   "publishedKm": 3.7,
+   "measuredKm": 3.73
+  },
+  "h240": {
+   "name": "נחל שרך ונחל בצת",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/240",
+   "publishedKm": 4.9,
+   "measuredKm": 4.9
+  },
+  "h25": {
+   "name": "נחל מחניים",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/25",
+   "publishedKm": 4.0,
+   "measuredKm": 3.83
+  },
+  "h348": {
+   "name": "נחל אורן ומערת אצבע",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/348",
+   "publishedKm": 2.3,
+   "measuredKm": 2.23
+  },
+  "h479": {
+   "name": "שביל הקיסר",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/479",
+   "publishedKm": 6.2,
+   "measuredKm": 6.22
+  },
+  "h189": {
+   "name": "נחל משמר",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/189",
+   "publishedKm": 10.9,
+   "measuredKm": 11.13
+  },
+  "h287": {
+   "name": "שן רמון, קיר האמוניטים והר גוונים",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/287",
+   "publishedKm": 13.3,
+   "measuredKm": 13.54
+  },
+  "h206": {
+   "name": "נחל ברק, מסלול מעגלי",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/206",
+   "publishedKm": 4.1,
+   "measuredKm": 4.21
+  },
+  "h203": {
+   "name": "נחל קינה, מסלול מעגלי",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/203",
+   "publishedKm": 8.5,
+   "measuredKm": 8.58
+  },
+  "h15": {
+   "name": "אום אל קנטיר והגשר הסורי",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/15",
+   "publishedKm": 6.1,
+   "measuredKm": 6.08
+  },
+  "h362": {
+   "name": "נחל צאלים עליון, מסלול מעגלי",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/362",
+   "publishedKm": 9.0,
+   "measuredKm": 8.92
+  },
+  "h259": {
+   "name": "מערת הפעמון, הכרמל",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/259",
+   "publishedKm": 4.7,
+   "measuredKm": 4.66
+  },
+  "h272": {
+   "name": "נחל אורן ומערת ישח",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/272",
+   "publishedKm": 8.9,
+   "measuredKm": 8.83
+  },
+  "h37": {
+   "name": "נחל נריה ונחל מורן",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/37",
+   "publishedKm": 7.2,
+   "measuredKm": 7.14
+  },
+  "h404": {
+   "name": "נחל דוד וגב חלון",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/404",
+   "publishedKm": 4.6,
+   "measuredKm": 4.51
+  },
+  "h24": {
+   "name": "מדלתון להר אביתר",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/24",
+   "publishedKm": 5.4,
+   "measuredKm": 5.43
+  },
+  "h247": {
+   "name": "מפל היהודיה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/247",
+   "publishedKm": 4.1,
+   "measuredKm": 3.92
+  },
+  "h354": {
+   "name": "נחל מעפילים ונחל יגור",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/354",
+   "publishedKm": 8.2,
+   "measuredKm": 8.2
+  },
+  "h435": {
+   "name": "הבניאס, משניר לשאר ישוב",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/435",
+   "publishedKm": 3.8,
+   "measuredKm": 3.91
+  },
+  "h46": {
+   "name": "נחל עמוד תחתון",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/46",
+   "publishedKm": 6.1,
+   "measuredKm": 6.07
+  },
+  "h264": {
+   "name": "רמת הנדיב, מצפור חוטם ושוני",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/264",
+   "publishedKm": 11.1,
+   "measuredKm": 10.99
+  },
+  "h300": {
+   "name": "נחל פרס, מעגלי ארוך",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/300",
+   "publishedKm": 7.4,
+   "measuredKm": 7.87
+  },
+  "h401": {
+   "name": "נחל ערוגות",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/401",
+   "publishedKm": 6.8,
+   "measuredKm": 6.58
+  },
+  "h14": {
+   "name": "זוויתן עליון",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/14",
+   "publishedKm": 7.3,
+   "measuredKm": 7.35
+  },
+  "h281": {
+   "name": "בריכת נעמה ובריכת צפירה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/281",
+   "publishedKm": 7.8,
+   "measuredKm": 7.62
+  },
+  "h134": {
+   "name": "הקניון האדום",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/134",
+   "publishedKm": 5.0,
+   "measuredKm": 4.79
+  },
+  "h350": {
+   "name": "שביל הנשרים, רמת הנדיב",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/350",
+   "publishedKm": 3.4,
+   "measuredKm": 3.41
+  },
+  "h336": {
+   "name": "הר יהורם, נחל נטפים ונחל מפלים",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/336",
+   "publishedKm": 9.6,
+   "measuredKm": 9.85
+  },
+  "h29": {
+   "name": "העין הכחולה ונחל גוש חלב",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/29",
+   "publishedKm": 6.0,
+   "measuredKm": 5.97
+  },
+  "h482": {
+   "name": "סובב תל גזר",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/482",
+   "publishedKm": 9.8,
+   "measuredKm": 9.62
+  },
+  "h109": {
+   "name": "נחל כלח וגלים",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/109",
+   "publishedKm": 8.1,
+   "measuredKm": 7.91
+  },
+  "h168": {
+   "name": "נחל כזיב וקרן ברתות",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/168",
+   "publishedKm": 9.9,
+   "measuredKm": 9.64
+  },
+  "h33": {
+   "name": "נחל עמוד, מעין זיתים לבריכות שכוי",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/33",
+   "publishedKm": 6.7,
+   "measuredKm": 6.99
+  }
+ },
+ "removed": [
+  {
+   "name": "שביל הדולמנים",
+   "km": 1.76,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "עין כפירה",
+   "km": 1.19,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "הר יעלה",
+   "km": 1.28,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "הר יעלה",
+   "km": 0.57,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל נחל אדום",
+   "km": 0.84,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "נחל כרמילה",
+   "km": 1.9,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל האירוסים",
+   "km": 0.93,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל האירוסים",
+   "km": 1.73,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל השומרות",
+   "km": 1.54,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "עין טייסים - הר טייסים",
+   "km": 0.89,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "הר מסור",
+   "km": 1.2,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "נחל זיתן",
+   "km": 1.45,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "חורבת קרתא",
+   "km": 1.01,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "עין יואל",
+   "km": 0.84,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "נחל זיו ונחל רמז",
+   "km": 1.59,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "הר תנופה",
+   "km": 1.51,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "נחל זויתן תחתון",
+   "km": 1.08,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "הסנפיר הקטן",
+   "km": 0.63,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "ויה דולורוזה",
+   "km": 0.8,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "נחל קרקש",
+   "km": 1.43,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל המתקנים החקלאיים",
+   "km": 0.83,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "דרך הפטרולים",
+   "km": 5.08,
+   "why": "inside Judea and Samaria"
+  },
+  {
+   "name": "דרך צנובר",
+   "km": 0.9,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "מצפור הר צבאים",
+   "km": 1.67,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל יער אייל",
+   "km": 0.78,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל הקיסר הישן",
+   "km": 0.94,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "גיא סלעים",
+   "km": 1.23,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל הצניר",
+   "km": 0.41,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "באר אמאוס",
+   "km": 0.89,
+   "why": "inside Judea and Samaria"
+  },
+  {
+   "name": "שביל הצבאים",
+   "km": 1.53,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל אדמונית החורש",
+   "km": 1.17,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל הנשרים",
+   "km": 0.74,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "מסדרון אקולוגי גבעת העיזים",
+   "km": 1.37,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל צפית",
+   "km": 1.28,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "מערות עובדיה",
+   "km": 0.43,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל ת'מילת עתק",
+   "km": 0.56,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל הכלניות",
+   "km": 1.12,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "אגמון חפר",
+   "km": 1.65,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל הנוף",
+   "km": 1.17,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "עמק הנהר הנעלם",
+   "km": 0.4,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל אלכסנדרוני",
+   "km": 1.56,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל אילן",
+   "km": 0.96,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "סובב מצפה משואה",
+   "km": 1.5,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "צוקי גשרון",
+   "km": 0.92,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "סובב רמת אלון",
+   "km": 0.57,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "תל אהרון",
+   "km": 1.16,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "ואדי שנק",
+   "km": 0.44,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל סביוני הכרמל",
+   "km": 0.89,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "ואדי בן-דור",
+   "km": 0.85,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "דרך רוג'ום א־נאקה–עין גדי",
+   "km": 10.36,
+   "why": "inside Judea and Samaria"
+  },
+  {
+   "name": "נחל יבנאל תחתון",
+   "km": 1.26,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "השביל הנסתר",
+   "km": 1.1,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל מרחוב רימונים לרחוב החורש",
+   "km": 0.4,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל תל רכש",
+   "km": 1.35,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל רכסים",
+   "km": 1.13,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל החצבים",
+   "km": 1.47,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "דרך תל חדיד",
+   "km": 0.79,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שיזפים עתיקים",
+   "km": 1.08,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל התצפית",
+   "km": 0.33,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "מצפה מודיעין",
+   "km": 1.87,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "אנדרטה",
+   "km": 0.97,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "דרך לח\"י",
+   "km": 1.21,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "סובב הר טייסים",
+   "km": 1.57,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "דרך הגתות",
+   "km": 0.5,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "דרך המבצר",
+   "km": 1.19,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "דרך הצבר",
+   "km": 1.68,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "נחל השופט - המסלול הנגיש",
+   "km": 1.72,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "מהביג לנחל השופט",
+   "km": 1.35,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל פרחי הבר",
+   "km": 1.07,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "עוקף גן לאומי ירקון (מקורות הירקון)",
+   "km": 0.77,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "עוקף גן לאומי ירקון (תל אפק)",
+   "km": 1.55,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "תצפית המאגר",
+   "km": 1.08,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "חוצה ח' אל-ח'פור",
+   "km": 1.43,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל המסרק",
+   "km": 1.06,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "דרך הלב (תוספת)",
+   "km": 0.36,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "דרך הלב – צור משה",
+   "km": 0.74,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "דרך הלב – נתניה",
+   "km": 1.48,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "גבעת רועי",
+   "km": 0.73,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "מקצרין לבריכות בתרא",
+   "km": 0.45,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "הסרפנטינות",
+   "km": 0.43,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל מערות קירי",
+   "km": 1.31,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "דרך האש",
+   "km": 1.11,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "נקיקי יפתח מעגלי",
+   "km": 0.53,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל השוחות",
+   "km": 1.3,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "חורבת מנות",
+   "km": 1.45,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל פר\"כור",
+   "km": 1.08,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל הבוסתן",
+   "km": 0.41,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "המעונות",
+   "km": 1.73,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "היסטורי",
+   "km": 0.75,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "לב הקפמוס",
+   "km": 1.29,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "הטיילת",
+   "km": 0.98,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל הנדודים",
+   "km": 1.03,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "תל יצחק",
+   "km": 0.48,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "שביל בין הסלעים",
+   "km": 0.86,
+   "why": "under half an hour of walking"
+  },
+  {
+   "name": "נוף הכרמל",
+   "km": 7.29,
+   "why": "vehicle road"
+  },
+  {
+   "name": "רמת סהרונים",
+   "km": 2.32,
+   "why": "private test"
+  },
+  {
+   "name": "נחל צרור",
+   "km": 5.45,
+   "why": "private itinerary"
+  },
+  {
+   "name": "חניון דליות - גמלא",
+   "km": 3.78,
+   "why": "private itinerary"
+  },
+  {
+   "name": "יער בן שמן-דרך היער הראשית",
+   "km": 15.74,
+   "why": "vehicle road"
+  },
+  {
+   "name": "שביל גולני",
+   "km": 1156,
+   "why": "runs partly inside Judea and Samaria, and long parts are not mapped"
+  }
+ ]
+}

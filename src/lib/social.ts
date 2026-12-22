@@ -382,6 +382,32 @@ export async function setAvatar(file: File): Promise<string> {
   return dataUrl;
 }
 
+/** One of the five portraits instead of a photo. A replaced photo is removed from storage. */
+export async function setPortrait(n: number): Promise<string> {
+  const v = `naomi:${n}`;
+  const c = sb();
+  if (c && session.user) {
+    const old = session.profile?.avatar_url?.split("/avatars/")[1];
+    await saveProfile({ avatar_url: v });
+    if (old) await c.storage.from("avatars").remove([old]);
+    return v;
+  }
+  localStorage.setItem(LOCAL_AVATAR, v);
+  return v;
+}
+
+/** Without an account, the portrait is dealt once per device. */
+export function avatarSeed(): string {
+  const K = "ebh:avatar-seed";
+  try {
+    let s = localStorage.getItem(K);
+    if (!s) localStorage.setItem(K, (s = crypto.randomUUID()));
+    return s;
+  } catch {
+    return "guest";
+  }
+}
+
 export function localAvatar(): string | null {
   try {
     return localStorage.getItem(LOCAL_AVATAR);

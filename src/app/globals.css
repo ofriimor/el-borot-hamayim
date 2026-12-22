@@ -115,9 +115,20 @@ h3,
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-sienna);
+  outline: 2px solid var(--color-slate);
   outline-offset: 2px;
-  border-radius: 6px;
+}
+/* Typing fields show the caret and a soft lift instead of a coloured frame. */
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]):focus-visible,
+textarea:focus-visible {
+  outline: none;
+}
+.search-field {
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+.search-field:has(input:focus) {
+  background: #fff;
+  box-shadow: 0 10px 28px -14px rgba(37, 60, 64, 0.42);
 }
 
 ::selection {
@@ -199,7 +210,8 @@ h3,
 }
 .field:focus {
   outline: none;
-  box-shadow: inset 0 0 0 1.5px var(--color-sienna);
+  background: #fff;
+  box-shadow: 0 8px 24px -14px rgba(37, 60, 64, 0.42);
 }
 
 .label {
@@ -363,6 +375,15 @@ h3,
 ::view-transition-new(trail-ink) { animation-duration: .34s; animation-delay: .14s; }
 .tabbar { view-transition-name: tabbar; }
 ::view-transition-group(tabbar) { z-index: 5; }
+/* Between tabs: a soft dissolve with a small slide, towards the tab you tapped. */
+:root[data-nav]::view-transition-old(root) { animation: nav-out .3s ease both; }
+:root[data-nav]::view-transition-new(root) { animation: nav-in .3s ease both, nav-slide .46s cubic-bezier(.22,1,.36,1) both; }
+:root[data-nav="left"] { --nav-x: -18px; }
+:root[data-nav="right"] { --nav-x: 18px; }
+:root[data-nav="up"] { --nav-y: 22px; }
+@keyframes nav-out { to { opacity: 0; } }
+@keyframes nav-in { from { opacity: 0; } }
+@keyframes nav-slide { from { transform: translate(var(--nav-x, 0), var(--nav-y, 0)); } }
 /* Page content follows in small steps. */
 .settle > * { animation: settle .6s cubic-bezier(.22,1,.36,1) both; }
 .settle > :nth-child(2) { animation-delay: .05s; }
@@ -375,6 +396,14 @@ h3,
 .dim-in { animation: page-in .3s ease-out both; }
 .zoom-settle { animation: zoom-settle .9s cubic-bezier(.22,1,.36,1) both; }
 @keyframes zoom-settle { from { transform: scale(1.12); } to { transform: none; } }
+
+/* Walking by colour: the new mark is rolled over the old one, like paint on a rock. */
+.paint-roll { animation: paint-roll .9s cubic-bezier(.6,.05,.2,1) both; }
+@keyframes paint-roll { from { clip-path: polygon(-30% 0, -30% 0, -12% 50%, -30% 100%, -30% 100%); } to { clip-path: polygon(-30% 0, 112% 0, 130% 50%, 112% 100%, -30% 100%); } }
+.walk-word { animation: walk-word .8s .18s cubic-bezier(.22,1,.36,1) both; }
+@keyframes walk-word { from { opacity: 0; transform: translateX(-26px); } to { opacity: 1; transform: none; } }
+.walk-pulse { animation: walk-pulse 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes walk-pulse { from { transform: scale(.6); opacity: .3; } to { transform: scale(1.5); opacity: 0; } }
 
 .hairline {
   border-color: var(--color-rule);
@@ -498,3 +527,47 @@ h3,
 }
 .date-plain::-webkit-date-and-time-value { text-align: center; }
 .field[type="date"] { -webkit-appearance: none; appearance: none; min-width: 0; display: block; }
+
+/* Small dialogs: rise from the bottom on a phone, centred on a wide screen. */
+.sheet-dialog {
+  width: min(100% - 1.5rem, 25rem);
+  margin: auto auto calc(var(--safe-bottom, 0px) + 0.75rem);
+  padding: 0;
+  border: 0;
+  border-radius: 32px;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  box-shadow: 0 30px 80px -20px rgba(37, 60, 64, 0.5);
+}
+.sheet-dialog::backdrop {
+  background: rgba(37, 60, 64, 0.38);
+  backdrop-filter: blur(3px);
+}
+.sheet-dialog[open] {
+  animation: dialog-in 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sheet-dialog[open]::backdrop {
+  animation: fade-in 0.3s ease;
+}
+@keyframes dialog-in {
+  from {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (min-width: 640px) {
+  .sheet-dialog {
+    margin: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet-dialog[open],
+  .sheet-dialog[open]::backdrop {
+    animation: none;
+  }
+}

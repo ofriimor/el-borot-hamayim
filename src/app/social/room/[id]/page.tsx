@@ -70,7 +70,7 @@ export default function RoomPage() {
                 .sort((a, b) => (b.stats?.total_points ?? -1) - (a.stats?.total_points ?? -1))
                 .map((m) => (
                   <li key={m.user_id} className="flex items-center gap-3 min-h-[72px] rounded-[24px] bg-cream px-4 py-3">
-                    <Avatar name={m.profile?.display_name || "?"} url={m.profile?.avatar_url ?? null} />
+                    <Avatar id={m.user_id} url={m.profile?.avatar_url ?? null} />
                     <div className="min-w-0 flex-1">
                       <div className="truncate font-bold text-slate">
                         {m.profile?.display_name || (m.profile ? "מטייל/ת" : "פרופיל פרטי")}

@@ -133,7 +133,7 @@ function Me() {
   return (
     <section aria-label="אני" className="rounded-[30px] tile-deep p-5">
       <div className="flex items-center gap-4">
-        <AvatarPicker name={profile?.display_name || "אני"} url={profile?.avatar_url ?? null} />
+        <AvatarPicker userId={profile?.id} url={profile?.avatar_url ?? null} />
         <div className="min-w-0 flex-1">
           <div className="truncate font-display text-[1.45rem] font-extrabold leading-tight text-cream">{profile?.display_name || "אני"}</div>
           <div className="mt-0.5 text-[14px] text-cream/80">
@@ -184,7 +184,7 @@ function Friends({ q, onNotice }: { q: { data: FriendCard[] | null; error: strin
         {incoming.map((f) => (
           <li key={f.friendship_id} className="rounded-[24px] bg-olive p-4 text-white">
             <div className="flex items-center gap-3">
-              <Avatar name={f.display_name} url={f.avatar_url} size={48} />
+              <Avatar id={f.other} url={f.avatar_url} size={48} />
               <span className="min-w-0 flex-1 text-[16px] leading-snug">
                 <b>{f.display_name || "מטייל/ת"}</b> רוצה להיות חבר/ה
               </span>
@@ -202,7 +202,7 @@ function Friends({ q, onNotice }: { q: { data: FriendCard[] | null; error: strin
         {friends.map((f) => (
           <li key={f.friendship_id}>
             <Link href={`/social/p/${f.other}`} className="flex min-h-[76px] items-center gap-3.5 rounded-[24px] bg-cream px-4 py-3 transition-transform active:scale-[.98]">
-              <Avatar name={f.display_name} url={f.avatar_url} size={52} />
+              <Avatar id={f.other} url={f.avatar_url} size={52} />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[17px] font-bold text-slate">{f.display_name || "מטייל/ת"}</span>
                 <span className="block truncate text-[13.5px] text-mute">
@@ -220,7 +220,7 @@ function Friends({ q, onNotice }: { q: { data: FriendCard[] | null; error: strin
         ))}
         {outgoing.map((f) => (
           <li key={f.friendship_id} className="flex min-h-[68px] items-center gap-3.5 rounded-[24px] bg-white/45 px-4 py-2.5">
-            <Avatar name={f.display_name} url={f.avatar_url} size={44} />
+            <Avatar id={f.other} url={f.avatar_url} size={44} />
             <span className="min-w-0 flex-1">
               <span className="block truncate text-[16px] font-bold text-slate">{f.display_name || "מטייל/ת"}</span>
               <span className="block text-[13.5px] text-mute">מחכה לאישור</span>
@@ -306,7 +306,7 @@ function Settings() {
           <legend className="label">מי רואה את הדרכון שלי</legend>
           <div className="grid gap-2">
             {VIS.map((o) => (
-              <label key={o.v} className={`flex min-h-[52px] cursor-pointer items-center gap-3 rounded-2xl px-4 focus-within:ring-2 focus-within:ring-red ${vis === o.v ? "bg-slate text-cream" : "bg-white text-slate"}`}>
+              <label key={o.v} className={`flex min-h-[52px] cursor-pointer items-center gap-3 rounded-2xl px-4 focus-within:ring-2 focus-within:ring-olive ${vis === o.v ? "bg-slate text-cream" : "bg-white text-slate"}`}>
                 <input type="radio" name="vis" className="sr-only" checked={vis === o.v} onChange={() => setVis(o.v)} />
                 <span className="font-bold">{o.l}</span>
                 <span className={`text-[13.5px] ${vis === o.v ? "text-cream/80" : "text-mute"}`}>{o.d}</span>

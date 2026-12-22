@@ -21,6 +21,7 @@ export default function CompletionSheet({
   segmentIds,
   wholeTrail = false,
   completed,
+  minutes = 0,
   onClose,
 }: {
   trail: Trail;
@@ -28,6 +29,8 @@ export default function CompletionSheet({
   segmentIds: string[];
   wholeTrail?: boolean;
   completed: Set<string>;
+  /** Known walking time, when the walk was followed live. */
+  minutes?: number;
   onClose: () => void;
 }) {
   const index = useMemo(() => buildIndex(trails), [trails]);
@@ -39,8 +42,8 @@ export default function CompletionSheet({
   const km = segs.reduce((a, s) => a + (segmentKm(s, trail) ?? 0), 0);
 
   const [date, setDate] = useState(today());
-  const [hours, setHours] = useState("");
-  const [mins, setMins] = useState("");
+  const [hours, setHours] = useState(minutes >= 60 ? String(Math.floor(minutes / 60)) : "");
+  const [mins, setMins] = useState(minutes ? String(minutes % 60) : "");
   const [notes, setNotes] = useState("");
   const [files, setFiles] = useState<File[]>([]);
   const [saving, setSaving] = useState(false);
@@ -101,9 +104,9 @@ export default function CompletionSheet({
         {saved ? (
           <div className="text-center py-2">
             <div className="mx-auto w-fit pop">
-              <Backpack size={72} />
+              <Backpack size={44} />
             </div>
-            <p className="mt-3 font-display text-[2.2rem] leading-none text-slate">
+            <p className="mt-2 font-display text-[1.3rem] font-bold leading-tight text-slate">
               {saved.gain > 0 ? (
                 <>
                   <span className="num signed">+{saved.gain.toLocaleString("he-IL")}</span> מוצ׳ילות
@@ -112,12 +115,12 @@ export default function CompletionSheet({
                 "נשמר ביומן"
               )}
             </p>
-            <p className="mt-2 text-[14px] text-mute">{saved.gain > 0 ? title : "כבר קיבלתם מוצ׳ילות על המסלול הזה. הטיול נוסף ליומן."}</p>
-            <div className="mt-6 grid grid-cols-2 gap-2.5">
-              <Link href={`/journal/${saved.id}?share=1`} className="btn btn-accent min-h-[54px] text-[1.02rem]">
+            <p className="mt-1 text-[14px] text-mute">{saved.gain > 0 ? title : "כבר קיבלתם מוצ׳ילות על המסלול הזה. הטיול נוסף ליומן."}</p>
+            <div className="mt-5 grid grid-cols-2 gap-2.5">
+              <Link href={`/journal/${saved.id}?share=1`} className="btn btn-accent min-h-[48px]">
                 שיתוף
               </Link>
-              <Link href={`/journal/${saved.id}`} className="btn btn-dark min-h-[54px] text-[1.02rem]">
+              <Link href={`/journal/${saved.id}`} className="btn btn-dark min-h-[48px]">
                 ליומן
               </Link>
             </div>
@@ -158,9 +161,9 @@ export default function CompletionSheet({
               <div className="flex min-h-[56px] items-center gap-3 border-t border-rule px-4">
                 <span className="text-[15px] font-semibold text-slate">משך</span>
                 <div className="ms-auto flex items-center gap-1.5" dir="rtl">
-                  <input aria-label="שעות" inputMode="numeric" className="h-10 w-14 rounded-xl bg-cream text-center text-[16px] text-slate outline-none focus:ring-2 focus:ring-olive" placeholder="0" value={hours} onChange={(e) => setHours(e.target.value.replace(/\D/g, "").slice(0, 2))} />
+                  <input aria-label="שעות" inputMode="numeric" className="h-10 w-14 rounded-xl bg-cream text-center text-[16px] text-slate outline-none" placeholder="0" value={hours} onChange={(e) => setHours(e.target.value.replace(/\D/g, "").slice(0, 2))} />
                   <span className="text-[13px] text-mute">ש׳</span>
-                  <input aria-label="דקות" inputMode="numeric" className="ms-2 h-10 w-14 rounded-xl bg-cream text-center text-[16px] text-slate outline-none focus:ring-2 focus:ring-olive" placeholder="00" value={mins} onChange={(e) => setMins(e.target.value.replace(/\D/g, "").slice(0, 2))} />
+                  <input aria-label="דקות" inputMode="numeric" className="ms-2 h-10 w-14 rounded-xl bg-cream text-center text-[16px] text-slate outline-none" placeholder="00" value={mins} onChange={(e) => setMins(e.target.value.replace(/\D/g, "").slice(0, 2))} />
                   <span className="text-[13px] text-mute">דק׳</span>
                 </div>
               </div>
@@ -168,7 +171,7 @@ export default function CompletionSheet({
                 <label className="text-[15px] font-semibold text-slate" htmlFor="c-notes">
                   הערה
                 </label>
-                <textarea id="c-notes" className="mt-1.5 block min-h-[72px] w-full resize-none rounded-xl bg-cream px-3 py-2 text-[16px] text-slate outline-none focus:ring-2 focus:ring-olive" placeholder="איך היה?" value={notes} onChange={(e) => setNotes(e.target.value.slice(0, 1000))} />
+                <textarea id="c-notes" className="mt-1.5 block min-h-[72px] w-full resize-none rounded-xl bg-cream px-3 py-2 text-[16px] text-slate outline-none" placeholder="איך היה?" value={notes} onChange={(e) => setNotes(e.target.value.slice(0, 1000))} />
               </div>
             </div>
 

@@ -7,6 +7,7 @@ import { LogoMark } from "./brand";
 import AchievementToast from "./AchievementToast";
 import Onboarding from "./Onboarding";
 import Splash from "./Splash";
+import { useSoftNav } from "@/lib/openTrail";
 import dynamic from "next/dynamic";
 
 const Sync = dynamic(() => import("./Sync"), { ssr: false });
@@ -69,7 +70,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
           {/* Every scrolling screen clears the bottom bar so its last item stays reachable; the map docks to it itself. */}
           {mapOpened && <MapScreen active={path === "/"} />}
-          <main key={path} className={path === "/" ? "" : "page-bottom lg:pt-16"}>
+          <main key={path} data-path={path} className={path === "/" ? "" : "page-bottom lg:pt-16"}>
             {children}
           </main>
 
@@ -92,6 +93,7 @@ function NavTabs({ path }: { path: string }) {
   const routeActive = Math.max(0, NAV.findIndex((n) => n.match(path)));
   const [active, setActive] = useState(routeActive);
   const drop = useRef<HTMLLIElement>(null);
+  const go = useSoftNav();
   const shown = useRef(routeActive);
 
   const moveTo = useCallback((i: number) => {
@@ -132,7 +134,12 @@ function NavTabs({ path }: { path: string }) {
             href={n.href}
             aria-current={i === active ? "page" : undefined}
             onPointerDown={() => moveTo(i)}
-            onClick={() => moveTo(i)}
+            onClick={(e) => {
+              moveTo(i);
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || n.href === path) return;
+              e.preventDefault();
+              go(n.href, i > routeActive ? "left" : "right");
+            }}
             className={`flex h-full items-center justify-center text-[15px] lg:text-[14px] font-semibold transition-colors duration-200 ${i === active ? "text-white" : "text-slate/75 hover:text-slate"}`}
           >
             {n.label}

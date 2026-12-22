@@ -7,11 +7,11 @@ import { formatKm } from "@/lib/geo";
 import { potentialPoints, scoreFor, segmentKm } from "@/lib/rewards";
 import { heightsOf, segmentGrade, trailGrade } from "@/lib/difficulty";
 import { DifficultyTag } from "./Difficulty";
-import { durationText, gainFact, hoursText, splitFact } from "@/lib/trailFacts";
+import { durationText, gainFact, hoursText, splitFact, trailMinutes } from "@/lib/trailFacts";
 import type { Trail } from "@/lib/types";
 import { usePhotoTone } from "@/lib/photoTone";
 import { Blaze, regionText, TrailArt } from "./bits";
-import TrailDetails, { trailLoop } from "./TrailDetails";
+import TrailDetails from "./TrailDetails";
 import { HeartButton } from "./Heart";
 import { Backpack } from "./brand";
 import CompletionSheet from "./CompletionSheet";
@@ -44,7 +44,7 @@ export default function SelectionPanel({
   const km = seg && !single ? segmentKm(seg, trail) : trailKm(trail);
   const diff = seg ? segmentGrade(seg, trail) : trailGrade(trail);
   const gain = (seg && !single ? heightsOf(trail, seg)?.gain : gainFact(trail)?.m) ?? null;
-  const hours = seg ? scoreFor(seg, trail).hours : trail.segments.reduce((a, s) => a + scoreFor(s, trail).hours, 0);
+  const hours = single ? (trailMinutes(trail) ?? 0) / 60 : seg ? scoreFor(seg, trail).hours : trail.segments.reduce((a, s) => a + scoreFor(s, trail).hours, 0);
   const photoTrail = seg && !single && seg.photo ? { ...trail, photo: seg.photo } : trail;
   const [recording, setRecording] = useState(false);
 
@@ -54,7 +54,7 @@ export default function SelectionPanel({
     <div className="pb-6 sheet-in">
       {/* The photo runs behind the title, numbers and actions, dissolving into its own tone and then into the sheet. */}
       <div className="relative -mt-5 overflow-hidden" style={{ background: tone, transition: "background-color .6s ease" }}>
-        <TrailArt t={photoTrail} className="zoom-settle absolute inset-x-0 top-0 h-[min(78vw,400px)] w-full" eager blaze={false} />
+        <TrailArt t={photoTrail} className="zoom-settle absolute inset-x-0 top-0 h-[min(78vw,400px)] w-full" eager blaze={false} tone={photoTrail.photo ? undefined : { bg: "#253C40", fg: "#C6E3F1" }} />
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-[min(78vw,400px)]"
           style={{
@@ -131,7 +131,7 @@ export default function SelectionPanel({
           כל המקטעים של {trail.nameHe}
         </button>
       )}
-      <TrailDetails trail={trail} loop={trailLoop(trail)} />
+      <TrailDetails trail={trail} trails={trails} />
       <Link href={`/trails/${trail.id}`} className="btn btn-dark mt-7 flex min-h-[52px] w-full text-[15px]">
         מפה מלאה ומקטעים
       </Link>

@@ -30,13 +30,13 @@ export function trailKm(t: Trail): number | null {
 export const norm = (s: string) => s.replace(/["״׳'\-–]/g, "").replace(/\s+/g, " ").toLowerCase().trim();
 
 export function searchText(t: Trail) {
-  return norm([t.nameHe, t.nameEn ?? "", ...(t.alt ?? []), ...t.segments.map((s) => s.nameHe), t.region ? REGION_LABEL[t.region] : ""].join(" "));
+  return norm([t.nameHe, t.nameEn ?? "", ...(t.alt ?? []), t.official.start ?? "", ...t.segments.map((s) => s.nameHe), t.region ? REGION_LABEL[t.region] : ""].join(" "));
 }
 
 export function isLoop(t: Trail): boolean | null {
+  if (t.official.circular != null) return t.official.circular;
   if (t.startKind === "onroute") return true;
-  if (t.startKind === "start") return false;
-  return null;
+  return t.end ? false : null;
 }
 
 export function tabFilter(trails: Trail[], tab: Tab, p: Progress): Trail[] {

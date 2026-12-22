@@ -1,10 +1,12 @@
-import type { Marking } from "@/lib/types";
+import { formatKm } from "@/lib/geo";
+import { MARKS, nameOf } from "@/lib/marks";
+import type { FlowPart, MarkKey, Marking } from "@/lib/types";
 
 /** One Israeli trail blaze: white – colour – white stripes, as painted on rock. */
 export function BlazeTile({ m, size = 36 }: { m: Marking; size?: number }) {
   const [a, b, c] = [m.s[0], m.s[1] ?? m.s[0], m.s[2] ?? m.s[0]];
   return (
-    <svg viewBox="0 0 30 36" width={(size * 30) / 36} height={size} role="img" aria-label={`סימון ${m.he}`}>
+    <svg viewBox="0 0 30 36" width={(size * 30) / 36} height={size} role="img" aria-label={`סימון ${m.he}`} className="shrink-0">
       <rect x="0.75" y="0.75" width="28.5" height="34.5" rx="4" fill={a} stroke="rgba(41,62,67,.25)" strokeWidth="1.5" />
       <rect x="0.75" y="12" width="28.5" height="12" fill={b} />
       <path d="M0.75 24 H29.25 V31.25 a4 4 0 0 1 -4 4 H4.75 a4 4 0 0 1 -4 -4Z" fill={c} />
@@ -13,32 +15,34 @@ export function BlazeTile({ m, size = 36 }: { m: Marking; size?: number }) {
   );
 }
 
-/**
- * The order of trail markings along a route, read right-to-left.
- * Only verified sequences are shown; a single marking shows a single tile; with
- * nothing verified the component says so instead of guessing from geometry.
- */
-export default function TrailMarkingFlow({ steps }: { steps: { m: Marking; km?: number | null }[] }) {
-  if (!steps.length)
-    return <p className="text-[14px] text-mute">פירוט סימון השבילים לאורך המסלול לא זמין.</p>;
+/** A stretch with no painted marks: an empty dashed tile. */
+export function MarkTile({ m, size = 30 }: { m: MarkKey; size?: number }) {
+  if (m) return <BlazeTile m={MARKS[m]} size={size} />;
   return (
-    <ol className="flex flex-wrap items-center gap-x-2 gap-y-3" aria-label="סדר הסימונים לאורך המסלול">
-      {steps.map((s, i) => (
-        <li key={i} className="flex items-center gap-2">
+    <svg viewBox="0 0 30 36" width={(size * 30) / 36} height={size} aria-hidden="true" className="shrink-0">
+      <rect x="1.5" y="1.5" width="27" height="33" rx="4" fill="none" stroke="#64787A" strokeWidth="1.8" strokeDasharray="4 3.4" />
+    </svg>
+  );
+}
+
+/** The markings to follow, in walking order, read right to left with an arrow between them. */
+export default function TrailMarkingFlow({ flow }: { flow: FlowPart[] }) {
+  return (
+    <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-3" aria-label="הסימונים לפי סדר ההליכה">
+      {flow.map(([m, km], i) => (
+        <li key={i} className="flex items-center gap-1.5">
           {i > 0 && (
-            <span aria-hidden="true" className="text-slate/40 text-lg">
-              ←
-            </span>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-slate/45" aria-hidden="true">
+              <path d="M19 12H5m6-6-6 6 6 6" />
+            </svg>
           )}
-          <span className="flex items-center gap-2 rounded-2xl bg-white px-2.5 py-1.5 shadow-[inset_0_0_0_1px_rgba(41,62,67,.08)]">
-            <BlazeTile m={s.m} size={30} />
+          <span className="flex items-center gap-2 rounded-2xl bg-white py-1.5 pe-3 ps-2">
+            <MarkTile m={m} />
             <span className="leading-tight">
-              <span className="block text-[14px] font-bold text-slate">{s.m.he}</span>
-              {s.km != null && (
-                <span className="block text-[12px] text-mute">
-                  <span className="num">{s.km}</span> ק״מ
-                </span>
-              )}
+              <span className="block text-[14.5px] font-semibold text-slate">{m ? nameOf(m) : "בלי סימון"}</span>
+              <span className="block text-[12.5px] text-mute">
+                <span className="num">{formatKm(km)}</span> ק״מ
+              </span>
             </span>
           </span>
         </li>

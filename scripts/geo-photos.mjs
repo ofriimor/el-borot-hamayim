@@ -3,7 +3,7 @@
  * Finds a real, openly licensed photo for every route by searching Wikimedia Commons
  * for photos taken near the route itself (start, middle and end points).
  *
- * Input:  the committed snapshots (data/snapshot/local.json, trails.json).
+ * Input:  the compiled routes (data/compiled/trails.json, geo.json).
  * Output: { [key]: photo | null } — written to data/photos.json and committed, so the
  *         Vercel build never depends on Commons being reachable.
  *
@@ -114,10 +114,11 @@ function sample(lines, k = 3) {
   if (!pts.length) return [];
   return [...new Set(Array.from({ length: k }, (_, i) => Math.round((i * (pts.length - 1)) / (k - 1))))].map((i) => pts[i]);
 }
-const local = JSON.parse(await fs.readFile(ROOT + "data/snapshot/local.json", "utf8"));
-const long = JSON.parse(await fs.readFile(ROOT + "data/snapshot/trails.json", "utf8")).trails;
+const read = async (f) => JSON.parse(await fs.readFile(ROOT + "data/compiled/" + f, "utf8"));
+const { trails: long, local } = await read("trails.json");
+const geo = await read("geo.json");
 const items = [];
-for (const r of local) items.push({ key: String(r.id), points: sample(r.shape).length ? sample(r.shape) : [r.c] });
+for (const r of local) items.push({ key: String(r.id), points: sample(geo[r.id]?.lines) });
 for (const t of long) {
   items.push({ key: "trail:" + t.id, points: sample(t.lines, t.segments.length < 3 ? 5 : 3) });
   for (const s of t.segments) if (s.lines?.length) items.push({ key: "seg:" + s.id, points: sample(s.lines) });

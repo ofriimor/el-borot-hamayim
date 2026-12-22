@@ -4,16 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "ingest": "node scripts/ingest.mjs",
-    "prebuild": "node scripts/copy-maplibre.mjs && node scripts/stamp-sw.mjs && node scripts/ingest.mjs",
+    "data": "node scripts/publish-data.mjs",
+    "prebuild": "node scripts/copy-maplibre.mjs && node scripts/stamp-sw.mjs && node scripts/publish-data.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "demo-data": "node scripts/demo-data.mjs",
-    "catalog:push": "node scripts/push-catalog.mjs",
-    "predev": "node scripts/copy-maplibre.mjs"
+    "predev": "node scripts/copy-maplibre.mjs && node scripts/publish-data.mjs"
   },
   "dependencies": {
     "@fontsource/rubik": "^5.3.1",

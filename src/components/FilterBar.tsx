@@ -42,7 +42,7 @@ export default function FilterBar({
   return (
     <div>
       {/* Search and filters are one control: the filter switch lives inside the search field. */}
-      <div className={`flex items-center gap-2 rounded-full ${compact ? "glass" : "bg-white shadow-[0_1px_2px_rgba(37,60,64,.06),inset_0_0_0_1px_rgba(37,60,64,.08)]"} ps-4 pe-1.5 min-h-[50px]`}>
+      <div className={`search-field flex items-center gap-2 rounded-full ${compact ? "glass" : "bg-white shadow-[0_1px_2px_rgba(37,60,64,.06),inset_0_0_0_1px_rgba(37,60,64,.08)]"} ps-4 pe-1.5 min-h-[54px]`}>
         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="shrink-0 text-slate/60" aria-hidden="true">
           <circle cx="11" cy="11" r="6.5" />
           <path d="m20 20-4.2-4.2" />
@@ -61,7 +61,7 @@ export default function FilterBar({
         />
         <button
           type="button"
-          className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3.5 min-h-[38px] text-[13px] font-semibold transition-colors ${open || n ? "bg-olive text-white" : "bg-leaf text-slate"}`}
+          className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3.5 min-h-[44px] text-[13px] font-semibold transition-colors ${open || n ? "bg-olive text-white" : "bg-leaf text-slate"}`}
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
         >

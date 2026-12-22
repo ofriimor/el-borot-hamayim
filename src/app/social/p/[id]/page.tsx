@@ -46,7 +46,7 @@ export default function FriendProfile() {
         </Link>
         {d && (
           <>
-            <Avatar name={name} url={d.profile.avatar_url} size={64} />
+            <Avatar id={id} url={d.profile.avatar_url} size={64} />
             <div className="min-w-0">
               <h1 className="truncate text-[1.9rem] leading-tight text-slate">{name}</h1>
               <p className="text-[14.5px] text-mute">הדרכון</p>

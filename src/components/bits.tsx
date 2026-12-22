@@ -7,7 +7,7 @@ import { Backpack } from "./brand";
 import { REGION_LABEL } from "@/lib/data";
 import { trailKm } from "@/lib/filters";
 import { formatKm } from "@/lib/geo";
-import type { Trail, TrailData } from "@/lib/types";
+import type { Trail } from "@/lib/types";
 
 export const TrailMap = dynamic(() => import("./TrailMap"), {
   ssr: false,
@@ -47,23 +47,6 @@ export function ProgressBar({ value, tone = "olive" }: { value: number; tone?: "
       <div className={`h-full rounded-full transition-[width] duration-700 ${tone === "olive" ? "bg-olive" : "bg-sienna"}`} style={{ width: `${Math.max(0, Math.min(1, value)) * 100}%` }} />
     </div>
   );
-}
-
-export function DataNotice({ data }: { data: TrailData | null }) {
-  if (!data) return null;
-  if (data.demo)
-    return (
-      <div className="bg-sienna text-white text-[13px] font-bold px-4 py-2 text-center" role="note">
-        נתוני הדגמה — לא מסלולים אמיתיים
-      </div>
-    );
-  if (!data.report.ok && data.trails.every((t) => !t.lines.length))
-    return (
-      <div className="bg-sand text-slate text-[13px] px-4 py-2 text-center" role="note">
-        קווי השבילים יתעדכנו בקרוב
-      </div>
-    );
-  return null;
 }
 
 export function EmptyState({ title, body, children }: { title: string; body: string; children?: React.ReactNode }) {

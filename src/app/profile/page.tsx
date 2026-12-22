@@ -31,7 +31,7 @@ export default function ProfilePage() {
   return (
     <div className="max-w-3xl mx-auto px-[var(--page-x)] lg:px-8 pt-[calc(var(--safe-top)+1.25rem)] lg:pt-8">
       <header className="flex items-center gap-3">
-        <AvatarPicker name={name} url={session.profile?.avatar_url ?? null} />
+        <AvatarPicker userId={session.user?.id} url={session.profile?.avatar_url ?? null} />
         <div className="min-w-0 flex-1">
           <h1 className="text-[2rem] leading-none text-slate">הדרכון</h1>
           <p className="mt-1 truncate text-[14px] text-mute">{name}</p>
@@ -181,7 +181,7 @@ function FriendsRow() {
             {friends.map((f) => (
               <li key={f.friendship_id} className="shrink-0">
                 <Link href={`/social/p/${f.other}`} className="flex w-[72px] flex-col items-center">
-                  <Avatar name={f.display_name} url={f.avatar_url} size={60} />
+                  <Avatar id={f.other} url={f.avatar_url} size={60} />
                   <span className="mt-1.5 w-full truncate text-center text-[13px] font-semibold text-slate">{f.display_name || "חבר/ה"}</span>
                   {f.total_points != null && (
                     <span className="flex items-center gap-0.5">

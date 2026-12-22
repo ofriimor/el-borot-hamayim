@@ -1,13 +1,7 @@
 import { trailKm } from "./filters";
-import type { Trail } from "./types";
+import type { Difficulty, Trail } from "./types";
 
 export type Quality = "official" | "geometry" | "estimate";
-
-export const QUALITY_LABEL: Record<Quality, string> = {
-  official: "רשמי",
-  geometry: "נמדד על קו המסלול",
-  estimate: "אומדן",
-};
 
 export function distanceFact(t: Trail): { km: number; q: Quality } | null {
   if (t.official.distanceKm != null) return { km: t.official.distanceKm, q: "official" };
@@ -30,25 +24,27 @@ export function walkingMinutes(km: number | null, gainM: number | null): number 
   return Math.round((km / 4) * 60 + (gainM ? (gainM / 100) * 10 : 0));
 }
 
+/** Ladders, pegs and boulders are slow going: a published grade stretches the walking time. */
+const TERRAIN_PACE: Record<Difficulty, number> = { easy: 1, moderate: 1.2, difficult: 1.4, "very-difficult": 1.8 };
+
+/** Walking time of a whole route, without long stops. */
+export function trailMinutes(t: Trail): number | null {
+  const m = walkingMinutes(trailKm(t), gainFact(t)?.m ?? null);
+  return m == null ? null : Math.round(m * (t.official.difficulty ? TERRAIN_PACE[t.official.difficulty] : 1));
+}
+
 export function durationText(t: Trail): string | null {
   if (t.official.durationNote) return t.official.durationNote;
   const km = trailKm(t);
   if (km == null) return null;
   if (t.multiDay || km > 30) return `כ־${Math.max(2, Math.round(km / 18))} ימי הליכה`;
-  const raw = walkingMinutes(km, gainFact(t)?.m ?? null);
+  const raw = trailMinutes(t);
   if (raw == null) return null;
   const min = Math.round(raw / 15) * 15; // to a quarter hour, before splitting into hours (never "5:60")
   const h = Math.floor(min / 60),
     m = min % 60;
   if (!h) return `כ־${Math.max(15, m)} דק׳`;
   return m ? `כ־${h}:${String(m).padStart(2, "0")} שעות` : `כ־${h} ${h === 1 ? "שעה" : "שעות"}`;
-}
-
-export function startLabel(t: Trail): string | null {
-  if (t.startKind === "access") return "נקודת גישה ממופה";
-  if (t.startKind === "start") return "תחילת המסלול";
-  if (t.startKind === "onroute") return "מסלול מעגלי · נקודה על המסלול";
-  return null;
 }
 
 /** "כ־3:30 ש׳" style label for an hour estimate. */
