@@ -5,9 +5,11 @@
  *
  * data/compiled/trails.json   long trails and day routes, without the day routes' lines
  * data/compiled/geo.json      the line of every day route and trail segment, by id
+ * data/anecdotes.json         short stories about places, with where each is told and what it rests on
  * data/covers.json            the empty journal's photos
  */
 import fs from "node:fs";
+import { anecdotesFile } from "./anecdotes.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const read = (f) => JSON.parse(fs.readFileSync(ROOT + f, "utf8"));
@@ -26,4 +28,6 @@ for (const s of segs) {
   if (!geo[`seg-${s.id}`]?.lines?.length) throw new Error(`no line for segment: ${s.nameHe}`);
   fs.writeFileSync(`${out}geo/seg-${s.id}.json`, JSON.stringify(geo[`seg-${s.id}`]));
 }
+const told = anecdotesFile(read("data/anecdotes.json"), data, geo);
+fs.writeFileSync(out + "anecdotes.json", JSON.stringify(told));
 console.log(`[data] ${data.trails.length} long trails, ${segs.length} segments, ${data.local.length} day routes`);
