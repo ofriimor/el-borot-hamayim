@@ -66,7 +66,7 @@ export default function SharePage() {
         ) : (
           <div className="mt-10">
             <h1 className="text-[2rem] leading-tight text-slate">הטיול לא נפתח</h1>
-            <p className="mt-2 text-[16px] text-mute">הקישור לא שלם. בקשו מהחבר לשלוח אותו שוב.</p>
+            <p className="mt-2 text-[16px] text-mute">הקישור לא שלם. בקשו שישלחו לכם אותו שוב.</p>
           </div>
         )}
         <Link href="/" className="btn btn-primary mt-10 w-full">

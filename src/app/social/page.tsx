@@ -55,7 +55,7 @@ function Social() {
             <path d="M9 5l7 7-7 7" />
           </svg>
         </Link>
-        <h1 className="text-[2.2rem] leading-none text-slate">החברים</h1>
+        <h1 className="text-[2.2rem] leading-none text-slate">המוצ׳ילרים</h1>
       </header>
       {!socialConfigured ? (
         <p className="mt-6 text-mute">החלק החברתי עוד לא מחובר בסביבה הזו.</p>
@@ -152,7 +152,7 @@ function Me() {
         </span>
       </div>
       <button className="btn btn-primary mt-5 min-h-[54px] w-full text-[1.05rem]" onClick={invite} disabled={!profile?.handle}>
-        {copied ? "הקישור הועתק" : "הזמנת חברים"}
+        {copied ? "הקישור הועתק" : "הזמנת מוצ׳ילרים"}
       </button>
     </section>
   );
@@ -180,7 +180,7 @@ function Friends({ q, onNotice }: { q: { data: FriendCard[] | null; error: strin
       {q.loading && !q.data && <div className="skeleton mt-3 h-[76px] rounded-[24px]" />}
       {q.error && (
         <p className="mt-3 text-[15px] text-danger" role="alert">
-          לא הצלחנו לטעון את החברים.{" "}
+          לא הצלחנו לטעון את המוצ׳ילרים.{" "}
           <button className="font-bold underline underline-offset-4" onClick={q.reload}>
             ניסיון נוסף
           </button>
@@ -192,7 +192,7 @@ function Friends({ q, onNotice }: { q: { data: FriendCard[] | null; error: strin
             <div className="flex items-center gap-3">
               <Avatar id={f.other} url={f.avatar_url} size={48} />
               <span className="min-w-0 flex-1 text-[16px] leading-snug">
-                <b>{f.display_name || "מטייל/ת"}</b> רוצה להיות חבר/ה
+                <b>{f.display_name || "מטייל/ת"}</b> רוצה להיות מוצ׳ילר/ית שלכם
               </span>
             </div>
             <div className="mt-3 grid grid-cols-[1fr_auto] gap-2">
@@ -250,7 +250,7 @@ function Friends({ q, onNotice }: { q: { data: FriendCard[] | null; error: strin
           q.reload();
         }}
       >
-        <input aria-label="כינוי של חבר/ה" className="field flex-1" dir={handle ? "ltr" : "rtl"} autoCapitalize="none" autoCorrect="off" placeholder="או לפי כינוי" value={handle} onChange={(e) => setHandle(e.target.value)} />
+        <input aria-label="כינוי של מוצ׳ילר/ית" className="field flex-1" dir={handle ? "ltr" : "rtl"} autoCapitalize="none" autoCorrect="off" placeholder="או לפי כינוי" value={handle} onChange={(e) => setHandle(e.target.value)} />
         <button className="btn btn-dark shrink-0" disabled={busy === "add"}>
           הוספה
         </button>
@@ -260,7 +260,7 @@ function Friends({ q, onNotice }: { q: { data: FriendCard[] | null; error: strin
 }
 
 const VIS: { v: Visibility; l: string; d: string }[] = [
-  { v: "friends", l: "חברים", d: "חברים וחברי חדר" },
+  { v: "friends", l: "מוצ׳ילרים", d: "המוצ׳ילרים שלכם ומי שאיתכם בחדר" },
   { v: "public", l: "כולם", d: "כל מי שמחובר ויש לו קישור" },
   { v: "private", l: "רק אני", d: "אף אחד לא רואה" },
 ];
@@ -275,7 +275,7 @@ function Settings() {
   const [busy, setBusy] = useState(false);
   async function save() {
     setMsg(null);
-    if (!name.trim()) return setMsg("צריך שם, כדי שהחברים יזהו אתכם.");
+    if (!name.trim()) return setMsg("צריך שם, כדי שהמוצ׳ילרים יזהו אתכם.");
     if (handle.length < 3) return setMsg("הכינוי צריך לפחות 3 תווים.");
     setBusy(true);
     try {
@@ -417,7 +417,7 @@ function DeleteRow() {
   return (
     <div className="rounded-2xl bg-blush p-4" role="alertdialog" aria-label="אישור מחיקת החשבון">
       <p className="text-[15px] font-semibold text-slate">למחוק את החשבון?</p>
-      <p className="mt-1 text-[14px] leading-snug text-ink">הפרופיל, החברים, החדרים והגיבוי יימחקו לתמיד. היומן שבמכשיר הזה יישאר.</p>
+      <p className="mt-1 text-[14px] leading-snug text-ink">הפרופיל, המוצ׳ילרים, החדרים והגיבוי יימחקו לתמיד. היומן שבמכשיר הזה יישאר.</p>
       {err && (
         <p className="mt-2 text-[14px] font-semibold text-danger" role="alert">
           המחיקה נכשלה. נסו שוב.

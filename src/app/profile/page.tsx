@@ -38,7 +38,7 @@ export default function ProfilePage() {
           <p className="mt-1 truncate text-[14px] text-mute">{name}</p>
         </div>
         <Link href="/social" className="shrink-0 rounded-full bg-white px-4 min-h-[44px] inline-flex items-center text-[14px] font-semibold text-slate shadow-[0_1px_2px_rgba(37,60,64,.06),inset_0_0_0_1px_rgba(37,60,64,.08)]">
-          {session.user ? "חברים" : "התחברות"}
+          {session.user ? "מוצ׳ילרים" : "התחברות"}
         </Link>
       </header>
 
@@ -167,25 +167,25 @@ function FriendsRow() {
   const asks = all.filter((f) => f.status === "pending" && f.incoming).length;
   const Arrow = <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>;
   return (
-    <section className="mt-3 grid gap-3" aria-label="חברים">
+    <section className="mt-3 grid gap-3" aria-label="מוצ׳ילרים">
       {asks > 0 && (
         <Link href="/social" className="flex min-h-[60px] items-center gap-3 rounded-[22px] bg-red px-5 text-white shadow-[0_12px_24px_-14px_rgba(211,76,91,.9)]">
-          <span className="flex-1 text-[15.5px] font-bold">{asks === 1 ? "בקשת חברות חדשה מחכה לכם" : `${asks} בקשות חברות מחכות לכם`}</span>
+          <span className="flex-1 text-[15.5px] font-bold">{asks === 1 ? "מוצ׳ילר/ית חדש/ה מחכה לאישור" : `${asks} מוצ׳ילרים מחכים לאישור`}</span>
           {Arrow}
         </Link>
       )}
       {!friends.length ? (
         <Link href="/social" className="flex min-h-[76px] items-center gap-3.5 rounded-[24px] bg-olive px-5 py-3 text-white shadow-[0_12px_24px_-16px_rgba(126,144,106,.9)]">
           <span className="min-w-0 flex-1">
-            <span className="block text-[16.5px] font-bold">{session.user ? "הזמינו חברים" : "התחברו"}</span>
-            <span className="mt-0.5 block text-[13.5px] text-white">{session.user ? "וראו כמה מוצ׳ילות הם אספו" : "לשמור הכול ולראות כמה מוצ׳ילות החברים אספו"}</span>
+            <span className="block text-[16.5px] font-bold">{session.user ? "הזמינו מוצ׳ילרים" : "התחברו"}</span>
+            <span className="mt-0.5 block text-[13.5px] text-white">{session.user ? "וראו כמה מוצ׳ילות הם אספו" : "לשמור הכול ולראות כמה אספו המוצ׳ילרים שלכם"}</span>
           </span>
           {Arrow}
         </Link>
       ) : (
         <div className="rounded-[26px] bg-cream py-4">
           <div className="flex items-baseline justify-between px-5">
-            <h2 className="text-[1.1rem] text-slate">חברים</h2>
+            <h2 className="text-[1.1rem] text-slate">מוצ׳ילרים</h2>
             <Link href="/social" className="-my-3 inline-flex min-h-[44px] items-center text-[13.5px] font-semibold text-red-ink">
               לכולם
             </Link>
@@ -195,7 +195,7 @@ function FriendsRow() {
               <li key={f.friendship_id} className="shrink-0">
                 <Link href={`/social/p/${f.other}`} className="flex w-[72px] flex-col items-center">
                   <Avatar id={f.other} url={f.avatar_url} size={60} />
-                  <span className="mt-1.5 w-full truncate text-center text-[13px] font-semibold text-slate">{f.display_name || "חבר/ה"}</span>
+                  <span className="mt-1.5 w-full truncate text-center text-[13px] font-semibold text-slate">{f.display_name || "מוצ׳ילר/ית"}</span>
                   {f.total_points != null && (
                     <span className="flex items-center gap-0.5">
                       <span className="num text-[12.5px] text-mute">{f.total_points.toLocaleString("he-IL")}</span>
