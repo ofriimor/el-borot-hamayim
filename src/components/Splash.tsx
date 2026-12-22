@@ -1,15 +1,17 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+/** The view in three layers of one frame: before the sun, with the sun, and the pack. */
+const LAYERS = ["dawn", "day", "pack"] as const;
+
 /**
- * Launch screen, like the title of a film: first light over the Eilat mountains, the pack standing on the
- * ridge, the name in the open sky, a slow settling move, and a soft change to the app. 2.6 s, once per session; a tap goes straight in. Nothing else happens.
- * The view is the real terrain, rendered from measured heights (scripts/opening.py). Its sky begins in the app's own
- * blue, so it opens and closes without a cut.
+ * Launch screen, like the title of a film: the sun comes up over the Eilat mountains, the pack waits by the path on the
+ * nearest ridge, and the name stands in the open sky. Then a soft change to the app. 2.9 s, once per session; a tap
+ * goes straight in. The view is the real terrain, rendered from measured heights (scripts/opening.py). Its sky begins
+ * in the app's own blue, so it opens and closes without a cut.
  */
 export default function Splash({ onDone }: { onDone: () => void }) {
-  const img = useRef<HTMLImageElement>(null);
-  const pack = useRef<HTMLImageElement>(null);
+  const view = useRef<HTMLSpanElement>(null);
   const [phase, setPhase] = useState<"wait" | "on" | "out">("wait");
   const end = useRef<ReturnType<typeof setTimeout>>(undefined);
   const leave = useCallback(() => {
@@ -25,11 +27,11 @@ export default function Splash({ onDone }: { onDone: () => void }) {
       if (gone) return;
       gone = true;
       setPhase((p) => (p === "wait" ? "on" : p));
-      t = setTimeout(leave, 2000);
+      t = setTimeout(leave, 2300);
     };
     // The name and the view come together; a slow network does not hold the app back.
-    const late = setTimeout(start, 700);
-    Promise.all([img.current?.decode(), pack.current?.decode()]).then(start, start);
+    const late = setTimeout(start, 900);
+    Promise.all([...(view.current?.querySelectorAll("img") ?? [])].map((i) => i.decode())).then(start, start);
     return () => {
       gone = true;
       clearTimeout(t);
@@ -40,16 +42,13 @@ export default function Splash({ onDone }: { onDone: () => void }) {
 
   return (
     <button type="button" aria-label="אל בורות המים, כניסה לאפליקציה" onClick={leave} className="sp z-overlay" data-phase={phase}>
-      <span className="sp-view">
-        <picture>
-          <source media="(orientation: landscape)" srcSet="/brand/opening-wide.webp" />
-          { }
-          <img ref={img} src="/brand/opening-phone.webp" alt="" fetchPriority="high" draggable={false} />
-        </picture>
-        <picture className="sp-pack">
-          <source media="(orientation: landscape)" srcSet="/brand/opening-wide-pack.webp" />
-          <img ref={pack} src="/brand/opening-phone-pack.webp" alt="" fetchPriority="high" draggable={false} />
-        </picture>
+      <span className="sp-view" ref={view}>
+        {LAYERS.map((l) => (
+          <picture key={l} className={`sp-${l}`}>
+            <source media="(orientation: landscape)" srcSet={`/brand/opening-wide-${l}.webp`} />
+            <img src={`/brand/opening-phone-${l}.webp`} alt="" fetchPriority="high" draggable={false} />
+          </picture>
+        ))}
       </span>
       <span className="sp-name">אל בורות המים</span>
     </button>
