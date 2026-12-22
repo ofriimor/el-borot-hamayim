@@ -3,7 +3,7 @@
 # python3 scripts/opening.py  → public/brand/opening-phone.webp, opening-wide.webp   (needs numpy and Pillow)
 import numpy as np,math,urllib.request,io,os,sys
 from concurrent.futures import ThreadPoolExecutor
-from PIL import Image
+from PIL import Image,ImageFilter
 STEP=1.0011
 D=os.environ.get('DEM','/tmp/ebh-dem')+'/'
 os.makedirs(D,exist_ok=True);Z=12
@@ -57,12 +57,42 @@ def colour(img,vis,dark='22393f',lit='c39a72',mid='7da3b1',haze='f3eadd',zen='c6
     a=1-np.exp(-np.maximum(d,0)/vis*f)
     c=lerp(c,hexc(mid),np.clip(a*1.3,0,1)*.7);c=lerp(c,hexc(haze),a**1.7*.97)
     return np.where((d<0)[...,None],sky,c)
-# phone and wide: width, height, azimuth, field of view, horizon
-P=dict(p=(1080,2160,197-5,17,.56),l=(2200,1375,197,34,.5))
+def shadow_of(mask,h,w,px,py,size):
+    """The pack's shadow: its own outline laid on the ground, away from the low sun and towards us, softer as it goes."""
+    n=size;sh=np.zeros((h,w),np.float32);m=np.asarray(mask.resize((n,n),Image.LANCZOS)).astype(np.float32)/255
+    for r in range(n):
+        up=(n-1-r)/n                               # how high on the pack
+        y=int(py+up*n*.34);x=int(px-n/2-up*n*1.15)
+        if 0<=y<h:
+            x0=max(0,x);x1=min(w,x+n)
+            if x1>x0: sh[y,x0:x1]=np.maximum(sh[y,x0:x1],m[r,x0-x:x1-x]*(1-.75*up))
+    a=Image.fromarray((sh*255).astype(np.uint8));near=np.asarray(a.filter(ImageFilter.GaussianBlur(n*.022))).astype(np.float32);far=np.asarray(a.filter(ImageFilter.GaussianBlur(n*.07))).astype(np.float32)
+    k=np.clip((np.arange(h)-py)/(n*.34),0,1)[:,None];return (near*(1-k)+far*k)/255
+
+# phone and wide: width, height, azimuth, field of view, horizon, size of the pack
+P=dict(p=(1080,2160,190,17,.56,310),l=(2200,1375,190,34,.5,300))
 ss=2
-for k,(w,h,az,fov,pi) in P.items():
+for k,(w,h,az,fov,pi,size) in P.items():
     i,vis,e=render(29.75,34.95,az,fov,w*ss,h*ss,sun=(257,12),up=450,near=1300,pitch=pi,vis=26000)
     o=colour(i,vis,pitch=pi,base=300,haze='f5ebde',hor='f5ebde')
     a=o.reshape(h,ss,w,ss,3).mean((1,3))
+    # The pack stands on the nearest ridge, in the middle of the picture.
+    col=i[:,w*ss//2,0];jump=np.nonzero((col[1:]>0)&(col[:-1]>col[1:]*1.12))[0];ridge=[j for j in jump if j<h*ss*.89][-1]//ss
+    print(k,'ridges',[int(j)//ss for j in jump],'pack on',ridge)
+    px,py=w//2,ridge+int(size*.10)
+    pack=Image.open('public/brand/pack-512.png').convert('RGBA');art=pack.crop(pack.getbbox());side=max(art.size)
+    sq=Image.new('RGBA',(side,side));sq.paste(art,((side-art.width)//2,side-art.height));sq=sq.resize((size,size),Image.LANCZOS)
+    sh=shadow_of(sq.split()[3],h,w,px,py-int(size*.03),size)[...,None]
+    gy,gx=np.mgrid[0:h,0:w];touch=np.exp(-((gx-px)/(size*.36))**2-((gy-py+size*.03)/(size*.045))**2)[...,None]*.62
+    sh=np.maximum(sh,touch*1.25)
+    a=a*(1-sh*.5)+hexc('1a3036')*sh*.5
     a+=np.random.default_rng(2).normal(0,1.0,(h,w,1))
-    im=Image.fromarray(np.clip(a+.5,0,255).astype(np.uint8));im.save(f'public/brand/opening-{"phone" if k=="p" else "wide"}.webp',quality=96,method=6)
+    name='phone' if k=='p' else 'wide'
+    Image.fromarray(np.clip(a+.5,0,255).astype(np.uint8)).save(f'public/brand/opening-{name}.webp',quality=96,method=6)
+    # The pack on its own, in the same frame, so it can move by itself: evening out its colour with the light of the scene.
+    q=np.asarray(sq).astype(np.float32);x=np.linspace(0,1,size)[None,:,None];y=np.linspace(0,1,size)[:,None,None]
+    rgb=q[...,:3]*(np.array([.86,.89,.92])*(1-x)+np.array([1.04,1.0,.94])*x)
+    rgb=rgb*(1-.12*y)+hexc('7d9aa3')*(.05+.10*y)
+    q[...,3]*=1-.85*np.clip((y[...,0]-.945)/.05,0,1)               # it sinks into the ground instead of ending on it
+    layer=np.zeros((h,w,4),np.uint8);layer[py-size:py,px-size//2:px-size//2+size]=np.dstack([np.clip(rgb,0,255),q[...,3:]]).astype(np.uint8)
+    Image.fromarray(layer).save(f'public/brand/opening-{name}-pack.webp',quality=92,method=6)
