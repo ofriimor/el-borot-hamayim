@@ -14,6 +14,7 @@ import { HeartButton } from "@/components/Heart";
 import { useProgress, useTrailData } from "@/lib/data";
 import { heightsOf, segmentGrade, trailGrade } from "@/lib/difficulty";
 import { DifficultyTag } from "@/components/Difficulty";
+import AnecdoteCard from "@/components/AnecdoteCard";
 import ElevationProfile from "@/components/ElevationProfile";
 import { formatKm } from "@/lib/geo";
 import { isLoop } from "@/lib/filters";
@@ -124,6 +125,8 @@ export default function TrailPage() {
           )}
           {trailValue(trail) === 0 && <p className="mt-3 text-[13px] text-cream/70">אין עדיין אורך למסלול, ולכן אין ניקוד.</p>}
         </section>
+
+        <AnecdoteCard id={trail.id} />
 
         {heights && <ElevationProfile h={heights} km={segHeights ? segmentKm(selSeg!, trail) : dist?.km ?? null} officialGain={segHeights ? null : trail.official.elevationGainM} title={segHeights ? `הגובה במקטע ${selSeg!.n}` : "הגובה לאורך הדרך"} />}
 

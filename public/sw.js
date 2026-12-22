@@ -4,7 +4,7 @@ const V = "ebh-dev";
 const ANY = "ebh-any-trail";
 const ANY_SEG = "ebh-any-segment";
 const PAGES = ["/", "/trails", "/journal", "/journal/new", "/profile", "/social", "/privacy", "/credits", `/trails/${ANY}`, `/walk/${ANY}`, `/trails/${ANY}/${ANY_SEG}`, `/walk/${ANY}/${ANY_SEG}`];
-const FILES = ["/manifest.webmanifest", "/icons/icon-192.png", "/fonts/borot-400.woff2", "/fonts/borot-600.woff2", "/fonts/borot-800.woff2", "/fonts/numbers-400.woff2", "/fonts/numbers-600.woff2", "/fonts/numbers-800.woff2", "/brand/pack-512.png", "/data/trails.json", "/avatars/naomi-1.webp", "/avatars/naomi-2.webp", "/avatars/naomi-3.webp", "/avatars/naomi-4.webp", "/avatars/naomi-5.webp"];
+const FILES = ["/manifest.webmanifest", "/icons/icon-192.png", "/fonts/borot-400.woff2", "/fonts/borot-600.woff2", "/fonts/borot-800.woff2", "/fonts/numbers-400.woff2", "/fonts/numbers-600.woff2", "/fonts/numbers-800.woff2", "/brand/pack-512.png", "/data/trails.json", "/data/anecdotes.json", "/avatars/naomi-1.webp", "/avatars/naomi-2.webp", "/avatars/naomi-3.webp", "/avatars/naomi-4.webp", "/avatars/naomi-5.webp"];
 const STATIC = /^\/(_next\/static|icons|fonts|brand|avatars|data|maplibre)\//;
 const PAGE_MS = 6000;
 
