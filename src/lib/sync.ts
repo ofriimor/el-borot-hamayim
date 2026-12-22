@@ -1,6 +1,7 @@
 "use client";
 import { computeAchievements } from "./achievements";
-import type { Progress } from "./data";
+import { type Progress, segmentRegion } from "./data";
+import { segmentKm } from "./rewards";
 import { sb, syncStats } from "./social";
 import { actions, cleanActivities, cleanDeleted, getState } from "./store";
 import type { Activity, Region, Trail } from "./types";
@@ -74,16 +75,21 @@ export async function syncJournal(userId: string): Promise<boolean> {
   return !e2;
 }
 
-/** Routes and km per region (a trail that crosses the whole country belongs to none). */
+/** Routes and km per region. A trail that crosses several regions counts in each one actually walked. */
 export function regionTotals(trails: Trail[], p: Progress): { r: Region; routes: number; km: number }[] {
   const m = new Map<Region, { routes: number; km: number }>();
   for (const t of trails) {
-    const b = p.byTrail.get(t.id);
-    if (!b?.done || !t.region || t.region === "national") continue;
-    const v = m.get(t.region) ?? { routes: 0, km: 0 };
-    v.routes++;
-    v.km += b.km;
-    m.set(t.region, v);
+    if (!p.byTrail.get(t.id)?.done) continue;
+    const here = new Set<Region>();
+    for (const s of t.segments) {
+      const r = segmentRegion(s, t);
+      if (!r || !p.completedSegments.has(s.id)) continue;
+      const v = m.get(r) ?? { routes: 0, km: 0 };
+      if (!here.has(r)) v.routes++;
+      here.add(r);
+      v.km += segmentKm(s, t) ?? 0;
+      m.set(r, v);
+    }
   }
   return [...m.entries()].map(([r, v]) => ({ r, ...v })).sort((a, b) => b.routes - a.routes || b.km - a.km);
 }

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Backpack, LogoMark } from "@/components/brand";
+import { durationStat } from "@/lib/geo";
 import { decodeSummary, heDate, type PublicSummary } from "@/lib/shareCard";
 
 function RouteSvg({ r }: { r: [number, number][][] }) {
@@ -28,6 +29,7 @@ export default function SharePage() {
   const [s, setS] = useState<PublicSummary | null | undefined>(undefined);
   useEffect(() => setS(decodeSummary(location.hash.slice(1))), []);
 
+  const time = s?.min ? durationStat(s.min) : null;
   if (s === undefined) return <div className="min-h-dvh bg-paper" />;
   return (
     <main className="min-h-dvh bg-paper flex items-center justify-center p-6">
@@ -48,7 +50,7 @@ export default function SharePage() {
             )}
             <dl className="mt-6 grid grid-cols-2 gap-5">
               {s.km != null && <St k="מרחק" v={`${s.km}`} u="ק״מ" />}
-              {s.min != null && <St k="משך" v={`${Math.floor(s.min / 60)}:${String(s.min % 60).padStart(2, "0")}`} u="שעות" />}
+              {time && <St k="משך" v={time.value} u={[time.unit, time.rest].filter(Boolean).join(" ")} />}
               {s.el != null && <St k="עלייה" v={`${s.el}`} u="מ׳" />}
               {s.p != null && (
                 <div>
