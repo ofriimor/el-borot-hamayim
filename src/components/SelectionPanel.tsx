@@ -104,7 +104,12 @@ export default function SelectionPanel({
                 {done ? "רישום טיול חוזר" : "סימון שעשיתי"}
               </button>
             )}
-            <HeartButton trailId={trail.id} className={seg ? "" : "flex-1"} />
+            {!seg && (
+              <Link href={`/trails/${trail.id}`} className="btn btn-primary min-h-[52px] flex-1">
+                לכל {trail.segments.length} המקטעים
+              </Link>
+            )}
+            <HeartButton trailId={trail.id} />
           </div>
         </div>
       </div>

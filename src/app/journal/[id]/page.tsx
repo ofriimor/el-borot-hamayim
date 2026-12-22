@@ -15,6 +15,7 @@ import { loadGeometry } from "@/lib/geometry";
 import { deletePhoto } from "@/lib/photos";
 import { segmentElevationGain, segmentKm } from "@/lib/rewards";
 import { labelActivity } from "@/lib/journal";
+import { segmentPath } from "@/lib/segmentTrail";
 import ShareWithFriends from "@/components/ShareWithFriends";
 import { heDate, type CardData } from "@/lib/shareCard";
 import { actions, useAppState } from "@/lib/store";
@@ -55,13 +56,13 @@ function ActivityView() {
 
   const trackLL = useMemo(() => (a?.track ? a.track.map((p) => [p[0], p[1]] as [number, number]) : null), [a]);
   const segLines = useMemo(() => segs.flatMap((s) => (s.seg.lines.length ? s.seg.lines : s.trail.segments.length === 1 ? s.trail.lines : [])), [segs]);
+  const walked = useMemo(() => new Set(segs.flatMap((s) => (s.all ?? [s.seg]).map((x) => x.id))), [segs]);
   const mapTrails = useMemo(() => {
     const ids = new Set(segs.map((s) => s.trail.id));
-    const walked = new Set(segs.flatMap((s) => (s.all ?? [s.seg]).map((x) => x.id)));
     return trails
       .filter((t) => ids.has(t.id))
       .map((t) => ({ ...t, segments: t.segments.filter((s) => walked.has(s.id)) }));
-  }, [segs, trails]);
+  }, [segs, trails, walked]);
   const focus: BBox | null = useMemo(() => bboxOf(trackLL ? [trackLL] : segLines) as BBox | null, [trackLL, segLines]);
 
   const segKm = segs.reduce((s, x) => s + (segmentKm(x.seg, x.trail) ?? 0), 0);
@@ -157,19 +158,20 @@ function ActivityView() {
         {(trackLL || segLines.length > 0) && (
           <section className="rounded-[26px] bg-cream p-2" aria-label="המסלול במפה">
             <div className="relative h-64 overflow-hidden rounded-[20px] bg-white">
-              <TrailMap className="absolute inset-0" trails={mapTrails} completed={new Set(a.segmentIds)} track={trackLL} focus={focus} showControls={false} />
+              <TrailMap className="absolute inset-0" trails={mapTrails} completed={walked} track={trackLL} focus={focus} showControls={false} />
             </div>
             {segs.length > 0 && (
               <ul className="mt-1 divide-y divide-rule px-2">
-                {segs.map(({ seg, trail }) => {
-                  const t = tx.find((x) => x.segmentId === seg.id);
+                {segs.map(({ seg, trail, all }) => {
+                  const own = all ? tx.filter((x) => all.some((s) => s.id === x.segmentId)) : tx.filter((x) => x.segmentId === seg.id);
+                  const got = own.reduce((n, x) => n + x.points, 0);
                   return (
                     <li key={seg.id}>
-                      <Link href={`/trails/${trail.id}`} className="flex min-h-[48px] items-center justify-between gap-3">
+                      <Link href={`/trails/${trail.segments.length > 1 && !all ? segmentPath(trail, seg) : trail.id}`} className="flex min-h-[48px] items-center justify-between gap-3">
                         <span className="min-w-0 truncate text-[15px] font-semibold text-slate">
-                          {trail.segments.length > 1 ? `${seg.n}. ${seg.nameHe}` : trail.nameHe}
+                          {trail.segments.length > 1 && !all ? `${seg.n}. ${seg.nameHe}` : trail.nameHe}
                         </span>
-                        <span className="shrink-0 text-[13px]">{t ? <span className="num signed font-bold text-olive-ink">+{t.points}</span> : <span className="text-mute">שוב</span>}</span>
+                        <span className="shrink-0 text-[13px]">{own.length ? <span className="num signed font-bold text-olive-ink">+{got.toLocaleString("he-IL")}</span> : <span className="text-mute">שוב</span>}</span>
                       </Link>
                     </li>
                   );

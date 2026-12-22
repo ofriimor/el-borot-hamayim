@@ -187,8 +187,8 @@ export default function ShareStudio({ data, photoIds, fileBase, trailPhoto }: { 
           </div>
         </fieldset>
         )}
-        <div className="grid grid-cols-[1fr_auto_auto] gap-2">
-          <button className="btn btn-primary min-h-[52px]" onClick={share} disabled={busy || !preview}>
+        <div className="grid grid-cols-2 gap-2 min-[360px]:grid-cols-[1fr_auto_auto]">
+          <button className="btn btn-primary min-h-[52px] max-[359px]:col-span-2" onClick={share} disabled={busy || !preview}>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v6a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-6" /></svg>
             שיתוף
           </button>
