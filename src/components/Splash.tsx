@@ -1,69 +1,133 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { playPool, type Pool, type PoolSize } from "@/lib/pool";
+
+/** The pack and the name, drawn once as a picture for the water to bend. */
+async function drawLabel(w: number, h: number, dpr: number) {
+  const pack = new Image();
+  pack.src = "/brand/pack-512.png";
+  await Promise.all([pack.decode(), document.fonts.load("800 40px Borot", "אל בורות המים")]);
+  const font = Math.min(w * 0.135, h * 0.13, 84);
+  const art = font * 1.75;
+  const box = { w: Math.min(w, font * 7), h: art + font * 2.75 };
+  const c = document.createElement("canvas");
+  c.width = Math.round(box.w * dpr);
+  c.height = Math.round(box.h * dpr);
+  const g = c.getContext("2d")!;
+  g.scale(dpr, dpr);
+  g.imageSmoothingQuality = "high";
+  // They lie a little above the floor of the pool.
+  g.shadowColor = "rgba(12, 32, 38, .5)";
+  g.shadowBlur = font * 0.2 * dpr;
+  g.shadowOffsetY = font * 0.13 * dpr;
+  g.drawImage(pack, (box.w - art) / 2, font * 0.1, art, art);
+  g.font = `800 ${font}px Borot`;
+  g.textAlign = "center";
+  g.textBaseline = "alphabetic";
+  g.direction = "rtl";
+  g.fillStyle = "#F4F0E6";
+  g.fillText("אל בורות", box.w / 2, art + font * 1.15);
+  g.fillText("המים", box.w / 2, art + font * 2.15);
+  const size: PoolSize = { w, h, dpr, label: { x: w / 2, y: h * 0.47, w: box.w, h: box.h } };
+  return { c, size };
+}
 
 /**
- * Launch screen, a one-line story: the hills rise, a path is drawn down them and the pack walks it to the water
- * hole. The water ripples, opens, and the app is inside. About 2.9 s, once per session; tap to skip.
- * The scene is drawn once at 1600 × 900 and stands on the bottom edge, so the water is at a known place on every screen.
+ * Launch screen: a drop falls, its ripple turns the sky into a pool with the name in it, and a second ripple opens the
+ * pool into the app (lib/pool.ts). About 2.9 s, once per session. A tap opens the water under the finger.
+ * Where the water cannot run, or less motion is asked for, the same picture simply appears and fades.
  */
 export default function Splash({ onDone }: { onDone: () => void }) {
-  const [open, setOpen] = useState(false);
-  const end = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const leave = useCallback(() => {
-    if (end.current) return;
-    setOpen(true);
-    end.current = setTimeout(onDone, 760);
-  }, [onDone]);
+  const host = useRef<HTMLSpanElement>(null);
+  const openAt = useRef<((x: number, y: number) => void) | null>(null);
+  const [phase, setPhase] = useState<"wait" | "water" | "open" | "plain" | "fade">("wait");
+
   useEffect(() => {
-    const t = setTimeout(leave, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 700 : 2150);
-    return () => clearTimeout(t);
-  }, [leave]);
-  useEffect(() => () => clearTimeout(end.current), []);
+    let gone = false;
+    let pool: Pool | null = null;
+    let worker: Worker | null = null;
+    let ready = false;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const plain = () => {
+      if (gone || ready) return;
+      ready = true;
+      worker?.terminate();
+      pool?.stop();
+      host.current?.replaceChildren(); // no half-drawn water behind the picture
+      const fade = () => {
+        setPhase("fade");
+        timers.push(setTimeout(onDone, 360));
+      };
+      openAt.current = fade;
+      setPhase("plain");
+      timers.push(setTimeout(fade, 1100));
+    };
+    const on = (e: string) => {
+      if (gone) return;
+      if (e === "ready" && !ready) {
+        ready = true;
+        setPhase("water");
+        timers.push(setTimeout(onDone, 7000)); // never stay behind it, whatever happens
+      } else if (e === "open") setPhase("open");
+      else if (e === "done") onDone();
+      else if (e === "failed") plain();
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) plain();
+    else {
+      timers.push(setTimeout(plain, 1500));
+      void (async () => {
+        try {
+          const el = host.current!;
+          const apart = "transferControlToOffscreen" in HTMLCanvasElement.prototype && typeof createImageBitmap === "function";
+          if (apart) worker = new Worker(new URL("../workers/pool.ts", import.meta.url)); // loads while the name is drawn
+          const { c, size } = await drawLabel(el.clientWidth, el.clientHeight, Math.min(window.devicePixelRatio || 1, 2));
+          if (gone || ready) return;
+          const canvas = document.createElement("canvas");
+          el.append(canvas);
+          if (worker) {
+            const label = await createImageBitmap(c, { premultiplyAlpha: "premultiply" });
+            if (gone || ready) return;
+            worker.onmessage = (e: MessageEvent<string>) => on(e.data);
+            worker.onerror = plain;
+            const off = canvas.transferControlToOffscreen();
+            worker.postMessage({ canvas: off, size, label }, [off, label]);
+            openAt.current = (x, y) => worker?.postMessage({ open: { x, y } });
+          } else {
+            pool = playPool(canvas, size, c, on);
+            if (!pool) return plain();
+            openAt.current = pool.open;
+          }
+        } catch {
+          plain();
+        }
+      })();
+    }
+    const el = host.current;
+    return () => {
+      gone = true;
+      timers.forEach(clearTimeout);
+      pool?.stop();
+      worker?.terminate();
+      el?.replaceChildren();
+    };
+  }, [onDone]);
+
+  const tap = useCallback((e: React.MouseEvent) => {
+    const key = e.detail === 0;
+    openAt.current?.(key ? innerWidth / 2 : e.clientX, key ? innerHeight * 0.47 : e.clientY);
+  }, []);
 
   return (
-    <button type="button" aria-label="אל בורות המים, כניסה לאפליקציה" onClick={leave} className={`sp z-overlay ${open ? "sp-open" : ""}`}>
-      <span className="sp-scene">
-        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <circle className="sp-sun" cx="690" cy="470" r="62" fill="#F4F0E6" />
-          <g className="sp-hill" style={{ animationDelay: "0s" }}>
-            <path d="M0 520C180 440 340 500 520 470S760 420 900 455 1180 500 1330 440 1520 450 1600 480V960H0Z" fill="#A9C9CB" />
-          </g>
-          <g className="sp-hill" style={{ animationDelay: ".06s" }}>
-            <path d="M0 540C160 560 330 500 500 520S720 545 860 500 1090 470 1240 520 1480 560 1600 520V960H0Z" fill="#A3B596" />
-          </g>
-          <g className="sp-hill" style={{ animationDelay: ".12s" }}>
-            <path d="M0 610C200 560 420 600 610 580S800 535 920 536 1200 590 1340 570 1530 590 1600 600V960H0Z" fill="#7E906A" />
-            <path d="M0 780C240 730 420 700 600 720S980 760 1130 720 1450 720 1600 760V960H0Z" fill="#6F825C" />
-            {/* The mark that says you are on the right way. */}
-            <g transform="translate(925 640)">
-              <path d="M-17 26V-6Q-17-18 0-18T17-6V26Z" fill="#F4F0E6" />
-              <path d="M-17 3H17V14H-17Z" fill="#D34C5B" />
-            </g>
-            <ellipse cx="800" cy="772" rx="104" ry="35" fill="#F4F0E6" />
-            <ellipse cx="800" cy="769" rx="86" ry="25" fill="#2C626F" />
-            <path d="M728 760Q800 738 872 760Q800 750 728 760Z" fill="#8FC3D8" opacity=".55" />
-            <path className="sp-path" pathLength={1} d="M905 540C880 575 730 575 735 615S890 650 880 690 800 715 800 742" fill="none" stroke="#F4F0E6" strokeWidth="8" strokeLinecap="round" />
-          </g>
-          <g className="sp-walk">
-            <ellipse cx="0" cy="0" rx="40" ry="7" fill="#253C40" opacity=".22" />
-            <image href="/brand/pack-512.png" x="-66" y="-128" width="132" height="132" />
-          </g>
-          <g fill="none" stroke="#F4F0E6">
-            <ellipse className="sp-ring" cx="800" cy="769" rx="86" ry="25" strokeWidth="5" />
-            <ellipse className="sp-ring" cx="800" cy="769" rx="86" ry="25" strokeWidth="4" style={{ animationDelay: "2s" }} />
-          </g>
-        </svg>
-        <span className="sp-name">
-          <span>
-            <i>אל בורות</i>
-          </span>
-          <span>
-            <i>המים</i>
-          </span>
+    <button type="button" aria-label="אל בורות המים, כניסה לאפליקציה" onClick={tap} className="sp z-overlay" data-phase={phase}>
+      <span ref={host} className="sp-water" />
+      {(phase === "plain" || phase === "fade") && (
+        <span className="sp-plain">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/pack-512.png" alt="" width={110} height={110} />
+          <span>אל בורות</span>
+          <span>המים</span>
         </span>
-      </span>
-      <span className="sp-wave" aria-hidden="true" />
-      <span className="sp-wave sp-wave-2" aria-hidden="true" />
+      )}
     </button>
   );
 }
