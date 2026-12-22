@@ -6,7 +6,7 @@ import { trailGrade } from "@/lib/difficulty";
 import { formatKm } from "@/lib/geo";
 import { inkOf, markingInk } from "@/lib/marks";
 import { trailMinutes } from "@/lib/trailFacts";
-import type { FlowPart, Trail } from "@/lib/types";
+import type { FlowPart, Trail, WayKind } from "@/lib/types";
 import { clock, latestStart } from "@/lib/walk";
 import { DifficultyTag } from "./Difficulty";
 import TrailMarkingFlow, { BlazeTile } from "./TrailMarkingFlow";
@@ -53,6 +53,8 @@ export default function TrailDetails({ trail, trails }: { trail: Trail; trails: 
           <p className="mt-2 text-[16px] leading-relaxed text-ink">{trail.description}</p>
         </section>
       )}
+
+      <OnTheWay trail={trail} />
 
       <section className="mt-7">
         <h2 className={H2}>חשוב לדעת</h2>
@@ -109,6 +111,38 @@ function WalkCard({ trail }: { trail: Trail }) {
         )}
       </span>
     </Link>
+  );
+}
+
+const KIND: Record<WayKind, string> = { spring: "מעיין", pool: "גב מים", fall: "מפל", peak: "פסגה", cave: "מערה", beach: "חוף", view: "תצפית", camp: "חניון לילה", museum: "מוזיאון", site: "אתר עתיק", water: "ברז מים" };
+const DOT: Record<WayKind, string> = { spring: "#3E7CB1", pool: "#3E7CB1", fall: "#3E7CB1", water: "#3E7CB1", beach: "#3E7CB1", peak: "#B88157", cave: "#B88157", site: "#B88157", museum: "#B88157", view: "#D34C5B", camp: "#7E906A" };
+
+/** The places along a segment, in walking order, each with its distance from the start. */
+function OnTheWay({ trail }: { trail: Trail }) {
+  const way = trail.way ?? [];
+  const taps = trail.taps ?? 0;
+  if (!way.length && !taps) return null;
+  return (
+    <section className="mt-7">
+      <h2 className={H2}>מה בדרך</h2>
+      {way.length > 0 && (
+        <ol className="relative mt-3 rounded-[22px] bg-white px-4 py-2 before:absolute before:bottom-7 before:right-[25px] before:top-7 before:w-0.5 before:bg-rule">
+          {way.map(([k, name, km], i) => (
+            <li key={i} className="relative flex min-h-[46px] items-center gap-3.5 py-1.5">
+              <span aria-hidden="true" className="z-[1] h-5 w-5 shrink-0 rounded-full border-[5px] border-white" style={{ background: DOT[k], boxShadow: `0 0 0 2px ${DOT[k]}` }} />
+              <span className="min-w-0 flex-1 leading-snug">
+                <span className="block text-[15px] font-semibold text-slate">{name || KIND[k]}</span>
+                {name && !name.startsWith(KIND[k].split(" ")[0]) && <span className="text-[12.5px] text-mute">{KIND[k]}</span>}
+              </span>
+              <span className="shrink-0 text-[13px] text-mute">
+                {km < 0.1 ? "בהתחלה" : <><span className="num text-[15px] text-slate">{formatKm(km, 1)}</span> ק״מ</>}
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
+      {taps > 0 && <p className="mt-2.5 text-[14px] leading-relaxed text-mute">{taps > 5 ? "יש ברזי מים לאורך הדרך. " : ""}ברז יכול להיות סגור, אז כדאי לצאת עם מספיק מים.</p>}
+    </section>
   );
 }
 

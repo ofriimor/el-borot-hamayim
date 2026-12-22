@@ -8,6 +8,9 @@ ships. They are kept so that every number can be traced; the site build never ru
 3. `notes.py`: safety notes, written for this app.
 4. `final.py`: names, regions, filters (at least about half an hour of walking; nothing in Judea and Samaria or Gaza) and output.
 5. `areas.py`: the outlines `tests/data.test.ts` uses to prove the last rule.
+6. `segment_places.py`, `segments.py`: the springs, peaks, camps and ruins along the long trails, and the division of each
+   long trail into segments. The Israel Trail follows the published 56; the Golan, Ramon, Sea to Sea and Sanhedrin trails
+   their published ones; the others are cut about a day apart by us. Lengths and heights are always measured.
 
 They expect the intermediate extracts in `work/` (not committed, over 1 GB). What each route rests on, and why routes
 were left out, is in `data/compiled/checked.json`.

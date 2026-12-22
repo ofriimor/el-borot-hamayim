@@ -30,14 +30,17 @@ const TERRAIN_PACE: Record<Difficulty, number> = { easy: 1, moderate: 1.2, diffi
 /** Walking time of a whole route, without long stops. */
 export function trailMinutes(t: Trail): number | null {
   const m = walkingMinutes(trailKm(t), gainFact(t)?.m ?? null);
-  return m == null ? null : Math.round(m * (t.official.difficulty ? TERRAIN_PACE[t.official.difficulty] : 1));
+  if (m == null) return null;
+  // A trail segment is graded mostly for its length and climb, which are already counted.
+  const pace = t.official.difficulty ? TERRAIN_PACE[t.official.difficulty] : 1;
+  return Math.round(m * (t.part ? Math.min(pace, 1.15) : pace));
 }
 
 export function durationText(t: Trail): string | null {
   if (t.official.durationNote) return t.official.durationNote;
   const km = trailKm(t);
   if (km == null) return null;
-  if (t.multiDay || km > 30) return `כ־${Math.max(2, Math.round(km / 18))} ימי הליכה`;
+  if (!t.part && (t.multiDay || km > 30)) return `כ־${Math.max(2, Math.round(km / 18))} ימי הליכה`;
   const raw = trailMinutes(t);
   if (raw == null) return null;
   const min = Math.round(raw / 15) * 15; // to a quarter hour, before splitting into hours (never "5:60")

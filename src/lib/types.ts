@@ -50,7 +50,17 @@ export interface Segment {
   kmQuality?: "official" | "geometry" | "estimate";
   photo?: Photo | null;
   hgt?: Heights | null;
+  region?: Region;
+  /** Names of the two ends. */
+  from?: string;
+  to?: string;
+  /** What is on the way: [kind, name, km from the start]. */
+  way?: [WayKind, string, number][];
+  /** Mapped drinking-water taps; past a handful they are counted here and not listed. */
+  taps?: number;
+  safety?: string;
 }
+export type WayKind = "spring" | "pool" | "fall" | "peak" | "cave" | "beach" | "view" | "camp" | "museum" | "site" | "water";
 
 export interface Official {
   distanceKm: number | null;
@@ -84,6 +94,12 @@ export interface Trail {
   lines: Line[];
   segmentsNote: string | null;
   segments: Segment[];
+  /** Set when this is one segment of a long trail shown as a route (lib/segmentTrail.ts). */
+  part?: { of: string; n: number; total: number };
+  way?: Segment["way"];
+  taps?: number;
+  /** Before a long trail was divided, all of it was one record under this id. Old journals still use it. */
+  wholeId?: string;
   verifiedAt: string;
   /** First point of the imported line (or null). */
   start?: [number, number] | null;

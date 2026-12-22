@@ -4,7 +4,7 @@
  * a build can never pick up a line, a name or a number that was not reviewed and committed.
  *
  * data/compiled/trails.json   long trails and day routes, without the day routes' lines
- * data/compiled/geo.json      the line of every day route, by id
+ * data/compiled/geo.json      the line of every day route and trail segment, by id
  * data/covers.json            the empty journal's photos
  */
 import fs from "node:fs";
@@ -21,4 +21,9 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out + "geo", { recursive: true });
 fs.writeFileSync(out + "trails.json", JSON.stringify({ ...data, covers: read("data/covers.json") }));
 for (const l of data.local) fs.writeFileSync(`${out}geo/${l.id}.json`, JSON.stringify(geo[l.id]));
-console.log(`[data] ${data.trails.length} long trails, ${data.local.length} day routes`);
+const segs = data.trails.flatMap((t) => (t.wholeId || t.segments.length > 1 ? t.segments : []));
+for (const s of segs) {
+  if (!geo[`seg-${s.id}`]?.lines?.length) throw new Error(`no line for segment: ${s.nameHe}`);
+  fs.writeFileSync(`${out}geo/seg-${s.id}.json`, JSON.stringify(geo[`seg-${s.id}`]));
+}
+console.log(`[data] ${data.trails.length} long trails, ${segs.length} segments, ${data.local.length} day routes`);

@@ -28,7 +28,7 @@ const phrase = (s: Step) => (s.mark ? `סימון ${label(s)}` : "קטע בלי 
  * next colour creeps in from the side as the change gets closer, and washes over the screen when you reach it.
  * At home the whole route can be walked with a finger; on the trail the phone's location does it. Works offline.
  */
-export default function WalkByColour({ trail, trails, route, completed, onLeave }: { trail: Trail; trails: Trail[]; route: Route; completed: Set<string>; onLeave: () => void }) {
+export default function WalkByColour({ trail, parent, trails, route, completed, onLeave }: { trail: Trail; /** The long trail this is a segment of. */ parent?: Trail; trails: Trail[]; route: Route; completed: Set<string>; onLeave: () => void }) {
   const [d, setD] = useState(0);
   const [dir, setDir] = useState<1 | -1>(1);
   const [play, setPlay] = useState(false);
@@ -357,7 +357,7 @@ export default function WalkByColour({ trail, trails, route, completed, onLeave 
         </div>
       </div>
 
-      {saving != null && <CompletionSheet trail={trail} trails={trails} segmentIds={[trail.segments[0].id]} completed={completed} minutes={saving} onClose={() => setSaving(null)} />}
+      {saving != null && <CompletionSheet trail={parent ?? trail} trails={trails} segmentIds={[trail.segments[0].id]} completed={completed} minutes={saving} onClose={() => setSaving(null)} />}
     </div>
   );
 }

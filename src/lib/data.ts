@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { getGeo, useGeoVersion } from "./geometry";
 import { MARKS } from "./marks";
-import type { Activity, LocalRoute, Region, Trail, TrailData } from "./types";
+import type { Activity, LocalRoute, Region, Segment, Trail, TrailData } from "./types";
 import { buildLedger, type RewardTx, type SegmentIndexEntry, segmentKm } from "./rewards";
 
 let cache: TrailData | null = null;
@@ -105,12 +105,22 @@ export function useTrailData() {
   }, [attempt]);
   const merged = useMemo<TrailData | null>(() => {
     if (!data) return null;
-    const main = data.trails.map((t) => ({ ...t, start: t.start ?? t.lines[0]?.[0] ?? null }));
+    // A divided trail keeps its line in its segments.
+    const main = data.trails.map((t) => {
+      const lines = t.lines.length ? t.lines : t.segments.flatMap((s) => s.lines);
+      return { ...t, lines, start: t.start ?? lines[0]?.[0] ?? null };
+    });
     return { ...data, trails: [...main, ...(data.local ?? []).map(localToTrail)] };
     // geoVersion re-merges when a route's line finishes loading
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, geoVersion]);
   return { data: merged, error, loading: !data && !error, retry };
+}
+
+/** The undivided trail as one segment, for hikes recorded before it was divided. */
+function wholeOf(t: Trail): Segment {
+  const km = t.official.distanceKm ?? t.computedKm;
+  return { id: t.wholeId!, n: 0, nameHe: "השביל כולו", difficulty: t.official.difficulty ?? null, difficultyNote: null, officialKm: t.official.distanceKm, computedKm: km, lines: t.lines, bbox: t.bbox, geometrySource: "osm-relation", kmQuality: "geometry", hgt: t.hgt ?? null };
 }
 
 export function buildIndex(trails: Trail[]): Map<string, SegmentIndexEntry> {
@@ -119,6 +129,7 @@ export function buildIndex(trails: Trail[]): Map<string, SegmentIndexEntry> {
     for (const s of t.segments) m.set(s.id, { seg: s, trail: t });
     // merged duplicate records keep pointing at the surviving route
     if (t.segments.length === 1) for (const a of t.aliases ?? []) if (!m.has(a)) m.set(a, { seg: t.segments[0], trail: t });
+    if (t.wholeId) m.set(t.wholeId, { seg: wholeOf(t), trail: t, all: t.segments });
   }
   return m;
 }

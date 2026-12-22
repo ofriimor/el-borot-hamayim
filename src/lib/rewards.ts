@@ -127,6 +127,8 @@ export interface RewardTx {
 export interface SegmentIndexEntry {
   seg: Segment;
   trail: Trail;
+  /** Set for a record of a whole trail from before it was divided: walking it means walking all of these. */
+  all?: Segment[];
 }
 
 export function sortActivities(acts: Activity[]): Activity[] {
@@ -150,6 +152,22 @@ export function buildLedger(acts: Activity[], index: Map<string, SegmentIndexEnt
         if (!old || seen.has(raw)) continue;
         seen.add(raw);
         ledger.push({ segmentId: raw, trailId: raw, activityId: a.id, date: a.date, points: old.total, breakdown: old, version: old.version });
+        continue;
+      }
+      if (entry.all) {
+        // What was earned for the whole trail stays as it was, spread over its segments by length.
+        const left = entry.all.filter((s) => !seen.has(s.id));
+        const old = a.awards?.find((w) => w.segmentId === raw)?.breakdown;
+        const km = entry.all.reduce((x, s) => x + (segmentKm(s, entry.trail) ?? 0), 0) || 1;
+        let given = 0;
+        left.forEach((s, i) => {
+          seen.add(s.id);
+          const own = scoreFor(s, entry.trail);
+          const share = i === left.length - 1 && left.length === entry.all!.length ? (old?.total ?? 0) - given : Math.round(((old?.total ?? 0) * (segmentKm(s, entry.trail) ?? 0)) / km);
+          given += share;
+          const br = old ? { ...own, total: share, version: old.version } : own;
+          ledger.push({ segmentId: s.id, trailId: entry.trail.id, activityId: a.id, date: a.date, points: br.total, breakdown: br, version: br.version });
+        });
         continue;
       }
       const sid = entry.seg.id; // merged duplicates resolve to one canonical segment
@@ -178,6 +196,10 @@ export function awardsFor(segmentIds: string[], completed: Set<string>, index: M
   const out: { segmentId: string; breakdown: RewardBreakdown }[] = [];
   for (const raw of segmentIds) {
     const e = index.get(raw);
+    if (e?.all) {
+      for (const s of e.all) if (!completed.has(s.id) && !out.some((o) => o.segmentId === s.id)) out.push({ segmentId: s.id, breakdown: scoreFor(s, e.trail) });
+      continue;
+    }
     if (!e || completed.has(e.seg.id) || out.some((o) => o.segmentId === e.seg.id)) continue;
     out.push({ segmentId: e.seg.id, breakdown: scoreFor(e.seg, e.trail) });
   }

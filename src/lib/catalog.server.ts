@@ -29,4 +29,23 @@ export function catalog(): Map<string, TrailCardInfo> {
   }
   return (cache = m);
 }
+export const ANY_SEGMENT = "ebh-any-segment";
+
+/** The segments of a divided trail, by number. */
+let segs: Map<string, TrailCardInfo & { n: number; of: string }> | null = null;
+export function segmentCatalog() {
+  if (segs) return segs;
+  const d = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data/compiled/trails.json"), "utf8")) as { trails: Trail[] };
+  segs = new Map();
+  for (const t of d.trails)
+    if (t.segments.length > 1)
+      for (const s of t.segments) {
+        const km = s.computedKm;
+        const line = [`${t.nameHe}, מקטע ${s.n}`, km ? `${km < 20 ? +km.toFixed(1) : Math.round(km)} ק״מ` : "", s.region ? REGION_NAMES[s.region] : ""].filter(Boolean).join(", ");
+        segs.set(`${t.id}/${s.n}`, { id: `${t.id}/${s.n}`, name: s.nameHe, line, photo: s.photo ?? t.photo ?? null, start: s.lines[0]?.[0] ?? null, km, n: s.n, of: t.nameHe });
+      }
+  return segs;
+}
+/** Every segment address, plus the offline shell. */
+export const segmentParams = () => [{ id: ANY_TRAIL, seg: ANY_SEGMENT }, ...[...segmentCatalog().keys()].map((k) => ({ id: k.split("/")[0], seg: k.split("/")[1] }))];
 export const SITE = "https://el-borot-hamayim.vercel.app";

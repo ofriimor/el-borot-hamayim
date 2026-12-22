@@ -57,10 +57,11 @@ function ActivityView() {
   const segLines = useMemo(() => segs.flatMap((s) => (s.seg.lines.length ? s.seg.lines : s.trail.segments.length === 1 ? s.trail.lines : [])), [segs]);
   const mapTrails = useMemo(() => {
     const ids = new Set(segs.map((s) => s.trail.id));
+    const walked = new Set(segs.flatMap((s) => (s.all ?? [s.seg]).map((x) => x.id)));
     return trails
       .filter((t) => ids.has(t.id))
-      .map((t) => ({ ...t, segments: t.segments.filter((s) => a?.segmentIds.includes(s.id)) }));
-  }, [segs, trails, a]);
+      .map((t) => ({ ...t, segments: t.segments.filter((s) => walked.has(s.id)) }));
+  }, [segs, trails]);
   const focus: BBox | null = useMemo(() => bboxOf(trackLL ? [trackLL] : segLines) as BBox | null, [trackLL, segLines]);
 
   const segKm = segs.reduce((s, x) => s + (segmentKm(x.seg, x.trail) ?? 0), 0);

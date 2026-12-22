@@ -98,13 +98,14 @@ let busy = false;
 export function useSoftNav() {
   const router = useRouter();
   return useCallback(
-    (url: string, way: "left" | "right" | "up" = "up") => {
-      if (busy || !can()) return router.push(url);
+    (url: string, way: "left" | "right" | "up" = "up", replace = false) => {
+      const move = () => (replace ? router.replace(url) : router.push(url));
+      if (busy || !can()) return move();
       busy = true;
       const root = document.documentElement;
       root.dataset.nav = way;
       const vt = (document as Doc).startViewTransition!(async () => {
-        flushSync(() => router.push(url));
+        flushSync(move);
         await appears(`[data-path="${CSS.escape(url.split("?")[0])}"]`, 500);
         await painted(120);
       });
