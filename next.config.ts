@@ -36,6 +36,8 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), payment=(), usb=(), geolocation=(self)" },
         ],
       },
+      // The emails use the site's font, and a mail app loads it from another origin.
+      { source: "/fonts/:file*", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }] },
     ];
   },
 };

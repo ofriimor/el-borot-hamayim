@@ -50,6 +50,8 @@ Without this, emailed links open `localhost:3000`.
 
 For real users, set a custom SMTP sender under Authentication → Emails → SMTP Settings.
 
+**The emails themselves** are in `docs/email/`, one file per Supabase template, with the subjects in `subjects.json`. They are written by `node scripts/emails.mjs` from one layout. Paste each into Authentication → Emails → Templates, or send them through the Management API (`PATCH /v1/projects/<ref>/config/auth`, fields `mailer_templates_<name>_content` and `mailer_subjects_<name>`). The "powered by Supabase" line and the "Supabase Auth" sender name belong to the built-in mailer and go away only with a custom SMTP sender.
+
 ## Privacy model
 - `friends` (default): accepted friends and people in your rooms. `private`: only you. `public`: anyone signed in who has your link.
 - Room members always see each other's names in the member list only if their profile visibility allows it; otherwise they appear as "פרופיל פרטי".
