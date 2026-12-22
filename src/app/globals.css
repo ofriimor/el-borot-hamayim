@@ -395,6 +395,13 @@ textarea:focus-visible {
 .zoom-settle { animation: zoom-settle .9s cubic-bezier(.22,1,.36,1) both; }
 @keyframes zoom-settle { from { transform: scale(1.12); } to { transform: none; } }
 
+/* An anecdote: the card opens to the height of its story, and the words rise into it. */
+.story-open { display: grid; grid-template-rows: 1fr; animation: story-open .5s cubic-bezier(.22,1,.36,1) both; }
+@keyframes story-open { from { grid-template-rows: 0fr; } }
+.story-in > * { animation: story-in .5s cubic-bezier(.22,1,.36,1) both; }
+.story-in > :nth-child(2) { animation-delay: .07s; }
+@keyframes story-in { from { transform: translateY(14px); opacity: 0; } }
+
 /* Walking by colour: the new mark is rolled over the old one, like paint on a rock. */
 .paint-roll { animation: paint-roll .9s cubic-bezier(.6,.05,.2,1) both; }
 @keyframes paint-roll { from { clip-path: polygon(-30% 0, -30% 0, -12% 50%, -30% 100%, -30% 100%); } to { clip-path: polygon(-30% 0, 112% 0, 130% 50%, 112% 100%, -30% 100%); } }

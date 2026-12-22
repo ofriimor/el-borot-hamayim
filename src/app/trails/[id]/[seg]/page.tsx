@@ -6,6 +6,7 @@ import { EmptyState, LoadFailed, TrailMap, regionText } from "@/components/bits"
 import { Backpack } from "@/components/brand";
 import CompletionSheet from "@/components/CompletionSheet";
 import { DifficultyTag } from "@/components/Difficulty";
+import AnecdoteCard from "@/components/AnecdoteCard";
 import ElevationProfile from "@/components/ElevationProfile";
 import TrailDetails from "@/components/TrailDetails";
 import { KeyFacts, TrailHero } from "@/components/TrailHero";
@@ -95,6 +96,8 @@ export default function SegmentPage() {
               <div className="num signed mt-1 text-[2.2rem] leading-none">{done ? points.toLocaleString("he-IL") : `+${points.toLocaleString("he-IL")}`}</div>
             </div>
           </section>
+
+          <AnecdoteCard id={s.id} />
 
           {view.hgt && <ElevationProfile h={view.hgt} km={view.computedKm} title="הגובה לאורך הדרך" />}
 
