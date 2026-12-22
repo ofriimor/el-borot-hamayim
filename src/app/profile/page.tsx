@@ -13,6 +13,8 @@ import { regionTotals } from "@/lib/sync";
 import InstallRow from "@/components/InstallRow";
 import AvatarPicker from "@/components/AvatarPicker";
 import CountryDots from "@/components/CountryDots";
+import StampPage from "@/components/StampPage";
+import { stampsOf } from "@/lib/stamps";
 import { useAppState } from "@/lib/store";
 
 /** The passport: what you've collected, six achievements at a time, and where in the country you walk. */
@@ -26,6 +28,7 @@ export default function ProfilePage() {
   const name = session.profile?.display_name || "הדרכון שלי";
 
   const regions = useMemo(() => regionTotals(trails, p), [trails, p]);
+  const stamps = useMemo(() => stampsOf(trails, p), [trails, p]);
   const routesDone = [...p.byTrail.values()].filter((b) => b.done > 0).length;
   const earned = achievements.filter((a) => a.earned).length;
 
@@ -67,6 +70,8 @@ export default function ProfilePage() {
       <FriendsRow />
       </div>
 
+      <StampPage stamps={stamps} className="mt-9 min-w-0 lg:order-last lg:col-span-2 lg:mt-4" />
+
       {/* Achievements — always six medals. Finishing them brings six new ones, with no word about how many there are */}
       <section className="mt-8 min-w-0 lg:mt-5" aria-labelledby="ach-h">
         <div className="flex items-baseline justify-between">
@@ -82,7 +87,7 @@ export default function ProfilePage() {
             <li key={a.id} className="flex flex-col items-center text-center" title={a.requirement}>
               <Badge a={a} size={88} />
               <div className={`mt-2 text-[13.5px] font-semibold leading-tight ${a.earned ? "text-slate" : "text-mute"}`}>{a.title}</div>
-              <div className="mt-0.5 text-[11.5px] text-faint">{a.earned ? (a.date ? heDate(a.date) : "הושג") : a.target > 1 ? `${Math.min(a.current, a.target).toLocaleString("he-IL")}/${a.target.toLocaleString("he-IL")}` : a.requirement}</div>
+              <div className="mt-0.5 text-[12px] text-mute">{a.earned ? (a.date ? heDate(a.date) : "הושג") : a.target > 1 ? `${Math.min(a.current, a.target).toLocaleString("he-IL")}/${a.target.toLocaleString("he-IL")}` : a.requirement}</div>
             </li>
           ))}
         </ul>

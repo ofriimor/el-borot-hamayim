@@ -3,7 +3,9 @@ import "leaflet/dist/leaflet.css";
 import type * as L from "leaflet";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { lineFeatures, pointFeatures, SELECTED_COLOUR, STATUS_COLOUR, type Status } from "@/lib/mapFeatures";
+import { onScrub } from "@/lib/scrub";
 import type { BBox, Trail } from "@/lib/types";
+import { pointAt, routeOf } from "@/lib/walk";
 import type { MapSelection } from "./TrailMap";
 
 /**
@@ -124,6 +126,23 @@ export default function FallbackMap({
   }, [lines, points, selection, ready, endpoints]);
 
   useEffect(() => {
+    const Lmod = libRef.current,
+      map = mapRef.current;
+    const route = ready && trails.length === 1 ? routeOf(trails[0], false, 0) : null;
+    if (!Lmod || !map || !route) return;
+    const dot = Lmod.circleMarker([0, 0], { radius: 9, color: "#fff", weight: 3.5, fillColor: "#D34C5B", fillOpacity: 1, interactive: false });
+    const off = onScrub((part) => {
+      if (part == null) return void dot.remove();
+      const [x, y] = pointAt(route, part * route.km);
+      dot.setLatLng([y, x]).addTo(map).bringToFront();
+    });
+    return () => {
+      off();
+      dot.remove();
+    };
+  }, [trails, ready]);
+
+  useEffect(() => {
     const map = mapRef.current;
     if (!ready || !map || !focus) return;
     if (focus[0] === focus[2]) map.flyTo([focus[1], focus[0]], Math.max(map.getZoom(), 13), { duration: 0.6 });
@@ -137,7 +156,7 @@ export default function FallbackMap({
       {onRetry && (
         <div className="absolute left-3 z-[500] bg-white/90 rounded-full ps-3 pe-1 py-1 flex items-center gap-2 text-[12px] font-bold text-slate max-w-[calc(100%-1.5rem)]" style={{ top: "var(--map-controls-top, 0.75rem)" }} role="status" aria-live="polite">
           <span className="truncate">{reason ?? "מפה בסיסית"}</span>
-          <button onClick={onRetry} className="shrink-0 rounded-full bg-white px-3 min-h-[36px] font-bold">
+          <button onClick={onRetry} className="shrink-0 rounded-full bg-white px-3 min-h-[44px] font-bold">
             ניסיון חוזר
           </button>
         </div>

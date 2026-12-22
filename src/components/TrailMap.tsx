@@ -4,7 +4,9 @@ import type { GeoJSONSource, LngLatBoundsLike, Map as MLMap } from "maplibre-gl"
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { hasWebGL2, lineFeatures, pointFeatures, SELECTED_COLOUR, STATUS_COLOUR } from "@/lib/mapFeatures";
+import { onScrub } from "@/lib/scrub";
 import type { BBox, Trail } from "@/lib/types";
+import { pointAt, routeOf } from "@/lib/walk";
 
 const FallbackMap = dynamic(() => import("./FallbackMap"), { ssr: false, loading: () => <div className="absolute inset-0 skeleton" /> });
 
@@ -254,6 +256,9 @@ function VectorMap({
       map.addSource("track", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       map.addLayer({ id: "track", type: "line", source: "track", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": SELECTED_COLOUR, "line-width": 3.5, "line-dasharray": [1, 1.6] } });
 
+      map.addSource("scrub", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+      map.addLayer({ id: "scrub", type: "circle", source: "scrub", paint: { "circle-radius": 9, "circle-color": "#D34C5B", "circle-stroke-color": "#FFFFFF", "circle-stroke-width": 3.5 } });
+
       if (interactive) {
         const pick = (trailId: string, segId: string | null) => cb.current.onSelect?.({ trailId, segmentId: segId || null });
         map.on("click", "trails-hit", (e) => {
@@ -316,6 +321,18 @@ function VectorMap({
     m.setPaintProperty("trails-line", "line-opacity", on);
     m.setPaintProperty("trails-casing", "line-opacity", on);
   }, [selection, ready, lines]);
+
+  // The point under the finger on the height graph (lib/scrub.ts). Only for a route that is one unbroken line.
+  useEffect(() => {
+    const route = ready && trails.length === 1 ? routeOf(trails[0], false, 0) : null;
+    if (!route) return;
+    return onScrub((part) => {
+      (mapRef.current?.getSource("scrub") as GeoJSONSource | undefined)?.setData({
+        type: "FeatureCollection",
+        features: part == null ? [] : [{ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: pointAt(route, part * route.km) } }],
+      });
+    });
+  }, [trails, ready]);
 
   useEffect(() => {
     const m = mapRef.current;

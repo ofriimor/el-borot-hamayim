@@ -6,12 +6,14 @@ import { buildIndex } from "@/lib/data";
 import { durationFrom, durationParts, formatKm, MAX_DURATION_MIN } from "@/lib/geo";
 import { savePhoto } from "@/lib/photos";
 import { awardsFor, segmentKm } from "@/lib/rewards";
+import { stampFor } from "@/lib/stamps";
 import { actions, today, validDate } from "@/lib/store";
 import { saveErrorText } from "@/lib/saveError";
 import { useBackCloses } from "@/lib/useBackCloses";
 import type { Trail } from "@/lib/types";
 import { Backpack } from "./brand";
 import DurationFields from "./DurationFields";
+import Stamp from "./Stamp";
 
 /**
  * Recording a hike. One screen: confirm what was walked, when, and (optionally) how long,
@@ -132,10 +134,12 @@ export default function CompletionSheet({
       <div ref={panel} className="relative w-full max-w-md max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-[30px] lg:rounded-[30px] bg-[#FBFAF6] px-5 pt-3 shadow-[0_-12px_40px_-12px_rgba(37,60,64,.35)] pb-[calc(var(--safe-bottom)+1.25rem)] sheet-up">
         {saved ? (
           <div className="text-center py-2">
-            <div className="mx-auto w-fit pop">
-              <Backpack size={44} />
+            <div className="stamp-page passport-paper mx-auto grid h-[176px] w-full place-items-center rounded-[22px]">
+              <div className="stamp-down">
+                <Stamp s={stampFor(trail, segs, date)} size={150} />
+              </div>
             </div>
-            <p className="mt-2 font-display text-[1.3rem] font-bold leading-tight text-slate">
+            <p className="mt-4 font-display text-[1.3rem] font-bold leading-tight text-slate">
               {saved.gain > 0 ? (
                 <>
                   <span className="num signed">+{saved.gain.toLocaleString("he-IL")}</span> מוצ׳ילות
