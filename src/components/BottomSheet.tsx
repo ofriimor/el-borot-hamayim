@@ -159,12 +159,12 @@ export default function BottomSheet({
     <>
     {/* The sheet's own colour continues under the floating bar, so the map doesn't show in the gap between them.
         Slightly translucent on purpose: a fully opaque strip makes Chromium cull part of the map canvas. */}
-    <div aria-hidden="true" className="lg:hidden pointer-events-none fixed inset-x-2 bottom-0 z-sheet bg-[rgba(250,247,240,.96)]" style={{ height: "calc(var(--nav-total) + 1px)" }} />
+    <div aria-hidden="true" className="lg:hidden pointer-events-none fixed inset-x-2 bottom-0 z-sheet sm:inset-x-[calc(50%-15.5rem)] bg-[rgba(250,247,240,.96)]" style={{ height: "calc(var(--nav-total) + 1px)" }} />
     <div className="lg:hidden pointer-events-none fixed inset-x-0 top-0 z-sheet overflow-hidden" style={{ bottom: "var(--nav-total)" }}>
       <section
         ref={sheet}
         aria-label={label}
-        className="pointer-events-auto absolute inset-x-2 bottom-0 flex flex-col overflow-hidden rounded-[30px] glass-sheet select-none"
+        className="pointer-events-auto absolute inset-x-2 bottom-0 flex sm:inset-x-[calc(50%-15.5rem)] flex-col overflow-hidden rounded-[30px] glass-sheet select-none"
         style={{
           height: box,
           transform: `translate3d(0, ${Math.round(box - h)}px, 0)`,

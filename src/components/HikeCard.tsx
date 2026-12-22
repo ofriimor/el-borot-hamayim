@@ -14,7 +14,7 @@ export default function HikeCard({ a, label, km, points, big }: { a: Activity; l
   const facts = [km != null ? `${formatKm(km)} ק״מ` : null, a.durationMin ? formatDuration(a.durationMin) : null].filter(Boolean).join(" · ");
   return (
     <Link href={`/journal/${a.id}`} className="group relative block overflow-hidden rounded-[28px] bg-slate shadow-[0_16px_30px_-20px_rgba(37,60,64,.7)] transition-transform duration-300 active:scale-[.98]">
-      <div className={`relative ${big ? "aspect-[5/4]" : "aspect-[2/1]"} w-full`}>
+      <div className={`relative ${big ? "aspect-[5/4] sm:aspect-[2/1]" : "aspect-[2/1] sm:aspect-[8/5]"} w-full`}>
         {a.photoIds[0] ? (
           <PhotoThumb id={a.photoIds[0]} className="absolute inset-0 h-full w-full object-cover" />
         ) : label.trail ? (

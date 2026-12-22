@@ -6,8 +6,8 @@ import Badge from "@/components/Badge";
 import { Backpack } from "@/components/brand";
 import CountryDots from "@/components/CountryDots";
 import { ActivityList, Avatar, RegionBars } from "@/components/SocialBits";
-import { computeAchievements } from "@/lib/achievements";
-import { computeProgress, useTrailData } from "@/lib/data";
+import { friendMedals } from "@/lib/achievements";
+import { useTrailData } from "@/lib/data";
 import { formatKm } from "@/lib/geo";
 import { friendCards, getProfileWithStats, removeFriend, useAsync, useSession } from "@/lib/social";
 import { REGION_TONE } from "@/lib/regions";
@@ -33,7 +33,7 @@ export default function FriendProfile() {
         .sort((a, b) => b.routes - a.routes || b.km - a.km),
     [st],
   );
-  const medals = useMemo(() => computeAchievements([], [], computeProgress([], [])).filter((a) => st?.achievements?.includes(a.id)).map((a) => ({ ...a, earned: true, progress: 1 })), [st]);
+  const medals = useMemo(() => friendMedals(st?.achievements ?? []), [st]);
   const name = d?.profile.display_name || "מטייל/ת";
 
   return (

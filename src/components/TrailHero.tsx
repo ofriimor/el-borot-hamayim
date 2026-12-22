@@ -58,7 +58,7 @@ export function TrailHero({ trail, onBack, children }: { trail: Trail; onBack: (
             )}
           </button>
         </div>
-        <div className="absolute inset-x-0 bottom-0 z-[1] max-w-3xl mx-auto px-5 lg:px-6 pb-10">{children}</div>
+        <div className="absolute inset-x-0 bottom-0 z-[1] mx-auto max-w-3xl px-5 pb-10 lg:max-w-6xl lg:px-8">{children}</div>
         </div>
       </div>
       {/* tone → water-blue page */}
