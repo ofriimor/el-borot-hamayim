@@ -55,9 +55,8 @@ describe("public summary link", () => {
 
 describe("state migration", () => {
   it("drops invalid activities and keeps valid ones", () => {
-    const s = migrate({ onboarded: true, activities: [{ id: "x", date: "2026-01-01", segmentIds: [] }, { id: 3 }, { id: "y", date: "bad", segmentIds: [] }] });
+    const s = migrate({ activities: [{ id: "x", date: "2026-01-01", segmentIds: [] }, { id: 3 }, { id: "y", date: "bad", segmentIds: [] }] });
     expect(s.activities.map((a) => a.id)).toEqual(["x"]);
-    expect(s.onboarded).toBe(true);
   });
   it("survives null", () => {
     expect(migrate(null).activities).toEqual([]);

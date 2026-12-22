@@ -89,32 +89,34 @@ export function useOpenTrail() {
   return { open, close };
 }
 
-let busy = false;
+const TABS = new Set(["/", "/trails", "/journal", "/profile"]);
+let last = 0;
 
 /**
- * Moving between screens: the old one dissolves into the new one while it slides a little, and only once the new
- * screen is really there, so there is never an empty frame. `way` is the side the new screen comes from.
+ * Moving between screens: the old one dims at the tap, and the new one brightens in its place once it is really there,
+ * so there is never an empty frame. Only the screen itself is animated. The tab bar stays live above it: a view
+ * transition would replace it with a still picture, and its drop would freeze and double.
+ * `way` is the side a tab comes from; pages with a docked button do not slide, so the button stays put.
  */
 export function useSoftNav() {
   const router = useRouter();
   return useCallback(
     (url: string, way: "left" | "right" | "up" = "up", replace = false) => {
       const move = () => (replace ? router.replace(url) : router.push(url));
-      if (busy || !can()) return move();
-      busy = true;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return move();
       const root = document.documentElement;
-      root.dataset.nav = way;
-      const vt = (document as Doc).startViewTransition!(async () => {
-        flushSync(move);
-        await appears(`[data-path="${CSS.escape(url.split("?")[0])}"]`, 500);
-        await painted(120);
+      const to = url.split("?")[0];
+      const old = document.querySelector<HTMLElement>("[data-screen]");
+      const mine = ++last;
+      document.querySelectorAll("[data-leaving]").forEach((e) => e.removeAttribute("data-leaving"));
+      old?.setAttribute("data-leaving", "");
+      root.dataset.nav = TABS.has(to) ? way : "up";
+      move();
+      void appears(`[data-path="${CSS.escape(to)}"]`, 4000).then(async () => {
+        old?.removeAttribute("data-leaving");
+        await sleep(420);
+        if (mine === last) delete root.dataset.nav;
       });
-      vt.finished
-        .catch(() => {})
-        .finally(() => {
-          busy = false;
-          delete root.dataset.nav;
-        });
     },
     [router],
   );
