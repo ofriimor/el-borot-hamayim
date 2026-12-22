@@ -183,14 +183,6 @@ textarea:focus-visible {
   color: #fff;
   box-shadow: 0 6px 16px -6px rgba(86, 102, 63, 0.6);
 }
-.btn-quiet {
-  background: transparent;
-  color: var(--color-slate);
-  box-shadow: inset 0 0 0 1.5px var(--color-rule);
-}
-.btn-quiet:hover {
-  box-shadow: inset 0 0 0 1.5px var(--color-slate);
-}
 .link {
   color: var(--color-sienna-ink);
   text-decoration: underline;

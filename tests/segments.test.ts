@@ -14,6 +14,14 @@ const geo = read("data/compiled/geo.json") as Record<string, { lines: Line[]; km
 const closed: [number, number][][] = read("data/compiled/areas.json");
 const split = trails.filter((t) => t.segments.length > 1);
 const act = (segmentIds: string[], extra: Partial<Activity> = {}): Activity => ({ id: "x", createdAt: 1, updatedAt: 1, date: "2026-01-01", title: null, segmentIds, durationMin: null, distanceKm: null, notes: "", rating: null, companions: "", photoIds: [], source: "manual", track: null, ...extra });
+/** Kilometres from the outline. */
+const edge = (q: [number, number]) => Math.min(...closed.flatMap((r) => r.map((a, i) => {
+  const b = r[(i + 1) % r.length];
+  const k = Math.cos((q[1] * Math.PI) / 180);
+  const [dx, dy, px, py] = [(b[0] - a[0]) * k, b[1] - a[1], (q[0] - a[0]) * k, q[1] - a[1]];
+  const u = Math.max(0, Math.min(1, (px * dx + py * dy) / (dx * dx + dy * dy || 1)));
+  return Math.hypot(px - u * dx, py - u * dy) * 111.2;
+})));
 const inside = ([x, y]: [number, number], r: [number, number][]) => {
   let on = false;
   for (let i = 0, j = r.length - 1; i < r.length; j = i++) if (r[i][1] > y !== r[j][1] > y && x < ((r[j][0] - r[i][0]) * (y - r[i][1])) / (r[j][1] - r[i][1]) + r[i][0]) on = !on;
@@ -48,17 +56,16 @@ describe("segments of the long trails", () => {
   });
   // The official Israel Trail runs right along the line near Latrun and Meitar; the areas here are drawn to about that precision.
   it("none enters Judea and Samaria or Gaza", () => {
-    const edge = (q: [number, number]) => Math.min(...closed.flatMap((r) => r.map((a, i) => {
-      const b = r[(i + 1) % r.length];
-      const k = Math.cos((q[1] * Math.PI) / 180);
-      const [dx, dy, px, py] = [(b[0] - a[0]) * k, b[1] - a[1], (q[0] - a[0]) * k, q[1] - a[1]];
-      const u = Math.max(0, Math.min(1, (px * dx + py * dy) / (dx * dx + dy * dy || 1)));
-      return Math.hypot(px - u * dx, py - u * dy) * 111.2;
-    })));
     const bad = split.flatMap((t) => t.segments).filter((s) => {
       return geo[`seg-${s.id}`].lines.flat().some((q) => closed.some((r) => inside(q, r)) && edge(q) > 0.2);
     });
     expect(bad.map((s) => s.nameHe)).toEqual([]);
+  });
+  it("a segment that goes past the Green Line says so", () => {
+    const past = split.flatMap((t) => t.segments).filter((s) => geo[`seg-${s.id}`].lines.flat().filter((q) => closed.some((r) => inside(q, r)) && edge(q) > 0.05).length > 0);
+    expect(past.length).toBeGreaterThan(0);
+    expect(past.filter((s) => !s.border).map((s) => s.nameHe)).toEqual([]);
+    expect(segmentTrail(split[0], split[0].segments[21]).border?.title).toContain("יהודה ושומרון");
   });
   it("a whole trail logged before the division stays whole, with the points it earned", () => {
     const t = trails.find((x) => x.id === "israel-national-trail")!;

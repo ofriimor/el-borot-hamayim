@@ -59,6 +59,12 @@ export interface Segment {
   /** Mapped drinking-water taps; past a handful they are counted here and not listed. */
   taps?: number;
   safety?: string;
+  border?: Border;
+}
+/** A route that crosses the Green Line or runs along it: said plainly, with the distance. */
+export interface Border {
+  title: string;
+  text: string;
 }
 export type WayKind = "spring" | "pool" | "fall" | "peak" | "cave" | "beach" | "view" | "camp" | "museum" | "site" | "water";
 
@@ -96,6 +102,7 @@ export interface Trail {
   segments: Segment[];
   /** Set when this is one segment of a long trail shown as a route (lib/segmentTrail.ts). */
   part?: { of: string; n: number; total: number };
+  border?: Border;
   way?: Segment["way"];
   taps?: number;
   /** Before a long trail was divided, all of it was one record under this id. Old journals still use it. */
@@ -182,6 +189,7 @@ export interface LocalRoute {
   se?: string[];
   st?: string;
   sf?: string;
+  bd?: Border;
   /** Dogs are allowed. */
   dog?: 0 | 1;
 }

@@ -10,9 +10,9 @@ type Mode = "in" | "up" | "reset";
  * Email and password always work. Ways that need no password (the phone's own face or fingerprint check, Google)
  * and phone codes appear above them once the project has them switched on.
  */
-export default function AuthCard({ invited }: { invited?: boolean }) {
+export default function AuthCard({ invited, badLink }: { invited?: boolean; badLink?: boolean }) {
   const [m, setM] = useState<AuthMethods | null>(null);
-  const [byEmail, setByEmail] = useState(false);
+  const [byEmail, setByEmail] = useState(!!badLink);
   useEffect(() => {
     let alive = true;
     authMethods().then((x) => alive && setM(x));
@@ -23,7 +23,7 @@ export default function AuthCard({ invited }: { invited?: boolean }) {
   if (m === null) return <div className="mt-5 h-[420px] rounded-[34px] tile-deep" aria-busy="true" />;
   // With a verified way in, a new account can't be opened on an address nobody checked.
   const verified = m.phone || m.google;
-  if (!m.phone || byEmail) return <EmailCard invited={invited} existingOnly={verified} quick={<Quick m={m} />} onPhone={m.phone ? () => setByEmail(false) : undefined} />;
+  if (!m.phone || byEmail) return <EmailCard invited={invited} badLink={badLink} existingOnly={verified} quick={<Quick m={m} />} onPhone={m.phone ? () => setByEmail(false) : undefined} />;
   return (
     <section className="relative mt-5 overflow-hidden rounded-[34px] tile-deep p-6">
       <Backpack size={112} className="absolute -left-4 -top-2 rotate-[-10deg]" />
@@ -82,14 +82,14 @@ function Quick({ m }: { m: AuthMethods }) {
 }
 
 /** Sign in, sign up, or get a "new password" link. */
-function EmailCard({ invited, existingOnly, quick, onPhone }: { invited?: boolean; existingOnly?: boolean; quick?: React.ReactNode; onPhone?: () => void }) {
-  const [mode, setMode] = useState<Mode>(invited && !existingOnly ? "up" : "in");
+function EmailCard({ invited, badLink, existingOnly, quick, onPhone }: { invited?: boolean; badLink?: boolean; existingOnly?: boolean; quick?: React.ReactNode; onPhone?: () => void }) {
+  const [mode, setMode] = useState<Mode>(badLink ? "reset" : invited && !existingOnly ? "up" : "in");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPw] = useState("");
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<string | null>(null);
-  const [err, setErr] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(badLink ? "הקישור כבר נוצל או שפג תוקפו. אפשר לקבל חדש." : null);
   const go = (m: Mode) => (setMode(m), setErr(null), setNote(null));
 
   async function submit(e: React.FormEvent) {
