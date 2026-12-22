@@ -39,7 +39,7 @@ export default function FriendProfile() {
   return (
     <div className="mx-auto max-w-3xl px-[var(--page-x)] lg:px-8">
       <header className="flex items-center gap-3 pt-[calc(var(--safe-top)+1.25rem)] lg:pt-8">
-        <Link href="/social" aria-label="חזרה לחברים" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-cream text-slate">
+        <Link href="/social" aria-label="חזרה למוצ׳ילרים" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-cream text-slate">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M9 5l7 7-7 7" />
           </svg>
@@ -58,9 +58,9 @@ export default function FriendProfile() {
       {q.loading || s.loading ? (
         <div className="skeleton mt-5 h-64 rounded-[32px]" />
       ) : !s.user ? (
-        <Note text="כדי לראות דרכון של חברים צריך להתחבר." href="/social" cta="התחברות" />
+        <Note text="כדי לראות דרכון של מוצ׳ילרים צריך להתחבר." href="/social" cta="התחברות" />
       ) : !d ? (
-        <Note text="הדרכון הזה פרטי, או שעוד לא אישרתם חברות." href="/social" cta="לחברים" />
+        <Note text="הדרכון הזה פרטי, או שעוד לא אישרתם זה את זה." href="/social" cta="למוצ׳ילרים" />
       ) : (
         <>
           {st ? (
@@ -132,8 +132,8 @@ export default function FriendProfile() {
 
           {link.data &&
             (asking ? (
-              <div className="mt-10 rounded-[24px] bg-cream p-5" role="alertdialog" aria-label="הסרת חבר">
-                <p className="text-[15.5px] font-semibold text-slate">להסיר את {name} מהחברים?</p>
+              <div className="mt-10 rounded-[24px] bg-cream p-5" role="alertdialog" aria-label="הסרת מוצ׳ילר/ית">
+                <p className="text-[15.5px] font-semibold text-slate">להסיר את {name} מהמוצ׳ילרים?</p>
                 <div className="mt-3 grid grid-cols-2 gap-2">
                   <button className="btn btn-primary min-h-[48px]" onClick={() => removeFriend(link.data!.friendship_id).then(() => router.replace("/social"))}>
                     הסרה
@@ -145,7 +145,7 @@ export default function FriendProfile() {
               </div>
             ) : (
               <button className="mx-auto mt-10 block min-h-[44px] px-4 text-[14.5px] font-semibold text-mute" onClick={() => setAsking(true)}>
-                הסרה מהחברים
+                הסרה מהמוצ׳ילרים
               </button>
             ))}
         </>
