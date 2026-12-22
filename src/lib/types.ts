@@ -229,7 +229,6 @@ export interface Activity {
 
 export interface AppState {
   version: 1;
-  onboarded: boolean;
   profileName: string;
   activities: Activity[];
   /** Deleted hikes (id → when), so a backup from another device doesn't bring them back. */
