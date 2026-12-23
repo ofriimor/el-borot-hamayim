@@ -71,9 +71,10 @@ describe("choosing a route", () => {
       expect(p.t.safety ?? "").not.toMatch(/יתד|סולמ|חבל/);
     }
   });
-  it("offers army ground only on a Saturday", () => {
-    const army = (day: string) => match({ day }, { ...world(null), trails: trails.filter((t) => /שטח אש/.test(t.safety ?? "")) }).picks.length;
-    expect(army("2026-12-24")).toBe(0);
+  it("never offers army ground, on any day", () => {
+    const army = trails.filter((t) => /שטח(י)? (אש|אימונים)/.test(t.safety ?? ""));
+    expect(army.length).toBeGreaterThan(0);
+    for (const day of ["2026-12-24", "2026-12-26", "any", undefined]) expect(match({ day }, { ...world(null), trails: army }).picks).toEqual([]);
   });
   it("estimates a drive in round numbers", () => {
     expect(driveMinutes({ lat: 32.085, lon: 34.782 }, [35.214, 31.768])).toBeGreaterThanOrEqual(50);
@@ -171,7 +172,7 @@ describe("the chat", () => {
   });
   it("replaces an answer with invented facts", async () => {
     const c = await turn({ text: "גולן" }, NEW_CHAT, at([{ act: "find", say: "", patch: { regions: ["golan"] } }, { say: "לכו לנחל ברבורים, רק 17.3 ק״מ." }]));
-    expect(c.log.at(-1)!.text).toBe("מצאתי כמה מסלולים שמתאימים לכם.");
+    expect(c.log.at(-1)!.text).toBe("מצאתי כמה מסלולים שמתאימים לכם: בגולן והחרמון.");
     expect(madeUp("כדאי לצאת לנחל דמיוני", "נחל ערוגות")).toBe(true);
     expect(madeUp("בנחל ערוגות יש 5 ק״מ", "נחל ערוגות 5 ק״מ")).toBe(false);
     expect(madeUp("תיהנו מנחל זורם ומהרבה צל", "")).toBe(false);
@@ -192,6 +193,46 @@ describe("the chat", () => {
     expect(c.w).toMatchObject({ place: { name: "כפר יונה" }, driveMin: 60, day: "2026-12-26", level: "easy" });
     expect(c.log.at(-1)!.cards!.length).toBeGreaterThan(0);
     expect((await turn({ text: "בלה בלה" }, NEW_CHAT, at([]))).log.at(-1)!.text).toContain("עוד לא הבנתי");
+  });
+  describe("by herself, without the AI", () => {
+    const talk = async (...lines: string[]) => {
+      let c = NEW_CHAT;
+      for (const t of lines) c = await turn({ text: t }, c, at([]));
+      return { c, a: c.log.at(-1)!, names: (c.log.at(-1)!.cards ?? []).map((x) => trails.find((t) => t.id === x.id)!.nameHe) };
+    };
+    const eilat = ["אילת", "חצי שעה", "שבת", "קל", "מסלול של שעתיים גג"];
+    it("follows the conversation that used to get stuck", async () => {
+      const { c, a } = await talk(...eilat, "אפשר חבחור מסלול רחוק יותר אבל עדיין באילת");
+      expect(c.log.map((m) => m.text).join()).not.toContain("לא הבנתי");
+      expect(c.w).toMatchObject({ place: { name: "אילת" }, driveMin: 60, maxMin: 120, level: "easy" });
+      expect(a.cards![0].driveMin).toBeGreaterThan(30);
+    });
+    it("takes a yes, a no and a whatever", async () => {
+      expect((await talk(...eilat, "כן")).a.cards!.length).toBeGreaterThan(0);
+      expect((await talk(...eilat, "לא")).a.text).toContain("מה לשנות");
+      expect((await talk("משהו באילת", "לא משנה", "לא יודעת")).a.cards!.length).toBeGreaterThan(0);
+      const { c, a } = await talk("קשה מאוד מעגלי עם כלב באזור ירושלים", "מחר");
+      if (!a.cards) expect((await turn({ text: "כן" }, c, at([]))).log.at(-1)!.cards!.length).toBeGreaterThan(0);
+    });
+    it("answers about the routes on the screen", async () => {
+      const { a, names } = await talk(...eilat);
+      expect(a.cards!.length).toBe(3);
+      expect((await talk(...eilat, "ספרי לי על השני")).names).toEqual([names[1]]);
+      expect((await talk(...eilat, "איזה הכי קצר?")).names).toHaveLength(1);
+      expect((await talk(...eilat, "יש שם מים?")).a.text).toContain(names[0]);
+    });
+    it("tells where they are from where they want to go", async () => {
+      const { c } = await talk("אני בתל אביב ורוצה לטייל באילת");
+      expect(c.w).toMatchObject({ place: { name: "תל אביב" }, near: { name: "אילת" } });
+      expect((await talk("דרום")).c.w.place).toBeUndefined();
+    });
+    it("answers what to take, and never repeats the same shrug", async () => {
+      expect((await talk("מה כדאי לקחת ליום במדבר?")).a.text).toContain("ליטר");
+      const { c } = await talk("בלה", "בלה", "בלה");
+      const said = c.log.filter((m) => !m.me).map((m) => m.text);
+      expect(said[1]).not.toBe(said[0]);
+      expect(said[2]).not.toBe(said[1]);
+    });
   });
   it("gives the emergency numbers whatever else is said", async () => {
     const c = await turn({ text: "הלכנו לאיבוד בנחל" }, NEW_CHAT, at([{ act: "talk", say: "אני איתכם." }]));

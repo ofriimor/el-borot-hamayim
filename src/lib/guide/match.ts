@@ -8,7 +8,7 @@ import { haversineKm } from "../geo";
 import { trailMinutes } from "../trailFacts";
 import type { Region, Trail } from "../types";
 import { outlook, skyText, type Forecast, type Outlook, type Warnings } from "./weather";
-import { HERE, minutesText, weekday, type Like, type Wishes } from "./wishes";
+import { HERE, minutesText, type Like, type Wishes } from "./wishes";
 
 /** scripts/compile/traits.py */
 export interface Trait {
@@ -37,7 +37,7 @@ export interface Matches {
   /** Fits the wishes, but the weather says no. */
   heldBack: number;
   /** What had to give way because nothing fitted everything. */
-  relaxed: "drive" | "level" | "time" | "likes" | null;
+  relaxed: "drive" | "time" | "likes" | "both" | null;
 }
 
 /** Driving time guessed from the distance: right to about a quarter of the way, so it is always shown as "about". */
@@ -97,12 +97,18 @@ export function match(w: Wishes, world: World): Matches {
     ["likes", { ...w, likes: [] }],
     ["time", { ...w, likes: [], maxMin: w.maxMin ? Math.round(w.maxMin * 1.5) : w.maxMin, minMin: undefined }],
     ["drive", { ...w, likes: [], driveMin: w.driveMin ? Math.round(w.driveMin * 1.5) : w.driveMin }],
+    // Better the nearest thing that fits than nothing at all. Level, children, a dog, heights and a named region never give way.
+    ...(w.driveMin ? [["drive", { ...w, likes: [], driveMin: 0 }] as [Matches["relaxed"], Wishes]] : []),
+    [w.driveMin ? "both" : "time", { ...w, likes: [], driveMin: 0, maxMin: w.maxMin ? w.maxMin * 2 : w.maxMin, minMin: undefined }],
   ];
   let held = 0;
   for (const [relaxed, wish] of tries) {
     const { picks, heldBack } = rank(wish, world);
     held = Math.max(held, heldBack);
-    if (picks.length) return { picks, heldBack: held, relaxed };
+    if (picks.length) {
+      if (wish.driveMin === 0 && w.driveMin) picks.sort((a, b) => (a.driveMin ?? 0) - (b.driveMin ?? 0));
+      return { picks, heldBack: held, relaxed };
+    }
   }
   return { picks: [], heldBack: held, relaxed: null };
 }
@@ -126,6 +132,7 @@ function rank(w: Wishes, world: World): { picks: Pick[]; heldBack: number } {
     let score = 0;
 
     if (w.regions?.length && !w.regions.includes(t.region!)) continue;
+    if (w.near && driveMinutes(w.near, c) > 40) continue;
     const drive = w.place ? driveMinutes(w.place, c) : null;
     if (drive != null && w.driveMin && drive > w.driveMin) continue;
 
@@ -144,8 +151,8 @@ function rank(w: Wishes, world: World): { picks: Pick[]; heldBack: number } {
     if (w.minMin && minutes < w.minMin * 0.9) continue;
     if (w.maxMin) score += Math.min(1, minutes / (w.maxMin * 0.7));
 
-    // Army ground is open on Saturdays; other days need coordination that we can't promise.
-    if (/שטח אש|שטח אימונים/.test(safety) && day && weekday(day) !== 6) continue;
+    // Army ground needs coordination on any day, which nobody here can promise: never suggested.
+    if (/שטח אש|שטחי אש|שטח אימונים|שטחי אימונים/.test(safety)) continue;
 
     const s = t.official.seasons;
     if (s && !s.includes("כל השנה")) {

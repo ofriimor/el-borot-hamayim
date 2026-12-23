@@ -63,7 +63,7 @@ The edge function rebuilds the object field by field. Regions, grades and prefer
 ### 2. Choosing
 `match()` in `match.ts` is a plain function over the 403 day routes.
 
-- **Hard conditions**: grade, region, children, dogs, fear of heights, loop, season, and army ground on days other than Saturday.
+- **Hard conditions**: grade, region, children, dogs, fear of heights, loop, and season. Army ground is never suggested: entering it needs coordination on any day.
 - **Score**: how well the route answers the preferences, how close the grade and the length are, the drive, and whether it was already walked.
 - **Variety**: neighbours and variants of a route already suggested move down the list.
 - **When nothing fits**, preferences give way first, then length, then distance, and the app says which. Grade, children and region never give way.
@@ -86,7 +86,7 @@ This check catches the common and dangerous inventions. It cannot verify every s
 
 | What fails | What happens |
 |---|---|
-| No API key, or Gemini is down | A local Hebrew parser handles simple typed requests, with the same choice and weather check. The microphone is hidden when there is no key. |
+| No API key, or Gemini is down | `local.ts` and `understand.ts` keep a typed conversation going in Hebrew: requests, follow-ups (yes, further, shorter, another day), and questions about the routes on the screen, answered from their records. The same choice and weather check apply. The microphone is hidden when there is no key. |
 | The second call fails | The routes are shown with a plain sentence from the app. |
 | A recording cannot be sent | Naomi says so and offers to type. |
 | Forecast or warnings unavailable | Routes are shown with a clear note that the weather was not checked. |
