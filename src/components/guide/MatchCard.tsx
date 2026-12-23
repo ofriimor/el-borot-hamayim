@@ -2,25 +2,24 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { trailGrade } from "@/lib/difficulty";
-import { driveText, type Pick } from "@/lib/guide/match";
-import type { Wishes } from "@/lib/guide/wishes";
+import type { Card } from "@/lib/guide/chat";
 import { useOpenTrail } from "@/lib/openTrail";
-import { hoursText } from "@/lib/trailFacts";
+import { hoursText, trailMinutes } from "@/lib/trailFacts";
+import type { Trail } from "@/lib/types";
 import { regionText, TrailArt } from "../bits";
 import { DifficultyTag } from "../Difficulty";
 import { kmText } from "../TrailRow";
 
 /** A suggested route: its photo, and under it only the facts that made it fit. */
-export default function MatchCard({ p, w }: { p: Pick; w: Wishes }) {
+export default function MatchCard({ t, c, className = "" }: { t: Trail; c: Card; className?: string }) {
   const { open } = useOpenTrail();
   const photo = useRef<HTMLDivElement>(null);
-  const { t } = p;
   const km = kmText(t);
-  const hours = hoursText(p.minutes / 60);
+  const min = trailMinutes(t);
+  const hours = min ? hoursText(min / 60) : null;
   const grade = trailGrade(t);
-  const drive = driveText(p, w);
   return (
-    <li className="min-w-0">
+    <li className={`min-w-0 ${className}`}>
       <Link
         href={`/trails/${t.id}`}
         className="group flex h-full flex-col overflow-hidden rounded-[26px] bg-cream"
@@ -46,15 +45,15 @@ export default function MatchCard({ p, w }: { p: Pick; w: Wishes }) {
           </div>
         </div>
         <ul className="grid gap-2 px-4 pb-4 pt-3.5 text-[15px] leading-snug text-ink">
-          {drive && <Fact d="M4 16v-3.5l2-5A2 2 0 0 1 7.9 6h8.2A2 2 0 0 1 18 7.5l2 5V16M4 16h16M4 16v2.5M20 16v2.5M5.5 12h13">{drive}</Fact>}
-          {p.sky && <Fact d="M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4">{p.sky}</Fact>}
-          {p.why.map((x) => (
+          {c.drive && <Fact d="M4 16v-3.5l2-5A2 2 0 0 1 7.9 6h8.2A2 2 0 0 1 18 7.5l2 5V16M4 16h16M4 16v2.5M20 16v2.5M5.5 12h13">{c.drive}</Fact>}
+          {c.sky && <Fact d="M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4">{c.sky}</Fact>}
+          {c.why.map((x) => (
             <Fact key={x} d="m5 12.5 4.5 4.5L19 7.5">
               {x}
             </Fact>
           ))}
-          {p.outlook?.hot && <Fact d="M12 4 3 19.5h18L12 4ZM12 10v4.5M12 17v.1">צפוי חום. צאו מוקדם וקחו הרבה מים.</Fact>}
-          {p.note && <Fact d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v5M12 8v.1">{p.note}</Fact>}
+          {c.hot && <Fact d="M12 4 3 19.5h18L12 4ZM12 10v4.5M12 17v.1">צפוי חום. צאו מוקדם וקחו הרבה מים.</Fact>}
+          {c.note && <Fact d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v5M12 8v.1">{c.note}</Fact>}
         </ul>
       </Link>
     </li>

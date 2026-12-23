@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import BottomSheet from "@/components/BottomSheet";
 import FilterBar from "@/components/FilterBar";
@@ -7,6 +6,7 @@ import Signature from "./Signature";
 import SelectionPanel from "@/components/SelectionPanel";
 import TrailRow from "@/components/TrailRow";
 import { BackpackCount, TrailMap } from "@/components/bits";
+import NaomiButton from "@/components/guide/Naomi";
 import type { MapSelection } from "@/components/TrailMap";
 import { useProgress, useTrailData } from "@/lib/data";
 import { applyFilters, isLoop, EMPTY_FILTERS, type Filters } from "@/lib/filters";
@@ -126,14 +126,11 @@ export default function MapScreen({ active }: { active: boolean }) {
           <span className="num">{inView.length.toLocaleString("he-IL")}</span> מסלולים
         </span>
       </div>
-      <Link href="/match" className="flex min-h-[44px] shrink-0 items-center rounded-full bg-slate px-4 text-[14px] font-semibold text-white lg:hidden">
-        שאלו את Nomi
-      </Link>
     </div>
   );
 
   return (
-    <div inert={!active} aria-hidden={!active} className={`fixed inset-0 overflow-hidden lg:top-16 ${active ? "" : "invisible"} [--map-controls-top:calc(var(--safe-top)+4.4rem)] lg:[--map-controls-top:5rem]`}>
+    <div inert={!active} aria-hidden={!active} className={`fixed inset-0 overflow-hidden lg:top-16 ${active ? "" : "invisible"} [--map-controls-top:calc(var(--safe-top)+8rem)] lg:[--map-controls-top:5rem]`}>
       <h1 className="sr-only">מפת השבילים</h1>
       <TrailMap className="absolute inset-0 z-map map-full" trails={filtered} completed={progress.completedSegments} selection={sel} onSelect={(s) => select(s)} onViewChange={setView} focus={focus} fitPadding={fitPadding} pointsOnly endpoints={selTrail && !sel.segmentId ? { start: selTrail.start, end: isLoop(selTrail) ? null : selTrail.end } : null} />
 
@@ -146,7 +143,10 @@ export default function MapScreen({ active }: { active: boolean }) {
           <div className="pointer-events-auto flex-1 min-w-0">
             <FilterBar value={filters} onChange={setFilters} regions={regions} resultCount={filtered.length} compact />
           </div>
-          <BackpackCount points={progress.totalPoints} compact className="pointer-events-auto shrink-0" />
+          <div className="flex shrink-0 flex-col items-center gap-2">
+            <BackpackCount points={progress.totalPoints} compact className="pointer-events-auto" />
+            <NaomiButton className="pointer-events-auto lg:hidden" />
+          </div>
         </div>
       </div>
 

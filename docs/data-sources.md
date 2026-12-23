@@ -7,8 +7,8 @@
 | Heights | SRTM 30 m | public domain | climb, descent and the height graph |
 | Photos | Wikimedia Commons | CC BY / BY-SA / CC0 / PD; author and licence on `/credits` | routes, segments, the empty journal |
 | Vector map | OpenFreeMap (OpenMapTiles schema) | ODbL + OpenMapTiles attribution | the map |
-| Forecast and warnings | Israel Meteorological Service, public XML and RSS files | attributed on `/credits`; read by our server and cached, never by visitors directly | Nomi: weather and flood checks for the chosen day |
-| Towns and their coordinates | npm `israel-geolocation` 1.0.1 (akivaschiff) | MIT | Nomi: where a drive starts |
+| Forecast and warnings | Israel Meteorological Service, public XML and RSS files | attributed on `/credits`; read by our server and cached, never by visitors directly | Naomi: weather and flood checks for the chosen day |
+| Towns and their coordinates | npm `israel-geolocation` 1.0.1 (akivaschiff) | MIT | Naomi: where a drive starts |
 | Fallback tiles | tile.openstreetmap.org | OSMF tile policy | devices without WebGL2 |
 
 ## Rules
