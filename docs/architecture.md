@@ -29,5 +29,6 @@
 
 ## Social
 - Supabase project `el-borot-hamayim-db` (separate from other apps). Tables: `profiles`, `profile_stats`, `shared_activities`, `friendships`, `rooms`, `room_members` (the last two are unused since 0.16.0); RLS on all; relationship helpers in a non-exposed `private` schema; RPCs `request_friend`, `friend_cards`, `join_room`.
+- `/contact` writes to `reports` through the RPC `send_report` (at most 30 an hour). Nobody can read that table through the API; the owner reads it in the Supabase table editor. The daily `alive` call also deletes hashed addresses older than a day and reports older than a year.
 - Stored: the profile, aggregate stats, explicitly shared hikes, and a private journal backup only its owner can read (`src/lib/sync.ts`: newest edit wins, deletions are kept as tombstones). Photos and GPS tracks never leave the device. Profiles are visible to friends by default.
 - See `docs/social-setup.md`.

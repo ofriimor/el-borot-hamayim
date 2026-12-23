@@ -34,6 +34,8 @@ export interface CardOptions {
   showRoute: boolean;
   hideEndpoints: boolean;
   photo: Blob | null;
+  /** Who took the photo and its licence, when it is not the walker's own. */
+  photoCredit?: string | null;
 }
 
 const P = { paper: "#F4F0E6", ivory: "#F4F0E6", sienna: "#D34C5B", olive: "#7E906A", slate: "#253C40", ink: "#253C40", mute: "#4F6466", spring: "#9DCFD0" };
@@ -256,6 +258,18 @@ export async function renderCard(data: CardData, o: CardOptions, backpackSvg?: s
       ctx.fillText(st.more, xr, sy + 104);
     }
   });
+
+  // The licences of the photo and of the route line ask for a credit on the picture itself.
+  const credit = [dark ? o.photoCredit : null, lines.length && !data.routeIsTrack ? "© OpenStreetMap" : null].filter(Boolean).join("  ·  ");
+  if (credit) {
+    ctx.save();
+    ctx.direction = "ltr";
+    ctx.textAlign = "left";
+    ctx.fillStyle = dark ? "rgba(250,248,244,0.72)" : P.mute;
+    fitText(ctx, credit, (px) => `500 ${px}px "Borot", system-ui, sans-serif`, W - 2 * M, 22, 14);
+    ctx.fillText(credit, M, H - (o.format === "story" ? 170 : 26));
+    ctx.restore();
+  }
 
   brand(ctx, W, M, safeTop, dark, pack);
   ctx.textAlign = "left";

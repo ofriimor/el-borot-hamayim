@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { authErrorText, authMethods, cancelled, saveProfile, sendReset, setPassword, signIn, signInGoogle, signInPasskey, signUp, type AuthMethods } from "@/lib/social";
 import { Backpack } from "./brand";
@@ -157,6 +158,19 @@ function EmailCard({ invited, badLink, existingOnly, quick, onPhone }: { invited
         <button className="btn btn-primary min-h-[54px] text-[1.05rem]" disabled={busy}>
           {busy ? "רגע…" : mode === "up" ? "יוצרים חשבון" : mode === "reset" ? "שליחת קישור" : "כניסה"}
         </button>
+        {mode === "up" && (
+          <p className="text-balance text-center text-[13px] leading-snug text-cream/85">
+            בפתיחת חשבון אתם מסכימים ל
+            <Link href="/terms" className="underline underline-offset-4">
+              תנאי השימוש
+            </Link>{" "}
+            ול
+            <Link href="/privacy" className="underline underline-offset-4">
+              מה שאנחנו שומרים
+            </Link>
+            . מתחת לגיל 18, באישור הורה.
+          </p>
+        )}
       </form>
       <button type="button" className="mt-1.5 min-h-[44px] w-full text-[14.5px] font-semibold text-cream/85" onClick={() => go(mode === "reset" ? "in" : "reset")}>
         {mode === "reset" ? "חזרה לכניסה" : "שכחתי סיסמה"}

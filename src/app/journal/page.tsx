@@ -11,6 +11,7 @@ import { labelActivity } from "@/lib/journal";
 import { segmentKm, sortActivities } from "@/lib/rewards";
 import { useAppState } from "@/lib/store";
 import type { Activity } from "@/lib/types";
+import { PhotoCredit } from "@/components/Credit";
 
 const MONTHS = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"];
 
@@ -141,7 +142,7 @@ function Empty({ photos }: { photos: Photo[] }) {
   return (
     <div className="mx-auto max-w-3xl px-[var(--page-x)] lg:px-8">
       <h1 className="pt-[calc(var(--safe-top)+1.25rem)] text-[2.4rem] leading-none text-slate lg:pt-8">היומן</h1>
-      <section className="mt-5 overflow-hidden rounded-[34px] tile-deep px-6 pb-6 pt-9">
+      <section className="relative mt-5 overflow-hidden rounded-[34px] tile-deep px-6 pb-6 pt-9">
         <div className="relative mx-auto h-[210px] max-w-[320px]" aria-hidden="true">
           {[
             { r: -8, x: "54%", y: 26 },
@@ -153,6 +154,7 @@ function Empty({ photos }: { photos: Photo[] }) {
             </span>
           ))}
         </div>
+        <PhotoCredit photos={photos.slice(0, 3)} className="absolute left-4 top-4 z-[2]" />
         <h2 className="mt-6 text-[1.9rem] leading-tight text-cream">השביל הזה מתחיל כאן</h2>
         <p className="mt-2 text-[16px] leading-relaxed text-cream/85">עלה עליו עכשיו.</p>
         <div className="mt-5 grid gap-2.5">

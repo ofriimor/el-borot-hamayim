@@ -163,6 +163,8 @@ The tests check the data as well as the code: that no route lies where it should
 
 ## Credits
 
+Code, design and texts © Ofri Mor, all rights reserved ([LICENSE](LICENSE)). Trail data is open under the ODbL ([data/LICENSE](data/LICENSE)). Open source packages: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
 Trails © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL). Map by [OpenFreeMap](https://openfreemap.org) and OpenMapTiles. Forecast and warnings by the [Israel Meteorological Service](https://ims.gov.il). Photos from [Wikimedia Commons](https://commons.wikimedia.org) under open licences, credited one by one [in the app](https://el-borot-hamayim.vercel.app/credits). Numerals in [Montserrat](https://github.com/JulietaUla/Montserrat) (SIL OFL).
 
 Thanks to Rani Giterman for the Golan Trail segments and the idea of a height profile ([#1](https://github.com/ofriimor/el-borot-hamayim/pull/1)).

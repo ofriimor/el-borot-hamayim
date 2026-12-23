@@ -4,6 +4,7 @@ import type * as L from "leaflet";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { lineFeatures, pointFeatures, SELECTED_COLOUR, STATUS_COLOUR, type Status } from "@/lib/mapFeatures";
 import { onScrub } from "@/lib/scrub";
+import { MapCredit } from "./Credit";
 import type { BBox, Trail } from "@/lib/types";
 import { pointAt, routeOf } from "@/lib/walk";
 import type { MapSelection } from "./TrailMap";
@@ -153,6 +154,7 @@ export default function FallbackMap({
     // isolate: keeps Leaflet's own z-indexes (400+) below the app's floating bars and sheet
     <div className="absolute inset-0 isolate z-0">
       <div ref={ref} style={{ position: "absolute", inset: 0, background: "#EFE9DE" }} aria-label="מפת שבילים" role="application" />
+      <MapCredit className="map-credit z-[500]" tiles="osm" />
       {onRetry && (
         <div className="absolute left-3 z-[500] bg-white/90 rounded-full ps-3 pe-1 py-1 flex items-center gap-2 text-[12px] font-bold text-slate max-w-[calc(100%-1.5rem)]" style={{ top: "var(--map-controls-top, 0.75rem)" }} role="status" aria-live="polite">
           <span className="truncate">{reason ?? "מפה בסיסית"}</span>

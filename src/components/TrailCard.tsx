@@ -41,7 +41,7 @@ export default function TrailCard({ t, p, completed, featured = false }: { t: Tr
           <div className="absolute inset-0 overflow-hidden rounded-[26px]">
           <div className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(20,32,34,.22) 0%, rgba(20,32,34,0) 22%, rgba(20,32,34,0) 42%, rgba(20,32,34,.45) 68%, rgba(20,32,34,.82) 100%)" }} />
           {done ? (
-            <span className="absolute top-3 right-3 rounded-full bg-olive px-3 py-1 text-[12px] font-semibold text-white shadow">הושלם</span>
+            <span className="absolute top-3 right-3 rounded-full bg-cream px-3 py-1 text-[12px] font-bold text-olive-ink shadow">הושלם</span>
           ) : reward > 0 ? (
             <span className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-white/85 ps-1.5 pe-2.5 py-1 text-slate backdrop-blur">
               <Backpack size={18} />

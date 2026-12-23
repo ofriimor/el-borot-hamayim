@@ -1,0 +1,9 @@
+Copyright (c) 2026 Ofri Mor (עופרי מור). All rights reserved.
+
+This covers the source code, the design, the brand and the Hebrew texts written for this project. The code is
+published for reading. No permission to copy, change or distribute it is given without written consent.
+
+Not covered by this notice:
+- Trail data: see data/LICENSE (Open Database License).
+- Photos: each belongs to its author, under the licence listed on the app's credits page and in data/photos.json.
+- Third-party software and fonts: see THIRD_PARTY_NOTICES.md.

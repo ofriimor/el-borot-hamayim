@@ -132,7 +132,7 @@ export default function MapScreen({ active }: { active: boolean }) {
   return (
     <div inert={!active} aria-hidden={!active} className={`fixed inset-0 overflow-hidden lg:top-16 ${active ? "" : "invisible"} [--map-controls-top:calc(var(--safe-top)+8rem)] lg:[--map-controls-top:5rem]`}>
       <h1 className="sr-only">מפת השבילים</h1>
-      <TrailMap className="absolute inset-0 z-map map-full" trails={filtered} completed={progress.completedSegments} selection={sel} onSelect={(s) => select(s)} onViewChange={setView} focus={focus} fitPadding={fitPadding} pointsOnly endpoints={selTrail && !sel.segmentId ? { start: selTrail.start, end: isLoop(selTrail) ? null : selTrail.end } : null} />
+      <TrailMap className={`absolute inset-0 z-map map-full ${snap === "peek" ? "" : selTrail ? "sheet-trail" : "sheet-list"}`} trails={filtered} completed={progress.completedSegments} selection={sel} onSelect={(s) => select(s)} onViewChange={setView} focus={focus} fitPadding={fitPadding} pointsOnly endpoints={selTrail && !sel.segmentId ? { start: selTrail.start, end: isLoop(selTrail) ? null : selTrail.end } : null} />
 
       {/* Soft fades that tie the map into the app chrome */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-32 z-map-ui bg-gradient-to-b from-[#C6E3F1]/60 via-[#C6E3F1]/20 to-transparent lg:hidden" />

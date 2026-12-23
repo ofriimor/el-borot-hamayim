@@ -3,7 +3,7 @@ const V = "ebh-dev";
 /** Stands for any trail in the two shells below; replaced with the real id when a trail is opened offline. */
 const ANY = "ebh-any-trail";
 const ANY_SEG = "ebh-any-segment";
-const PAGES = ["/", "/trails", "/naomi", "/journal", "/journal/new", "/profile", "/social", "/privacy", "/credits", `/trails/${ANY}`, `/walk/${ANY}`, `/trails/${ANY}/${ANY_SEG}`, `/walk/${ANY}/${ANY_SEG}`];
+const PAGES = ["/", "/trails", "/naomi", "/journal", "/journal/new", "/profile", "/social", "/privacy", "/credits", "/terms", "/contact", "/accessibility", `/trails/${ANY}`, `/walk/${ANY}`, `/trails/${ANY}/${ANY_SEG}`, `/walk/${ANY}/${ANY_SEG}`];
 const FILES = ["/manifest.webmanifest", "/icons/icon-192.png", "/fonts/borot-400.woff2", "/fonts/borot-600.woff2", "/fonts/borot-800.woff2", "/fonts/numbers-400.woff2", "/fonts/numbers-600.woff2", "/fonts/numbers-800.woff2", "/brand/pack-512.png", "/brand/naomi.webp", "/brand/opening-phone-dawn.webp", "/brand/opening-phone-day.webp", "/brand/opening-wide-dawn.webp", "/brand/opening-wide-day.webp", "/data/trails.json", "/data/anecdotes.json", "/data/guide.json", "/avatars/naomi-1.webp", "/avatars/naomi-2.webp", "/avatars/naomi-3.webp", "/avatars/naomi-4.webp", "/avatars/naomi-5.webp"];
 const STATIC = /^\/(_next\/static|icons|fonts|brand|avatars|data|maplibre)\//;
 const PAGE_MS = 6000;

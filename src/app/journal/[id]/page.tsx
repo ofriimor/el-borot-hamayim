@@ -20,6 +20,7 @@ import ShareWithFriends from "@/components/ShareWithFriends";
 import { heDate, type CardData } from "@/lib/shareCard";
 import { actions, useAppState } from "@/lib/store";
 import type { BBox } from "@/lib/types";
+import { PhotoCredit } from "@/components/Credit";
 
 function ActivityView() {
   const { id } = useParams<{ id: string }>();
@@ -272,6 +273,7 @@ function JournalHero({ trail, onBack, children }: { trail: import("@/lib/types")
         </svg>
       </button>
       <div className="absolute inset-x-0 bottom-0 z-[1] px-5 pb-8">{children}</div>
+      <PhotoCredit photos={[trail?.photo]} className="absolute bottom-3 left-4 z-[2]" />
     </header>
   );
 }

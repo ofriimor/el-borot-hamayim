@@ -8,10 +8,16 @@ import { Backpack } from "./brand";
 import PhotoThumb from "./PhotoThumb";
 
 /** Licensed trail photos are fetched as blobs (Wikimedia serves CORS), so the canvas stays exportable. */
+const got = new Map<string, Blob>();
 async function fetchBlob(url: string): Promise<Blob | null> {
+  const had = got.get(url);
+  if (had) return had;
   try {
     const r = await fetch(url, { mode: "cors" });
-    return r.ok ? await r.blob() : null;
+    if (!r.ok) return null;
+    const b = await r.blob();
+    got.set(url, b);
+    return b;
   } catch {
     return null;
   }
@@ -60,7 +66,7 @@ export default function ShareStudio({ data, photoIds, fileBase, trailPhoto }: { 
         }
         const svg = packRef.current?.innerHTML ?? "";
         const svgFull = svg.includes("xmlns") ? svg : svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
-        const c = await renderCard(data, { ...o, photo }, svgFull);
+        const c = await renderCard(data, { ...o, photo, photoCredit: !upload && photoId === "trail" && trailPhoto ? `${trailPhoto.credit} · Wikimedia Commons` : null }, svgFull);
         const blob = await canvasToBlob(c);
         if (!alive) return;
         blobRef.current = blob;
