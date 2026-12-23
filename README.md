@@ -6,11 +6,11 @@
 
 **אל בורות המים**
 
-Israel's hiking passport: marked trails on one map, a stamp for each one you walk,<br />and an assistant that finds the right route for the day.
+Israel's hiking passport: marked trails on one map, a stamp for each one you walk,<br />and an assistant to plan the day with.
 
 [**Open the app**](https://el-borot-hamayim.vercel.app)
 
-[Meet Nomi](#nomi-the-trip-assistant) · [Architecture](#architecture) · [Data](#data-you-can-trust) · [Security](#security-and-privacy) · [Run it](#run-it-locally)
+[Meet Naomi](#naomi-the-trip-assistant) · [Architecture](#architecture) · [Data](#data-you-can-trust) · [Security](#security-and-privacy) · [Run it](#run-it-locally)
 
 </div>
 
@@ -24,44 +24,46 @@ Planning a hike in Israel means jumping between a map, a few trail sites, a weat
 |---|---|
 | **403** day routes | length, climb, walking time, grade, height graph and the order of trail marks |
 | **18** long trails | the Israel Trail among them, divided into **142** segments that each have a full page |
-| **Nomi** | describe a trip by voice or text and get routes that fit you, the drive and the weather |
+| **Naomi** | an assistant to talk with, who finds routes that fit you, the drive and the weather |
 | **Passport** | a stamp for every route walked, achievements, and a map of Israel that lights up as you go |
 | **Journal** | a private timeline of hikes, with share cards ready for a story or a post |
 | **Follow the marks** | the whole screen becomes the trail mark to look for now, and changes along the way |
 | **Friends** | compare passports with the people you approve |
 
-The name comes from Naomi Shemer's song. So does Nomi's.
+The app is named after a song by Naomi Shemer, and the assistant is named in her honour.
 
-## Nomi, the trip assistant
+## Naomi, the trip assistant
 
-> *"I live in Kfar Yona. Up to an hour's drive, beautiful views, this Saturday."*
+> *"I live in Kfar Yona. Where should we go this Saturday? Something with a view."*
 
-Nomi understands free Hebrew, typed or spoken, asks only what is missing, checks the forecast and flood warnings, and suggests three routes with the reasons they fit.
+Naomi is a real conversation in Hebrew, typed or spoken. She can answer a question about equipment, compare the routes she has just shown, tell the story of a place, or find a hike that fits the people, the drive and the weather.
 
-### Gemini understands. The app decides.
+### Gemini talks. The app knows.
 
-Gemini has one job: turning what a person said into a structured list of wishes. It never sees the list of routes and never recommends one. The choice is made by ordinary, tested code, using only the routes in the app and what the person asked for.
+Gemini understands what a person means and phrases the answer. It does not choose routes and is not a source of facts. When a route is needed, ordinary, tested code selects it from the app's own data, and only then does Gemini hear about it, so that it can talk about it.
 
 ```mermaid
 flowchart LR
-  U([Voice or text]) --> G[Gemini<br/>understands the request]
-  G --> V[Validation<br/>closed lists and limits]
-  V --> M[Matching<br/>filter · score · rank]
+  U([Voice or text]) --> G1[Gemini<br/>understands]
+  G1 -->|conversation| O([Reply])
+  G1 -->|structured wishes| M[App<br/>filter · score · rank]
   R[(403 checked routes)] --> M
-  W[(Israel Meteorological<br/>Service)] --> S[Weather and<br/>flood check]
-  M --> S
-  S --> O([Three routes,<br/>with reasons])
+  W[(Israel Meteorological<br/>Service)] --> M
+  M -->|chosen routes only| G2[Gemini<br/>phrases the answer]
+  G2 --> C{Facts match<br/>the data?}
+  C -->|yes| O
+  C -->|no| P[Plain answer<br/>from the app] --> O
 ```
 
-This is what the separation gives:
+What this separation gives:
 
-- **No invented trails.** Nothing the model returns is a route, so a hallucination cannot become a recommendation.
-- **Reasons that are facts.** "On the way: Ein Zaved" comes from the route's record, not from generated text.
-- **Safety in code.** Stream-bed routes are held back when rain or a flood warning is expected. In the desert that includes rain up to 50 km away and on the day before.
-- **Honest gaps.** If the forecast cannot be read, Nomi says the weather was not checked.
-- **It works without AI.** With no key or no answer from Gemini, a local parser handles typed requests, and everything after it stays the same.
+- **Routes come only from the data.** Suggestions are drawn as cards from the app's records. The model cannot add one.
+- **Answers are checked.** A distance, a time, or a named stream or spring that appears in nothing Naomi was given is caught before it reaches the screen, and the app answers in its own words.
+- **Safety stays in code.** Stream-bed routes are held back when rain or a flood warning is expected. In the desert that includes rain up to 50 km away and on the day before.
+- **Honest gaps.** If the forecast cannot be read, the app says the weather was not checked.
+- **A fallback without AI.** If Gemini does not answer, a local parser still handles simple typed requests.
 
-The full design, including failure modes and limits, is in [docs/nomi.md](docs/nomi.md).
+The full design, including failure modes and limits, is in [docs/naomi.md](docs/naomi.md).
 
 ## Architecture
 
@@ -107,7 +109,7 @@ flowchart LR
 
 - **Data is compiled ahead of time.** The build downloads nothing, so a release never depends on an outside server and every number can be traced in Git.
 - **The journal lives on the device first.** The app is useful with no account and no signal. Signing in adds a private backup.
-- **The model sits at the edge of the system.** Replacing Gemini, or losing it, changes one function and none of the logic that picks a route.
+- **The model sits at the edge of the system.** Replacing Gemini, or losing it, leaves the logic that picks a route untouched.
 
 ## Data you can trust
 
@@ -147,13 +149,13 @@ npm run dev
 | `npm run typecheck` · `npm run lint` | Types and style |
 | `npm run build` | Production build |
 
-The tests check the data as well as the code: that no route lies where it should not, that the segments of the Israel Trail join up, and that Nomi never suggests a stream bed on a rainy desert day.
+The tests check the data as well as the code: that no route lies where it should not, that the segments of the Israel Trail join up, and that Naomi never suggests a stream bed on a rainy desert day.
 
 ## Documentation
 
 | | |
 |---|---|
-| [Nomi](docs/nomi.md) | How the assistant understands, chooses and fails safely |
+| [Naomi](docs/naomi.md) | How the assistant understands, chooses and fails safely |
 | [Architecture](docs/architecture.md) | Structure, map, scoring and sync |
 | [Data sources](docs/data-sources.md) | Where each fact comes from, and its licence |
 | [Brand](docs/brand.md) | Logo, typeface, colour and motion |

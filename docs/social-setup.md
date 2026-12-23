@@ -66,5 +66,9 @@ For real users, set a custom SMTP sender under Authentication → Emails → SMT
 
 Authorization was tested with three simulated users in a rolled-back transaction: strangers see no rooms, members, profiles or friendships; a requester cannot accept their own request; nobody can edit another profile or insert themselves into a room except with its code.
 
-## Nomi (Gemini)
-Supabase → Edge Functions → Secrets → add `GEMINI_API_KEY`. Nomi's free conversation and voice switch on by themselves; no release is needed. Without the key typed requests are understood by a local parser and the microphone is hidden. `GEMINI_MODEL` optionally picks another model. Limits (40 requests an hour per address, 1,000 a day in total) are at the top of `supabase/functions/guide/index.ts`.
+## Naomi (Gemini)
+Supabase → Edge Functions → Secrets → add `GEMINI_API_KEY`. The conversation and the voice switch on by themselves; no release is needed. Without the key a local parser answers simple typed requests and the microphone is hidden.
+
+Gemini counts its quota per Google Cloud project, not per key. To give Naomi a quota of her own, create the key in a project that no other app uses.
+
+ `GEMINI_MODEL` optionally picks another model. Limits (90 requests an hour per address, 1,500 a day in total) are at the top of `supabase/functions/guide/index.ts`.

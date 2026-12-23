@@ -6,6 +6,7 @@ import { useHydrated } from "@/lib/store";
 import { LogoMark } from "./brand";
 import AchievementToast from "./AchievementToast";
 import Signature from "./Signature";
+import NaomiButton from "./guide/Naomi";
 import NavTabs from "./NavTabs";
 import Splash from "./Splash";
 import dynamic from "next/dynamic";
@@ -38,6 +39,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const path = usePathname() || "/";
   const hydrated = useHydrated();
   const bare = path.startsWith("/share");
+  /** The chat takes the whole phone, like any chat. */
+  const chat = path === "/naomi";
   const [splash, setSplash] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -75,9 +78,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             <span className="font-display text-[1.2rem] text-slate">אל בורות המים</span>
           </Link>
           <NavTabs path={path} />
-          <Link href="/match" aria-current={path === "/match" ? "page" : undefined} className="flex min-h-[44px] items-center justify-self-end rounded-full bg-slate px-5 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#1d3033]">
-            שאלו את Nomi
-          </Link>
+          <NaomiButton className="justify-self-end" label="דברו עם נעמי" />
           </div>
         </header>
 
@@ -90,14 +91,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         {path === "/" ? (
           <div data-path="/">{children}</div>
         ) : (
-          <main key={path} data-screen="page" data-path={path} className="page-bottom flex min-h-dvh flex-col lg:pt-16">
+          <main key={path} data-screen="page" data-path={path} className={`${chat ? "" : "page-bottom"} flex min-h-dvh flex-col lg:pt-16`}>
             <div className="w-full flex-1">{children}</div>
             {SIGNED.has(path) && <Signature />}
           </main>
         )}
 
         {/* Mobile: a full-width bar docked to the bottom edge, above the home indicator */}
-        <nav aria-label="ניווט ראשי" className="lg:hidden tabbar glass z-nav">
+        <nav aria-label="ניווט ראשי" className={`lg:hidden tabbar glass z-nav ${chat ? "hidden" : ""}`}>
           <NavTabs path={path} />
         </nav>
         <AchievementToast />

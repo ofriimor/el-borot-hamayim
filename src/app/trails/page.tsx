@@ -1,8 +1,8 @@
 "use client";
-import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import FilterBar from "@/components/FilterBar";
 import TrailCard from "@/components/TrailCard";
+import NaomiButton from "@/components/guide/Naomi";
 import { BackpackCount, EmptyState, LoadFailed } from "@/components/bits";
 import { REGION_LABEL, useProgress, useTrailData } from "@/lib/data";
 import { activeFilterCount, applyFilters, EMPTY_FILTERS, isDayRoute, loved, TABS, tabFilter, trailKm, type Filters, type Tab } from "@/lib/filters";
@@ -52,9 +52,12 @@ export default function TrailsPage() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <header className="px-[var(--page-x)] lg:px-8 pt-[calc(var(--safe-top)+1.25rem)] lg:pt-8 pb-4 flex items-center justify-between gap-3">
-        <h1 className="text-[2.3rem] leading-none text-slate">השבילים</h1>
-        <BackpackCount points={progress.totalPoints} />
+      <header className="px-[var(--page-x)] lg:px-8 pt-[calc(var(--safe-top)+1.25rem)] lg:pt-8 pb-4 flex items-center justify-between gap-2">
+        <h1 className="text-[2rem] min-[430px]:text-[2.3rem] leading-none text-slate">השבילים</h1>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <NaomiButton className="lg:hidden" />
+          <BackpackCount points={progress.totalPoints} />
+        </div>
       </header>
 
       <div className="px-[var(--page-x)] lg:px-8">
@@ -73,20 +76,6 @@ export default function TrailsPage() {
             ))}
           </div>
         </div>
-      )}
-
-      {!searching && tab !== "loved" && (
-        <Link href="/match" className="mx-[var(--page-x)] mt-5 flex min-h-[72px] items-center gap-4 rounded-[26px] bg-cream px-5 py-4 lg:hidden">
-          <span className="min-w-0 flex-1">
-            <span className="font-display block text-[1.2rem] font-extrabold leading-tight text-slate">לא יודעים לאן?</span>
-            <span className="mt-0.5 block text-[14.5px] text-mute">Nomi תמצא מסלול שמתאים לכם</span>
-          </span>
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-slate text-white" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M15 5l-7 7 7 7" />
-            </svg>
-          </span>
-        </Link>
       )}
 
       {loading && (

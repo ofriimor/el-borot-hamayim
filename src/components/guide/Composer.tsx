@@ -74,8 +74,8 @@ export default function Composer({ voice, ready, busy, began, onText, onVoice, o
   }, [recording]);
 
   return (
-    <div className="sticky bottom-[var(--nav-total)] z-sheet mt-6 lg:bottom-5 lg:mx-auto lg:w-full lg:max-w-2xl">
-      <div className="glass flex items-end gap-1.5 rounded-[30px] p-1.5">
+    <div className="mx-auto w-full max-w-3xl px-3 pb-[max(.75rem,var(--safe-bottom))] pt-1 lg:px-8 lg:pb-5">
+      <div className="flex items-end bg-white shadow-[0_8px_26px_-12px_rgba(37,60,64,.3),inset_0_0_0_1px_rgba(37,60,64,.07)] gap-1.5 rounded-[30px] p-1.5">
         {recording ? (
           <>
             <button onClick={() => stop(false)} className="min-h-[48px] shrink-0 rounded-full px-3 text-[15px] font-semibold text-slate sm:px-4">
@@ -92,7 +92,7 @@ export default function Composer({ voice, ready, busy, began, onText, onVoice, o
         ) : (
           <>
             <label htmlFor="guide-q" className="sr-only">
-              מה לספר ל־Nomi
+              הודעה לנעמי
             </label>
             <textarea
               id="guide-q"
@@ -107,7 +107,7 @@ export default function Composer({ voice, ready, busy, began, onText, onVoice, o
                 send();
               }}
               enterKeyHint="send"
-              placeholder={began ? "אפשר גם לכתוב" : "ספרו מה בא לכם"}
+              placeholder="כתבו לנעמי"
               className="block min-h-[48px] min-w-0 flex-1 resize-none bg-transparent px-4 py-[13px] text-[16px] leading-[22px] text-ink outline-none placeholder:text-faint"
             />
             {mic && !text.trim() ? (
@@ -126,7 +126,7 @@ export default function Composer({ voice, ready, busy, began, onText, onVoice, o
           </>
         )}
       </div>
-      {voice && !began && <p className="mt-2 text-center text-[12.5px] text-mute">מה שתכתבו או תקליטו נשלח ל־Gemini של Google כדי להבין אתכם.</p>}
+      {voice && !began && <p className="mt-2 text-center text-[12.5px] text-mute">נעמי היא בינה מלאכותית. ההודעות וההקלטות נשלחות ל־Gemini של Google.</p>}
     </div>
   );
 }

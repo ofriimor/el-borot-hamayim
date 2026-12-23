@@ -162,7 +162,7 @@ export function BackpackCount({ points, className = "", compact = false }: { poi
     >
       <Backpack size={compact ? 30 : 28} />
       <span className="num text-[1.15rem] leading-none text-slate whitespace-nowrap">{points.toLocaleString("he-IL")}</span>
-      {!compact && <span className="hidden whitespace-nowrap text-[12px] font-bold text-mute min-[360px]:inline">{" "}מוצ׳ילות</span>}
+      {!compact && <span className={`hidden whitespace-nowrap text-[12px] font-bold text-mute ${points < 1000 ? "min-[400px]:inline" : "min-[430px]:inline"}`}>{" "}מוצ׳ילות</span>}
     </Link>
   );
 }

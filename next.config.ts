@@ -23,6 +23,10 @@ const csp = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The assistant's first address.
+  async redirects() {
+    return [{ source: "/match", destination: "/naomi", permanent: true }];
+  },
   async headers() {
     return [
       {

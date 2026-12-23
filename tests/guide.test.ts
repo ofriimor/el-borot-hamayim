@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { localToTrail } from "@/lib/data";
-import { mergeWishes, readReply } from "@/lib/guide/ask";
+import { GuideError, mergeWishes, readReply, type Reply } from "@/lib/guide/ask";
+import { madeUp, NEW_CHAT, turn, type Said, type World } from "@/lib/guide/chat";
 import { driveMinutes, match } from "@/lib/guide/match";
 import { wav } from "@/lib/guide/record";
 import { understand } from "@/lib/guide/understand";
@@ -122,4 +123,82 @@ it("writes a WAV a machine can read", () => {
   const b = wav(new Float32Array([0, 1, -1]));
   expect(b.length).toBe(50);
   expect(String.fromCharCode(...b.slice(0, 4), ...b.slice(8, 12))).toBe("RIFFWAVE");
+});
+
+describe("the chat", () => {
+  const seen: Said[] = [];
+  const dry = sky([0, 0, 0, 0]);
+  /** Stands in for Gemini: answers come from a list, in order. */
+  const at = (answers: (Partial<Reply> | "down")[], over: Partial<World> = {}): World => {
+    seen.length = 0;
+    return {
+      trails, traits, places, today,
+      done: new Set(), loved: new Set(),
+      sky: async () => ({ f: dry, w: { list: [] } }),
+      locate: async () => null,
+      story: async () => null,
+      ask: async (s) => {
+        seen.push(s);
+        const a = answers.shift() ?? "down";
+        if (a === "down") throw new GuideError("failed");
+        return { patch: {}, clear: [], ...a };
+      },
+      ...over,
+    };
+  };
+  const home = { name: "כפר יונה", lat: 32.315, lon: 34.932 };
+
+  it("just talks when there is nothing to look up", async () => {
+    const c = await turn({ text: "מה לקחת למדבר?" }, NEW_CHAT, at([{ act: "talk", say: "הרבה מים וכובע." }]));
+    expect(c.log).toEqual([{ me: true, text: "מה לקחת למדבר?" }, { me: false, text: "הרבה מים וכובע." }]);
+  });
+  it("finds routes itself, and tells Naomi only about those", async () => {
+    const c = await turn({ text: "בשבת, נוף" }, { ...NEW_CHAT, w: { place: home, driveMin: 60 } }, at([{ act: "find", say: "רגע", patch: { day: "2026-12-26", likes: ["view"] } }, { say: "הראשון נהדר." }]));
+    const a = c.log.at(-1)!;
+    expect(a.text).toBe("הראשון נהדר.");
+    expect(a.cards).toHaveLength(3);
+    expect(seen).toHaveLength(2);
+    expect(seen[0].found).toBeUndefined();
+    expect(seen[0].shown).toEqual([]);
+    expect(seen[1].found!.routes.map((r) => r["שם"])).toEqual(a.cards!.map((x) => trails.find((t) => t.id === x.id)!.nameHe));
+  });
+  it("remembers the routes it showed, for questions about them", async () => {
+    const w = at([{ act: "find", say: "", patch: { regions: ["golan"] } }, { say: "הנה." }, { act: "talk", say: "הראשון." }]);
+    const one = await turn({ text: "גולן" }, NEW_CHAT, w);
+    await turn({ text: "איזה מהם קצר?" }, one, w);
+    expect(seen[2].shown).toHaveLength(3);
+    expect(seen[2].turns.at(-1)).toEqual({ me: true, text: "איזה מהם קצר?" });
+  });
+  it("replaces an answer with invented facts", async () => {
+    const c = await turn({ text: "גולן" }, NEW_CHAT, at([{ act: "find", say: "", patch: { regions: ["golan"] } }, { say: "לכו לנחל ברבורים, רק 17.3 ק״מ." }]));
+    expect(c.log.at(-1)!.text).toBe("מצאתי כמה מסלולים שמתאימים לכם.");
+    expect(madeUp("כדאי לצאת לנחל דמיוני", "נחל ערוגות")).toBe(true);
+    expect(madeUp("בנחל ערוגות יש 5 ק״מ", "נחל ערוגות 5 ק״מ")).toBe(false);
+    expect(madeUp("תיהנו מנחל זורם ומהרבה צל", "")).toBe(false);
+  });
+  it("looks up a route someone asks about", async () => {
+    const c = await turn({ text: "ספרי לי על נחל ערוגות" }, NEW_CHAT, at([{ act: "about", about: "נחל ערוגות", say: "" }, { say: "מסלול יפה." }]));
+    expect(trails.find((t) => t.id === c.log.at(-1)!.cards![0].id)!.nameHe).toContain("ערוגות");
+  });
+  it("never sends where someone stands", async () => {
+    const c = await turn({ text: "מהמיקום שלי" }, NEW_CHAT, at([{ act: "find", here: true, say: "" }, { say: "הנה." }], { locate: async () => ({ name: "כאן", lat: 32.01234, lon: 34.98765 }) }));
+    expect(c.log.at(-1)!.cards![0].drive).toContain("מכאן");
+    const sent = JSON.stringify(seen);
+    expect(sent).not.toMatch(/32\.01|34\.98|נסיעה/);
+  });
+  it("keeps the conversation going without the AI", async () => {
+    let c = NEW_CHAT;
+    for (const t of ["אני גרה בכפר יונה", "עד שעה", "שבת", "קל"]) c = await turn({ text: t }, c, at([]));
+    expect(c.w).toMatchObject({ place: { name: "כפר יונה" }, driveMin: 60, day: "2026-12-26", level: "easy" });
+    expect(c.log.at(-1)!.cards!.length).toBeGreaterThan(0);
+    expect((await turn({ text: "בלה בלה" }, NEW_CHAT, at([]))).log.at(-1)!.text).toContain("עוד לא הבנתי");
+  });
+  it("gives the emergency numbers whatever else is said", async () => {
+    const c = await turn({ text: "הלכנו לאיבוד בנחל" }, NEW_CHAT, at([{ act: "talk", say: "אני איתכם." }]));
+    expect(c.log.at(-1)!.notes![0]).toContain("100");
+  });
+  it("says the weather was not checked when it wasn't", async () => {
+    const c = await turn({ text: "גולן בשבת" }, NEW_CHAT, at([{ act: "find", say: "", patch: { regions: ["golan"], day: "2026-12-26" } }, "down"], { sky: async () => ({ f: null, w: null }) }));
+    expect(c.log.at(-1)!.notes!.join()).toContain("לא הצלחנו לקבל תחזית");
+  });
 });
