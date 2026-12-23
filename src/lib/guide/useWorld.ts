@@ -9,7 +9,7 @@ export interface GuideData {
   places: PlaceRow[];
 }
 let data: GuideData | null = null;
-/** Forecast and warnings: undefined while on their way, null when they could not be had. */
+/** Forecast and warnings; null when they could not be had. */
 let sky: { at: number; f: Forecast | null; w: Warnings | null } | null = null;
 const FRESH = 10 * 60_000;
 
@@ -37,17 +37,13 @@ export function useGuideData() {
   return { d, failed, retry: () => setN((x) => x + 1) };
 }
 
-export function useSky() {
-  const [s, setS] = useState(sky && Date.now() - sky.at < FRESH ? sky : null);
-  useEffect(() => {
-    if (sky && Date.now() - sky.at < FRESH) return;
-    let alive = true;
-    Promise.all([get<Forecast>("/api/weather"), get<Warnings>("/api/warnings")]).then(([f, w]) => {
-      const next = { at: Date.now(), f, w };
-      if (f && w) sky = next;
-      if (alive) setS(next);
-    });
-    return () => void (alive = false);
-  }, []);
-  return s;
+/** Kept for ten minutes, and only when both answers arrived. */
+let coming: Promise<{ f: Forecast | null; w: Warnings | null }> | null = null;
+export function getSky(): Promise<{ f: Forecast | null; w: Warnings | null }> {
+  if (sky && Date.now() - sky.at < FRESH) return Promise.resolve(sky);
+  return (coming ??= Promise.all([get<Forecast>("/api/weather"), get<Warnings>("/api/warnings")]).then(([f, w]) => {
+    coming = null;
+    if (f && w) sky = { at: Date.now(), f, w };
+    return { f, w };
+  }));
 }

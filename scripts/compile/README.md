@@ -17,4 +17,4 @@ ships. They are kept so that every number can be traced; the site build never ru
 
 They expect the intermediate extracts in `work/` (not committed, over 1 GB). What each route rests on, and why routes
 were left out, is in `data/compiled/checked.json`.
-6. `traits.py`: what lies along each route (water, views, history, caves, forest, stream bed), for Nomi.
+6. `traits.py`: what lies along each route (water, views, history, caves, forest, stream bed), for Naomi.

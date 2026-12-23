@@ -6,7 +6,7 @@ import { useSoftNav } from "@/lib/openTrail";
 
 export const NAV = [
   { href: "/", label: "המפה", match: (p: string) => p === "/" },
-  { href: "/trails", label: "השבילים", match: (p: string) => p.startsWith("/trails") || p.startsWith("/match") },
+  { href: "/trails", label: "השבילים", match: (p: string) => p.startsWith("/trails") },
   { href: "/journal", label: "היומן", match: (p: string) => p.startsWith("/journal") },
   { href: "/profile", label: "הדרכון", match: (p: string) => p.startsWith("/profile") || p.startsWith("/social") || p.startsWith("/credits") || p.startsWith("/privacy") },
 ];
@@ -20,7 +20,7 @@ export default function NavTabs({ path }: { path: string }) {
   const known = NAV.findIndex((n) => n.match(path));
   const route = Math.max(0, known);
   const [active, setActive] = useState(route);
-  // A page under no tab (an address that doesn't exist) lights none, until one is pressed.
+  // A page under no tab (the chat, or an address that doesn't exist) lights none, until one is pressed.
   const lit = known >= 0 || active !== 0;
   const go = useSoftNav();
   const list = useRef<HTMLUListElement>(null);
