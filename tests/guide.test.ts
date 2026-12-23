@@ -71,6 +71,14 @@ describe("choosing a route", () => {
       expect(p.t.safety ?? "").not.toMatch(/יתד|סולמ|חבל/);
     }
   });
+  it("never says army ground may be entered without coordination", () => {
+    const army = trails.filter((t) => /שטח(י)? (אש|אימונים)/.test(t.safety ?? ""));
+    expect(army.map((t) => t.nameHe).sort()).toEqual(["חורבת סומק", "נחל חדב", "נקודת גובה 400"]);
+    for (const t of army) {
+      expect(t.safety).toContain("צריך תיאום מראש ואישור מצה״ל בכל יום, גם בשבת ובחג");
+      expect(t.safety).not.toMatch(/רק ב|בימי חול|או בתיאום/);
+    }
+  });
   it("never offers army ground, on any day", () => {
     const army = trails.filter((t) => /שטח(י)? (אש|אימונים)/.test(t.safety ?? ""));
     expect(army.length).toBeGreaterThan(0);
