@@ -102,6 +102,7 @@ function SignedIn() {
     <div className="mt-5 grid gap-9">
       <div className="grid gap-3">
         <Me />
+        {s.profile?.visibility === "private" && <Closed />}
         {notice && (
           <p className="rounded-[22px] bg-cream px-5 py-3.5 text-[15.5px] font-semibold text-slate" role="status">
             {notice}
@@ -265,12 +266,43 @@ const VIS: { v: Visibility; l: string; d: string }[] = [
   { v: "private", l: "רק אני", d: "אף אחד לא רואה" },
 ];
 
+/** Friends see a closed door while the passport is private: say so, and open it in one tap. */
+function Closed() {
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  async function open() {
+    setBusy(true);
+    setFailed(false);
+    try {
+      await saveProfile({ visibility: "friends" });
+    } catch {
+      setFailed(true);
+      setBusy(false);
+    }
+  }
+  return (
+    <div className="rounded-[26px] bg-cream p-5">
+      <p className="text-[1.1rem] font-bold text-slate">הדרכון שלכם סגור</p>
+      <p className="mt-1 text-[15px] text-mute">המוצ׳ילרים שלכם לא רואים אותו כרגע.</p>
+      <button className="btn btn-dark mt-4 min-h-[50px] w-full" onClick={open} disabled={busy}>
+        {busy ? "פותחים…" : "פתיחה למוצ׳ילרים שלי"}
+      </button>
+      {failed && (
+        <p className="mt-3 text-center text-[14.5px] font-semibold text-slate" role="alert">
+          לא נשמר. בדקו את החיבור ונסו שוב.
+        </p>
+      )}
+    </div>
+  );
+}
+
 function Settings() {
   const { profile, user } = useSession();
   const [name, setName] = useState(profile?.display_name ?? "");
   const [handle, setHandle] = useState(profile?.handle ?? "");
   const [vis, setVis] = useState<Visibility>(profile?.visibility ?? "friends");
   const [acts, setActs] = useState(profile?.show_activities ?? true);
+  useEffect(() => setVis(profile?.visibility ?? "friends"), [profile?.visibility]);
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   async function save() {

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import BottomSheet from "@/components/BottomSheet";
 import FilterBar from "@/components/FilterBar";
 import Signature from "./Signature";
@@ -41,9 +41,12 @@ export default function MapScreen({ active }: { active: boolean }) {
   // Keep fitted routes clear of the search bar and of the sheet (mobile) or side panel (desktop).
   const fitPadding = desktop ? { top: 100, bottom: 50, left: 50, right: 470 } : { top: 110, bottom: Math.round((typeof innerHeight === "number" ? innerHeight : 800) * 0.66), left: 28, right: 28 };
 
-  const filtered = useMemo(() => applyFilters(trails, filters, progress), [trails, filters, progress]);
+  // The list and the map follow the typing without holding the keyboard back.
+  const calm = useDeferredValue(filters);
+  const filtered = useMemo(() => applyFilters(trails, calm, progress), [trails, calm, progress]);
   const inView = useMemo(() => {
-    if (!view) return filtered;
+    // A search lists what was found, in the order of the match, wherever the map is.
+    if (!view || calm.q.trim()) return filtered;
     const cx = (view[0] + view[2]) / 2,
       cy = (view[1] + view[3]) / 2;
     return filtered
@@ -58,7 +61,7 @@ export default function MapScreen({ active }: { active: boolean }) {
       })
       .sort((a, b) => a.d - b.d)
       .map((x) => x.t);
-  }, [filtered, view]);
+  }, [filtered, view, calm.q]);
   const regions = useMemo(() => [...new Set(trails.map((t) => t.region).filter(Boolean))] as Region[], [trails]);
   const selTrail = sel.trailId ? trails.find((t) => t.id === sel.trailId) ?? null : null;
 
@@ -90,7 +93,7 @@ export default function MapScreen({ active }: { active: boolean }) {
   const list = (
     <div className="px-2 pb-4">
       {error && <p className="mt-6 text-danger text-sm">טעינת השבילים נכשלה.</p>}
-      {data && inView.length === 0 && <p className="mt-8 text-center text-mute">אין כאן מסלולים. נסו להתרחק במפה.</p>}
+      {data && inView.length === 0 && <p className="mt-8 text-center text-mute">{filters.q.trim() ? "לא מצאנו מסלול כזה. נסו מילה אחרת." : "אין כאן מסלולים. נסו להתרחק במפה."}</p>}
       <ul className="mt-2">
         {inView.slice(0, 60).map((t) => (
           <TrailRow key={t.id} t={t} p={progress.byTrail.get(t.id)} completed={progress.completedSegments} onClick={() => select({ trailId: t.id, segmentId: null }, true)} />
@@ -116,7 +119,7 @@ export default function MapScreen({ active }: { active: boolean }) {
 
   const sheetHeader = !selTrail && (
     <div className="flex items-baseline justify-between px-5 pb-3">
-      <h2 className="text-[1.3rem] text-slate">מסלולים באזור</h2>
+      <h2 className="text-[1.3rem] text-slate">{filters.q.trim() ? "תוצאות חיפוש" : "מסלולים באזור"}</h2>
       <span className="text-[13px] text-mute">
         <span className="num">{inView.length.toLocaleString("he-IL")}</span> מסלולים
       </span>

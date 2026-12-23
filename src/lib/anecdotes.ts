@@ -1,10 +1,12 @@
 export interface Anecdote {
   title: string;
   text: string;
+  /** What ties the story to this walk: "ליד המסלול: תל דן". */
+  tie: string;
 }
 interface File {
   stories: Record<string, [string, string]>;
-  by: Record<string, string[]>;
+  by: Record<string, [string, string][]>;
 }
 
 let file: Promise<File> | null = null;
@@ -19,5 +21,5 @@ export async function anecdotesFor(id: string): Promise<Anecdote[]> {
     file = null; // the next tap tries again
     throw e;
   });
-  return (f.by[id] ?? []).flatMap((k) => (f.stories[k] ? [{ title: f.stories[k][0], text: f.stories[k][1] }] : []));
+  return (f.by[id] ?? []).flatMap(([k, tie]) => (f.stories[k] ? [{ title: f.stories[k][0], text: f.stories[k][1], tie }] : []));
 }

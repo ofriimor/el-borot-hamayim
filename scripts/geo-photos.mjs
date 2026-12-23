@@ -17,7 +17,7 @@ import fs from "node:fs/promises";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const outFile = process.argv[2] || ROOT + "data/photos.json";
-const UA = "el-borot-hamayim/1.2 (https://github.com/ofriimor/el-borot-hamayim)";
+const UA = "hiking-site-builder/1.0";
 const REJECT =
   /(sign|signpost|שלט|\bmap\b|maps|מפה|memorial|אנדרטה|monument|plaque|לוח|board|panel|poster|כרזה|logo|סמל|emblem|blaze|diagram|locator|chart|screenshot|stamp|בול|coat[_ ]of[_ ]arms|flag|דגל|city[_ ]?hall|עירייה|portrait|selfie|museum|מוזיאון|pottery|sherd|potsherd|\bcoins?\b|מטבע|\bjars?\b|vessel|figurine|statue|פסל|skull|\bbones?\b|inscription|כתובת|artifact|artefact|exhibit|\bvases?\b|\blamps?\b|tomb ?stone|gravestone|מצבה|\bgraves?\b|cemetery|בית קברות|interior|ceiling|church interior|altar|\bicons?\b|\bcars?\b|\bbuss?\b|truck|train|vehicle|\btanks?\b|aircraft|airplane|helicopter|\binsects?\b|beetle|spider|butterfly|moth|\bbees?\b|wasp|\bants?\b|lizard|gecko|snake|\bbirds?\b|\bnests?\b|\beggs?\b|mushroom|fungus|macro|close[- ]?up|specimen|herbarium|wedding|\bpeoples?\b|crowd|protest|demonstration|soldier|military|ceremony|concert|festival|\bfoods?\b|restaurant|hotel|\brooms?\b|office|school|\bshops?\b|\bstores?\b|mall|parking|highway interchange|traffic|aerial view of town|document|\bletters?\b|\bpages?\b|\btexts?\b|scan)/i;
 // Stricter rules learnt from the first run: organisms (Latin names, iNaturalist uploads), towns, vehicles, events.
@@ -33,6 +33,7 @@ const REJECT_CAT = /(^|\|)\s*(signs|road signs|trail signs|signposts|maps|plaque
 const NATURE = /(landscape|view|panorama|nature|reserve|national park|trail|hik|path|wadi|nahal|נחל|stream|spring|עין|waterfall|מפל|river|lake|sea|coast|beach|cliff|mountain|hill|הר|valley|עמק|forest|יער|wood|oak|pine|flower|bloom|anemone|כלנית|desert|crater|מכתש|canyon|gorge|cave|מערה|ruin|חורבה|fortress|מצד|meadow|field|spring|pool|lookout|תצפית|sunset|sunrise)/i;
 const LICENCE_OK = /^(cc[ -]?by(-sa)?|cc0|public domain|pd|attribution$)/i;
 const strip = (h) => String(h || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+let failed = false;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 import { createHash } from "node:crypto";
 /** Direct CDN thumbnail (standard Wikimedia widths only), no redirect. */
@@ -54,13 +55,18 @@ const rej = (w) => ((stats.rejected[w] = (stats.rejected[w] || 0) + 1), null);
 
 async function get(url) {
   for (let i = 0; i < 5; i++) {
-    await sleep(200 + i * 2000);
+    await sleep(1500);
     try {
       const r = await fetch(url, { headers: { "User-Agent": UA } });
-      if (r.status === 429 || r.status >= 500) continue;
+      if (r.status === 429 || r.status >= 500) {
+        // Asked to slow down: wait as long as the server says.
+        await sleep(1000 * Math.min(120, Number(r.headers.get("retry-after")) || 30));
+        continue;
+      }
       return await r.json();
     } catch {}
   }
+  failed = true;
   return null;
 }
 
@@ -155,7 +161,13 @@ for (const it of items) {
       break;
     }
   }
+  if (failed) {
+    failed = false; // not answered is not "no photo": the next run asks again
+    console.log("no answer", it.key);
+    continue;
+  }
   out[it.key] = best ? best.photo : null;
+  await fs.writeFile(outFile, JSON.stringify(out, null, 1));
   if (best) {
     stats.found++;
     used.set(best.photo.url, 1);
