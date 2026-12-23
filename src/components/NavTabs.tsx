@@ -8,7 +8,7 @@ export const NAV = [
   { href: "/", label: "המפה", match: (p: string) => p === "/" },
   { href: "/trails", label: "השבילים", match: (p: string) => p.startsWith("/trails") },
   { href: "/journal", label: "היומן", match: (p: string) => p.startsWith("/journal") },
-  { href: "/profile", label: "הדרכון", match: (p: string) => p.startsWith("/profile") || p.startsWith("/social") || p.startsWith("/credits") || p.startsWith("/privacy") },
+  { href: "/profile", label: "הדרכון", match: (p: string) => p.startsWith("/profile") || p.startsWith("/social") || p.startsWith("/credits") || p.startsWith("/privacy") || p.startsWith("/terms") || p.startsWith("/contact") || p.startsWith("/accessibility") },
 ];
 
 /**

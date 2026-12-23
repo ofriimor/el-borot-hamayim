@@ -194,7 +194,7 @@ export default function NaomiPage() {
                     <a className="link" href="https://ims.gov.il/he/IMSWarnings" target="_blank" rel="noreferrer">
                       תחזית ואזהרות
                     </a>{" "}
-                    לפני היציאה.
+                    לפני היציאה. מקור: השירות המטאורולוגי הישראלי. השמ״ט אינו אחראי למידע ואינו צד לפרסומו.
                   </p>
                 )}
                 {m.more && i === count - 1 && !busy && (

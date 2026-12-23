@@ -162,7 +162,7 @@ textarea:focus-visible {
   pointer-events: none;
 }
 .btn-primary {
-  background: var(--color-red);
+  background: #cf4656; /* the pack red, a shade deeper so white text on it is readable (4.5:1) */
   color: #fff;
   box-shadow: 0 6px 16px -6px rgba(211, 76, 91, 0.55), inset 0 -2px 0 rgba(37, 60, 64, 0.12);
 }
@@ -174,7 +174,7 @@ textarea:focus-visible {
   color: #fff;
 }
 .btn-accent {
-  background: var(--color-red);
+  background: #cf4656;
   color: #fff;
   box-shadow: 0 2px 8px rgba(211, 76, 91, 0.3);
 }
@@ -614,3 +614,24 @@ textarea:focus-visible {
     animation: none;
   }
 }
+
+/* Credits: tiny glass on the map and the photos, opened by a tap. The tap area is larger than what is seen. */
+.credit { font-size: 10.5px; line-height: 1.35; }
+.credit-pill, .credit-dot { position: relative; display: grid; place-items: center; }
+.credit-pill::after, .credit-dot::after { content: ""; position: absolute; inset: -10px; }
+.credit-pill { border-radius: 99px; padding: 2px 8px; color: var(--color-slate); white-space: nowrap; box-shadow: none; }
+.credit-dot { width: 24px; height: 24px; border-radius: 99px; }
+.credit-open { max-width: min(300px, calc(100vw - 2.5rem)); border-radius: 16px; padding: 7px 12px; color: var(--color-slate); font-size: 12px; animation: credit-in .28s cubic-bezier(.22, 1, .36, 1); background: rgba(248, 246, 240, .94); }
+.credit-open > * + p { margin-top: 2px; }
+.credit-open > a, .credit-open p > * { margin-inline-end: 10px; }
+.credit-link { display: inline-block; padding: 4px 0; text-decoration: underline; text-decoration-color: rgba(37, 60, 64, .3); text-underline-offset: 3px; overflow-wrap: anywhere; }
+@keyframes credit-in { from { opacity: 0; transform: scale(.94); } }
+@media (prefers-reduced-motion: reduce) { .credit-open { animation: none; } }
+/* On the main map the line rides on top of the sheet, wherever the sheet rests. */
+.map-credit { position: absolute; left: 10px; bottom: 10px; }
+.map-full .map-credit { left: 14px; bottom: calc(var(--nav-total) + var(--sheet, 74px) + 8px); transition: bottom .52s cubic-bezier(.32, .72, 0, 1); }
+@media (min-width: 1024px) { .map-full .map-credit { bottom: 14px; } }
+.sheet-list { --sheet: calc((100dvh - var(--nav-total) - 10px) * .6); }
+.sheet-trail { --sheet: calc((100dvh - var(--nav-total) - 10px) * .7); }
+/* Red behind white text: the same shade as the buttons (4.5:1). */
+.bg-red { background-color: #cf4656; }

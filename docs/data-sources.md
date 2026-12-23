@@ -5,9 +5,9 @@
 | Route lines, names, marks (`osmc:symbol`), places on the way | OpenStreetMap | ODbL 1.0, "© OpenStreetMap contributors" | lines, lengths, order of marks, springs, peaks, camps, water |
 | Which walk is a route, its name, loop or linear, grade, division into segments | published descriptions by the trails' own bodies and hiking sites | facts only, no copied text | checked against the mapped line; listed per route in `data/compiled/checked.json` |
 | Heights | SRTM 30 m | public domain | climb, descent and the height graph |
-| Photos | Wikimedia Commons | CC BY / BY-SA / CC0 / PD; author and licence on `/credits` | routes, segments, the empty journal |
-| Vector map | OpenFreeMap (OpenMapTiles schema) | ODbL + OpenMapTiles attribution | the map |
-| Forecast and warnings | Israel Meteorological Service, public XML and RSS files | attributed on `/credits`; read by our server and cached, never by visitors directly | Naomi: weather and flood checks for the chosen day |
+| Photos | Wikimedia Commons | CC BY / BY-SA / CC0 / PD; author and licence on the photo itself (a tap), on the share image and on `/credits` | routes, segments, the empty journal |
+| Vector map | OpenFreeMap (OpenMapTiles schema) | ODbL + OpenMapTiles attribution, always readable in the corner of the map | the map |
+| Forecast and warnings | Israel Meteorological Service, public XML and RSS files | source and disclaimer beside the forecast and on `/credits`; read by our server and cached, never by visitors directly | Naomi: weather and flood checks for the chosen day |
 | Towns and their coordinates | npm `israel-geolocation` 1.0.1 (akivaschiff) | MIT | Naomi: where a drive starts |
 | Fallback tiles | tile.openstreetmap.org | OSMF tile policy | devices without WebGL2 |
 

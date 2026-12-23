@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Backpack, LogoMark } from "@/components/brand";
 import { durationStat } from "@/lib/geo";
 import { decodeSummary, heDate, type PublicSummary } from "@/lib/shareCard";
+import { MapCredit } from "@/components/Credit";
 
 function RouteSvg({ r }: { r: [number, number][][] }) {
   const all = r.flat();
@@ -46,6 +47,7 @@ export default function SharePage() {
             {s.r && s.r.length > 0 && (
               <div className="mt-6 rounded-[22px] bg-sand p-4">
                 <RouteSvg r={s.r} />
+                <MapCredit lineOnly className="flex justify-end" />
               </div>
             )}
             <dl className="mt-6 grid grid-cols-2 gap-5">

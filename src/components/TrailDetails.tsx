@@ -71,10 +71,53 @@ export default function TrailDetails({ trail, trails }: { trail: Trail; trails: 
         <h2 className={H2}>חשוב לדעת</h2>
         {trail.safety && <p className="mt-2 text-[16px] leading-relaxed text-ink">{trail.safety}</p>}
         <p className={trail.safety ? "mt-1.5 text-[14px] leading-relaxed text-mute" : "mt-2 text-[16px] leading-relaxed text-ink"}>לפני שיוצאים בודקים מזג אוויר, שטחי אש ושהמסלול פתוח.</p>
+        <Safety trail={trail} />
       </section>
 
       <Access trail={trail} loop={loop} />
       <Variants trail={trail} trails={trails} />
+    </>
+  );
+}
+
+const CALL: [string, string][] = [
+  ["100", "משטרה"],
+  ["101", "מד״א"],
+  ["102", "כיבוי"],
+  ["*3639", "רשות הטבע"],
+];
+
+/** Who to call, and the official pages to check on the morning of the walk. */
+function Safety({ trail }: { trail: Trail }) {
+  const out = "inline-flex min-h-[44px] items-center underline decoration-slate/30 underline-offset-4";
+  return (
+    <>
+      <ul className="mt-3 grid grid-cols-4 overflow-hidden rounded-[22px] bg-white" aria-label="מספרי חירום">
+        {CALL.map(([n, l]) => (
+          <li key={n} className="border-s border-rule first:border-0">
+            <a href={`tel:${n}`} className="grid min-h-[64px] place-content-center text-center active:bg-slate/5">
+              <span dir="ltr" className="num text-[1.15rem] leading-none text-slate">
+                {n}
+              </span>
+              <span className="mt-1.5 whitespace-nowrap text-[12px] text-mute max-[359px]:text-[11px]">{l}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-1 flex flex-wrap gap-x-4 text-[14px] font-semibold text-slate">
+        <a className={out} href="https://ims.gov.il/he/IMSWarnings" target="_blank" rel="noreferrer">
+          אזהרות מזג אוויר
+        </a>
+        <a className={out} href="https://www.parks.org.il/" target="_blank" rel="noreferrer">
+          רשות הטבע
+        </a>
+        <a className={out} href="https://www.kkl.org.il/recreation-and-tours/messages/" target="_blank" rel="noreferrer">
+          הודעות קק״ל
+        </a>
+        <Link className={out} href={`/contact?trail=${encodeURIComponent(trail.id)}`}>
+          מצאתם טעות?
+        </Link>
+      </p>
     </>
   );
 }

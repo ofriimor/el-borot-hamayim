@@ -4,6 +4,7 @@ import { formatKm } from "@/lib/geo";
 import { usePhotoTone } from "@/lib/photoTone";
 import { distanceFact, durationText, gainFact, splitFact } from "@/lib/trailFacts";
 import type { Trail } from "@/lib/types";
+import { PhotoCredit } from "./Credit";
 import { RouteGlyph, TrailArt } from "./bits";
 
 /** Full-bleed photo that melts into the page in the photo's own tone; the title sits on the melt. */
@@ -58,6 +59,7 @@ export function TrailHero({ trail, onBack, children }: { trail: Trail; onBack: (
             )}
           </button>
         </div>
+        <PhotoCredit photos={[trail.photo]} className="absolute bottom-3 left-4 z-[3] lg:left-8" />
         <div className="absolute inset-x-0 bottom-0 z-[1] mx-auto max-w-3xl px-5 pb-10 lg:max-w-6xl lg:px-8">{children}</div>
         </div>
       </div>

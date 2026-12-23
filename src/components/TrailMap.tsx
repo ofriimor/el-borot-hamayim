@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { hasWebGL2, lineFeatures, pointFeatures, SELECTED_COLOUR, STATUS_COLOUR } from "@/lib/mapFeatures";
 import { onScrub } from "@/lib/scrub";
+import { MapCredit } from "./Credit";
 import type { BBox, Trail } from "@/lib/types";
 import { pointAt, routeOf } from "@/lib/walk";
 
@@ -387,6 +388,7 @@ function VectorMap({
     <div className={className || "relative"}>
       {/* hidden until our style and the trails are on it, then a soft fade — no flash of a stock map */}
       <div ref={ref} style={{ position: "absolute", inset: 0, background: "#F4F2EA", opacity: ready ? 1 : 0, transition: "opacity .45s ease" }} role="application" aria-label="מפת שבילים" />
+      {ready && <MapCredit className="map-credit" />}
       {showControls && ready && (
         <div className="absolute left-3 flex flex-col items-start gap-2" style={{ top: "var(--map-controls-top, 0.75rem)" }}>
           {locMsg && (

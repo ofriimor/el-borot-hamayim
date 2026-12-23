@@ -39,6 +39,12 @@ export function useGeoVersion(): number {
   );
 }
 
+/** On a first visit the line arrives before the service worker is in charge, so ask it to keep this one too. */
+function keepOffline(id: string) {
+  if (!("serviceWorker" in navigator) || navigator.serviceWorker.controller) return;
+  navigator.serviceWorker.ready.then((r) => r.active?.postMessage({ keep: [`${location.origin}/data/geo/${encodeURIComponent(id)}.json`] })).catch(() => {});
+}
+
 export function loadGeometry(rawId: string | number): Promise<Geo | null> {
   const id = String(rawId);
   const hit = cache.get(id);
@@ -50,6 +56,7 @@ export function loadGeometry(rawId: string | number): Promise<Geo | null> {
       .then((g) => {
         if (!g?.lines?.length) return null;
         cache.set(id, g);
+        keepOffline(id);
         version++;
         listeners.forEach((l) => l());
         return g;

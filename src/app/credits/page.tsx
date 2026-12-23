@@ -2,9 +2,10 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import { useTrailData } from "@/lib/data";
+import { readCredit } from "@/lib/licence";
 import type { Photo } from "@/lib/types";
 
-/** Every credit in one place, so photos and the map can stay clean everywhere else. */
+/** Every credit in full. The map and the photos carry a small one of their own (src/components/Credit.tsx). */
 export default function CreditsPage() {
   const { data } = useTrailData();
   const photos = useMemo(() => {
@@ -31,7 +32,15 @@ export default function CreditsPage() {
           <a className="link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
             תורמי OpenStreetMap
           </a>{" "}
-          (ODbL). רקע המפה:{" "}
+          (
+          <a className="link" href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">
+            ODbL
+          </a>
+          ).{" "}
+          <a className="link" href="https://github.com/ofriimor/el-borot-hamayim/tree/main/data" target="_blank" rel="noreferrer">
+            הנתונים המעובדים
+          </a>{" "}
+          פתוחים לכולם באותו רישיון. רקע המפה:{" "}
           <a className="link" href="https://openfreemap.org" target="_blank" rel="noreferrer">
             OpenFreeMap
           </a>{" "}
@@ -43,24 +52,41 @@ export default function CreditsPage() {
           <a className="link" href="https://ims.gov.il/he" target="_blank" rel="noreferrer">
             השירות המטאורולוגי הישראלי
           </a>
-          . רשימת היישובים: israel-geolocation, ברישיון MIT.
+          . השמ״ט אינו אחראי למידע ואינו צד לפרסומו. הגבהים: SRTM, נחלת הכלל. רשימת היישובים: israel-geolocation, ברישיון MIT.
         </p>
       </section>
 
       <section className="mt-4 card p-5">
         <h2 className="text-[1.1rem] text-slate">צילומים</h2>
-        <p className="mt-1 text-[13.5px] text-mute">כל התמונות מ־Wikimedia Commons, ברישיונות פתוחים. הספרות בגופן: Montserrat, ברישיון SIL OFL. האיורים של נעמי שמר לפי צילום מהארכיון שלה, הספרייה הלאומית.</p>
+        <p className="mt-1 text-[13.5px] text-mute">כל התמונות מ־Wikimedia Commons, ברישיונות פתוחים. הן נחתכו והוקטנו כדי להתאים למסך. הספרות בגופן: Montserrat, ברישיון SIL OFL. האיורים של נעמי שמר לפי צילום מהארכיון שלה, הספרייה הלאומית.</p>
         <ul className="mt-3 divide-y divide-rule">
           {photos.map(({ photo, name }) => (
             <li key={photo.url} className="py-2.5 text-[13.5px]">
               <div className="font-semibold text-slate">{name}</div>
-              <a className="text-mute underline-offset-2 hover:underline" dir="ltr" href={photo.page ?? photo.url} target="_blank" rel="noreferrer">
-                {photo.credit}
-              </a>
+              <PhotoLine photo={photo} />
             </li>
           ))}
         </ul>
       </section>
     </div>
+  );
+}
+
+function PhotoLine({ photo }: { photo: Photo }) {
+  const c = readCredit(photo.credit);
+  return (
+    <p dir="ltr" className="text-right text-mute">
+      <a className="underline-offset-2 hover:underline" href={photo.page ?? photo.url} target="_blank" rel="noreferrer">
+        {c.author}
+      </a>
+      {c.licence && " · "}
+      {c.url ? (
+        <a className="underline underline-offset-2" href={c.url} target="_blank" rel="license noreferrer">
+          {c.licence}
+        </a>
+      ) : (
+        c.licence
+      )}
+    </p>
   );
 }

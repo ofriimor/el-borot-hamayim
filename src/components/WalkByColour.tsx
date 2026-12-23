@@ -4,6 +4,7 @@ import { formatKm } from "@/lib/geo";
 import { nameOf, UNMARKED_INK } from "@/lib/marks";
 import { bearing, climbLeft, clock, heightAt, latestStart, locate, minutesLeft, nowAt, pointAt, say, sunset, windName, type Route, type Step } from "@/lib/walk";
 import type { Trail } from "@/lib/types";
+import { MapCredit } from "./Credit";
 import CompletionSheet from "./CompletionSheet";
 import { MarkTile, BlazeTile } from "./TrailMarkingFlow";
 
@@ -243,7 +244,7 @@ export default function WalkByColour({ trail, parent, trails, route, completed, 
       </header>
 
       {/* the coloured stripe */}
-      <section className="relative shrink-0 overflow-hidden" style={{ height: "clamp(190px, 33dvh, 330px)", color: midInk }} aria-live="polite">
+      <section className="relative h-[clamp(190px,33dvh,330px)] shrink-0 overflow-hidden [@media(max-height:700px)]:h-[clamp(128px,20dvh,190px)]" style={{ color: midInk }} aria-live="polite">
         <Paint colour={mid} />
         {next && !lost && (
           <div aria-hidden="true" className="absolute inset-y-0 left-0 w-[58%]" style={{ background: stripes(next)[1], transform: `translateX(${-100 + creep * 62}%)`, clipPath: "polygon(0 0, 82% 0, 100% 50%, 82% 100%, 0 100%)", transition: on ? "transform 1s linear" : undefined }} />
@@ -293,7 +294,10 @@ export default function WalkByColour({ trail, parent, trails, route, completed, 
             )}
           </div>
 
-          <RouteMap route={route} d={d} dir={dir} me={on ? me : null} near={on} className="my-3 min-h-0 flex-1" />
+          <div className="relative my-3 flex min-h-0 flex-1 flex-col">
+            <RouteMap route={route} d={d} dir={dir} me={on ? me : null} near={on} className="min-h-0 flex-1" />
+            <MapCredit lineOnly className="absolute bottom-0 left-0" />
+          </div>
 
           <Ribbon
             route={route}
@@ -325,6 +329,19 @@ export default function WalkByColour({ trail, parent, trails, route, completed, 
               <>
                 השקיעה היום ב־<b className="num text-slate">{clock(dusk)}</b>. יוצאים עד <b className="num text-slate">{clock(out)}</b> ומסיימים באור.
               </>
+            )}
+          </p>
+
+          <p className="mt-1.5 text-balance text-center text-[12.5px] leading-snug text-mute">
+            {lost ? (
+              <>
+                חירום:{" "}
+                <a className="font-bold text-slate underline underline-offset-4" href="tel:100">
+                  100
+                </a>
+              </>
+            ) : (
+              "הקו הוא עזר בלבד. בשטח קובעים הסימון והשילוט."
             )}
           </p>
 

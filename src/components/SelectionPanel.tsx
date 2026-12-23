@@ -16,6 +16,7 @@ import TrailDetails from "./TrailDetails";
 import { HeartButton } from "./Heart";
 import { Backpack } from "./brand";
 import CompletionSheet from "./CompletionSheet";
+import { PhotoCredit } from "@/components/Credit";
 
 /** Selected route on the map: the photo melts into the sheet, the numbers that matter, one action —
  *  and the full details right below, revealed by pulling the sheet up (no "details" button). */
@@ -68,7 +69,8 @@ export default function SelectionPanel({
             <path d="M6 6l12 12M18 6 6 18" />
           </svg>
         </button>
-        {done && <span className="absolute top-3 right-3 z-[1] rounded-full bg-olive px-3 py-1 text-[12px] font-semibold text-white shadow">הושלם</span>}
+        <PhotoCredit photos={[photoTrail.photo]} className="absolute left-4 top-[58px] z-[2]" />
+        {done && <span className="absolute top-3 right-3 z-[1] rounded-full bg-cream px-3 py-1 text-[12px] font-bold text-olive-ink shadow">הושלם</span>}
 
         <div className="settle relative px-4 pt-[min(48vw,250px)] pb-5 text-white">
           {seg && !single && (

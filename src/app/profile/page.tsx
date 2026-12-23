@@ -131,23 +131,31 @@ export default function ProfilePage() {
           </p>
           <p className="mt-2">ואז כפול רמת הקושי: קל ×1, בינוני ×1.15, קשה ×1.35, למיטיבי לכת ×1.55. מוצ׳ילות ניתנות רק בפעם הראשונה שמסמנים מסלול.</p>
           <p className="mt-4 text-[13px] text-mute">
-            נתוני המסלולים מ־OpenStreetMap, הגבהים ממודל גובה לווייני.{" "}
-            <Link href="/credits" className="underline underline-offset-4">
-              מקורות ותודות
-            </Link>
-            {" · "}
-            <Link href="/privacy" className="underline underline-offset-4">
-              מה אנחנו שומרים
-            </Link>
+            נתוני המסלולים מ־OpenStreetMap, הגבהים ממודל גובה לווייני.
           </p>
         </div>
       </details>
+      <nav aria-label="מידע על האתר" className="mt-4 flex flex-wrap justify-center gap-x-4 text-[13px] text-mute">
+        {ABOUT.map(([href, l]) => (
+          <Link key={href} href={href} className="inline-flex min-h-[44px] items-center">
+            {l}
+          </Link>
+        ))}
+      </nav>
       </div>
       </div>
 
     </div>
   );
 }
+
+const ABOUT: [string, string][] = [
+  ["/terms", "תנאי שימוש"],
+  ["/privacy", "פרטיות"],
+  ["/accessibility", "נגישות"],
+  ["/credits", "קרדיטים"],
+  ["/contact", "יצירת קשר"],
+];
 
 function Pill({ v, l }: { v: string; l: string }) {
   return (
