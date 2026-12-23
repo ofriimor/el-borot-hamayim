@@ -33,7 +33,7 @@ To turn it on: Supabase → Authentication → Sign In / Providers → **Phone**
 Once it is on, new email accounts through the app are closed (the `signup` function refuses them). Existing accounts keep working through "נרשמתי עם אימייל" and can add a number under "הפרופיל והפרטיות שלי".
 
 ## Sign-in: email + password
-Registration asks for a name, an email and a password (8+ characters). The name goes to the profile through the `handle_new_user` trigger, which also gives every profile a handle for invitations.
+Registration asks for a name, an email and a password (8+ characters). The name goes to the profile through the `handle_new_user` trigger, which also gives every profile a random handle. The handle is only the token inside the invite link; the app never shows it or asks for it.
 
 **Sign-up goes through the edge function `supabase/functions/signup`.** Supabase's built-in mailer only delivers to members of the project's team, so nobody else could confirm an address and enter. The function creates an account that works right away, never touches an existing account, and is limited to 8 sign-ups an hour per (hashed) IP and 300 a day.
 
@@ -53,8 +53,8 @@ For real users, set a custom SMTP sender under Authentication → Emails → SMT
 **The emails themselves** are in `docs/email/`, one file per Supabase template, with the subjects in `subjects.json`. They are written by `node scripts/emails.mjs` from one layout. Paste each into Authentication → Emails → Templates, or send them through the Management API (`PATCH /v1/projects/<ref>/config/auth`, fields `mailer_templates_<name>_content` and `mailer_subjects_<name>`). The "powered by Supabase" line and the "Supabase Auth" sender name belong to the built-in mailer and go away only with a custom SMTP sender.
 
 ## Privacy model
-- `friends` (default): accepted friends and people in your rooms. `private`: only you. `public`: anyone signed in who has your link.
-- Room members always see each other's names in the member list only if their profile visibility allows it; otherwise they appear as "פרופיל פרטי".
+- `friends` (default): accepted friends. `private`: only you. `public`: anyone signed in who has your link.
+- The app has no rooms since 0.16.0. The `rooms` and `room_members` tables and `join_room` are still in the database, unused and empty.
 - Friends see totals only: backpacks, km, routes, regions and medals.
 - **Journal backup** (`journals`, `src/lib/sync.ts`): when signed in, a copy of the journal is kept in a row only its owner can read. Photos and GPS tracks stay on the device.
 - Shared hikes carry title, segment line, date, km and backpacks — no map, no track, no location.

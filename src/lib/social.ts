@@ -1,6 +1,6 @@
 "use client";
 /**
- * Social layer: sign-in, profile, friends and shared rooms on Supabase.
+ * Social layer: sign-in, profile and friends on Supabase.
  * Stored: a profile, aggregate stats (backpacks, trails, km, regions, achievements), activities the
  * user explicitly shares, and a private backup of the journal that only its owner can read
  * (src/lib/sync.ts). Photos and GPS tracks never leave the device.
@@ -44,6 +44,7 @@ export interface Profile {
   id: string;
   display_name: string;
   avatar_url: string | null;
+  /** The secret part of the invite link, given to every account when it opens. Never shown or typed. */
   handle: string | null;
   visibility: Visibility;
   show_activities: boolean;
@@ -317,7 +318,7 @@ export const REQUEST_TEXT: Record<RequestResult, string> = {
   accepted: "אתם מוצ׳ילרים!",
   exists: "כבר יש ביניכם בקשה, או שאתם כבר מוצ׳ילרים.",
   self: "זה הקישור שלכם. שלחו אותו למוצ׳ילרים שלכם.",
-  "not-found": "לא מצאנו מישהו עם הכינוי הזה.",
+  "not-found": "הקישור הזה כבר לא פעיל. בקשו קישור חדש.",
 };
 export async function requestFriend(handle: string): Promise<RequestResult> {
   const { data, error } = await sb()!.rpc("request_friend", { h: handle.trim() });
@@ -331,61 +332,6 @@ export async function acceptFriend(friendshipId: string) {
 export async function removeFriend(friendshipId: string) {
   const { error } = await sb()!.from("friendships").delete().eq("id", friendshipId);
   if (error) throw error;
-}
-
-// ---------- rooms ----------
-export interface Room {
-  id: string;
-  name: string;
-  code: string;
-  owner: string;
-}
-export interface RoomMember {
-  user_id: string;
-  profile: Profile | null; // null when that member's profile is private
-  stats: Stats | null;
-}
-export async function myRooms(): Promise<Room[]> {
-  const { data, error } = await sb()!.from("rooms").select("*").order("created_at");
-  if (error) throw error;
-  return (data as Room[]) ?? [];
-}
-export async function createRoom(name: string): Promise<Room> {
-  const { data, error } = await sb()!.from("rooms").insert({ name: name.trim().slice(0, 60) }).select().single();
-  if (error) throw error;
-  return data as Room;
-}
-export async function joinRoom(code: string): Promise<string> {
-  const { data, error } = await sb()!.rpc("join_room", { c: code });
-  if (error) throw error;
-  return data as string;
-}
-export async function leaveRoom(roomId: string) {
-  const { error } = await sb()!.from("room_members").delete().eq("room_id", roomId).eq("user_id", session.user!.id);
-  if (error) throw error;
-}
-export async function deleteRoom(roomId: string) {
-  const { error } = await sb()!.from("rooms").delete().eq("id", roomId);
-  if (error) throw error;
-}
-export async function roomDetails(roomId: string): Promise<{ room: Room; members: RoomMember[]; activities: (SharedActivity & { who: string })[] } | null> {
-  const c = sb()!;
-  const { data: room } = await c.from("rooms").select("*").eq("id", roomId).maybeSingle();
-  if (!room) return null;
-  const { data: mem } = await c.from("room_members").select("user_id").eq("room_id", roomId);
-  const ids = (mem ?? []).map((m) => m.user_id as string);
-  const [{ data: profiles }, { data: stats }, { data: acts }] = await Promise.all([
-    c.from("profiles").select("*").in("id", ids),
-    c.from("profile_stats").select("*").in("user_id", ids),
-    c.from("shared_activities").select("*").in("user_id", ids).order("date", { ascending: false }).limit(20),
-  ]);
-  const P = new Map((profiles as Profile[] | null)?.map((p) => [p.id, p]) ?? []);
-  const S = new Map((stats as Stats[] | null)?.map((s) => [s.user_id, s]) ?? []);
-  return {
-    room: room as Room,
-    members: ids.map((id) => ({ user_id: id, profile: P.get(id) ?? null, stats: S.get(id) ?? null })),
-    activities: ((acts as SharedActivity[] | null) ?? []).map((a) => ({ ...a, who: P.get(a.user_id)?.display_name || "מוצ׳ילר/ית" })),
-  };
 }
 
 export function useAsync<T>(fn: () => Promise<T>, deps: unknown[]) {
