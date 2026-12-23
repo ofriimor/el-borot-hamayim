@@ -14,10 +14,7 @@ import { formatKm } from "@/lib/geo";
 import {
   acceptFriend,
   authMethods,
-  createRoom,
   friendCards,
-  joinRoom,
-  myRooms,
   removeFriend,
   requestFriend,
   REQUEST_TEXT,
@@ -81,9 +78,8 @@ function SignedIn() {
   const friends = useAsync(friendCards, []);
   const [notice, setNotice] = useState<string | null>(null);
 
-  // Invitation links: /social?add=<handle> · /social?join=<CODE>. Handled once, then dropped from the address.
-  const add = sp.get("add"),
-    join = sp.get("join");
+  // Invitation links: /social?add=<token>. Handled once, then dropped from the address.
+  const add = sp.get("add");
   useEffect(() => {
     if (add) {
       requestFriend(add)
@@ -91,12 +87,8 @@ function SignedIn() {
         .catch(() => setNotice("הבקשה לא נשלחה. בדקו את החיבור ונסו שוב."))
         .finally(() => router.replace("/social"));
     }
-    if (join)
-      joinRoom(join)
-        .then((id) => router.replace(`/social/room/${id}`))
-        .catch(() => setNotice("לא מצאנו חדר עם הקוד הזה."));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [add, join]);
+  }, [add]);
 
   return (
     <div className="mt-5 grid gap-9">
@@ -110,7 +102,6 @@ function SignedIn() {
         )}
       </div>
       <Friends q={friends} onNotice={setNotice} />
-      <Rooms />
       {s.profile && <Settings key={s.profile.id} />}
     </div>
   );
@@ -160,7 +151,6 @@ function Me() {
 }
 
 function Friends({ q, onNotice }: { q: { data: FriendCard[] | null; error: string | null; loading: boolean; reload: () => void }; onNotice: (m: string) => void }) {
-  const [handle, setHandle] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
   const list = q.data ?? [];
   const incoming = list.filter((f) => f.status === "pending" && f.incoming);
@@ -239,29 +229,12 @@ function Friends({ q, onNotice }: { q: { data: FriendCard[] | null; error: strin
         ))}
       </ul>
       {!q.loading && !q.error && !list.length && <p className="text-[15.5px] leading-relaxed text-mute">שלחו קישור הזמנה. מי שיפתח אותו יופיע כאן עם המוצ׳ילות שלו.</p>}
-      <form
-        className="mt-3 flex gap-2"
-        onSubmit={async (e) => {
-          e.preventDefault();
-          if (!handle.trim()) return;
-          setBusy("add");
-          onNotice(await requestFriend(handle).then((r) => REQUEST_TEXT[r]).catch(() => "הבקשה לא נשלחה. בדקו את החיבור ונסו שוב."));
-          setBusy(null);
-          setHandle("");
-          q.reload();
-        }}
-      >
-        <input aria-label="כינוי של מוצ׳ילר/ית" className="field flex-1" dir={handle ? "ltr" : "rtl"} autoCapitalize="none" autoCorrect="off" placeholder="או לפי כינוי" value={handle} onChange={(e) => setHandle(e.target.value)} />
-        <button className="btn btn-dark shrink-0" disabled={busy === "add"}>
-          הוספה
-        </button>
-      </form>
     </section>
   );
 }
 
 const VIS: { v: Visibility; l: string; d: string }[] = [
-  { v: "friends", l: "מוצ׳ילרים", d: "המוצ׳ילרים שלכם ומי שאיתכם בחדר" },
+  { v: "friends", l: "מוצ׳ילרים", d: "רק מי שאישרתם" },
   { v: "public", l: "כולם", d: "כל מי שמחובר ויש לו קישור" },
   { v: "private", l: "רק אני", d: "אף אחד לא רואה" },
 ];
@@ -299,7 +272,6 @@ function Closed() {
 function Settings() {
   const { profile, user } = useSession();
   const [name, setName] = useState(profile?.display_name ?? "");
-  const [handle, setHandle] = useState(profile?.handle ?? "");
   const [vis, setVis] = useState<Visibility>(profile?.visibility ?? "friends");
   const [acts, setActs] = useState(profile?.show_activities ?? true);
   useEffect(() => setVis(profile?.visibility ?? "friends"), [profile?.visibility]);
@@ -308,13 +280,12 @@ function Settings() {
   async function save() {
     setMsg(null);
     if (!name.trim()) return setMsg("צריך שם, כדי שהמוצ׳ילרים יזהו אתכם.");
-    if (handle.length < 3) return setMsg("הכינוי צריך לפחות 3 תווים.");
     setBusy(true);
     try {
-      await saveProfile({ display_name: name.trim(), handle, visibility: vis, show_activities: acts });
+      await saveProfile({ display_name: name.trim(), visibility: vis, show_activities: acts });
       setMsg("נשמר");
-    } catch (e) {
-      setMsg((e as { code?: string }).code === "23505" ? "הכינוי תפוס. נסו אחר." : "השמירה נכשלה. נסו שוב.");
+    } catch {
+      setMsg("השמירה נכשלה. נסו שוב.");
     } finally {
       setBusy(false);
     }
@@ -333,12 +304,6 @@ function Settings() {
             שם
           </label>
           <input id="dn" className="field !bg-white" maxLength={40} value={name} onChange={(e) => setName(e.target.value)} />
-        </div>
-        <div>
-          <label className="label" htmlFor="hd">
-            כינוי באנגלית
-          </label>
-          <input id="hd" className="field !bg-white text-start" dir="ltr" autoCapitalize="none" autoCorrect="off" maxLength={24} value={handle} onChange={(e) => setHandle(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))} />
         </div>
         <fieldset>
           <legend className="label">מי רואה את הדרכון שלי</legend>
@@ -449,7 +414,7 @@ function DeleteRow() {
   return (
     <div className="rounded-2xl bg-blush p-4" role="alertdialog" aria-label="אישור מחיקת החשבון">
       <p className="text-[15px] font-semibold text-slate">למחוק את החשבון?</p>
-      <p className="mt-1 text-[14px] leading-snug text-ink">הפרופיל, המוצ׳ילרים, החדרים והגיבוי יימחקו לתמיד. היומן שבמכשיר הזה יישאר.</p>
+      <p className="mt-1 text-[14px] leading-snug text-ink">הפרופיל, המוצ׳ילרים והגיבוי יימחקו לתמיד. היומן שבמכשיר הזה יישאר.</p>
       {err && (
         <p className="mt-2 text-[14px] font-semibold text-danger" role="alert">
           המחיקה נכשלה. נסו שוב.
@@ -487,74 +452,5 @@ function PhoneRow() {
     <button className="btn min-h-[50px] bg-white text-slate" onClick={() => setOpen(true)}>
       כניסה גם עם מספר טלפון
     </button>
-  );
-}
-
-function Rooms() {
-  const q = useAsync(myRooms, []);
-  const router = useRouter();
-  const [name, setName] = useState("");
-  const [code, setCode] = useState("");
-  const [err, setErr] = useState<string | null>(null);
-  return (
-    <section aria-labelledby="rm-h">
-      <h2 id="rm-h" className="text-[1.5rem] text-slate">
-        חדרים
-      </h2>
-      <p className="mt-1 text-[14.5px] text-mute">קבוצה אחת, וכולם רואים את ההתקדמות של כולם.</p>
-      <ul className="mt-3 grid gap-2">
-        {(q.data ?? []).map((r) => (
-          <li key={r.id}>
-            <Link href={`/social/room/${r.id}`} className="card flex items-center gap-3 px-4 min-h-[64px] text-slate">
-              <Backpack size={30} tone="water" />
-              <span className="flex-1 font-display text-[1.1rem]">{r.name}</span>
-              <span className="num text-[13px] text-mute" dir="ltr">
-                {r.code}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-3 grid gap-2 sm:grid-cols-2">
-        <form
-          className="flex gap-2"
-          onSubmit={async (e) => {
-            e.preventDefault();
-            if (!name.trim()) return;
-            try {
-              const r = await createRoom(name);
-              router.push(`/social/room/${r.id}`);
-            } catch {
-              setErr("יצירת החדר נכשלה.");
-            }
-          }}
-        >
-          <label className="sr-only" htmlFor="rn">
-            שם החדר
-          </label>
-          <input id="rn" className="field flex-1" placeholder="שם לחדר חדש" maxLength={60} value={name} onChange={(e) => setName(e.target.value)} />
-          <button className="btn btn-dark shrink-0">יצירה</button>
-        </form>
-        <form
-          className="flex gap-2"
-          onSubmit={async (e) => {
-            e.preventDefault();
-            try {
-              const id = await joinRoom(code);
-              router.push(`/social/room/${id}`);
-            } catch {
-              setErr("לא מצאנו חדר עם הקוד הזה.");
-            }
-          }}
-        >
-          <label className="sr-only" htmlFor="rc">
-            קוד חדר
-          </label>
-          <input id="rc" className="field flex-1 text-start" dir="ltr" placeholder="קוד חדר" maxLength={8} value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} />
-          <button className="btn btn-olive shrink-0">הצטרפות</button>
-        </form>
-      </div>
-      {err && <p className="mt-2 text-[14px] text-danger">{err}</p>}
-    </section>
   );
 }

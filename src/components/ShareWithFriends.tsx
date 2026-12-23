@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { isShared, shareActivity, socialConfigured, unshareActivity, useSession, type SharedActivity } from "@/lib/social";
 
-/** Opt-in: publish this one hike (title, distance, date, backpacks — no map, no track) to friends and rooms. */
+/** Opt-in: publish this one hike (title, distance, date, backpacks — no map, no track) to friends. */
 export default function ShareWithFriends({ a }: { a: Omit<SharedActivity, "id" | "user_id"> }) {
   const s = useSession();
   const [on, setOn] = useState<boolean | null>(null);
@@ -18,13 +18,13 @@ export default function ShareWithFriends({ a }: { a: Omit<SharedActivity, "id" |
         <Link href="/social" className="link">
           התחברו
         </Link>{" "}
-        כדי לשתף טיולים עם מוצ׳ילרים וחדרים.
+        כדי לשתף טיולים עם המוצ׳ילרים שלכם.
       </p>
     );
   return (
     <div className="flex items-center gap-3 rounded-[18px] bg-white px-4 py-3 shadow-[inset_0_0_0_1px_rgba(41,62,67,.07)]">
       <div className="min-w-0 flex-1">
-        <div className="font-bold text-slate text-[15px]">שיתוף עם מוצ׳ילרים וחדרים</div>
+        <div className="font-bold text-slate text-[15px]">שיתוף עם המוצ׳ילרים</div>
         <div className="text-[12.5px] text-mute">{s.profile?.show_activities ? "שם, מרחק, תאריך ומוצ׳ילות — בלי מפה." : "יוצג רק אם תפעילו ״להציג טיולים ששיתפתי״ בפרופיל."}</div>
       </div>
       <button

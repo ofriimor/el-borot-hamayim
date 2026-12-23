@@ -28,6 +28,6 @@
 - Full design: `docs/naomi.md`.
 
 ## Social
-- Supabase project `el-borot-hamayim-db` (separate from other apps). Tables: `profiles`, `profile_stats`, `shared_activities`, `friendships`, `rooms`, `room_members`; RLS on all; relationship helpers in a non-exposed `private` schema; RPCs `find_by_handle`, `friend_cards`, `join_room`.
+- Supabase project `el-borot-hamayim-db` (separate from other apps). Tables: `profiles`, `profile_stats`, `shared_activities`, `friendships`, `rooms`, `room_members` (the last two are unused since 0.16.0); RLS on all; relationship helpers in a non-exposed `private` schema; RPCs `request_friend`, `friend_cards`, `join_room`.
 - Stored: the profile, aggregate stats, explicitly shared hikes, and a private journal backup only its owner can read (`src/lib/sync.ts`: newest edit wins, deletions are kept as tombstones). Photos and GPS tracks never leave the device. Profiles are visible to friends by default.
 - See `docs/social-setup.md`.
