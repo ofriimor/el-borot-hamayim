@@ -68,12 +68,17 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     <>
       <div className="min-h-dvh overflow-x-clip">
         {/* Desktop: a slim top bar */}
-        <header className="hidden lg:flex fixed top-0 inset-x-0 z-nav items-center justify-between px-8 h-16 nav-surface-top">
-          <Link href="/" aria-label="אל בורות המים" className="flex items-center gap-2.5">
+        <header className="hidden lg:block fixed top-0 inset-x-0 z-nav h-16 nav-surface-top">
+          <div className="mx-auto grid h-full max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-6 px-8">
+          <Link href="/" aria-label="אל בורות המים" className="flex items-center gap-2.5 justify-self-start">
             <LogoMark size={36} />
             <span className="font-display text-[1.2rem] text-slate">אל בורות המים</span>
           </Link>
           <NavTabs path={path} />
+          <Link href="/match" aria-current={path === "/match" ? "page" : undefined} className="flex min-h-[44px] items-center justify-self-end rounded-full bg-slate px-5 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#1d3033]">
+            שאלו את Nomi
+          </Link>
+          </div>
         </header>
 
         {/* Every scrolling screen clears the bottom bar so its last item stays reachable; the map docks to it itself. */}

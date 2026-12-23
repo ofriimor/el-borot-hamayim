@@ -65,3 +65,6 @@ For real users, set a custom SMTP sender under Authentication → Emails → SMT
 - `next.config.ts` sends a Content Security Policy (only the hosts the app uses), and blocks framing, MIME sniffing, camera and microphone.
 
 Authorization was tested with three simulated users in a rolled-back transaction: strangers see no rooms, members, profiles or friendships; a requester cannot accept their own request; nobody can edit another profile or insert themselves into a room except with its code.
+
+## Nomi (Gemini)
+Supabase → Edge Functions → Secrets → add `GEMINI_API_KEY`. Nomi's free conversation and voice switch on by themselves; no release is needed. Without the key typed requests are understood by a local parser and the microphone is hidden. `GEMINI_MODEL` optionally picks another model. Limits (40 requests an hour per address, 1,000 a day in total) are at the top of `supabase/functions/guide/index.ts`.

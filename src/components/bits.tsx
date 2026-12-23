@@ -72,7 +72,7 @@ export function LoadFailed({ retry }: { retry: () => void }) {
 
 export function PageHeader({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: React.ReactNode }) {
   return (
-    <header className="px-5 lg:px-0 pt-[calc(var(--safe-top)+1.75rem)] lg:pt-28 pb-5">
+    <header className="px-5 lg:px-0 pt-[calc(var(--safe-top)+1.75rem)] lg:pt-8 pb-5">
       {eyebrow && <div className="eyebrow mb-1">{eyebrow}</div>}
       <div className="flex items-end justify-between gap-4">
         <h1 className="text-[2.4rem] leading-none text-slate">{title}</h1>

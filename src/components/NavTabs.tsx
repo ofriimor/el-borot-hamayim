@@ -6,7 +6,7 @@ import { useSoftNav } from "@/lib/openTrail";
 
 export const NAV = [
   { href: "/", label: "המפה", match: (p: string) => p === "/" },
-  { href: "/trails", label: "השבילים", match: (p: string) => p.startsWith("/trails") },
+  { href: "/trails", label: "השבילים", match: (p: string) => p.startsWith("/trails") || p.startsWith("/match") },
   { href: "/journal", label: "היומן", match: (p: string) => p.startsWith("/journal") },
   { href: "/profile", label: "הדרכון", match: (p: string) => p.startsWith("/profile") || p.startsWith("/social") || p.startsWith("/credits") || p.startsWith("/privacy") },
 ];
@@ -17,8 +17,11 @@ export const NAV = [
  * that only ever move and stretch, so its ends stay round and it never waits for the page that is loading.
  */
 export default function NavTabs({ path }: { path: string }) {
-  const route = Math.max(0, NAV.findIndex((n) => n.match(path)));
+  const known = NAV.findIndex((n) => n.match(path));
+  const route = Math.max(0, known);
   const [active, setActive] = useState(route);
+  // A page under no tab (an address that doesn't exist) lights none, until one is pressed.
+  const lit = known >= 0 || active !== 0;
   const go = useSoftNav();
   const list = useRef<HTMLUListElement>(null);
   const drop = useRef<HTMLLIElement>(null);
@@ -103,7 +106,7 @@ export default function NavTabs({ path }: { path: string }) {
   return (
     <ul
       ref={list}
-      className="relative grid h-full touch-none select-none grid-cols-4 lg:h-11 lg:w-[440px] lg:rounded-full lg:bg-slate/[.05]"
+      className="relative grid h-full touch-none select-none grid-cols-4 lg:h-[46px] lg:w-[460px] lg:rounded-full lg:bg-white/60 lg:shadow-[inset_0_0_0_1px_rgba(37,60,64,.07)]"
       onPointerDown={(e) => {
         if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         const i = under(e.clientX);
@@ -136,7 +139,7 @@ export default function NavTabs({ path }: { path: string }) {
         moveTo(route);
       }}
     >
-      <li ref={drop} aria-hidden="true" className="nav-drop">
+      <li ref={drop} aria-hidden="true" className={`nav-drop ${lit ? "" : "opacity-0"}`}>
         <i className="nav-end" />
         <i className="nav-end" />
         <i className="nav-mid" />
@@ -146,13 +149,13 @@ export default function NavTabs({ path }: { path: string }) {
           <Link
             href={n.href}
             draggable={false}
-            aria-current={i === active ? "page" : undefined}
+            aria-current={lit && i === active ? "page" : undefined}
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
               e.preventDefault();
               open(i);
             }}
-            className={`nav-label flex h-full items-center justify-center text-[15px] font-semibold lg:text-[14px] ${i === active ? "text-white" : "text-slate/85 hover:text-slate"}`}
+            className={`nav-label flex h-full items-center justify-center text-[15px] font-semibold ${lit && i === active ? "text-white" : "text-slate/85 hover:text-slate"}`}
           >
             {n.label}
           </Link>

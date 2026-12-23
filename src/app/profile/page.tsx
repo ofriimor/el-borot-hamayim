@@ -46,7 +46,7 @@ export default function ProfilePage() {
       </header>
 
       <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-10">
-      <div className="min-w-0">
+      <div className="min-w-0 lg:col-start-1 lg:row-start-1">
       {/* What you've collected */}
       <section aria-label="סיכום" className="relative mt-5 overflow-hidden rounded-[32px] tile-deep p-5">
         <svg aria-hidden="true" viewBox="0 0 400 120" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-24 w-full">
@@ -73,7 +73,7 @@ export default function ProfilePage() {
       <StampPage stamps={stamps} className="mt-9 min-w-0 lg:order-last lg:col-span-2 lg:mt-4" />
 
       {/* Achievements — always six pictures. Finishing them brings six new ones, with no word about how many there are */}
-      <section className="mt-8 min-w-0 lg:mt-5" aria-labelledby="ach-h">
+      <section className="mt-8 min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-5" aria-labelledby="ach-h">
         <div className="flex items-baseline justify-between">
           <h2 id="ach-h" className="text-[1.45rem] text-slate">
             הישגים
@@ -94,7 +94,7 @@ export default function ProfilePage() {
       </section>
 
       {/* Where you walk */}
-      <section className="mt-9 mb-4" aria-labelledby="where-h">
+      <section className="mt-9 mb-4 min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-2 lg:mt-8" aria-labelledby="where-h">
         <h2 id="where-h" className="text-[1.45rem] text-slate">
           איפה טיילתם
         </h2>
@@ -115,7 +115,7 @@ export default function ProfilePage() {
         </div>
       </section>
 
-      <div className="min-w-0">
+      <div className="min-w-0 lg:col-start-2 lg:row-start-3">
       <InstallRow />
 
       {/* How backpacks are counted — explained once, here, instead of on every route */}
