@@ -129,7 +129,7 @@ export default function ShareStudio({ data, photoIds, fileBase, trailPhoto }: { 
   );
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,340px)_1fr] lg:items-start">
+    <div className="grid gap-6 sm:grid-cols-[minmax(0,300px)_1fr] sm:items-start lg:grid-cols-1">
       <div ref={packRef} className="hidden" aria-hidden="true">
         <Backpack size={100} />
       </div>
@@ -140,7 +140,7 @@ export default function ShareStudio({ data, photoIds, fileBase, trailPhoto }: { 
         </div>
       </div>
       <div className="grid gap-5">
-        <div className="flex gap-2" role="radiogroup" aria-label="תבנית">
+        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="תבנית">
           {TEMPLATES.map((t) => (
             <button key={t.v} type="button" role="radio" className="chip min-h-[44px] px-5" aria-checked={o.template === t.v} onClick={() => setO((x) => ({ ...x, template: t.v }))}>
               {t.l}

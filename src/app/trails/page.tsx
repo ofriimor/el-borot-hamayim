@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import FilterBar from "@/components/FilterBar";
 import TrailCard from "@/components/TrailCard";
@@ -8,6 +9,7 @@ import { activeFilterCount, applyFilters, EMPTY_FILTERS, isDayRoute, loved, TABS
 import { heartsAvailable, useHearts } from "@/lib/hearts";
 import { REGION_ORDER } from "@/lib/regions";
 import { useAppState } from "@/lib/store";
+import { useWide } from "@/lib/useWide";
 
 const PAGE = 24;
 /** Where you were in the list, so coming back from a trail lands on the same card. */
@@ -42,12 +44,14 @@ export default function TrailsPage() {
         (tab === "long" ? (trailKm(b) ?? 0) - (trailKm(a) ?? 0) : Math.abs((trailKm(a) ?? 99) - 9) - Math.abs((trailKm(b) ?? 99) - 9)),
     );
   }, [trails, calm, tab, progress, mine]);
+  // A phone swipes through eight; a wide screen shows one row of four.
+  const wide = useWide();
   const at = Math.max(0, tabs.findIndex((t) => t.v === tab));
-  const featured = tab === "day" && !searching && !f.region && !f.difficulty && !f.dist && !f.type && !f.season ? list.filter((t) => t.photo).slice(0, 8) : [];
+  const featured = tab === "day" && !searching && !f.region && !f.difficulty && !f.dist && !f.type && !f.season ? list.filter((t) => t.photo).slice(0, wide ? 4 : 8) : [];
   const rest = featured.length ? list.filter((t) => !featured.includes(t)) : list;
 
   return (
-    <div className="mx-auto max-w-6xl 2xl:max-w-[96rem]">
+    <div className="mx-auto max-w-6xl">
       <header className="px-[var(--page-x)] lg:px-8 pt-[calc(var(--safe-top)+1.25rem)] lg:pt-8 pb-4 flex items-center justify-between gap-3">
         <h1 className="text-[2.3rem] leading-none text-slate">השבילים</h1>
         <BackpackCount points={progress.totalPoints} />
@@ -71,6 +75,20 @@ export default function TrailsPage() {
         </div>
       )}
 
+      {!searching && tab !== "loved" && (
+        <Link href="/match" className="mx-[var(--page-x)] mt-5 flex min-h-[72px] items-center gap-4 rounded-[26px] bg-cream px-5 py-4 lg:hidden">
+          <span className="min-w-0 flex-1">
+            <span className="font-display block text-[1.2rem] font-extrabold leading-tight text-slate">לא יודעים לאן?</span>
+            <span className="mt-0.5 block text-[14.5px] text-mute">Nomi תמצא מסלול שמתאים לכם</span>
+          </span>
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-slate text-white" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+          </span>
+        </Link>
+      )}
+
       {loading && (
         <ul className="px-[var(--page-x)] mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:px-8" aria-busy="true">
           {Array.from({ length: 3 }, (_, i) => (
@@ -85,7 +103,7 @@ export default function TrailsPage() {
           <h2 id="feat-h" className="px-[var(--page-x)] lg:px-8 text-[1.35rem] text-slate">
             מומלצים לטיול יום
           </h2>
-          <ul className="mt-3 flex gap-3 overflow-x-auto scroll-x px-[var(--page-x)] lg:px-8 pb-1 snap-x snap-mandatory scroll-px-[var(--page-x)]">
+          <ul className="mt-3 flex gap-3 overflow-x-auto scroll-x px-[var(--page-x)] pb-1 snap-x snap-mandatory scroll-px-[var(--page-x)] lg:grid lg:grid-cols-4 lg:gap-4 lg:overflow-visible lg:px-8">
             {featured.map((t) => (
               <TrailCard key={t.id} t={t} p={progress.byTrail.get(t.id)} completed={progress.completedSegments} featured />
             ))}
@@ -106,7 +124,7 @@ export default function TrailsPage() {
           ) : !list.length ? (
             <EmptyState title="לא נמצאו מסלולים" body="נסו מילה אחרת או נקו את הסינון." />
           ) : (
-            <ul className="mt-3 grid gap-x-4 gap-y-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+            <ul className="mt-3 grid gap-x-4 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
               {rest.slice(0, shown).map((t) => (
                 <TrailCard key={t.id} t={t} p={progress.byTrail.get(t.id)} completed={progress.completedSegments} />
               ))}
