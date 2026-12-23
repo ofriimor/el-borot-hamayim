@@ -10,6 +10,8 @@ export interface Place {
 /** Everything the guide knows about the hike someone wants. Only what they said is filled in. */
 export interface Wishes {
   place?: Place | null;
+  /** Where they want to hike, when it isn't where they set out from. */
+  near?: Place;
   /** How long they are ready to drive, in minutes; 0 means it doesn't matter. */
   driveMin?: number;
   regions?: Region[];
@@ -57,8 +59,8 @@ export type Ask = "place" | "drive" | "day" | "level" | "time" | "likes";
 
 export function nextAsk(w: Wishes, asked: Ask[]): Ask | null {
   const need: [Ask, boolean][] = [
-    ["place", !w.place && !w.regions?.length],
-    ["drive", !!w.place && w.driveMin == null && !w.regions?.length],
+    ["place", !w.place && !w.near && !w.regions?.length],
+    ["drive", !!w.place && w.driveMin == null && !w.near && !w.regions?.length],
     ["day", !w.day],
     ["level", !w.level && !w.kids],
     ["time", w.maxMin == null && w.minMin == null],

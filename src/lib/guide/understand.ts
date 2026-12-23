@@ -2,7 +2,7 @@
  * Reads a request in plain Hebrew without any service: used when the AI is off, unreachable or over its limit.
  * It fills in only what was clearly said; the rest is asked.
  */
-import { findPlace, placeIn, type PlaceRow } from "./places";
+import { findPlace, placeIn, townIn, type PlaceRow } from "./places";
 import { addDays, nextDay, type Ask, type Like, type Wishes } from "./wishes";
 import type { Region } from "../types";
 
@@ -25,7 +25,7 @@ const REGIONS: [RegExp, Region[]][] = [
   [word("ערבה|הרי אילת"), ["arava"]],
 ];
 const LIKES: [RegExp, Like][] = [
-  [/(^|\s)[בהולש]{0,2}(נוף|נופים|תצפית|תצפיות)/, "view"],
+  [/(^|\s)[בהולש]{0,2}(נוף|נופים|תצפית|תצפיות|יפה|רומנטי|מרשים)/, "view"],
   [/(^|\s)[בהולש]{0,2}(מים|מעיין|מעין|מעיינות|מפל|מפלים|בריכה|בריכות|להיכנס למים|לטבול|נחל זורם)/, "water"],
   [/(^|\s)[בהולש]{0,2}(יער|צל|מוצל|חורש|חורשה|עצים)/, "shade"],
   [/היסטורי|עתיקות|ארכיאולוג|חורבות|מבצר/, "history"],
@@ -56,10 +56,15 @@ export function understand(text: string, places: PlaceRow[], today: string, ask:
   const s = ` ${text.replace(/\s+/g, " ").trim()} `;
   const w: Partial<Wishes> = {};
 
-  const place = placeIn(places, s) ?? (ask === "place" ? findPlace(places, text.trim().replace(/^(אני |אנחנו )?(מ|ב)(?=\S{3})/, "").replace(/[.!?]$/, ""), true) ?? findPlace(places, text.trim(), true) : null);
+  const named = REGIONS.some(([re]) => re.test(s));
+  const from = placeIn(places, s);
+  const town = townIn(places, text, from?.name);
+  const place = from ?? town ?? (ask === "place" && !named ? findPlace(places, text.trim().replace(/^(אני |אנחנו )?(מ|ב)(?=\S{3})/, "").replace(/[.!?]$/, ""), true) ?? findPlace(places, text.trim(), true) : null);
   if (place) w.place = { name: place.name, lat: place.lat, lon: place.lon };
   // "Near Jerusalem" says how far as well.
   if (place && "near" in place) w.driveMin = 30;
+  // "I'm in Tel Aviv, something in Eilat."
+  if (place && town && town.name !== place.name) w.near = town;
 
   // Driving first: what is left of the times is walking.
   let rest = s;
@@ -68,8 +73,8 @@ export function understand(text: string, places: PlaceRow[], today: string, ask:
     w.driveMin = minutes(drive[1]);
     rest = s.replace(drive[0], " ");
   } else if (ask === "drive" && has(s, /לא משנה|לא אכפת|כמה שצריך/)) w.driveMin = 0;
-  const walk = rest.match(new RegExp(`(עד |בערך |כ־|כ-|מקסימום )?${SPAN}`));
-  if (walk && (ask === "time" || has(rest, /הליכה|ללכת|מסלול|טיול|עד/))) w.maxMin = minutes(walk[2]);
+  const walk = rest.match(new RegExp(`(עד |בערך |כ־|כ-|מקסימום |גג )?${SPAN}`));
+  if (walk && (ask === "time" || has(rest, /הליכה|ללכת|מסלול|טיול|עד|גג|מקסימום|לכל היותר|פחות מ/) || rest.trim() === walk[0].trim())) w.maxMin = minutes(walk[2]);
   else if (has(rest, /חצי יום/)) Object.assign(w, { minMin: 120, maxMin: 240 });
   else if (has(rest, /יום שלם|כל היום/)) Object.assign(w, { minMin: 240, maxMin: 600 });
   else if (ask === "time" && has(s, /לא משנה|לא אכפת/)) w.maxMin = 0;
@@ -98,7 +103,7 @@ export function understand(text: string, places: PlaceRow[], today: string, ask:
   else if (has(s, /מיטיבי? ?ת?י? לכת|מיטיבת לכת|מאוד קשה|קשה מאוד/)) w.level = "very-difficult";
   else if (has(s, /מאתגר|קשה|אתגר/)) w.level = "difficult";
   else if (has(s, /בינוני|רמה סבירה/)) w.level = "moderate";
-  else if (has(s, /(^|\s)[בהומש]?(קל|קלה|קליל|קלילה|רגוע|רגועה|נינוח|מתחילים|מתחילה)($|[\s,.!?])/)) w.level = "easy";
+  else if (has(s, /(^|\s)[בהומש]?(קל|קלה|קליל|קלילה|רגוע|רגועה|נינוח|למתחילים|למתחילה)($|[\s,.!?])/)) w.level = "easy";
 
   const likes = LIKES.filter(([re]) => re.test(s)).map(([, l]) => l);
   if (likes.length) w.likes = likes;

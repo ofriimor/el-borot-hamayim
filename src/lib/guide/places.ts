@@ -49,6 +49,9 @@ export function findPlace(rows: PlaceRow[], name: string, loose = false): Place 
   return best && !tie ? place(best.r) : null;
 }
 
+/** Towns that are safe to read after a bare "ב": most small places share their name with a common word. */
+const TOWNS = new Set("אילת חיפה ירושלים ערד צפת טבריה נתניה עכו חדרה נצרת כרמיאל דימונה אשקלון אשדוד רמלה לוד מודיעין עפולה רחובות הרצליה רעננה נהריה שדרות ירוחם קצרין מטולה נתיבות אופקים".split(" "));
+
 /** A town inside a sentence: "אני גרה בכפר יונה", "יוצאים מחיפה". Only after words that speak of where one is. */
 const FROM = /(?:^|\s)(?:אני|אנחנו|גר|גרה|גרים|גרות|מתגורר|מתגוררת|מתגוררים|יוצא|יוצאת|יוצאים|יוצאות|לצאת|נצא|נוסע|נוסעת|נוסעים|נמצא|נמצאת|נמצאים|מגיע|מגיעה|מגיעים|ליד|מאזור|באזור|נסיעה|שעה|שעתיים|דקות)(?=\s)/g;
 export function placeIn(rows: PlaceRow[], text: string): Place | (Place & { near: true }) | null {
@@ -74,6 +77,21 @@ export function placeIn(rows: PlaceRow[], text: string): Place | (Place & { near
       if (s[0] !== "מ" || s.length < 5 || s.includes(",") || i + n > words.length) continue;
       const hit = findPlace(rows, s.slice(1));
       if (hit) return hit;
+    }
+  return null;
+}
+
+/** "משהו באילת", or just "אילת". */
+export function townIn(rows: PlaceRow[], text: string, but?: string): (Place & { near?: true }) | null {
+  const words = text.replace(/[,.!?;:]/g, " , ").split(/\s+/).filter(Boolean);
+  for (let i = 0; i < words.length; i++)
+    for (let n = 3; n > 0; n--) {
+      const s = words.slice(i, i + n).join(" ");
+      if (i + n > words.length || s.includes(",")) continue;
+      const name = s[0] === "ב" && s !== "באר שבע" ? s.slice(1) : words.length === n ? s : "";
+      if (!name || (n === 1 && !TOWNS.has(name))) continue;
+      const hit = findPlace(rows, name);
+      if (hit && hit.name !== but) return s === name ? hit : { ...hit, near: true };
     }
   return null;
 }
