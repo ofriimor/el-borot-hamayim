@@ -25,7 +25,7 @@ export default function TrailCard({ t, p, completed, featured = false }: { t: Tr
   const pct = p && p.total ? p.done / p.total : 0;
   const meta = [km ? `${km} ק״מ` : null, hours ? `${hours}` : null].filter(Boolean).join(" · ");
   return (
-    <li className={featured ? "snap-start shrink-0 w-[80vw] max-w-[330px]" : ""}>
+    <li className={featured ? "snap-start shrink-0 w-[80vw] max-w-[330px] lg:w-auto lg:max-w-none" : ""}>
       <Link
         href={`/trails/${t.id}`}
         className="group block"

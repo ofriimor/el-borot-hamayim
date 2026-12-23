@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import BottomSheet from "@/components/BottomSheet";
 import FilterBar from "@/components/FilterBar";
@@ -118,11 +119,16 @@ export default function MapScreen({ active }: { active: boolean }) {
   );
 
   const sheetHeader = !selTrail && (
-    <div className="flex items-baseline justify-between px-5 pb-3">
-      <h2 className="text-[1.3rem] text-slate">{filters.q.trim() ? "תוצאות חיפוש" : "מסלולים באזור"}</h2>
-      <span className="text-[13px] text-mute">
-        <span className="num">{inView.length.toLocaleString("he-IL")}</span> מסלולים
-      </span>
+    <div className="flex items-center justify-between gap-3 px-5 pb-3">
+      <div className="min-w-0 lg:flex lg:flex-1 lg:items-baseline lg:justify-between">
+        <h2 className="text-[1.3rem] leading-tight text-slate">{filters.q.trim() ? "תוצאות חיפוש" : "מסלולים באזור"}</h2>
+        <span className="text-[13px] text-mute">
+          <span className="num">{inView.length.toLocaleString("he-IL")}</span> מסלולים
+        </span>
+      </div>
+      <Link href="/match" className="flex min-h-[44px] shrink-0 items-center rounded-full bg-slate px-4 text-[14px] font-semibold text-white lg:hidden">
+        שאלו את Nomi
+      </Link>
     </div>
   );
 

@@ -21,6 +21,12 @@
 - Scoring v3 (`src/lib/rewards.ts`): `(km×5 + estHours×6 + gain/50) × terrain`; provisional when data is missing; awards stored on the activity with inputs and version; first completion only.
 - Completion: `CompletionSheet` (date, optional duration/notes/photos, expected reward, whole-trail mode). Journal naming in `src/lib/journal.ts` — the segment is the unit of completion.
 
+## Nomi, the trip assistant
+- `/match` holds the conversation; `src/lib/guide` holds the logic: `understand.ts` (local parser), `match.ts` (selection), `weather.ts` (forecast, warnings, flood rule), `wishes.ts` (questions). The AI part is one edge function, `supabase/functions/guide`.
+- `/api/weather` (cached 30 minutes) and `/api/warnings` (cached 5 minutes) read the Israel Meteorological Service. If any warnings file is missing the answer is "unknown", never "no warnings".
+- `data/compiled/traits.json` says what lies along each route: springs, viewpoints, historic sites, caves, forest, stream bed. Made by `scripts/compile/traits.py`.
+- Full design: `docs/nomi.md`.
+
 ## Social
 - Supabase project `el-borot-hamayim-db` (separate from other apps). Tables: `profiles`, `profile_stats`, `shared_activities`, `friendships`, `rooms`, `room_members`; RLS on all; relationship helpers in a non-exposed `private` schema; RPCs `find_by_handle`, `friend_cards`, `join_room`.
 - Stored: the profile, aggregate stats, explicitly shared hikes, and a private journal backup only its owner can read (`src/lib/sync.ts`: newest edit wins, deletions are kept as tombstones). Photos and GPS tracks never leave the device. Profiles are visible to friends by default.

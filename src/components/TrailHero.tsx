@@ -42,7 +42,7 @@ export function TrailHero({ trail, onBack, children }: { trail: Trail; onBack: (
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/30 to-transparent" />
         {/* the melt: transparent → the photo's tone */}
         <div className="absolute inset-x-0 bottom-0 h-[75%]" style={{ background: `linear-gradient(to bottom, transparent 0%, color-mix(in srgb, ${tone} 18%, transparent) 25%, color-mix(in srgb, ${tone} 52%, transparent) 55%, color-mix(in srgb, ${tone} 85%, transparent) 82%, ${tone} 100%)` }} />
-        <div className="absolute inset-x-4 top-[calc(var(--safe-top)+0.75rem)] lg:top-20 z-[2] flex items-center justify-between">
+        <div className="absolute inset-x-4 top-[calc(var(--safe-top)+0.75rem)] z-[2] mx-auto flex max-w-[68rem] items-center justify-between lg:inset-x-8 lg:top-20">
           <button onClick={onBack} className="glass-dark grid h-11 w-11 place-items-center rounded-full" aria-label="חזרה">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M9 5l7 7-7 7" />

@@ -39,7 +39,11 @@ export default function CreditsPage() {
           <a className="link" href="https://openmaptiles.org" target="_blank" rel="noreferrer">
             OpenMapTiles
           </a>
-          .
+          . תחזית ואזהרות:{" "}
+          <a className="link" href="https://ims.gov.il/he" target="_blank" rel="noreferrer">
+            השירות המטאורולוגי הישראלי
+          </a>
+          . רשימת היישובים: israel-geolocation, ברישיון MIT.
         </p>
       </section>
 
