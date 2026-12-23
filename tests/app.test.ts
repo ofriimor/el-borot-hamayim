@@ -163,8 +163,8 @@ describe("v5 passport and browsing", () => {
     for (const a of list) expect(a.requirement.length).toBeGreaterThan(3);
     expect(list.every((a) => !a.earned)).toBe(true);
   });
-  it("offers only day routes and long trails as tabs", () => {
-    expect(TABS.map((t) => t.v)).toEqual(["day", "long"]);
+  it("offers day routes, long trails and the hearted ones as tabs", () => {
+    expect(TABS.map((t) => t.v)).toEqual(["day", "long", "loved"]);
   });
   it("formats hour estimates", () => {
     expect(hoursText(0.4)).toBe("30 דק׳");

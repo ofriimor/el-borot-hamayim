@@ -10,7 +10,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/מבצר_נמרוד"
+  "source": "https://he.wikipedia.org/wiki/מבצר_נמרוד",
+  "place": "מבצר נמרוד"
  },
  {
   "id": "ram",
@@ -23,7 +24,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/ברכת_רם"
+  "source": "https://he.wikipedia.org/wiki/ברכת_רם",
+  "place": "ברכת רם"
  },
  {
   "id": "bacha",
@@ -36,7 +38,9 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/קרב_עמק_הבכא"
+  "source": "https://he.wikipedia.org/wiki/קרב_עמק_הבכא",
+  "place": "עמק הבכא",
+  "wide": true
  },
  {
   "id": "bental",
@@ -49,7 +53,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/הר_בנטל"
+  "source": "https://he.wikipedia.org/wiki/הר_בנטל",
+  "place": "הר בנטל"
  },
  {
   "id": "saar",
@@ -62,7 +67,9 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/נחל_סער"
+  "source": "https://he.wikipedia.org/wiki/נחל_סער",
+  "place": "נחל סער",
+  "wide": true
  },
  {
   "id": "banias",
@@ -75,7 +82,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/בניאס_(אתר_ארכאולוגי)"
+  "source": "https://he.wikipedia.org/wiki/בניאס_(אתר_ארכאולוגי)",
+  "place": "שמורת הבניאס"
  },
  {
   "id": "dan",
@@ -88,7 +96,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/תל_דן"
+  "source": "https://he.wikipedia.org/wiki/תל_דן",
+  "place": "תל דן"
  },
  {
   "id": "dan2",
@@ -101,7 +110,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/תל_דן"
+  "source": "https://he.wikipedia.org/wiki/תל_דן",
+  "place": "תל דן"
  },
  {
   "id": "snir",
@@ -114,7 +124,9 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/נחל_שניר"
+  "source": "https://he.wikipedia.org/wiki/נחל_שניר",
+  "place": "נחל שניר",
+  "wide": true
  },
  {
   "id": "helicopters",
@@ -127,7 +139,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/אסון_המסוקים"
+  "source": "https://he.wikipedia.org/wiki/אסון_המסוקים",
+  "place": "האנדרטה בשאר ישוב"
  },
  {
   "id": "ayun",
@@ -140,7 +153,9 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/נחל_עיון"
+  "source": "https://he.wikipedia.org/wiki/נחל_עיון",
+  "place": "נחל עיון",
+  "wide": true
  },
  {
   "id": "metula",
@@ -153,7 +168,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/מטולה"
+  "source": "https://he.wikipedia.org/wiki/מטולה",
+  "place": "מטולה"
  },
  {
   "id": "gamla",
@@ -166,7 +182,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/גמלא_(יישוב_עתיק)"
+  "source": "https://he.wikipedia.org/wiki/גמלא_(יישוב_עתיק)",
+  "place": "גמלא"
  },
  {
   "id": "nesher",
@@ -179,7 +196,9 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/נשר_מקראי"
+  "source": "https://he.wikipedia.org/wiki/נשר_מקראי",
+  "lives": "חי",
+  "place": "צוקי גמלא"
  },
  {
   "id": "meshushim",
@@ -192,7 +211,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/בריכת_המשושים"
+  "source": "https://he.wikipedia.org/wiki/בריכת_המשושים",
+  "place": "בריכת המשושים"
  },
  {
   "id": "yehudiya",
@@ -205,7 +225,9 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/שמורת_יער_יהודיה"
+  "source": "https://he.wikipedia.org/wiki/שמורת_יער_יהודיה",
+  "place": "יער יהודיה",
+  "wide": true
  },
  {
   "id": "gilbon",
@@ -218,7 +240,9 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/נחל_גילבון"
+  "source": "https://he.wikipedia.org/wiki/נחל_גילבון",
+  "place": "נחל גילבון",
+  "wide": true
  },
  {
   "id": "katzrin",
@@ -231,7 +255,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/קצרין"
+  "source": "https://he.wikipedia.org/wiki/קצרין",
+  "place": "קצרין"
  },
  {
   "id": "kanatir",
@@ -244,7 +269,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/אום_אל-קנאטיר"
+  "source": "https://he.wikipedia.org/wiki/אום_אל-קנאטיר",
+  "place": "אום אל־קנאטיר"
  },
  {
   "id": "hushniya",
@@ -257,7 +283,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/חושניה"
+  "source": "https://he.wikipedia.org/wiki/חושניה",
+  "place": "חושניה"
  },
  {
   "id": "susita",
@@ -270,7 +297,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/סוסיתא_(אתר_ארכאולוגי)"
+  "source": "https://he.wikipedia.org/wiki/סוסיתא_(אתר_ארכאולוגי)",
+  "place": "סוסיתא"
  },
  {
   "id": "hamatg",
@@ -283,7 +311,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/חמת_גדר"
+  "source": "https://he.wikipedia.org/wiki/חמת_גדר",
+  "place": "חמת גדר"
  },
  {
   "id": "tapline",
@@ -296,7 +325,9 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/צינור_הנפט_הטרנס-ערבי"
+  "source": "https://he.wikipedia.org/wiki/צינור_הנפט_הטרנס-ערבי",
+  "place": "ציר הנפט",
+  "wide": true
  },
  {
   "id": "rujm",
@@ -309,7 +340,8 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/גלגל_רפאים"
+  "source": "https://he.wikipedia.org/wiki/גלגל_רפאים",
+  "place": "גלגל רפאים"
  },
  {
   "id": "hermon",
@@ -322,7 +354,9 @@
    ]
   ],
   "km": 4.0,
-  "source": "https://he.wikipedia.org/wiki/הר_חרמון"
+  "source": "https://he.wikipedia.org/wiki/הר_חרמון",
+  "place": "החרמון",
+  "wide": true
  },
  {
   "id": "majdal",
@@ -335,7 +369,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/מג'דל_שמס"
+  "source": "https://he.wikipedia.org/wiki/מג'דל_שמס",
+  "place": "מג׳דל שמס"
  },
  {
   "id": "odem",
@@ -348,7 +383,9 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/יער_אודם"
+  "source": "https://he.wikipedia.org/wiki/יער_אודם",
+  "place": "יער אודם",
+  "wide": true
  },
  {
   "id": "bnotyaakov",
@@ -361,7 +398,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/גשר_בנות_יעקב_(אתר_ארכאולוגי)"
+  "source": "https://he.wikipedia.org/wiki/גשר_בנות_יעקב_(אתר_ארכאולוגי)",
+  "place": "גשר בנות יעקב"
  },
  {
   "id": "ateret",
@@ -374,7 +412,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/מצד_עתרת"
+  "source": "https://he.wikipedia.org/wiki/מצד_עתרת",
+  "place": "מצד עתרת"
  },
  {
   "id": "fakhr",
@@ -387,7 +426,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/תל_פאחר"
+  "source": "https://he.wikipedia.org/wiki/תל_פאחר",
+  "place": "תל פאחר"
  },
  {
   "id": "telhai",
@@ -400,7 +440,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/תל_חי"
+  "source": "https://he.wikipedia.org/wiki/תל_חי",
+  "place": "תל חי"
  },
  {
   "id": "hula",
@@ -413,7 +454,9 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/עמק_החולה"
+  "source": "https://he.wikipedia.org/wiki/עמק_החולה",
+  "place": "עמק החולה",
+  "wide": true
  },
  {
   "id": "koach",
@@ -426,7 +469,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/מצודת_כ\"ח"
+  "source": "https://he.wikipedia.org/wiki/מצודת_כ\"ח",
+  "place": "מצודת כ״ח"
  },
  {
   "id": "yesha",
@@ -439,7 +483,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/נבי_יושע"
+  "source": "https://he.wikipedia.org/wiki/נבי_יושע",
+  "place": "נבי יושע"
  },
  {
   "id": "baram",
@@ -452,7 +497,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/גן_לאומי_ברעם"
+  "source": "https://he.wikipedia.org/wiki/גן_לאומי_ברעם",
+  "place": "ברעם"
  },
  {
   "id": "gushhalav",
@@ -465,7 +511,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/ג'ש"
+  "source": "https://he.wikipedia.org/wiki/ג'ש",
+  "place": "גוש חלב"
  },
  {
   "id": "peony",
@@ -478,7 +525,9 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/אדמונית_החורש"
+  "source": "https://he.wikipedia.org/wiki/אדמונית_החורש",
+  "lives": "פורחת",
+  "place": "הר מירון"
  },
  {
   "id": "meron",
@@ -491,7 +540,9 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/הר_מירון"
+  "source": "https://he.wikipedia.org/wiki/הר_מירון",
+  "place": "הר מירון",
+  "wide": true
  },
  {
   "id": "rashbi",
@@ -504,7 +555,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/רבי_שמעון_בר_יוחאי"
+  "source": "https://he.wikipedia.org/wiki/רבי_שמעון_בר_יוחאי",
+  "place": "קבר רשב״י במירון"
  },
  {
   "id": "amud",
@@ -517,7 +569,9 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/נחל_עמוד"
+  "source": "https://he.wikipedia.org/wiki/נחל_עמוד",
+  "place": "נחל עמוד",
+  "wide": true
  },
  {
   "id": "galileeman",
@@ -530,7 +584,9 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/מערת_זוטייה"
+  "source": "https://he.wikipedia.org/wiki/מערת_זוטייה",
+  "place": "נחל עמוד",
+  "wide": true
  },
  {
   "id": "sechvi",
@@ -543,7 +599,9 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/נחל_עמוד"
+  "source": "https://he.wikipedia.org/wiki/נחל_עמוד",
+  "place": "נחל עמוד",
+  "wide": true
  },
  {
   "id": "arbel",
@@ -556,7 +614,9 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/הר_ארבל"
+  "source": "https://he.wikipedia.org/wiki/הר_ארבל",
+  "place": "הר ארבל",
+  "wide": true
  },
  {
   "id": "magdala",
@@ -569,7 +629,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/מגדלא"
+  "source": "https://he.wikipedia.org/wiki/מגדלא",
+  "place": "מגדלא"
  },
  {
   "id": "boat",
@@ -582,7 +643,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/הסירה_מגינוסר"
+  "source": "https://he.wikipedia.org/wiki/הסירה_מגינוסר",
+  "place": "קיבוץ גינוסר"
  },
  {
   "id": "capernaum",
@@ -595,7 +657,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/כפר_נחום"
+  "source": "https://he.wikipedia.org/wiki/כפר_נחום",
+  "place": "כפר נחום"
  },
  {
   "id": "korazim",
@@ -608,7 +671,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/כורזים"
+  "source": "https://he.wikipedia.org/wiki/כורזים",
+  "place": "כורזים"
  },
  {
   "id": "tiberias",
@@ -621,7 +685,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/טבריה"
+  "source": "https://he.wikipedia.org/wiki/טבריה",
+  "place": "טבריה"
  },
  {
   "id": "peqiin",
@@ -634,7 +699,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/פקיעין"
+  "source": "https://he.wikipedia.org/wiki/פקיעין",
+  "place": "פקיעין"
  },
  {
   "id": "roshpina",
@@ -647,7 +713,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/ראש_פינה"
+  "source": "https://he.wikipedia.org/wiki/ראש_פינה",
+  "place": "ראש פינה"
  },
  {
   "id": "hatzor",
@@ -660,7 +727,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/תל_חצור"
+  "source": "https://he.wikipedia.org/wiki/תל_חצור",
+  "place": "תל חצור"
  },
  {
   "id": "amuka",
@@ -673,7 +741,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/יונתן_בן_עוזיאל"
+  "source": "https://he.wikipedia.org/wiki/יונתן_בן_עוזיאל",
+  "place": "עמוקה"
  },
  {
   "id": "biria",
@@ -686,7 +755,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/מצודת_ביריה"
+  "source": "https://he.wikipedia.org/wiki/מצודת_ביריה",
+  "place": "ביריה"
  },
  {
   "id": "montfort",
@@ -699,7 +769,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/מבצר_מונפור"
+  "source": "https://he.wikipedia.org/wiki/מבצר_מונפור",
+  "place": "מבצר מונפור"
  },
  {
   "id": "keshet",
@@ -712,7 +783,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/מערת_קשת"
+  "source": "https://he.wikipedia.org/wiki/מערת_קשת",
+  "place": "מערת קשת"
  },
  {
   "id": "yehiam",
@@ -725,7 +797,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/יחיעם_וייץ"
+  "source": "https://he.wikipedia.org/wiki/יחיעם_וייץ",
+  "place": "קיבוץ יחיעם"
  },
  {
   "id": "convoy47",
@@ -738,7 +811,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/שיירת_יחיעם"
+  "source": "https://he.wikipedia.org/wiki/שיירת_יחיעם",
+  "place": "כברי"
  },
  {
   "id": "achziv",
@@ -751,7 +825,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/אכזיב"
+  "source": "https://he.wikipedia.org/wiki/אכזיב",
+  "place": "אכזיב"
  },
  {
   "id": "roshhanikra",
@@ -764,7 +839,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/ראש_הנקרה"
+  "source": "https://he.wikipedia.org/wiki/ראש_הנקרה",
+  "place": "ראש הנקרה"
  },
  {
   "id": "nahariya",
@@ -777,7 +853,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/נהריה"
+  "source": "https://he.wikipedia.org/wiki/נהריה",
+  "place": "נהריה"
  },
  {
   "id": "akko",
@@ -790,7 +867,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/המצור_על_עכו_(1799)"
+  "source": "https://he.wikipedia.org/wiki/המצור_על_עכו_(1799)",
+  "place": "עכו"
  },
  {
   "id": "yodfat",
@@ -803,7 +881,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/יודפת_(יישוב_עתיק)"
+  "source": "https://he.wikipedia.org/wiki/יודפת_(יישוב_עתיק)",
+  "place": "יודפת"
  },
  {
   "id": "tzipori",
@@ -816,7 +895,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/ציפורי_(יישוב_עתיק)"
+  "source": "https://he.wikipedia.org/wiki/ציפורי_(יישוב_עתיק)",
+  "place": "ציפורי"
  },
  {
   "id": "tzipori2",
@@ -829,7 +909,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/ציפורי_(יישוב_עתיק)"
+  "source": "https://he.wikipedia.org/wiki/ציפורי_(יישוב_עתיק)",
+  "place": "ציפורי"
  },
  {
   "id": "nazareth",
@@ -842,7 +923,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/נצרת"
+  "source": "https://he.wikipedia.org/wiki/נצרת",
+  "place": "נצרת"
  },
  {
   "id": "kfitza",
@@ -855,7 +937,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/הר_הקפיצה"
+  "source": "https://he.wikipedia.org/wiki/הר_הקפיצה",
+  "place": "הר הקפיצה"
  },
  {
   "id": "hittin",
@@ -868,7 +951,8 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/קרב_חיטין"
+  "source": "https://he.wikipedia.org/wiki/קרב_חיטין",
+  "place": "קרני חיטין"
  },
  {
   "id": "kana",
@@ -881,7 +965,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/כפר_כנא"
+  "source": "https://he.wikipedia.org/wiki/כפר_כנא",
+  "place": "כפר כנא"
  },
  {
   "id": "tabor",
@@ -894,7 +979,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/הר_תבור"
+  "source": "https://he.wikipedia.org/wiki/הר_תבור",
+  "place": "הר תבור"
  },
  {
   "id": "beitshearim",
@@ -907,7 +993,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/בית_שערים"
+  "source": "https://he.wikipedia.org/wiki/בית_שערים",
+  "place": "בית שערים"
  },
  {
   "id": "usha",
@@ -920,7 +1007,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/אושא"
+  "source": "https://he.wikipedia.org/wiki/אושא",
+  "place": "אושא"
  },
  {
   "id": "nazirim",
@@ -933,7 +1021,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/טחנת_הנזירים"
+  "source": "https://he.wikipedia.org/wiki/טחנת_הנזירים",
+  "place": "טחנת הנזירים"
  },
  {
   "id": "muhraka",
@@ -946,7 +1035,8 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/מוחרקה"
+  "source": "https://he.wikipedia.org/wiki/מוחרקה",
+  "place": "המוחרקה"
  },
  {
   "id": "mearot",
@@ -959,7 +1049,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/נחל_מערות"
+  "source": "https://he.wikipedia.org/wiki/נחל_מערות",
+  "place": "נחל מערות"
  },
  {
   "id": "oren",
@@ -972,7 +1063,9 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/נחל_אורן"
+  "source": "https://he.wikipedia.org/wiki/נחל_אורן",
+  "place": "נחל אורן",
+  "wide": true
  },
  {
   "id": "swiss",
@@ -985,7 +1078,9 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/שווייצריה_הקטנה"
+  "source": "https://he.wikipedia.org/wiki/שווייצריה_הקטנה",
+  "place": "נחל כלח",
+  "wide": true
  },
  {
   "id": "einhod",
@@ -998,7 +1093,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/עין_הוד"
+  "source": "https://he.wikipedia.org/wiki/עין_הוד",
+  "place": "עין הוד"
  },
  {
   "id": "sumaq",
@@ -1011,7 +1107,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/חורבת_סומק"
+  "source": "https://he.wikipedia.org/wiki/חורבת_סומק",
+  "place": "חורבת סומק"
  },
  {
   "id": "carmelfire",
@@ -1024,7 +1121,9 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/אסון_הכרמל"
+  "source": "https://he.wikipedia.org/wiki/אסון_הכרמל",
+  "place": "הכרמל",
+  "wide": true
  },
  {
   "id": "haifagarden",
@@ -1037,7 +1136,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/הגנים_הבהאיים"
+  "source": "https://he.wikipedia.org/wiki/הגנים_הבהאיים",
+  "place": "הגנים הבהאיים"
  },
  {
   "id": "wadisalib",
@@ -1050,7 +1150,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/אירועי_ואדי_סאליב"
+  "source": "https://he.wikipedia.org/wiki/אירועי_ואדי_סאליב",
+  "place": "ואדי סאליב"
  },
  {
   "id": "stella",
@@ -1063,7 +1164,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/סטלה_מאריס"
+  "source": "https://he.wikipedia.org/wiki/סטלה_מאריס",
+  "place": "סטלה מאריס"
  },
  {
   "id": "technion",
@@ -1076,7 +1178,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/הטכניון_–_מכון_טכנולוגי_לישראל"
+  "source": "https://he.wikipedia.org/wiki/הטכניון_–_מכון_טכנולוגי_לישראל",
+  "place": "הטכניון"
  },
  {
   "id": "yagur",
@@ -1089,7 +1192,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/יגור"
+  "source": "https://he.wikipedia.org/wiki/יגור",
+  "place": "קיבוץ יגור"
  },
  {
   "id": "nadiv",
@@ -1102,7 +1206,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/רמת_הנדיב"
+  "source": "https://he.wikipedia.org/wiki/רמת_הנדיב",
+  "place": "רמת הנדיב"
  },
  {
   "id": "aaronsohn",
@@ -1115,7 +1220,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/אהרן_אהרנסון"
+  "source": "https://he.wikipedia.org/wiki/אהרן_אהרנסון",
+  "place": "זכרון יעקב"
  },
  {
   "id": "shuni",
@@ -1128,7 +1234,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/שוני"
+  "source": "https://he.wikipedia.org/wiki/שוני",
+  "place": "שוני"
  },
  {
   "id": "taninim",
@@ -1141,7 +1248,9 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/נחל_תנינים"
+  "source": "https://he.wikipedia.org/wiki/נחל_תנינים",
+  "place": "נחל תנינים",
+  "wide": true
  },
  {
   "id": "caesarea",
@@ -1154,7 +1263,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/קיסריה_העתיקה"
+  "source": "https://he.wikipedia.org/wiki/קיסריה_העתיקה",
+  "place": "קיסריה"
  },
  {
   "id": "szenes",
@@ -1167,7 +1277,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/הליכה_לקיסריה"
+  "source": "https://he.wikipedia.org/wiki/הליכה_לקיסריה",
+  "place": "קיבוץ שדות ים"
  },
  {
   "id": "aqueduct",
@@ -1180,7 +1291,9 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/אספקת_המים_לקיסריה"
+  "source": "https://he.wikipedia.org/wiki/אספקת_המים_לקיסריה",
+  "place": "אמת המים לקיסריה",
+  "wide": true
  },
  {
   "id": "jisr",
@@ -1193,7 +1306,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/ג'סר_א-זרקא"
+  "source": "https://he.wikipedia.org/wiki/ג'סר_א-זרקא",
+  "place": "ג׳סר א־זרקא"
  },
  {
   "id": "binyamina",
@@ -1206,7 +1320,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/בנימינה-גבעת_עדה"
+  "source": "https://he.wikipedia.org/wiki/בנימינה-גבעת_עדה",
+  "place": "בנימינה"
  },
  {
   "id": "dor",
@@ -1219,7 +1334,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/תל_דור"
+  "source": "https://he.wikipedia.org/wiki/תל_דור",
+  "place": "תל דור"
  },
  {
   "id": "nachsholim",
@@ -1232,7 +1348,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/נחשולים"
+  "source": "https://he.wikipedia.org/wiki/נחשולים",
+  "place": "חוף נחשולים"
  },
  {
   "id": "atlit",
@@ -1245,7 +1362,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/מבצר_עתלית"
+  "source": "https://he.wikipedia.org/wiki/מבצר_עתלית",
+  "place": "מבצר עתלית"
  },
  {
   "id": "atlitcamp",
@@ -1258,7 +1376,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/מחנה_המעפילים_עתלית"
+  "source": "https://he.wikipedia.org/wiki/מחנה_המעפילים_עתלית",
+  "place": "מחנה המעפילים בעתלית"
  },
  {
   "id": "dalia",
@@ -1271,7 +1390,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/דליה_(קיבוץ)"
+  "source": "https://he.wikipedia.org/wiki/דליה_(קיבוץ)",
+  "place": "קיבוץ דליה"
  },
  {
   "id": "juara",
@@ -1284,7 +1404,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/ג'וערה"
+  "source": "https://he.wikipedia.org/wiki/ג'וערה",
+  "place": "ג׳וערה"
  },
  {
   "id": "shofet",
@@ -1297,7 +1418,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/עין_השופט"
+  "source": "https://he.wikipedia.org/wiki/עין_השופט",
+  "place": "קיבוץ עין השופט"
  },
  {
   "id": "manasseh",
@@ -1310,7 +1432,9 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/רמות_מנשה"
+  "source": "https://he.wikipedia.org/wiki/רמות_מנשה",
+  "place": "רמות מנשה",
+  "wide": true
  },
  {
   "id": "megiddo",
@@ -1323,7 +1447,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/תל_מגידו"
+  "source": "https://he.wikipedia.org/wiki/תל_מגידו",
+  "place": "תל מגידו"
  },
  {
   "id": "bethlehemg",
@@ -1336,7 +1461,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/בית_לחם_הגלילית"
+  "source": "https://he.wikipedia.org/wiki/בית_לחם_הגלילית",
+  "place": "בית לחם הגלילית"
  },
  {
   "id": "harduf",
@@ -1349,7 +1475,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/הרדוף_(קיבוץ)"
+  "source": "https://he.wikipedia.org/wiki/הרדוף_(קיבוץ)",
+  "place": "קיבוץ הרדוף"
  },
  {
   "id": "nahalal",
@@ -1362,7 +1489,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/נהלל"
+  "source": "https://he.wikipedia.org/wiki/נהלל",
+  "place": "נהלל"
  },
  {
   "id": "ilanramon",
@@ -1375,7 +1503,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/אילן_רמון"
+  "source": "https://he.wikipedia.org/wiki/אילן_רמון",
+  "place": "נהלל"
  },
  {
   "id": "balfour",
@@ -1388,7 +1517,9 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/הצהרת_בלפור"
+  "source": "https://he.wikipedia.org/wiki/הצהרת_בלפור",
+  "place": "יער בלפור",
+  "wide": true
  },
  {
   "id": "maalul",
@@ -1401,7 +1532,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/מעלול"
+  "source": "https://he.wikipedia.org/wiki/מעלול",
+  "place": "מעלול"
  },
  {
   "id": "shimron",
@@ -1414,7 +1546,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/תל_שמרון"
+  "source": "https://he.wikipedia.org/wiki/תל_שמרון",
+  "place": "תל שמרון"
  },
  {
   "id": "keshetb",
@@ -1427,7 +1560,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/בית_קשת"
+  "source": "https://he.wikipedia.org/wiki/בית_קשת",
+  "place": "קיבוץ בית קשת"
  },
  {
   "id": "kadoorie",
@@ -1440,7 +1574,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/בית_הספר_החקלאי_כדורי"
+  "source": "https://he.wikipedia.org/wiki/בית_הספר_החקלאי_כדורי",
+  "place": "בית הספר כדורי"
  },
  {
   "id": "more",
@@ -1453,7 +1588,9 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/גבעת_המורה"
+  "source": "https://he.wikipedia.org/wiki/גבעת_המורה",
+  "place": "גבעת המורה",
+  "wide": true
  },
  {
   "id": "yavneel",
@@ -1466,7 +1603,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/יבנאל"
+  "source": "https://he.wikipedia.org/wiki/יבנאל",
+  "place": "יבנאל"
  },
  {
   "id": "rahel",
@@ -1479,7 +1617,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/רחל_המשוררת"
+  "source": "https://he.wikipedia.org/wiki/רחל_המשוררת",
+  "place": "בית הקברות כנרת"
  },
  {
   "id": "naomi",
@@ -1492,7 +1631,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/נעמי_שמר"
+  "source": "https://he.wikipedia.org/wiki/נעמי_שמר",
+  "place": "בית הקברות כנרת"
  },
  {
   "id": "yardenit",
@@ -1505,7 +1645,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/ירדנית"
+  "source": "https://he.wikipedia.org/wiki/ירדנית",
+  "place": "ירדנית"
  },
  {
   "id": "degania",
@@ -1518,7 +1659,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/דגניה_א'"
+  "source": "https://he.wikipedia.org/wiki/דגניה_א'",
+  "place": "דגניה"
  },
  {
   "id": "naharayim",
@@ -1531,7 +1673,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/נהריים"
+  "source": "https://he.wikipedia.org/wiki/נהריים",
+  "place": "נהריים"
  },
  {
   "id": "belvoir",
@@ -1544,7 +1687,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/כוכב_הירדן"
+  "source": "https://he.wikipedia.org/wiki/כוכב_הירדן",
+  "place": "מבצר כוכב הירדן"
  },
  {
   "id": "beitshean",
@@ -1557,7 +1701,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/גן_לאומי_בית_שאן"
+  "source": "https://he.wikipedia.org/wiki/גן_לאומי_בית_שאן",
+  "place": "בית שאן"
  },
  {
   "id": "rehov",
@@ -1570,7 +1715,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/תל_רחוב"
+  "source": "https://he.wikipedia.org/wiki/תל_רחוב",
+  "place": "תל רחוב"
  },
  {
   "id": "gilboa",
@@ -1583,7 +1729,9 @@
    ]
   ],
   "km": 4.0,
-  "source": "https://he.wikipedia.org/wiki/הר_הגלבוע"
+  "source": "https://he.wikipedia.org/wiki/הר_הגלבוע",
+  "place": "הגלבוע",
+  "wide": true
  },
  {
   "id": "ruppin",
@@ -1596,7 +1744,9 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/נדידת_ציפורים"
+  "source": "https://he.wikipedia.org/wiki/נדידת_ציפורים",
+  "place": "עמק המעיינות",
+  "wide": true
  },
  {
   "id": "tiratzvi",
@@ -1609,7 +1759,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/טירת_צבי"
+  "source": "https://he.wikipedia.org/wiki/טירת_צבי",
+  "place": "קיבוץ טירת צבי"
  },
  {
   "id": "menahemia",
@@ -1622,7 +1773,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/מנחמיה"
+  "source": "https://he.wikipedia.org/wiki/מנחמיה",
+  "place": "מנחמיה"
  },
  {
   "id": "poleg",
@@ -1635,7 +1787,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/נחל_פולג"
+  "source": "https://he.wikipedia.org/wiki/נחל_פולג",
+  "place": "שער פולג"
  },
  {
   "id": "irus",
@@ -1648,7 +1801,9 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/אירוס"
+  "source": "https://he.wikipedia.org/wiki/אירוס",
+  "lives": "פורח",
+  "place": "חולות החוף בשרון"
  },
  {
   "id": "alexander",
@@ -1661,7 +1816,9 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/נחל_אלכסנדר"
+  "source": "https://he.wikipedia.org/wiki/נחל_אלכסנדר",
+  "place": "נחל אלכסנדר",
+  "wide": true
  },
  {
   "id": "apollonia",
@@ -1674,7 +1831,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/אפולוניה"
+  "source": "https://he.wikipedia.org/wiki/אפולוניה",
+  "place": "אפולוניה"
  },
  {
   "id": "yarkon",
@@ -1687,7 +1845,9 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/נחל_הירקון"
+  "source": "https://he.wikipedia.org/wiki/נחל_הירקון",
+  "place": "הירקון",
+  "wide": true
  },
  {
   "id": "qasile",
@@ -1700,7 +1860,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/תל_קסילה"
+  "source": "https://he.wikipedia.org/wiki/תל_קסילה",
+  "place": "תל קסילה"
  },
  {
   "id": "afek",
@@ -1713,7 +1874,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/תל_אפק_(אנטיפטריס)"
+  "source": "https://he.wikipedia.org/wiki/תל_אפק_(אנטיפטריס)",
+  "place": "תל אפק"
  },
  {
   "id": "soreqsea",
@@ -1726,7 +1888,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/יבנה_ים"
+  "source": "https://he.wikipedia.org/wiki/יבנה_ים",
+  "place": "מצד חשביהו"
  },
  {
   "id": "nesziona",
@@ -1739,7 +1902,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/נס_ציונה"
+  "source": "https://he.wikipedia.org/wiki/נס_ציונה",
+  "place": "נס ציונה"
  },
  {
   "id": "raanana",
@@ -1752,7 +1916,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/רעננה"
+  "source": "https://he.wikipedia.org/wiki/רעננה",
+  "place": "רעננה"
  },
  {
   "id": "gezer",
@@ -1765,7 +1930,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/לוח_גזר"
+  "source": "https://he.wikipedia.org/wiki/לוח_גזר",
+  "place": "תל גזר"
  },
  {
   "id": "gezer2",
@@ -1778,7 +1944,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/תל_גזר"
+  "source": "https://he.wikipedia.org/wiki/תל_גזר",
+  "place": "תל גזר"
  },
  {
   "id": "hadid",
@@ -1791,7 +1958,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/תל_חדיד"
+  "source": "https://he.wikipedia.org/wiki/תל_חדיד",
+  "place": "תל חדיד"
  },
  {
   "id": "burma",
@@ -1804,7 +1972,9 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/דרך_בורמה_(ישראל)"
+  "source": "https://he.wikipedia.org/wiki/דרך_בורמה_(ישראל)",
+  "place": "דרך בורמה",
+  "wide": true
  },
  {
   "id": "latrun",
@@ -1817,7 +1987,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/לטרון"
+  "source": "https://he.wikipedia.org/wiki/לטרון",
+  "place": "מנזר לטרון"
  },
  {
   "id": "ayalon",
@@ -1830,7 +2001,9 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/עמק_איילון"
+  "source": "https://he.wikipedia.org/wiki/עמק_איילון",
+  "place": "עמק איילון",
+  "wide": true
  },
  {
   "id": "samson",
@@ -1843,7 +2016,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/תל_צרעה"
+  "source": "https://he.wikipedia.org/wiki/תל_צרעה",
+  "place": "צרעה"
  },
  {
   "id": "stalactites",
@@ -1856,7 +2030,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/מערת_הנטיפים"
+  "source": "https://he.wikipedia.org/wiki/מערת_הנטיפים",
+  "place": "מערת הנטיפים"
  },
  {
   "id": "qeiyafa",
@@ -1869,7 +2044,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/חורבת_קייאפה"
+  "source": "https://he.wikipedia.org/wiki/חורבת_קייאפה",
+  "place": "חורבת קייאפה"
  },
  {
   "id": "elah",
@@ -1882,7 +2058,9 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/עמק_האלה"
+  "source": "https://he.wikipedia.org/wiki/עמק_האלה",
+  "place": "עמק האלה",
+  "wide": true
  },
  {
   "id": "sokho",
@@ -1895,7 +2073,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/שוכה_(שפלת_יהודה)"
+  "source": "https://he.wikipedia.org/wiki/שוכה_(שפלת_יהודה)",
+  "place": "תל שוכה"
  },
  {
   "id": "midras",
@@ -1908,7 +2087,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/חורבת_מדרס"
+  "source": "https://he.wikipedia.org/wiki/חורבת_מדרס",
+  "place": "חורבת מדרס"
  },
  {
   "id": "burgin",
@@ -1921,7 +2101,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/חורבת_בורגין"
+  "source": "https://he.wikipedia.org/wiki/חורבת_בורגין",
+  "place": "חורבת בורגין"
  },
  {
   "id": "etri",
@@ -1934,7 +2115,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/חורבת_עתרי"
+  "source": "https://he.wikipedia.org/wiki/חורבת_עתרי",
+  "place": "חורבת עתרי"
  },
  {
   "id": "guvrin",
@@ -1947,7 +2129,9 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/בית_גוברין_-_מרשה"
+  "source": "https://he.wikipedia.org/wiki/בית_גוברין_-_מרשה",
+  "place": "בית גוברין",
+  "wide": true
  },
  {
   "id": "lachish",
@@ -1960,7 +2144,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/תל_לכיש"
+  "source": "https://he.wikipedia.org/wiki/תל_לכיש",
+  "place": "תל לכיש"
  },
  {
   "id": "shikma",
@@ -1973,7 +2158,9 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/נחל_שקמה"
+  "source": "https://he.wikipedia.org/wiki/נחל_שקמה",
+  "place": "נחל שקמה",
+  "wide": true
  },
  {
   "id": "kalanit",
@@ -1986,7 +2173,9 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/כלניות_(שיר)"
+  "source": "https://he.wikipedia.org/wiki/כלניות_(שיר)",
+  "lives": "פורחות",
+  "place": "צפון הנגב"
  },
  {
   "id": "besor",
@@ -1999,7 +2188,9 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/נחל_הבשור"
+  "source": "https://he.wikipedia.org/wiki/נחל_הבשור",
+  "place": "נחל הבשור",
+  "wide": true
  },
  {
   "id": "gama",
@@ -2012,7 +2203,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/תל_ג'מה"
+  "source": "https://he.wikipedia.org/wiki/תל_ג'מה",
+  "place": "תל גמה"
  },
  {
   "id": "sharuhen",
@@ -2025,7 +2217,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/תל_שרוחן"
+  "source": "https://he.wikipedia.org/wiki/תל_שרוחן",
+  "place": "תל שרוחן"
  },
  {
   "id": "tbeersheva",
@@ -2038,7 +2231,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/תל_באר_שבע"
+  "source": "https://he.wikipedia.org/wiki/תל_באר_שבע",
+  "place": "תל באר שבע"
  },
  {
   "id": "beersheva",
@@ -2051,7 +2245,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/באר_שבע"
+  "source": "https://he.wikipedia.org/wiki/באר_שבע",
+  "place": "באר שבע"
  },
  {
   "id": "lahav",
@@ -2064,7 +2259,9 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/יער_להב"
+  "source": "https://he.wikipedia.org/wiki/יער_להב",
+  "place": "יער להב",
+  "wide": true
  },
  {
   "id": "yatir",
@@ -2077,7 +2274,9 @@
    ]
   ],
   "km": 4.0,
-  "source": "https://he.wikipedia.org/wiki/יער_יתיר"
+  "source": "https://he.wikipedia.org/wiki/יער_יתיר",
+  "place": "יער יתיר",
+  "wide": true
  },
  {
   "id": "arad",
@@ -2090,7 +2289,8 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/תל_ערד"
+  "source": "https://he.wikipedia.org/wiki/תל_ערד",
+  "place": "תל ערד"
  },
  {
   "id": "castel",
@@ -2103,7 +2303,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/הקסטל"
+  "source": "https://he.wikipedia.org/wiki/הקסטל",
+  "place": "הקסטל"
  },
  {
   "id": "babelwad",
@@ -2116,7 +2317,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/באב_אל-ואד"
+  "source": "https://he.wikipedia.org/wiki/באב_אל-ואד",
+  "place": "שער הגיא"
  },
  {
   "id": "sataf",
@@ -2129,7 +2331,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/סטף"
+  "source": "https://he.wikipedia.org/wiki/סטף",
+  "place": "הסטף"
  },
  {
   "id": "einkerem",
@@ -2142,7 +2345,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/עין_כרם"
+  "source": "https://he.wikipedia.org/wiki/עין_כרם",
+  "place": "עין כרם"
  },
  {
   "id": "chagall",
@@ -2155,7 +2359,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/חלונות_שאגאל"
+  "source": "https://he.wikipedia.org/wiki/חלונות_שאגאל",
+  "place": "בית הכנסת של הדסה עין כרם"
  },
  {
   "id": "rail",
@@ -2168,7 +2373,9 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/מסילת_הרכבת_יפו–ירושלים"
+  "source": "https://he.wikipedia.org/wiki/מסילת_הרכבת_יפו–ירושלים",
+  "place": "מסילת הרכבת בנחל שורק",
+  "wide": true
  },
  {
   "id": "katlav",
@@ -2181,7 +2388,9 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/קטלב_מצוי"
+  "source": "https://he.wikipedia.org/wiki/קטלב_מצוי",
+  "lives": "גדל",
+  "place": "הרי ירושלים"
  },
  {
   "id": "twins",
@@ -2194,7 +2403,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/מערת_התאומים"
+  "source": "https://he.wikipedia.org/wiki/מערת_התאומים",
+  "place": "מערת התאומים"
  },
  {
   "id": "hallel",
@@ -2207,7 +2417,8 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/מחלקת_הל\"ה"
+  "source": "https://he.wikipedia.org/wiki/מחלקת_הל\"ה",
+  "place": "הרטוב"
  },
  {
   "id": "kobi",
@@ -2220,7 +2431,9 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/מבוא_ביתר"
+  "source": "https://he.wikipedia.org/wiki/מבוא_ביתר",
+  "place": "נחל רפאים",
+  "wide": true
  },
  {
   "id": "annefrank",
@@ -2233,7 +2446,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/אנה_פרנק"
+  "source": "https://he.wikipedia.org/wiki/אנה_פרנק",
+  "place": "יער אנה פרנק"
  },
  {
   "id": "kdoshim",
@@ -2246,7 +2460,9 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/יער_הקדושים"
+  "source": "https://he.wikipedia.org/wiki/יער_הקדושים",
+  "place": "יער הקדושים",
+  "wide": true
  },
  {
   "id": "yadvashem",
@@ -2259,7 +2475,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/יד_ושם"
+  "source": "https://he.wikipedia.org/wiki/יד_ושם",
+  "place": "יד ושם"
  },
  {
   "id": "abughosh",
@@ -2272,7 +2489,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/אבו_גוש"
+  "source": "https://he.wikipedia.org/wiki/אבו_גוש",
+  "place": "אבו גוש"
  },
  {
   "id": "motza",
@@ -2285,7 +2503,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/מוצא"
+  "source": "https://he.wikipedia.org/wiki/מוצא",
+  "place": "מוצא"
  },
  {
   "id": "matzleva",
@@ -2298,7 +2517,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/מנזר_המצלבה"
+  "source": "https://he.wikipedia.org/wiki/מנזר_המצלבה",
+  "place": "מנזר המצלבה"
  },
  {
   "id": "mishkenot",
@@ -2311,7 +2531,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/משכנות_שאננים"
+  "source": "https://he.wikipedia.org/wiki/משכנות_שאננים",
+  "place": "משכנות שאננים"
  },
  {
   "id": "yaarjlm",
@@ -2324,7 +2545,8 @@
    ]
   ],
   "km": 1.5,
-  "source": "https://he.wikipedia.org/wiki/ירושלים_של_זהב"
+  "source": "https://he.wikipedia.org/wiki/ירושלים_של_זהב",
+  "place": "ירושלים"
  },
  {
   "id": "britishpark",
@@ -2337,7 +2559,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/פארק_בריטניה"
+  "source": "https://he.wikipedia.org/wiki/פארק_בריטניה",
+  "place": "תל עזקה"
  },
  {
   "id": "canadap",
@@ -2350,7 +2573,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/נווה_אילן"
+  "source": "https://he.wikipedia.org/wiki/נווה_אילן",
+  "place": "נווה אילן"
  },
  {
   "id": "sorek",
@@ -2363,7 +2587,9 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/נחל_שורק"
+  "source": "https://he.wikipedia.org/wiki/נחל_שורק",
+  "place": "נחל שורק",
+  "wide": true
  },
  {
   "id": "masada",
@@ -2376,7 +2602,8 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/מצדה"
+  "source": "https://he.wikipedia.org/wiki/מצדה",
+  "place": "מצדה"
  },
  {
   "id": "masada2",
@@ -2389,7 +2616,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/מצדה"
+  "source": "https://he.wikipedia.org/wiki/מצדה",
+  "place": "מצדה"
  },
  {
   "id": "eingedi",
@@ -2402,7 +2630,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/בית_הכנסת_העתיק_בעין_גדי"
+  "source": "https://he.wikipedia.org/wiki/בית_הכנסת_העתיק_בעין_גדי",
+  "place": "עין גדי"
  },
  {
   "id": "david",
@@ -2415,7 +2644,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/עין_גדי_(יישוב_עתיק)"
+  "source": "https://he.wikipedia.org/wiki/עין_גדי_(יישוב_עתיק)",
+  "place": "עין גדי"
  },
  {
   "id": "yael",
@@ -2428,7 +2658,9 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/יעל_נובי"
+  "source": "https://he.wikipedia.org/wiki/יעל_נובי",
+  "lives": "חי",
+  "place": "צוקי מדבר יהודה"
  },
  {
   "id": "mishmar",
@@ -2441,7 +2673,9 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/מטמון_נחל_משמר"
+  "source": "https://he.wikipedia.org/wiki/מטמון_נחל_משמר",
+  "place": "נחל משמר",
+  "wide": true
  },
  {
   "id": "hever",
@@ -2454,7 +2688,9 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/מערת_האיגרות"
+  "source": "https://he.wikipedia.org/wiki/מערת_האיגרות",
+  "place": "נחל חבר",
+  "wide": true
  },
  {
   "id": "namer",
@@ -2467,7 +2703,9 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/נמר_ערבי"
+  "source": "https://he.wikipedia.org/wiki/נמר_ערבי",
+  "lives": "חי בעבר",
+  "place": "מדבר יהודה"
  },
  {
   "id": "deadsea",
@@ -2480,7 +2718,9 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/ים_המלח"
+  "source": "https://he.wikipedia.org/wiki/ים_המלח",
+  "place": "ים המלח",
+  "wide": true
  },
  {
   "id": "sodom",
@@ -2493,7 +2733,9 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/הר_סדום"
+  "source": "https://he.wikipedia.org/wiki/הר_סדום",
+  "place": "הר סדום",
+  "wide": true
  },
  {
   "id": "boqeq",
@@ -2506,7 +2748,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/עין_בוקק"
+  "source": "https://he.wikipedia.org/wiki/עין_בוקק",
+  "place": "עין בוקק"
  },
  {
   "id": "zohar",
@@ -2519,7 +2762,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/מצד_זוהר"
+  "source": "https://he.wikipedia.org/wiki/מצד_זוהר",
+  "place": "מצד זוהר"
  },
  {
   "id": "peratzim",
@@ -2532,7 +2776,9 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/נחל_פרצים"
+  "source": "https://he.wikipedia.org/wiki/נחל_פרצים",
+  "place": "נחל פרצים",
+  "wide": true
  },
  {
   "id": "parsa",
@@ -2545,7 +2791,8 @@
    ]
   ],
   "km": 3.5,
-  "source": "https://he.wikipedia.org/wiki/מכתש_סחיפה"
+  "source": "https://he.wikipedia.org/wiki/מכתש_סחיפה",
+  "place": "המכתש הקטן"
  },
  {
   "id": "gadol",
@@ -2558,7 +2805,9 @@
    ]
   ],
   "km": 4.0,
-  "source": "https://he.wikipedia.org/wiki/המכתש_הגדול"
+  "source": "https://he.wikipedia.org/wiki/המכתש_הגדול",
+  "place": "המכתש הגדול",
+  "wide": true
  },
  {
   "id": "ramon",
@@ -2571,7 +2820,9 @@
    ]
   ],
   "km": 5.0,
-  "source": "https://he.wikipedia.org/wiki/מכתש_רמון"
+  "source": "https://he.wikipedia.org/wiki/מכתש_רמון",
+  "place": "מכתש רמון",
+  "wide": true
  },
  {
   "id": "ammonite",
@@ -2584,7 +2835,8 @@
    ]
   ],
   "km": 4.0,
-  "source": "https://he.wikipedia.org/wiki/אמוניטים"
+  "source": "https://he.wikipedia.org/wiki/אמוניטים",
+  "place": "קיר האמוניטים"
  },
  {
   "id": "saharonim",
@@ -2597,7 +2849,8 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/מכתש_רמון"
+  "source": "https://he.wikipedia.org/wiki/מכתש_רמון",
+  "place": "חאן סהרונים"
  },
  {
   "id": "incense",
@@ -2610,7 +2863,9 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/דרך_הבשמים"
+  "source": "https://he.wikipedia.org/wiki/דרך_הבשמים",
+  "place": "דרך הבשמים",
+  "wide": true
  },
  {
   "id": "moa",
@@ -2623,7 +2878,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/מואה_הנבטית"
+  "source": "https://he.wikipedia.org/wiki/מואה_הנבטית",
+  "place": "מואה"
  },
  {
   "id": "avdat",
@@ -2636,7 +2892,8 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/עבדת"
+  "source": "https://he.wikipedia.org/wiki/עבדת",
+  "place": "עבדת"
  },
  {
   "id": "einavdat",
@@ -2649,7 +2906,9 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/עין_עבדת"
+  "source": "https://he.wikipedia.org/wiki/עין_עבדת",
+  "place": "עין עבדת",
+  "wide": true
  },
  {
   "id": "bengurion",
@@ -2662,7 +2921,8 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/צריף_בן-גוריון"
+  "source": "https://he.wikipedia.org/wiki/צריף_בן-גוריון",
+  "place": "הצריף בשדה בוקר"
  },
  {
   "id": "sdeboker",
@@ -2675,7 +2935,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/גן_לאומי_קבר_בן-גוריון"
+  "source": "https://he.wikipedia.org/wiki/גן_לאומי_קבר_בן-גוריון",
+  "place": "קבר בן־גוריון"
  },
  {
   "id": "mamshit",
@@ -2688,7 +2949,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/ממשית"
+  "source": "https://he.wikipedia.org/wiki/ממשית",
+  "place": "ממשית"
  },
  {
   "id": "nitzana",
@@ -2701,7 +2963,8 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/תל_ניצנה"
+  "source": "https://he.wikipedia.org/wiki/תל_ניצנה",
+  "place": "ניצנה"
  },
  {
   "id": "akrabim",
@@ -2714,7 +2977,9 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/מעלה_עקרבים"
+  "source": "https://he.wikipedia.org/wiki/מעלה_עקרבים",
+  "place": "מעלה עקרבים",
+  "wide": true
  },
  {
   "id": "horhahar",
@@ -2727,7 +2992,8 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/הר_צין"
+  "source": "https://he.wikipedia.org/wiki/הר_צין",
+  "place": "הר צין"
  },
  {
   "id": "bulbus",
@@ -2740,7 +3006,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/בולבוס"
+  "source": "https://he.wikipedia.org/wiki/בולבוס",
+  "place": "שדה הבולבוסים"
  },
  {
   "id": "yeruham",
@@ -2757,7 +3024,9 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/חלמונית_גדולה"
+  "source": "https://he.wikipedia.org/wiki/חלמונית_גדולה",
+  "place": "שמורת החלמוניות בירוחם",
+  "wide": true
  },
  {
   "id": "lotz",
@@ -2770,7 +3039,9 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/בורות_לוץ"
+  "source": "https://he.wikipedia.org/wiki/בורות_לוץ",
+  "place": "בורות לוץ",
+  "wide": true
  },
  {
   "id": "ashalim",
@@ -2783,7 +3054,9 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/פרא"
+  "source": "https://he.wikipedia.org/wiki/פרא",
+  "lives": "חיים",
+  "place": "מכתש רמון וסביבתו"
  },
  {
   "id": "shita",
@@ -2796,7 +3069,9 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/שיטה_סלילנית"
+  "source": "https://he.wikipedia.org/wiki/שיטה_סלילנית",
+  "lives": "גדלה",
+  "place": "הערבה"
  },
  {
   "id": "eilatflag",
@@ -2809,7 +3084,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/דגל_הדיו"
+  "source": "https://he.wikipedia.org/wiki/דגל_הדיו",
+  "place": "אום רשרש באילת"
  },
  {
   "id": "timna",
@@ -2822,7 +3098,9 @@
    ]
   ],
   "km": 4.0,
-  "source": "https://he.wikipedia.org/wiki/בקעת_תמנע"
+  "source": "https://he.wikipedia.org/wiki/בקעת_תמנע",
+  "place": "תמנע",
+  "wide": true
  },
  {
   "id": "amram",
@@ -2835,7 +3113,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/עמודי_עמרם"
+  "source": "https://he.wikipedia.org/wiki/עמודי_עמרם",
+  "place": "עמודי עמרם"
  },
  {
   "id": "redcanyon",
@@ -2848,7 +3127,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/הקניון_האדום"
+  "source": "https://he.wikipedia.org/wiki/הקניון_האדום",
+  "place": "הקניון האדום"
  },
  {
   "id": "netafim",
@@ -2861,7 +3141,8 @@
    ]
   ],
   "km": 2.0,
-  "source": "https://he.wikipedia.org/wiki/עין_נטפים"
+  "source": "https://he.wikipedia.org/wiki/עין_נטפים",
+  "place": "עין נטפים"
  },
  {
   "id": "birds",
@@ -2874,7 +3155,9 @@
    ]
   ],
   "km": 4.0,
-  "source": "https://he.wikipedia.org/wiki/נדידת_ציפורים"
+  "source": "https://he.wikipedia.org/wiki/נדידת_ציפורים",
+  "place": "אילת",
+  "wide": true
  },
  {
   "id": "tzefahot",
@@ -2887,7 +3170,8 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/הר_צפחות"
+  "source": "https://he.wikipedia.org/wiki/הר_צפחות",
+  "place": "הר צפחות"
  },
  {
   "id": "ketura",
@@ -2900,7 +3184,8 @@
    ]
   ],
   "km": 4.0,
-  "source": "https://he.wikipedia.org/wiki/קטורה"
+  "source": "https://he.wikipedia.org/wiki/קטורה",
+  "place": "קיבוץ קטורה"
  },
  {
   "id": "sapir",
@@ -2913,7 +3198,9 @@
    ]
   ],
   "km": 14.0,
-  "source": "https://he.wikipedia.org/wiki/הסלע_האדום_(שיר)"
+  "source": "https://he.wikipedia.org/wiki/הסלע_האדום_(שיר)",
+  "place": "הדרך לפטרה, בערבה",
+  "wide": true
  },
  {
   "id": "samar",
@@ -2926,7 +3213,9 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/חולות_סמר"
+  "source": "https://he.wikipedia.org/wiki/חולות_סמר",
+  "place": "חולות סמר",
+  "wide": true
  },
  {
   "id": "mitzar",
@@ -2939,7 +3228,8 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/מבוא_חמה"
+  "source": "https://he.wikipedia.org/wiki/מבוא_חמה",
+  "place": "מבוא חמה"
  },
  {
   "id": "nevativ",
@@ -2952,7 +3242,8 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/נווה_אטי\"ב"
+  "source": "https://he.wikipedia.org/wiki/נווה_אטי\"ב",
+  "place": "נווה אטי״ב"
  },
  {
   "id": "irusgolan",
@@ -2969,7 +3260,9 @@
    ]
   ],
   "km": 9.0,
-  "source": "https://he.wikipedia.org/wiki/אירוס_הגולן"
+  "source": "https://he.wikipedia.org/wiki/אירוס_הגולן",
+  "lives": "פורח",
+  "place": "רמת הגולן"
  },
  {
   "id": "sasa",
@@ -2982,7 +3275,8 @@
    ]
   ],
   "km": 4.0,
-  "source": "https://he.wikipedia.org/wiki/סאסא"
+  "source": "https://he.wikipedia.org/wiki/סאסא",
+  "place": "קיבוץ סאסא"
  },
  {
   "id": "sabalan",
@@ -2995,7 +3289,8 @@
    ]
   ],
   "km": 4.0,
-  "source": "https://he.wikipedia.org/wiki/חורפיש"
+  "source": "https://he.wikipedia.org/wiki/חורפיש",
+  "place": "נבי סבלאן"
  },
  {
   "id": "karmiel",
@@ -3008,7 +3303,8 @@
    ]
   ],
   "km": 4.0,
-  "source": "https://he.wikipedia.org/wiki/כרמיאל"
+  "source": "https://he.wikipedia.org/wiki/כרמיאל",
+  "place": "כרמיאל"
  },
  {
   "id": "tzalmon",
@@ -3029,7 +3325,9 @@
    ]
   ],
   "km": 4.0,
-  "source": "https://he.wikipedia.org/wiki/נחל_צלמון"
+  "source": "https://he.wikipedia.org/wiki/נחל_צלמון",
+  "place": "נחל צלמון",
+  "wide": true
  },
  {
   "id": "deborah",
@@ -3042,7 +3340,8 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/הר_דבורה"
+  "source": "https://he.wikipedia.org/wiki/הר_דבורה",
+  "place": "הר דבורה"
  },
  {
   "id": "tavor",
@@ -3055,7 +3354,9 @@
    ]
   ],
   "km": 5.0,
-  "source": "https://he.wikipedia.org/wiki/נחל_תבור"
+  "source": "https://he.wikipedia.org/wiki/נחל_תבור",
+  "place": "נחל תבור",
+  "wide": true
  },
  {
   "id": "ornit",
@@ -3068,7 +3369,9 @@
    ]
   ],
   "km": 2.5,
-  "source": "https://he.wikipedia.org/wiki/מערות_אורנית"
+  "source": "https://he.wikipedia.org/wiki/מערות_אורנית",
+  "place": "מערות הכרמל",
+  "wide": true
  },
  {
   "id": "ilanot",
@@ -3081,7 +3384,8 @@
    ]
   ],
   "km": 6.0,
-  "source": "https://he.wikipedia.org/wiki/יער_אילנות"
+  "source": "https://he.wikipedia.org/wiki/יער_אילנות",
+  "place": "יער אילנות"
  },
  {
   "id": "ksaba",
@@ -3094,7 +3398,8 @@
    ]
   ],
   "km": 4.0,
-  "source": "https://he.wikipedia.org/wiki/כפר_סבא"
+  "source": "https://he.wikipedia.org/wiki/כפר_סבא",
+  "place": "כפר סבא"
  },
  {
   "id": "hodh",
@@ -3107,7 +3412,8 @@
    ]
   ],
   "km": 3.5,
-  "source": "https://he.wikipedia.org/wiki/הוד_השרון"
+  "source": "https://he.wikipedia.org/wiki/הוד_השרון",
+  "place": "הוד השרון"
  },
  {
   "id": "kina",
@@ -3124,7 +3430,9 @@
    ]
   ],
   "km": 3,
-  "source": "https://he.wikipedia.org/wiki/נחל_קינה"
+  "source": "https://he.wikipedia.org/wiki/נחל_קינה",
+  "place": "נחל קינה",
+  "wide": true
  },
  {
   "id": "tzeelim",
@@ -3137,7 +3445,9 @@
    ]
   ],
   "km": 6.0,
-  "source": "https://he.wikipedia.org/wiki/נחל_צאלים"
+  "source": "https://he.wikipedia.org/wiki/נחל_צאלים",
+  "place": "נחל צאלים",
+  "wide": true
  },
  {
   "id": "abraham",
@@ -3150,7 +3460,8 @@
    ]
   ],
   "km": 6.0,
-  "source": "https://he.wikipedia.org/wiki/באר_שבע"
+  "source": "https://he.wikipedia.org/wiki/באר_שבע",
+  "place": "באר שבע"
  },
  {
   "id": "adoraim",
@@ -3167,7 +3478,8 @@
    ]
   ],
   "km": 3.5,
-  "source": "https://he.wikipedia.org/wiki/אדורים"
+  "source": "https://he.wikipedia.org/wiki/אדורים",
+  "place": "מגדל תצפית אדוריים"
  },
  {
   "id": "kasui",
@@ -3180,7 +3492,8 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/חולות_כסוי"
+  "source": "https://he.wikipedia.org/wiki/חולות_כסוי",
+  "place": "חולות כסוי"
  },
  {
   "id": "hodakev",
@@ -3193,7 +3506,8 @@
    ]
   ],
   "km": 3.0,
-  "source": "https://he.wikipedia.org/wiki/חוד_עקב"
+  "source": "https://he.wikipedia.org/wiki/חוד_עקב",
+  "place": "חוד עקב"
  },
  {
   "id": "ardon",
@@ -3206,7 +3520,8 @@
    ]
   ],
   "km": 4.0,
-  "source": "https://he.wikipedia.org/wiki/הר_ארדון"
+  "source": "https://he.wikipedia.org/wiki/הר_ארדון",
+  "place": "הר ארדון"
  },
  {
   "id": "karkom",
@@ -3219,7 +3534,8 @@
    ]
   ],
   "km": 9.0,
-  "source": "https://he.wikipedia.org/wiki/הר_כרכום"
+  "source": "https://he.wikipedia.org/wiki/הר_כרכום",
+  "place": "הר כרכום"
  },
  {
   "id": "barak",
@@ -3236,7 +3552,9 @@
    ]
   ],
   "km": 5.0,
-  "source": "https://he.wikipedia.org/wiki/נחל_ברק"
+  "source": "https://he.wikipedia.org/wiki/נחל_ברק",
+  "place": "נחל ברק",
+  "wide": true
  },
  {
   "id": "white",
@@ -3249,7 +3567,8 @@
    ]
   ],
   "km": 3,
-  "source": "https://he.wikipedia.org/wiki/הקניון_הלבן"
+  "source": "https://he.wikipedia.org/wiki/הקניון_הלבן",
+  "place": "הקניון הלבן"
  },
  {
   "id": "gshafan",
@@ -3260,7 +3579,8 @@
    "galilee",
    "deadsea"
   ],
-  "source": "https://he.wikipedia.org/wiki/שפן_סלע"
+  "source": "https://he.wikipedia.org/wiki/שפן_סלע",
+  "lives": "חי"
  },
  {
   "id": "gsalam",
@@ -3269,7 +3589,8 @@
   "regions": [
    "galilee"
   ],
-  "source": "https://he.wikipedia.org/wiki/סלמנדרה_מצויה"
+  "source": "https://he.wikipedia.org/wiki/סלמנדרה_מצויה",
+  "lives": "חיה"
  },
  {
   "id": "galon",
@@ -3279,7 +3600,8 @@
    "galilee",
    "jerusalem"
   ],
-  "source": "https://he.wikipedia.org/wiki/אלון_מצוי"
+  "source": "https://he.wikipedia.org/wiki/אלון_מצוי",
+  "lives": "גדל"
  },
  {
   "id": "gharuv",
@@ -3290,7 +3612,8 @@
    "shfela",
    "coast"
   ],
-  "source": "https://he.wikipedia.org/wiki/חרוב_מצוי"
+  "source": "https://he.wikipedia.org/wiki/חרוב_מצוי",
+  "lives": "גדל"
  },
  {
   "id": "gtzvi",
@@ -3301,7 +3624,8 @@
    "valleys",
    "jerusalem"
   ],
-  "source": "https://he.wikipedia.org/wiki/צבי_ארץ-ישראלי"
+  "source": "https://he.wikipedia.org/wiki/צבי_ארץ-ישראלי",
+  "lives": "חי"
  },
  {
   "id": "grakefet",
@@ -3311,7 +3635,8 @@
    "galilee",
    "jerusalem"
   ],
-  "source": "https://he.wikipedia.org/wiki/רקפת_מצויה"
+  "source": "https://he.wikipedia.org/wiki/רקפת_מצויה",
+  "lives": "פורחת"
  },
  {
   "id": "gchatzav",
@@ -3322,7 +3647,8 @@
    "coast",
    "valleys"
   ],
-  "source": "https://he.wikipedia.org/wiki/חצב_מצוי"
+  "source": "https://he.wikipedia.org/wiki/חצב_מצוי",
+  "lives": "פורח"
  },
  {
   "id": "gduch",
@@ -3333,7 +3659,8 @@
    "shfela",
    "valleys"
   ],
-  "source": "https://he.wikipedia.org/wiki/דוכיפת"
+  "source": "https://he.wikipedia.org/wiki/דוכיפת",
+  "lives": "חיה"
  },
  {
   "id": "gsabres",
@@ -3345,7 +3672,8 @@
    "valleys",
    "galilee"
   ],
-  "source": "https://he.wikipedia.org/wiki/צבר_מצוי"
+  "source": "https://he.wikipedia.org/wiki/צבר_מצוי",
+  "lives": "גדל"
  },
  {
   "id": "ghardon",
@@ -3357,7 +3685,8 @@
    "shfela",
    "jerusalem"
   ],
-  "source": "https://he.wikipedia.org/wiki/חרדון_מצוי"
+  "source": "https://he.wikipedia.org/wiki/חרדון_מצוי",
+  "lives": "חי"
  },
  {
   "id": "gshaked",
@@ -3367,7 +3696,8 @@
    "jerusalem",
    "shfela"
   ],
-  "source": "https://he.wikipedia.org/wiki/שקד_מצוי"
+  "source": "https://he.wikipedia.org/wiki/שקד_מצוי",
+  "lives": "גדל"
  },
  {
   "id": "gretama",
@@ -3378,7 +3708,8 @@
    "deadsea",
    "arava"
   ],
-  "source": "https://he.wikipedia.org/wiki/רותם_המדבר"
+  "source": "https://he.wikipedia.org/wiki/רותם_המדבר",
+  "lives": "גדל"
  },
  {
   "id": "gmaluach",
@@ -3389,7 +3720,8 @@
    "deadsea",
    "arava"
   ],
-  "source": "https://he.wikipedia.org/wiki/מלוח_קיפח"
+  "source": "https://he.wikipedia.org/wiki/מלוח_קיפח",
+  "lives": "גדל"
  },
  {
   "id": "gwolf",
@@ -3397,20 +3729,45 @@
   "text": "הזאבים של המדבר שוקלים רק כ־20 ק״ג. ככל שחם יותר, גוף קטן מתקרר מהר יותר. הם חיים בקבוצות קטנות, ובדרך כלל יראו אתכם הרבה לפני שתראו אותם.",
   "regions": [
    "negev",
-   "arava",
-   "deadsea"
+   "arava"
   ],
-  "source": "https://he.wikipedia.org/wiki/זאב_ערבי"
+  "source": "https://he.wikipedia.org/wiki/זאב_ערבי",
+  "lives": "חי"
  },
  {
   "id": "gfox",
   "title": "נעליים מפרווה",
-  "text": "לשועל החולות יש פרווה גם על כפות הרגליים, כדי שלא ישקע בחול ולא ייכווה ממנו. האוזניים שלו ארוכות, כ־10 ס״מ.",
-  "regions": [
-   "arava",
-   "negev"
+  "text": "לשועל החולות יש פרווה גם על כפות הרגליים, כדי שלא ישקע בחול ולא ייכווה ממנו. הוא חי כאן, בערבה, ויוצא רק בלילה. בבוקר אפשר לחפש את העקבות שלו בחול.",
+  "source": "https://he.wikipedia.org/wiki/שועל_חולות",
+  "lives": "חי",
+  "place": "הערבה",
+  "at": [
+   [
+    35.03,
+    29.82
+   ],
+   [
+    35.08,
+    30.0
+   ],
+   [
+    35.13,
+    30.2
+   ],
+   [
+    35.17,
+    30.45
+   ],
+   [
+    35.22,
+    30.7
+   ],
+   [
+    35.33,
+    30.88
+   ]
   ],
-  "source": "https://he.wikipedia.org/wiki/שועל_חולות"
+  "km": 5
  },
  {
   "id": "gtulip",
@@ -3419,7 +3776,15 @@
   "regions": [
    "negev"
   ],
-  "source": "https://he.wikipedia.org/wiki/צבעוני_המדבר"
+  "source": "https://he.wikipedia.org/wiki/צבעוני_המדבר",
+  "lives": "פורח",
+  "place": "הר הנגב",
+  "within": [
+   34.2,
+   30.4,
+   35.3,
+   31.4
+  ]
  },
  {
   "id": "gtristram",
@@ -3429,6 +3794,21 @@
    "deadsea",
    "arava"
   ],
-  "source": "https://he.wikipedia.org/wiki/טריסטרמית"
+  "source": "https://he.wikipedia.org/wiki/טריסטרמית",
+  "lives": "חיה"
+ },
+ {
+  "id": "eshkolot",
+  "title": "הכביש שזז הצידה",
+  "text": "מערת האשכולות, מערת נטיפים קטנה, נחשפה כשסללו כאן את כביש 40 בשנות ה־50. כשהרחיבו את הכביש בתחילת שנות ה־90, הסיטו מעט את התוואי כדי שהמערה לא תיפגע.",
+  "at": [
+   [
+    34.9325,
+    30.4936
+   ]
+  ],
+  "km": 2.5,
+  "source": "https://inature.info/wiki/מערת_האשכולות",
+  "place": "מערת האשכולות"
  }
 ]
