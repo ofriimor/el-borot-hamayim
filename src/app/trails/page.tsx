@@ -1,10 +1,11 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import FilterBar from "@/components/FilterBar";
 import TrailCard from "@/components/TrailCard";
 import { BackpackCount, EmptyState, LoadFailed } from "@/components/bits";
 import { REGION_LABEL, useProgress, useTrailData } from "@/lib/data";
-import { applyFilters, EMPTY_FILTERS, isDayRoute, TABS, tabFilter, trailKm, type Filters, type Tab } from "@/lib/filters";
+import { activeFilterCount, applyFilters, EMPTY_FILTERS, isDayRoute, loved, TABS, tabFilter, trailKm, type Filters, type Tab } from "@/lib/filters";
+import { heartsAvailable, useHearts } from "@/lib/hearts";
 import { REGION_ORDER } from "@/lib/regions";
 import { useAppState } from "@/lib/store";
 
@@ -23,16 +24,26 @@ export default function TrailsPage() {
   useEffect(() => void Object.assign(memory, { f, tab, shown }), [f, tab, shown]);
   const regions = useMemo(() => REGION_ORDER.filter((r) => trails.some((t) => t.region === r && isDayRoute(t))), [trails]);
 
+  const { mine } = useHearts();
+  const tabs = heartsAvailable() ? TABS : TABS.filter((t) => t.v !== "loved");
+  // A search looks everywhere, whichever kind is open; its results stay in the order of the match.
+  const searching = !!f.q.trim();
+  // The list follows the typing without holding the keyboard back.
+  const calm = useDeferredValue(f);
+
   const list = useMemo(() => {
-    const l = tabFilter(applyFilters(trails, f, progress), tab, progress);
-    return l.sort(
+    const fit = applyFilters(trails, calm, progress);
+    if (calm.q.trim()) return fit;
+    if (tab === "loved") return loved(fit, mine);
+    return tabFilter(fit, tab, progress).sort(
       (a, b) =>
         Number(!!b.photo) - Number(!!a.photo) ||
         Number(trailKm(b) != null) - Number(trailKm(a) != null) ||
         (tab === "long" ? (trailKm(b) ?? 0) - (trailKm(a) ?? 0) : Math.abs((trailKm(a) ?? 99) - 9) - Math.abs((trailKm(b) ?? 99) - 9)),
     );
-  }, [trails, f, tab, progress]);
-  const featured = tab === "day" && !f.q && !f.region && !f.difficulty && !f.dist && !f.type && !f.season ? list.filter((t) => t.photo).slice(0, 8) : [];
+  }, [trails, calm, tab, progress, mine]);
+  const at = Math.max(0, tabs.findIndex((t) => t.v === tab));
+  const featured = tab === "day" && !searching && !f.region && !f.difficulty && !f.dist && !f.type && !f.season ? list.filter((t) => t.photo).slice(0, 8) : [];
   const rest = featured.length ? list.filter((t) => !featured.includes(t)) : list;
 
   return (
@@ -46,17 +57,19 @@ export default function TrailsPage() {
         <FilterBar value={f} onChange={(v) => (setF(v), setShown(PAGE))} regions={regions} resultCount={list.length} />
       </div>
 
-      {/* Two kinds of trail, as a segmented control */}
-      <div className="px-[var(--page-x)] lg:px-8 mt-3">
-        <div role="tablist" aria-label="סוג מסלול" className="relative grid grid-cols-2 rounded-full bg-cream/60 p-1 lg:max-w-sm">
-          <span aria-hidden="true" className="absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-olive shadow-[0_2px_8px_-2px_rgba(126,144,106,.45)] transition-[inset-inline-start] duration-300" style={{ insetInlineStart: tab === "day" ? 4 : "calc(50%)" }} />
-          {TABS.map((t) => (
-            <button key={t.v} role="tab" aria-selected={tab === t.v} className={`relative min-h-[42px] rounded-full text-[14.5px] font-semibold transition-colors ${tab === t.v ? "text-white" : "text-slate/80"}`} onClick={() => (setTab(t.v), setShown(PAGE))}>
-              {t.l}
-            </button>
-          ))}
+      {/* The two kinds of trail and the ones you hearted, as a segmented control */}
+      {!searching && (
+        <div className="px-[var(--page-x)] lg:px-8 mt-3">
+          <div role="tablist" aria-label="סוג מסלול" className="relative grid rounded-full bg-cream/60 p-1 lg:max-w-md" style={{ gridTemplateColumns: `repeat(${tabs.length}, 1fr)` }}>
+            <span aria-hidden="true" className="absolute top-1 bottom-1 rounded-full bg-olive shadow-[0_2px_8px_-2px_rgba(126,144,106,.45)] transition-[inset-inline-start] duration-300" style={{ width: `calc((100% - 8px) / ${tabs.length})`, insetInlineStart: `calc(4px + (100% - 8px) * ${at / tabs.length})` }} />
+            {tabs.map((t) => (
+              <button key={t.v} role="tab" aria-selected={tab === t.v} className={`relative min-h-[42px] rounded-full text-[14.5px] font-semibold transition-colors ${tab === t.v ? "text-white" : "text-slate/80"}`} onClick={() => (setTab(t.v), setShown(PAGE))}>
+                {t.l}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       {loading && (
         <ul className="px-[var(--page-x)] mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:px-8" aria-busy="true">
@@ -83,12 +96,14 @@ export default function TrailsPage() {
       {data && (
         <section className="mt-7 px-[var(--page-x)] lg:px-8">
           <div className="flex items-baseline justify-between">
-            <h2 className="text-[1.35rem] text-slate">{tab === "long" ? "שבילים ארוכים" : f.region ? REGION_LABEL[f.region] : featured.length ? "כל המסלולים" : "מסלולים"}</h2>
+            <h2 className="text-[1.35rem] text-slate">{searching ? "תוצאות חיפוש" : tab === "loved" ? "מסלולים שאהבתי" : tab === "long" ? "שבילים ארוכים" : f.region ? REGION_LABEL[f.region] : featured.length ? "כל המסלולים" : "מסלולים"}</h2>
             <span className="text-[13px] text-mute" aria-live="polite">
               <span className="num">{list.length.toLocaleString("he-IL")}</span> מסלולים
             </span>
           </div>
-          {!list.length ? (
+          {!list.length && tab === "loved" && !searching && !activeFilterCount(f) ? (
+            <EmptyState title="עוד לא סימנתם לב" body="לחצו על הלב בעמוד של מסלול, והוא יחכה לכם כאן." />
+          ) : !list.length ? (
             <EmptyState title="לא נמצאו מסלולים" body="נסו מילה אחרת או נקו את הסינון." />
           ) : (
             <ul className="mt-3 grid gap-x-4 gap-y-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">

@@ -1223,6 +1223,127 @@
    "checkedAgainst": "https://www.nakeb.co.il/hike/481",
    "publishedKm": 9.8,
    "measuredKm": 9.74
+  },
+  "h423": {
+   "name": "עין עבדת",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/423",
+   "publishedKm": 1.7,
+   "measuredKm": 1.73
+  },
+  "k423": {
+   "name": "עין עבדת, מהכניסה התחתונה לעליונה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/423",
+   "publishedKm": 1.54,
+   "measuredKm": 1.54,
+   "note": "the published path from the lower to the upper car park"
+  },
+  "k1": {
+   "name": "נחל קרקש ונחל חווארים, מסלול מעגלי",
+   "checkedAgainst": "https://www.tiuli.com/tracks/203",
+   "publishedKm": 4,
+   "measuredKm": 3.7
+  },
+  "k2": {
+   "name": "נחל חדב",
+   "checkedAgainst": "https://familytrips.co.il/",
+   "publishedKm": 5,
+   "measuredKm": 4.63
+  },
+  "k9000": {
+   "name": "מחניון מח״ל למשלט 21",
+   "checkedAgainst": "https://www.kkl.org.il/travel/trips/mahal_parking_lot_to_the_21st_signpost/",
+   "publishedKm": 5.0,
+   "measuredKm": 4.59
+  },
+  "k9013": {
+   "name": "פארק הולנד, אילת",
+   "checkedAgainst": "https://www.kkl.org.il/travel/trips/176/",
+   "publishedKm": 2.0,
+   "measuredKm": 2.37
+  },
+  "k9023": {
+   "name": "הר גמל ומערת יונים",
+   "checkedAgainst": "https://www.kkl.org.il/travel/trips/1839/",
+   "publishedKm": 3.0,
+   "measuredKm": 2.32
+  },
+  "k9032": {
+   "name": "נחל אלכסנדר, מפארק איטליה לפארק צבי הנחל",
+   "checkedAgainst": "https://www.kkl.org.il/travel/trips/1951/",
+   "publishedKm": 3.8,
+   "measuredKm": 3.42
+  },
+  "k9039": {
+   "name": "רכס ירוחם ופארק ירוחם",
+   "checkedAgainst": "https://www.kkl.org.il/travel/trips/2076/",
+   "publishedKm": 8.3,
+   "measuredKm": 7.26
+  },
+  "k9047": {
+   "name": "סובב הר גילון",
+   "checkedAgainst": "https://www.kkl.org.il/travel/trips/2174/",
+   "publishedKm": 13.0,
+   "measuredKm": 12.4
+  },
+  "k9058": {
+   "name": "סובב מצפה משואה",
+   "checkedAgainst": "https://www.kkl.org.il/travel/trips/2400/",
+   "publishedKm": 3.0,
+   "measuredKm": 2.3
+  },
+  "k9070": {
+   "name": "תל עכו והגן הבוטני",
+   "checkedAgainst": "https://www.kkl.org.il/travel/trips/2697/",
+   "publishedKm": 2.0,
+   "measuredKm": 2.02
+  },
+  "k9074": {
+   "name": "שביל הכפר בסטף",
+   "checkedAgainst": "https://www.kkl.org.il/travel/trips/270/",
+   "publishedKm": 2.0,
+   "measuredKm": 1.98
+  },
+  "k9088": {
+   "name": "סובב הר אורנה",
+   "checkedAgainst": "https://www.kkl.org.il/travel/trips/2818/",
+   "publishedKm": 3.6,
+   "measuredKm": 3.46
+  },
+  "k9099": {
+   "name": "הר דבורה, מסלול מעגלי",
+   "checkedAgainst": "https://www.kkl.org.il/travel/trips/2850/",
+   "publishedKm": 5.0,
+   "measuredKm": 4.57
+  },
+  "k9108": {
+   "name": "שביל החלמוניות בהר תבור",
+   "checkedAgainst": "https://www.kkl.org.il/travel/trips/2872/",
+   "publishedKm": 2.0,
+   "measuredKm": 2.12
+  },
+  "k9118": {
+   "name": "נחל יתלה ואבני המיל",
+   "checkedAgainst": "https://www.kkl.org.il/travel/trips/2909/",
+   "publishedKm": 10.0,
+   "measuredKm": 10.78
+  },
+  "k9134": {
+   "name": "שביל היער הקסום",
+   "checkedAgainst": "https://www.kkl.org.il/travel/trips/2956/",
+   "publishedKm": 2.0,
+   "measuredKm": 2.03
+  },
+  "h256": {
+   "name": "הסטף ועין ביכורה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/256",
+   "publishedKm": 3.0,
+   "measuredKm": 3.22
+  },
+  "h403": {
+   "name": "נחל דוד, מערת דודים ומעיין עין גדי",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/403",
+   "publishedKm": 3.4,
+   "measuredKm": 3.15
   }
  },
  "removed": [
@@ -1319,11 +1440,6 @@
   {
    "name": "ויה דולורוזה",
    "km": 0.8,
-   "why": "under half an hour of walking"
-  },
-  {
-   "name": "נחל קרקש",
-   "km": 1.43,
    "why": "under half an hour of walking"
   },
   {
@@ -1434,11 +1550,6 @@
   {
    "name": "שביל אילן",
    "km": 0.96,
-   "why": "under half an hour of walking"
-  },
-  {
-   "name": "סובב מצפה משואה",
-   "km": 1.5,
    "why": "under half an hour of walking"
   },
   {

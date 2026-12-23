@@ -50,6 +50,13 @@ export default function AnecdoteCard({ id }: { id: string }) {
         <div className="story-open">
           <div className="min-h-0 overflow-hidden">
             <div key={at} ref={story} tabIndex={-1} className="story-in px-5 pb-1 pt-5 outline-none">
+              <p className="mb-1.5 flex items-start gap-1.5 text-[14.5px] font-bold leading-snug text-olive-ink">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" className="mt-0.5 shrink-0" aria-hidden="true">
+                  <path d="M12 21c4.5-5 7-8.4 7-11.5a7 7 0 0 0-14 0C5 12.6 7.5 16 12 21Z" />
+                  <circle cx="12" cy="9.5" r="2.3" />
+                </svg>
+                {now.tie}
+              </p>
               <h2 className="text-balance text-[1.45rem] leading-tight text-slate">{now.title}</h2>
               <p className="mt-2 text-pretty text-[1.03rem] leading-relaxed text-ink">{now.text}</p>
             </div>

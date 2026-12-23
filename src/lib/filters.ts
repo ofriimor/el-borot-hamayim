@@ -1,11 +1,13 @@
 import type { Difficulty, Region, Trail } from "./types";
-import { REGION_LABEL, type Progress } from "./data";
+import type { Progress } from "./data";
 import { hasGrade } from "./difficulty";
+import { search } from "./search";
 
-export type Tab = "all" | "day" | "long" | "todo" | "done";
+export type Tab = "all" | "day" | "long" | "loved" | "todo" | "done";
 export const TABS: { v: Tab; l: string }[] = [
   { v: "day", l: "מסלולי יום" },
   { v: "long", l: "שבילים ארוכים" },
+  { v: "loved", l: "שאהבתי" },
 ];
 
 /** A day route: a single-day local walk. Long/regional trails and multi-day loops are "long". */
@@ -27,16 +29,17 @@ export function trailKm(t: Trail): number | null {
   return t.official.distanceKm ?? t.computedKm ?? null;
 }
 
-export const norm = (s: string) => s.replace(/["״׳'\-–]/g, "").replace(/\s+/g, " ").toLowerCase().trim();
-
-export function searchText(t: Trail) {
-  return norm([t.nameHe, t.nameEn ?? "", ...(t.alt ?? []), t.official.start ?? "", ...t.segments.map((s) => s.nameHe), t.region ? REGION_LABEL[t.region] : ""].join(" "));
-}
-
 export function isLoop(t: Trail): boolean | null {
   if (t.official.circular != null) return t.official.circular;
   if (t.startKind === "onroute") return true;
   return t.end ? false : null;
+}
+
+/** The routes you hearted, the latest first. A heart on a part of a long trail brings the whole trail. */
+export function loved(trails: Trail[], mine: Set<string>): Trail[] {
+  const at = new Map([...mine].map((id, i) => [id, i]));
+  const when = (t: Trail) => Math.max(at.get(t.id) ?? -1, ...t.segments.map((s) => at.get(s.id) ?? -1));
+  return trails.filter((t) => when(t) >= 0).sort((a, b) => when(b) - when(a));
 }
 
 export function tabFilter(trails: Trail[], tab: Tab, p: Progress): Trail[] {
@@ -52,10 +55,9 @@ export function tabFilter(trails: Trail[], tab: Tab, p: Progress): Trail[] {
   });
 }
 
+/** What fits the filters. With a search, the closest names come first. */
 export function applyFilters(trails: Trail[], f: Filters, p: Progress): Trail[] {
-  const q = norm(f.q);
-  return trails.filter((t) => {
-    if (q && !q.split(" ").every((w) => searchText(t).includes(w))) return false;
+  return search(trails, f.q).filter((t) => {
     if (f.region && t.region !== f.region) return false;
     if (f.difficulty && !hasGrade(t, f.difficulty)) return false;
     if (f.dist) {
