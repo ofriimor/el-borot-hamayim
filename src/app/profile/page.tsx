@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import Badge from "@/components/Badge";
 import { Avatar, RegionBars } from "@/components/SocialBits";
 import { Backpack } from "@/components/brand";
@@ -8,7 +8,7 @@ import { openStages } from "@/lib/achievements";
 import { useProgress, useTrailData } from "@/lib/data";
 import { formatKm } from "@/lib/geo";
 import { heDate } from "@/lib/shareCard";
-import { friendCards, useSession, type FriendCard } from "@/lib/social";
+import { friendCards, keptFriends, useSession, type FriendCard } from "@/lib/social";
 import { regionTotals } from "@/lib/sync";
 import InstallRow from "@/components/InstallRow";
 import AvatarPicker from "@/components/AvatarPicker";
@@ -170,12 +170,19 @@ function Pill({ v, l }: { v: string; l: string }) {
 function FriendsRow() {
   const session = useSession();
   const [all, setAll] = useState<FriendCard[] | null>(null);
+  const id = session.user?.id;
+  // What was here last time is drawn with the page itself; the fresh answer quietly takes its place.
+  useLayoutEffect(() => setAll(keptFriends()), []);
   useEffect(() => {
     if (session.loading) return;
-    if (!session.user) return setAll([]);
-    friendCards().then(setAll).catch(() => setAll([]));
-  }, [session.user, session.loading]);
-  if (all === null) return <div className="mt-3 h-[76px]" />;
+    if (!id) return setAll([]);
+    let alive = true;
+    friendCards()
+      .then((x) => alive && setAll(x))
+      .catch(() => alive && setAll((x) => x ?? []));
+    return () => void (alive = false);
+  }, [id, session.loading]);
+  if (all === null) return <div className="mt-3 h-[76px] rounded-[24px] bg-cream" aria-hidden="true" />;
   const friends = all.filter((f) => f.status === "accepted");
   const asks = all.filter((f) => f.status === "pending" && f.incoming).length;
   const Arrow = <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>;

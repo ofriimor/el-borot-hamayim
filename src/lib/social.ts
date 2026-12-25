@@ -69,7 +69,11 @@ const emit = (s: Partial<Session>) => {
 };
 let started = false;
 async function loadProfile(u: User | null) {
-  if (!u) return emit({ user: null, profile: null, loading: false });
+  if (u?.id !== session.user?.id && session.user) keepFriends(null);
+  if (!u) {
+    keepFriends(null);
+    return emit({ user: null, profile: null, loading: false });
+  }
   const { data } = await sb()!.from("profiles").select("*").eq("id", u.id).maybeSingle();
   emit({ user: u, profile: (data as Profile) ?? null, loading: false });
 }
@@ -87,7 +91,7 @@ function start() {
   if (fromLink) {
     const { recovery, ...tokens } = fromLink;
     c.auth.setSession(tokens).then(({ error }) => emit(error ? { badLink: true, loading: false } : { recovery }));
-  } else c.auth.getSession().then(({ data }) => !data.session && emit({ loading: false }));
+  } else c.auth.getSession().then(({ data }) => (data.session ? undefined : loadProfile(null)));
 }
 export function useSession(): Session {
   useEffect(start, []);
@@ -307,10 +311,32 @@ export interface FriendCard {
   km: number | null;
   trails_done: number | null;
 }
+/** The last answer, kept on this device so the passport opens with it. Forgotten on signing out. */
+const KEPT_FRIENDS = "ebh:friends";
+export function keptFriends(): FriendCard[] | null {
+  try {
+    const x = JSON.parse(localStorage.getItem(KEPT_FRIENDS) ?? "null");
+    return Array.isArray(x) ? x : null;
+  } catch {
+    return null;
+  }
+}
+function keepFriends(cards: FriendCard[] | null) {
+  try {
+    if (cards) localStorage.setItem(KEPT_FRIENDS, JSON.stringify(cards));
+    else localStorage.removeItem(KEPT_FRIENDS);
+  } catch {
+    /* storage blocked: it is asked for again next time */
+  }
+}
 export async function friendCards(): Promise<FriendCard[]> {
+  const who = session.user?.id;
   const { data, error } = await sb()!.rpc("friend_cards");
   if (error) throw error;
-  return (data as FriendCard[]) ?? [];
+  const cards = (data as FriendCard[]) ?? [];
+  // Someone may have signed out while it was on its way.
+  if (who && session.user?.id === who) keepFriends(cards);
+  return cards;
 }
 export type RequestResult = "sent" | "accepted" | "not-found" | "self" | "exists";
 export const REQUEST_TEXT: Record<RequestResult, string> = {
