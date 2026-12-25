@@ -19,7 +19,7 @@ const MODELS = [Deno.env.get("GEMINI_MODEL"), "gemini-3.8-flash", "gemini-3.5-fl
 const REGIONS = ["golan", "galilee", "valleys", "coast", "jerusalem", "shfela", "deadsea", "negev", "arava"];
 const LEVELS = ["easy", "moderate", "difficult", "very-difficult"];
 const LIKES = ["water", "view", "history", "shade", "desert", "sea", "cave"];
-const FIELDS = ["place", "driveMin", "regions", "day", "level", "minMin", "maxMin", "likes", "loop", "kids", "dogs", "noHeights"];
+const FIELDS = ["place", "driveMin", "regions", "avoid", "away", "skip", "day", "level", "minMin", "maxMin", "likes", "loop", "kids", "dogs", "noHeights"];
 
 const S = (type: string, more: object = {}) => ({ type, nullable: true, ...more });
 const LISTEN = {
@@ -32,6 +32,7 @@ const LISTEN = {
     place: S("STRING"),
     driveMin: S("INTEGER"),
     regions: S("ARRAY", { items: { type: "STRING", enum: REGIONS } }),
+    avoid: S("ARRAY", { items: { type: "STRING", enum: REGIONS } }),
     day: S("STRING"),
     level: S("STRING", { enum: LEVELS }),
     minMin: S("INTEGER"),
@@ -75,6 +76,7 @@ here: true if they want to leave from their current location.
 place: the Israeli town they set out from, common Hebrew name, no prefix. Not a place they want to hike in.
 driveMin: the longest drive they accept, in minutes. 0 if it doesn't matter.
 regions: where they want to hike. North = golan, galilee, valleys. Center = coast, jerusalem, shfela. South = negev, arava, deadsea. Carmel is galilee; Kinneret and Gilboa are valleys; Eilat is arava; Judean desert is deadsea.
+avoid: regions they do not want ("not near Jerusalem" = jerusalem, "no desert" = negev, arava, deadsea). A place they refused never goes in place or regions. If they ask for "other areas", put here the regions already shown.
 day: YYYY-MM-DD worked out from today's date, or "any" if they haven't decided.
 level: easy, moderate, difficult, or very-difficult for experienced hikers (מיטיבי לכת).
 minMin, maxMin: walking time in minutes, not driving. Half a day is 120 to 240, a full day 240 to 600.
@@ -109,6 +111,7 @@ function clean(x: Record<string, unknown>) {
   out.place = text(x.place, 40);
   out.driveMin = int(x.driveMin, 600);
   out.regions = some(x.regions, REGIONS);
+  out.avoid = some(x.avoid, REGIONS);
   out.day = x.day === "any" || (typeof x.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.day)) ? x.day : undefined;
   out.level = LEVELS.includes(x.level as string) ? x.level : undefined;
   out.minMin = int(x.minMin, 1440);

@@ -11,10 +11,11 @@ import type { Trail } from "../types";
 import { GuideError, mergeWishes, type Reply } from "./ask";
 import { driveMinutes, driveText, match, type Matches, type Pick, type Traits } from "./match";
 import type { PlaceRow } from "./places";
-import { aboutShown, ANY, ANYTHING, change, MORE, namedTrail, NO, pointed, SKY, smallTalk, YES, type Offer } from "./local";
+import { aboutShown, ANY, ANYTHING, BEEN, change, ELSEWHERE, MORE, namedTrail, NO, pointed, SKY, smallTalk, turnedDown, WRONG, YES, type Offer } from "./local";
+import { refused, tidy } from "./not";
 import { understand } from "./understand";
 import { outlook, skyText, type Forecast, type Warnings } from "./weather";
-import { dayText, HERE, minutesText, nextAsk, QUESTION, REGION_SHORT, type Ask, type Place, type Wishes } from "./wishes";
+import { addDays, dayText, HERE, minutesText, nextAsk, QUESTION, REGION_SHORT, weekday, type Ask, type Place, type Wishes } from "./wishes";
 
 /** A route as it appears in the chat: only what its card needs, so the chat can be kept in the tab. */
 export interface Card {
@@ -141,8 +142,10 @@ const SOS = "במצב חירום מתקשרים למשטרה, 100, או למד״
 function recap(w: Wishes): string {
   const from = w.place && (w.place.name === HERE ? "מכאן" : `מ${w.place.name}`);
   const parts = [
-    w.kids ? "קל, עם ילדים" : w.level && gradeText({ from: w.level, to: w.level, estimate: false }),
+    w.kids ? "קל, עם ילדים" : w.level && gradeText({ from: w.level, to: w.level, estimate: false }) + (w.anyLevel ? " בערך" : ""),
     w.near ? `ליד ${w.near.name}` : w.regions?.length === 1 ? `ב${REGION_SHORT[w.regions[0]].replace(/^ה/, "")}` : null,
+    w.avoid?.length && w.avoid.length < 4 ? `בלי ${w.avoid.map((r) => REGION_SHORT[r]).join(", ")}` : null,
+    w.away?.length ? w.away.filter((p) => p.name !== "ירושלים").map((p) => `לא ליד ${p.name}`).join(", ") : null,
     w.maxMin ? `עד ${minutesText(w.maxMin)} הליכה` : w.minMin ? `לפחות ${minutesText(w.minMin)} הליכה` : null,
     from && w.driveMin ? `עד ${minutesText(w.driveMin)} נסיעה ${from}` : null,
   ];
@@ -195,7 +198,7 @@ export async function turn(said: { text: string } | { audio: string }, chat: Cha
   const facts = (cards: Card[], w: Wishes) => cards.flatMap((c) => (byId.has(c.id) ? [factOf(byId.get(c.id)!, c, traits, w, done)] : []));
 
   const turns = chat.log.slice(-TURNS).map(({ me, text }) => ({ me, text }));
-  const context = (w: Wishes) => ({ known: { ...w, near: w.near?.name, place: w.place ? (w.place.name === HERE ? "known" : w.place.name) : undefined }, shown: facts(last, w) });
+  const context = (w: Wishes) => ({ known: { ...w, skip: undefined, near: w.near?.name, away: w.away?.map((p) => p.name), place: w.place ? (w.place.name === HERE ? "known" : w.place.name) : undefined }, shown: facts(last, w) });
 
   // The week's sky where they set out from, so she can talk about it.
   const weather: Pick_<Said, "forecast" | "warnings"> = {};
@@ -243,17 +246,19 @@ export async function turn(said: { text: string } | { audio: string }, chat: Cha
     }
   } else {
     // No AI: the app's own parser and questions keep the conversation going.
+    const no_ = refused(words, places);
+    const plainWords = no_.any ? no_.rest : tidy(words);
     const open = nextAsk(w, asked);
     const before = chat.log.findLast((m) => !m.me)?.text ?? "";
     /** The question she has just asked, if she asked one. */
     const waiting = open && before.endsWith(QUESTION[open]) ? open : null;
     const shown = last.flatMap((c) => trailMinutes(byId.get(c.id) ?? ({} as Trail)) ?? []);
     if (sos.length) return answer({}, { text: "קודם כול מתקשרים לעזרה. אם אתם לא בטוחים איפה אתם, אל תמשיכו ללכת." });
-    if (MORE.test(words) && last.length) {
+    if (!no_.any && MORE.test(words) && last.length) {
       if (!chat.queue.length) return answer({}, { text: "אלה כל המסלולים שמתאימים לזה. אפשר להתרחק, או לשנות את האורך או היום." });
       act = "more";
     } else {
-      const yes = YES.test(words),
+      const yes = !no_.any && YES.test(words),
         no = NO.test(words);
       if (no && !waiting) return answer({}, { text: "אין בעיה. מה לשנות? המרחק, האורך, הרמה או היום?" });
       if (yes && !chat.offer && !waiting) {
@@ -261,7 +266,10 @@ export async function turn(said: { text: string } | { audio: string }, chat: Cha
         else return answer({}, { text: last.length ? "על איזה מהם לספר לכם? אפשר גם לבקש משהו רחוק יותר, או יום אחר." : QUESTION[open ?? "place"] });
       } else if (yes && waiting) return answer({}, { text: QUESTION[waiting] });
       else {
-        const c = yes && chat.offer ? { patch: {}, clear: "clear" in chat.offer ? chat.offer.clear : (["driveMin"] as (keyof Wishes)[]), bare: false } : change(words, w, shown, last.flatMap((x) => x.driveMin ?? []));
+        const c = yes && chat.offer ? { patch: {}, clear: "clear" in chat.offer ? chat.offer.clear : (["driveMin"] as (keyof Wishes)[]), bare: false } : change(plainWords, w, shown, last.flatMap((x) => x.driveMin ?? []));
+        // Routes they turned down, or have already walked.
+        const been = last.length > 0 && BEEN.test(tidy(words)) ? turnedDown(tidy(words), last, byId) : [];
+        if (been.length || no_.any) c.bare = false;
         if (c.bare && SKY.test(words) && !/מסלול|טיול/.test(words)) {
           const day = understand(words, places, today, null).day ?? (w.day && w.day !== "any" ? w.day : today);
           if (!w.place || w.place.name === HERE) return answer({}, { text: "כדי לבדוק תחזית אני צריכה לדעת ליד איזה יישוב." });
@@ -275,12 +283,17 @@ export async function turn(said: { text: string } | { audio: string }, chat: Cha
           const facts1 = last.flatMap((x) => (byId.has(x.id) ? [{ ...factOf(byId.get(x.id)!, x, traits, w, done), ...(x.drive ? { "נסיעה": x.drive } : {}) }] : []));
           const a = aboutShown(words, last, facts1, byId);
           if (a) return answer({}, { text: a.say, ...(a.cards ? { cards: a.cards } : {}), more: false });
+          // Wrong answer: she says what she understood, so that it can be put right.
+          if (WRONG.test(words) && !Object.keys(understand(plainWords, places, today, null)).length) {
+            const r = recap(w);
+            return answer({}, { text: r ? `סליחה. זה מה שהבנתי: ${r}. מה לתקן?` : "סליחה. מאיפה יוצאים, ומה בא לכם לעשות?" });
+          }
           const small = smallTalk(words);
           if (small) return answer({}, { text: small });
         }
         const here = /(מהמיקום|מאיפה שאני|מכאן|ממני)/.test(words) ? await world.locate() : null;
         if (/מהמיקום|מאיפה שאני/.test(words) && !here) return answer({}, { text: "אין לי גישה למיקום שלכם. מאיזה יישוב יוצאים?" });
-        const patch: Partial<Wishes> = { ...understand(words, places, today, open), ...(here ? { place: here } : {}) };
+        const patch: Partial<Wishes> = { ...understand(plainWords, places, today, open), ...(here ? { place: here } : {}) };
         if (patch.place && patch.place.name === w.place?.name) {
           // The same town again, "still in Eilat", says nothing new about how far.
           delete patch.place;
@@ -294,21 +307,36 @@ export async function turn(said: { text: string } | { audio: string }, chat: Cha
         }
         // Somewhere named on purpose is worth the drive, however long.
         if (patch.near || (patch.regions && patch.driveMin == null)) patch.driveMin = 0;
+        if (been.length) patch.skip = [...new Set([...(w.skip ?? []), ...been.map((x) => x.id)])];
+        if (no_.regions.length) patch.avoid = no_.regions;
+        if (no_.places.length) patch.away = [...(w.away ?? []).filter((p) => !no_.places.some((q) => q.name === p.name)), ...no_.places];
+        // Asked for by name after all.
+        if (patch.near && w.away && !patch.away) patch.away = w.away.filter((p) => p.name !== patch.near!.name);
+        if (patch.near?.name === "ירושלים" && w.avoid) patch.regions = ["jerusalem"];
+        const dropped = [...no_.places, ...no_.notFrom].map((p) => p.name);
+        if (w.near && dropped.includes(w.near.name)) c.clear.push("near");
+        if (w.place && no_.notFrom.some((p) => p.name === w.place!.name) && !patch.place) c.clear.push("place");
+        if (no_.likes.length && w.likes && !patch.likes) patch.likes = w.likes.filter((l) => !no_.likes.includes(l));
+        if (!patch.day && no_.days.some((d) => !w.day || w.day === "any" || (d.in != null ? addDays(today, d.in) === w.day : weekday(w.day) === d.wd))) c.clear.push("day");
+        // "Other areas", when none was named: not the ones on the screen.
+        const other = ELSEWHERE.test(plainWords) && !patch.regions && !patch.near;
+        if (other && !no_.any && !w.regions && !w.near) patch.avoid = [...new Set(last.flatMap((x) => byId.get(x.id)?.region ?? []))];
         const elsewhere = patch.near ? (["regions"] as const) : patch.regions || patch.place ? (["near", ...(patch.regions ? [] : (["regions"] as const))] as const) : [];
-        const named = c.bare && !waiting ? namedTrail(words, trails, !Object.keys(patch).length) : null;
+        const named = c.bare && !waiting ? namedTrail(plainWords, trails, !Object.keys(patch).length) : null;
         if (named) {
           act = "about";
           about = /^ה?(ראשון|שני|שלישי|אחרון)$/.test(named) && last.length ? byId.get(pointed(named.replace(/^ה?/, "ה"), last, byId)[0]?.id)?.nameHe ?? named : named;
         } else {
           Object.assign(patch, c.patch);
           for (const k of c.clear) delete patch[k];
+          const understood = Object.keys(patch).some((k) => !["avoid", "away", "skip"].includes(k));
           const anything = ANYTHING.test(words);
           const skip = anything || (!!waiting && (no || ANY.test(words)));
           if (!Object.keys(patch).length && c.bare && !skip) return answer({}, { text: waiting ? `${lost(chat)} ${QUESTION[waiting]}` : lost(chat) });
           w = mergeWishes(w, patch, [...c.clear, ...elsewhere]);
           if (c.clear.includes("day") && !patch.day) return answer({ w, asked: asked.filter((x) => x !== "day") }, { text: QUESTION.day });
-          if (c.clear.includes("regions") && !patch.regions && !patch.near && patch.driveMin == null) return answer({ w, asked }, { text: "לאיזה אזור? למשל הגולן, ירושלים או הנגב." });
-          if (open && chat.log.length) asked = [...asked, open];
+          if (c.clear.includes("regions") && !patch.avoid?.length && !patch.regions && !patch.near && patch.driveMin == null) return answer({ w, asked }, { text: "לאיזה אזור? למשל הגולן, ירושלים או הנגב." });
+          if (open && chat.log.length && !(no_.any && waiting && !understood)) asked = [...asked, open];
           const next = nextAsk(w, asked);
           if (next && LOCAL.includes(next)) return answer({ w, asked }, { text: QUESTION[next] });
           // Asking again for the same thing means "show me others".

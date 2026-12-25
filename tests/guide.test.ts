@@ -234,6 +234,47 @@ describe("the chat", () => {
       expect(c.w).toMatchObject({ place: { name: "תל אביב" }, near: { name: "אילת" } });
       expect((await talk("דרום")).c.w.place).toBeUndefined();
     });
+    describe("takes no for an answer", () => {
+      const kfarSaba = ["טיול מעגלי קצר בשבת עד 40-50 דקות נסיעה מכפר סבא", "בינוני כזה אבל לא נעולה על זה, גמישה"];
+      const regions = (a: { cards?: { id: string }[] }) => (a.cards ?? []).map((x) => trails.find((t) => t.id === x.id)!.region);
+      it("reads the whole first request, short walk included", async () => {
+        const { c, a } = await talk(...kfarSaba);
+        expect(c.w).toMatchObject({ place: { name: "כפר סבא" }, driveMin: 50, loop: true, maxMin: 120, level: "moderate", anyLevel: true, day: "2026-12-26" });
+        for (const x of a.cards!) expect(trailMinutes(trails.find((t) => t.id === x.id)!)!).toBeLessThanOrEqual(126);
+      });
+      it.each(["לא באיזור ירושלים", "לא באזור ירושלים או הרי יהודה, אזורים אחרים", "אמרתי *לא* ליד ירושלים", "כל דבר חוץ מירושלים", "ממש לא ירושלים!!", "משהו אחר, לא בירושלים", "אפשר בלי הרי יהודה?", "אל תציעי לי את ירושלים", "נמאס לי מירושלים"])("%s", async (no) => {
+        const { c, a } = await talk(...kfarSaba, "עוד הצעות", no);
+        expect(a.cards!.length).toBeGreaterThan(0);
+        expect(regions(a)).not.toContain("jerusalem");
+        expect(c.w.near).toBeUndefined();
+        expect(c.w).toMatchObject({ place: { name: "כפר סבא" }, driveMin: 50 });
+        // And it holds for the rest of the conversation, "more" included.
+        for (const next of ["עוד הצעות", "קצר יותר", "מחר"]) expect(regions((await turn({ text: next }, c, at([]))).log.at(-1)!)).not.toContain("jerusalem");
+      });
+      it("until the place is asked for after all", async () => {
+        const { c, a } = await talk(...kfarSaba, "לא ליד ירושלים", "בעצם כן ליד ירושלים");
+        expect(c.w.avoid).toBeUndefined();
+        expect(regions(a)).toContain("jerusalem");
+      });
+      it("tells a refusal from words that only sound like one", async () => {
+        expect((await talk(...kfarSaba, "לא רחוק מנתניה")).c.w).toMatchObject({ place: { name: "נתניה" } });
+        expect((await talk(...kfarSaba, "למה לא בגולן?")).c.w.regions).toEqual(["golan"]);
+        expect((await talk("אנחנו מרעננה", "לא יותר משעה נסיעה")).c.w.driveMin).toBe(60);
+        expect((await talk("לא בירושלים אלא בגליל")).c.w).toMatchObject({ regions: ["galilee"], avoid: ["jerusalem"] });
+        expect((await talk("משהו בצפון אבל לא בגולן")).c.w.regions).toEqual(["galilee", "valleys"]);
+      });
+      it("days, sights, home towns and routes already walked", async () => {
+        expect((await talk(...kfarSaba, "לא בשבת")).a.text).toBe("לאיזה יום?");
+        expect((await talk(...kfarSaba, "לא בשבת, ביום ראשון")).c.w.day).toBe("2026-12-27");
+        expect((await talk("אנחנו מחיפה, לא בא לי ים ולא מדבר")).c.w).toMatchObject({ place: { name: "חיפה" }, avoid: ["negev", "arava", "deadsea"] });
+        expect((await talk(...kfarSaba, "לא מכפר סבא, מחיפה")).c.w.place!.name).toBe("חיפה");
+        const { a } = await talk(...kfarSaba);
+        expect((await talk(...kfarSaba, "לא רוצה את הראשון")).a.cards!.map((x) => x.id)).not.toContain(a.cards![0].id);
+      });
+      it("owns up to a wrong answer, and says what she understood", async () => {
+        expect((await talk(...kfarSaba, "זה לא מה שביקשתי")).a.text).toMatch(/סליחה.*כפר סבא/);
+      });
+    });
     it("answers what to take, and never repeats the same shrug", async () => {
       expect((await talk("מה כדאי לקחת ליום במדבר?")).a.text).toContain("ליטר");
       const { c } = await talk("בלה", "בלה", "בלה");
