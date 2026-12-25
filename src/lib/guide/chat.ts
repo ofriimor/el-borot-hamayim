@@ -11,6 +11,7 @@ import type { Trail } from "../types";
 import { GuideError, mergeWishes, type Reply } from "./ask";
 import { driveMinutes, driveText, match, type Matches, type Pick, type Traits } from "./match";
 import type { PlaceRow } from "./places";
+import { daysIn, hardest, longIn, longNamed, packText, planBase, planEasier, planFacts, PLANNING, planText, planTrail, sleepText, type Nights, type Plan, type PlanAsk } from "./plan";
 import { aboutShown, ANY, ANYTHING, BEEN, change, ELSEWHERE, MORE, namedTrail, NO, pointed, SKY, smallTalk, turnedDown, WRONG, YES, type Offer } from "./local";
 import { refused, tidy } from "./not";
 import { understand } from "./understand";
@@ -31,6 +32,7 @@ export interface Msg {
   me: boolean;
   text: string;
   cards?: Card[];
+  plan?: Plan;
   /** Said by the app itself, under the message: warnings, and what could not be checked. */
   notes?: string[];
   more?: boolean;
@@ -43,6 +45,8 @@ export interface Chat {
   asked: Ask[];
   /** What a "yes" to the last message means. */
   offer?: Offer;
+  /** The trip of several days being planned. */
+  plan?: Plan;
 }
 export const NEW_CHAT: Chat = { log: [], w: {}, queue: [], asked: [] };
 
@@ -55,12 +59,15 @@ export interface Said {
   shown: Fact[];
   forecast?: Record<string, string>;
   warnings?: string[];
-  found?: { routes: Fact[]; notes: string[] };
+  /** The plan on the screen. */
+  plan?: object;
+  found?: { routes: Fact[]; notes: string[]; plan?: object };
 }
 export interface World {
   trails: Trail[];
   traits: Traits;
   places: PlaceRow[];
+  nights?: Nights;
   today: string;
   done: Set<string>;
   loved: Set<string>;
@@ -132,10 +139,23 @@ export function madeUp(say: string, given: string): boolean {
   if (/יום שמש|שמשי|מזג ה?אוויר (נעים|נהדר|מושלם|טוב|מצוין|יפה)/.test(say) && !given.includes("°")) return true;
   const flat = (s: string) => s.replace(/["״'׳־-]/g, " ").replace(/\s+/g, " ");
   const known = flat(given);
-  const COMMON = /^(מים|זורם|זורמים|יבש|קטן|קטנה|גדול|גדולה|יפה|אחד|אחר|אחרת|או|עם|לא|בלי|טבע|לאומי|שמורת|הנחל|מדברי|שופע|קריר|נעים|של|ליד|באזור|קרוב|קצר|קל)$/;
-  for (const m of flat(say).matchAll(/(?:^|\s)[ובלמהכש]{0,2}(נחל|עין|קניון|מפל|מפלי|חורבת|גן לאומי|שמורת)\s+([א-ת]{2,})/g)) if (!COMMON.test(m[2]) && !known.includes(m[2])) return true;
+  const COMMON = /^(מים|זורם|זורמים|יבש|קטן|קטנה|גדול|גדולה|יפה|אחד|אחר|אחרת|או|עם|לא|בלי|טבע|לאומי|שמורת|הנחל|מדברי|שופע|קריר|נעים|של|ליד|באזור|קרוב|קצר|קל|לילה|הלילה|מוסדר|מסודר|מסומן|מסומנים|רשמי|פתוח|ציבורי|פרטי|מתאים|שנמצא|שמסומן|בסוף|בתוך|ביום|בקרבת|הזה|שלכם|ולא|ואז|כי|אם|יש|אין)$/;
+  for (const m of flat(say).matchAll(/(?:^|\s)[ובלמהכש]{0,2}(נחל|עין|קניון|מפל|מפלי|חורבת|גן לאומי|שמורת|חניון לילה|חניון|אכסניית)\s+([א-ת]{2,})/g)) if (!COMMON.test(m[2]) && !known.includes(m[2])) return true;
   return false;
 }
+/** Pitching a tent just anywhere: firing zones, minefields and reserves make that bad advice. */
+const wild = (s: string) => s.split(/[.\n!?]/).some((x) => /(להקים|תקימו|הקימו|לנטות|לישון|ללון|תישנו)( [א-ת]+)? ב?שטח/.test(x) && !/(^|[^א-ת])(לא|אסור|אין לכם|להימנע|בלי)([^א-ת]|$)/.test(x.split(/,? (?:ואפשר|אפשר|אבל|אז) /).at(-1)!));
+/** What can be said of a reply: a long answer loses only the lines with invented facts, a short one is dropped whole. */
+export function honest(say: string | undefined, given: string): string | null {
+  if (!say) return null;
+  const bad = (s: string) => madeUp(s, given) || wild(s);
+  if (!bad(say)) return say;
+  const lines = say.split("\n").filter((l) => l.trim());
+  const kept = lines.filter((l) => !bad(l));
+  return lines.length >= 4 && kept.length >= lines.length * 0.6 ? kept.join("\n") : null;
+}
+const EASIER = /קצר|קל יותר|יותר קל|פחות (שעות|הליכה)|ארוך מדי|ארוכים מדי|קשה (לי|לנו|מדי)|להקל/;
+const SLEEP_Q = /איפה (ישנים|לישון|נישן|ללון)/;
 const SEE_PAGE = "על זה אני לא רוצה להתחייב. את הפרטים המדויקים רואים בעמוד של כל מסלול.";
 const EMERGENCY = /(הלכנו|הלכתי|אנחנו|אני)\s+(לאיבוד|אבודים|אבוד|אבודה)|צריכ(ים|ה)? חילוץ|נפצע|הוכש|הכיש|התייבש|איבד(ה)? הכרה/;
 const SOS = "במצב חירום מתקשרים למשטרה, 100, או למד״א, 101.";
@@ -200,7 +220,7 @@ export async function turn(said: { text: string } | { audio: string }, chat: Cha
   const facts = (cards: Card[], w: Wishes) => cards.flatMap((c) => (byId.has(c.id) ? [factOf(byId.get(c.id)!, c, traits, w, done)] : []));
 
   const turns = chat.log.slice(-TURNS).map(({ me, text }) => ({ me, text }));
-  const context = (w: Wishes) => ({ known: { ...w, skip: undefined, near: w.near?.name, away: w.away?.map((p) => p.name), place: w.place ? (w.place.name === HERE ? "known" : w.place.name) : undefined }, shown: facts(last, w) });
+  const context = (w: Wishes) => ({ ...(chat.plan ? { plan: planFacts(chat.plan, today) } : {}), known: { ...w, skip: undefined, near: w.near?.name, away: w.away?.map((p) => p.name), place: w.place ? (w.place.name === HERE ? "known" : w.place.name) : undefined }, shown: facts(last, w) });
 
   // The week's sky where they set out from, so she can talk about it.
   const weather: Pick_<Said, "forecast" | "warnings"> = {};
@@ -234,6 +254,10 @@ export async function turn(said: { text: string } | { audio: string }, chat: Cha
   let act = r?.act ?? "talk";
   let about = r?.about;
   let further = false;
+  /** What is asked of a plan of several days. */
+  let days: PlanAsk = {};
+  /** The last thing shown was a plan, so a change of day or pace is about it. */
+  const planning = !!chat.log.findLast((m) => m.plan || m.cards?.length)?.plan;
   const ai = !!r;
 
   const no = refused(words, places);
@@ -253,8 +277,25 @@ export async function turn(said: { text: string } | { audio: string }, chat: Cha
     // A change of wishes needs a new search: what waits for "more" was chosen before it, and talk alone shows nothing.
     const now = mergeWishes(w, r.patch, r.clear);
     const changed = (Object.keys({ ...now, ...w }) as (keyof Wishes)[]).some((k) => JSON.stringify(now[k]) !== JSON.stringify(w[k]));
-    if (changed && last.length && (act === "more" || (act === "talk" && !/\?/.test(words)))) act = "find";
+    if (changed && planning && act === "talk" && r.patch.day && r.patch.day !== "any") act = "plan";
+    else if (changed && !planning && last.length && (act === "more" || (act === "talk" && !/\?/.test(words)))) act = "find";
     if (changed) chat = { ...chat, queue: [] };
+    const long = longIn(words, trails);
+    if (act !== "plan" && act !== "talk" && long && (daysIn(words) || PLANNING.test(words))) act = "plan";
+    if (act === "plan") {
+      days = { ...r.plan };
+      days.days ??= daysIn(words);
+      r.patch.day ??= said1(null).day;
+      if (!r.patch.day) delete r.patch.day;
+      const t = (days.trail && longNamed(days.trail, trails)) || long;
+      days.trail = t?.id;
+      // A place that isn't a trail of several days is where they want to be.
+      if (!t && r.plan?.trail && !r.patch.regions && !r.patch.near) {
+        const u = understand(r.plan.trail, places, today, null);
+        if (u.regions) r.patch.regions = u.regions;
+        else if (u.place) r.patch.near = u.place;
+      }
+    }
     if (act === "find") {
       // What was plainly said counts even when she missed it.
       const u = said1(null);
@@ -278,7 +319,34 @@ export async function turn(said: { text: string } | { audio: string }, chat: Cha
     const waiting = open && before.endsWith(QUESTION[open]) ? open : null;
     const shown = last.flatMap((c) => trailMinutes(byId.get(c.id) ?? ({} as Trail)) ?? []);
     if (sos.length) return answer({}, { text: "קודם כול מתקשרים לעזרה. אם אתם לא בטוחים איפה אתם, אל תמשיכו ללכת." });
-    if (!no.any && MORE.test(words) && last.length) {
+    // A trip of several days, or a question about the one on the screen.
+    const p = chat.plan;
+    const long = longIn(words, trails);
+    const n = daysIn(words);
+    const SLEEP = /איפה (ישנים|לישון|נישן|ללון|אפשר לישון)|לינה|ללון|חניון|לישון/,
+      PACK = /לקחת|לארוז|אריזה|ציוד|תרמיל|בתיק|מוצ'?׳?ילה/;
+    if (p && !long && SLEEP.test(words)) return answer({}, { text: sleepText(p) });
+    if (p && !long && PACK.test(words)) return answer({}, { text: packText(p) });
+    if (planning && p && !long) {
+      const avg = p.days.reduce((a, d) => a + d.min, 0) / p.days.length / 60;
+      if (n) days = { days: n };
+      else if (EASIER.test(words)) days = { hours: Math.max(3, Math.round(avg) - 1) };
+      else if (/ארוך יותר|ארוכים יותר|יותר ארוך|קצר מדי/.test(words)) days = { hours: Math.min(9, Math.round(avg) + 1) };
+      else if (/הפוך|הכיוון השני|מהסוף להתחלה|מדרום לצפון/.test(words)) days = { back: !p.ask.back };
+      const u = understand(plainWords, places, today, null);
+      if (u.day) w = mergeWishes(w, { day: u.day });
+      if (Object.keys(days).length || (u.day && Object.keys(u).length === 1)) act = "plan";
+    }
+    if (act !== "plan" && ((long && !/ספרי|ספר לי|מידע|פרטים|סיפור/.test(words)) || (n && n > 1 && /טיול|לטייל|מסלול|תכנ|טרק|חופש/.test(words)))) {
+      act = "plan";
+      days = { trail: long?.id, days: n };
+      const u = understand(plainWords, places, today, null);
+      if (long) w = mergeWishes(w, { ...(u.day ? { day: u.day } : {}), ...(u.regions ? { regions: u.regions } : {}) });
+      else w = mergeWishes(w, u);
+    }
+    if (act === "plan") {
+      /* below */
+    } else if (!no.any && MORE.test(words) && last.length) {
       if (!chat.queue.length) return answer({}, { text: "אלה כל המסלולים שמתאימים לזה. אפשר להתרחק, או לשנות את האורך או היום." });
       act = "more";
     } else {
@@ -371,20 +439,44 @@ export async function turn(said: { text: string } | { audio: string }, chat: Cha
 
   if (act === "talk") {
     const given = JSON.stringify([turns, words, context(w), weather]);
-    return answer({ w }, { text: !r?.say ? HELP : madeUp(r.say, given) ? SEE_PAGE : r.say });
+    const text = honest(r?.say, given);
+    // About a plan there is always something true to say.
+    const p = chat.plan;
+    const plain = p && /ישנ|לישון|לינה|ללון|חניון/.test(words) ? sleepText(p) : p && /לקחת|לארוז|אריזה|ציוד/.test(words) ? packText(p) : SEE_PAGE;
+    return answer({ w }, { text: text ?? (r?.say ? plain : HELP) });
   }
 
   /** Lets Naomi phrase the answer over what was found; with no answer, or one with invented facts, the app says it plainly. */
-  const phrase = async (cards: Card[], notes: string[], plain: string, extra: Fact = {}) => {
+  const phrase = async (cards: Card[], notes: string[], plain: string, extra: Fact = {}, plan?: object) => {
     if (!ai) return plain;
     const routes = facts(cards, w).map((f) => ({ ...f, ...extra }));
     try {
-      const a = await world.ask({ turns: [...turns, { me: true, text: words }], ...context(w), ...weather, shown: [], found: { routes, notes } });
-      return a.say && !madeUp(a.say, JSON.stringify([turns, words, routes, notes, context(w).known, weather])) ? a.say : plain;
+      const a = await world.ask({ turns: [...turns, { me: true, text: words }], ...context(w), ...weather, shown: [], found: { routes, notes, ...(plan ? { plan } : {}) }, ...(plan ? { plan: undefined } : {}) });
+      return honest(a.say, JSON.stringify([turns, words, routes, notes, plan, context(w).known, weather])) ?? plain;
     } catch {
       return plain;
     }
   };
+
+  if (act === "plan") {
+    // A change keeps the rest of the plan; days and hours take each other's place.
+    const old = chat.plan?.ask;
+    const same = old && (!days.trail || days.trail === old.trail) && !(old.trail && !days.trail && (r?.patch.regions || r?.patch.near));
+    const said = Object.fromEntries(Object.entries(days).filter(([, v]) => v != null)) as PlanAsk;
+    const ask: PlanAsk = { ...(same ? old : {}), ...said };
+    if (said.hours && !said.days) delete ask.days;
+    if (said.days && !said.hours) delete ask.hours;
+    const t = ask.trail ? byId.get(ask.trail) : undefined;
+    if (!t && !w.regions?.length && !w.near && !w.place) return answer({ w }, { text: honest(r?.say, JSON.stringify([turns, words])) ?? "בשמחה. איפה בא לכם לטייל? אפשר שביל ארוך, למשל שביל הגולן או ים אל ים, או כמה ימים באזור אחד." });
+    const s = w.day && w.day !== "any" ? await world.sky() : { f: null, w: null };
+    const at = { trails, traits, places, nights: world.nights, forecast: s.f, warnings: s.w, today, done, loved };
+    // "Shorter days" is for the app to work out, not for her to guess a number.
+    const easier = t && same && chat.plan && !daysIn(words) && EASIER.test(words);
+    const plan = easier ? planEasier(t, chat.plan!, w, at) : t ? planTrail(t, ask, w, at) : planBase(ask, w, at);
+    if (!plan) return answer({ w }, { text: "לא מצאתי שם מסלולים שמתאימים לכמה ימים. אפשר לנסות אזור אחר, או רמה אחרת." });
+    const plain = SLEEP_Q.test(words) ? sleepText(plan) : planText(plan);
+    return answer({ w, plan, queue: [] }, { text: await phrase([], plan.notes, plain, {}, { ...planFacts(plan, today), ...(chat.plan && same ? { "לפני השינוי": `${chat.plan.days.length} ימים, היום הארוך היה ${hoursText(hardest(chat.plan).min / 60)}` } : {}) }), plan, notes: plan.notes });
+  }
 
   if (act === "about" && about) {
     const t = search(trails, about)[0];

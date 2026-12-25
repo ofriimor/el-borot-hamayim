@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { LoadFailed } from "@/components/bits";
 import Composer from "@/components/guide/Composer";
 import MatchCard from "@/components/guide/MatchCard";
+import PlanCard from "@/components/guide/PlanCard";
 import { NaomiFace } from "@/components/guide/Naomi";
 import { anecdotesFor } from "@/lib/anecdotes";
 import { useProgress, useTrailData } from "@/lib/data";
@@ -25,7 +26,7 @@ function kept(): Chat {
   }
   return NEW_CHAT;
 }
-const STARTERS = ["אני מכפר יונה, לאן כדאי לצאת בשבת?", "משהו קל עם ילדים באזור ירושלים", "מה כדאי לקחת ליום במדבר?"];
+const STARTERS = ["לתכנן את שביל הגולן ב־6 ימים", "אני מכפר יונה, לאן כדאי לצאת בשבת?", "משהו קל עם ילדים באזור ירושלים"];
 
 const locate = () =>
   new Promise<Place | null>((done) => {
@@ -92,7 +93,7 @@ export default function NaomiPage() {
   // A long answer is read from its beginning; a short one from the bottom of the chat.
   const first = useRef(true);
   const count = chat.log.length;
-  const tall = !!chat.log[count - 1]?.cards;
+  const tall = !!(chat.log[count - 1]?.cards || chat.log[count - 1]?.plan || (chat.log[count - 1]?.text.length ?? 0) > 420);
   useLayoutEffect(() => {
     const behavior = first.current ? "instant" : "smooth";
     first.current = false;
@@ -113,6 +114,7 @@ export default function NaomiPage() {
         trails,
         traits: g.d.traits,
         places,
+        nights: g.d.nights,
         today,
         done: progress.completedSegments,
         loved: mine,
@@ -165,7 +167,7 @@ export default function NaomiPage() {
           <div className="mx-auto flex min-h-full max-w-xl flex-col items-center justify-center px-6 py-8 text-center">
             <NaomiFace size={132} mood="look" />
             <h2 className="mt-7 text-[2.2rem] leading-none text-slate">היי, אני נעמי</h2>
-            <p className="mt-3 text-balance text-[17px] leading-relaxed text-ink">ספרו לי לאן בא לכם לצאת, או שאלו אותי כל דבר על טיולים בארץ.</p>
+            <p className="mt-3 text-balance text-[17px] leading-relaxed text-ink">ליום אחד או לשבוע: נבחר מסלול, נחלק לימים, ונעבור על הלינה, המים והציוד.</p>
             <div className="mt-7 flex flex-col items-center gap-2.5">
               {STARTERS.map((x) => (
                 <button key={x} onClick={() => say({ text: x })} disabled={!ready} className="rounded-[22px] bg-cream px-5 py-3 text-[15.5px] leading-snug text-ink transition-colors hover:bg-white active:bg-dune/60">
@@ -183,12 +185,13 @@ export default function NaomiPage() {
                     {m.cards.map((c) => byId.has(c.id) && <MatchCard key={c.id} t={byId.get(c.id)!} c={c} className="w-[76vw] max-w-[290px] shrink-0 snap-start lg:w-[calc((100%-1.5rem)/3)]" />)}
                   </ul>
                 )}
+                {m.plan && <PlanCard p={m.plan} today={todayIL()} />}
                 {m.notes?.map((n) => (
-                  <p key={n} className={`mt-2.5 text-pretty text-[14.5px] leading-relaxed ${/^אזהרה|חירום/.test(n) ? "w-fit rounded-[18px] bg-blush px-4 py-2.5 font-semibold text-danger" : "text-mute"}`}>
+                  <p key={n} className={`mt-2.5 text-pretty text-[14.5px] leading-relaxed ${/^אזהרה|^במצב חירום/.test(n) ? "w-fit rounded-[18px] bg-blush px-4 py-2.5 font-semibold text-danger" : "text-mute"}`}>
                     {n}
                   </p>
                 ))}
-                {m.cards?.some((c) => c.sky) && (
+                {(m.cards?.some((c) => c.sky) || m.plan?.days.some((d) => d.sky)) && (
                   <p className="mt-2.5 text-[13.5px] text-mute">
                     בדקו שוב{" "}
                     <a className="link" href="https://ims.gov.il/he/IMSWarnings" target="_blank" rel="noreferrer">
@@ -196,6 +199,15 @@ export default function NaomiPage() {
                     </a>{" "}
                     לפני היציאה. מקור: השירות המטאורולוגי הישראלי. השמ״ט אינו אחראי למידע ואינו צד לפרסומו.
                   </p>
+                )}
+                {m.plan && i === count - 1 && !busy && (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {(m.plan.id ? ["מה לארוז?", "איפה ישנים?", "ימים קצרים יותר"] : ["מה לארוז?"]).map((x) => (
+                      <button key={x} onClick={() => say({ text: x })} className="chip min-h-[44px] px-4 text-[14.5px]">
+                        {x}
+                      </button>
+                    ))}
+                  </div>
                 )}
                 {m.more && i === count - 1 && !busy && (
                   <button onClick={() => say({ text: "עוד הצעות" })} className="chip mt-3 min-h-[44px] px-4 text-[14.5px]">

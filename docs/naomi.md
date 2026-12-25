@@ -57,6 +57,7 @@ Gemini reads the whole conversation and fills a fixed JSON schema: a reply, an a
 | `find` | Look for routes with everything known so far. |
 | `more` | Show other suggestions. |
 | `about` | Look up a route the person named, with its story. |
+| `plan` | Plan several days: divide a long trail, or string day routes of one area together. |
 
 The edge function rebuilds the object field by field. Regions, grades and preferences come from closed lists, numbers are clamped, dates must be dates, and unknown fields are dropped. The town is looked up in a local list of 1,263 localities, and if it is not there Naomi asks again instead of guessing.
 
@@ -67,6 +68,11 @@ The edge function rebuilds the object field by field. Regions, grades and prefer
 - **Score**: how well the route answers the preferences, how close the grade and the length are, the drive, and whether it was already walked.
 - **Variety**: neighbours and variants of a route already suggested move down the list.
 - **When nothing fits**, preferences give way first, then length, then distance, and the app says which. Grade, children and region never give way.
+
+### Trips of several days
+`plan.ts` divides a long trail by its own segments: days of a like walking time, ending where a camp is mapped when there is one. When the trail does not fit the days asked for, it plans as much as does and says so. Length, time, climb and taps come from the segments; camps and guest houses within 2 km of a segment's end come from OpenStreetMap (`scripts/compile/nights.py`, `data/compiled/nights.json`). Whether a camp is open is not known, and Naomi says to check.
+
+The plan stays in the chat and is sent with every message, so "where do we sleep on the third night" is answered from it, and "shorter days" or "the other way" recalculates it. The packing list is general hiking advice, fitted to the days, the season and the days without a tap. A long reply loses only the lines that fail the fact check, and advice to camp just anywhere is dropped too.
 
 ### 3. Weather and floods
 The forecast and warnings come from the Israel Meteorological Service, through two cached server routes. A route is held back when:

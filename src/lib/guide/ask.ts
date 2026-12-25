@@ -2,6 +2,7 @@
 /** The app's side of supabase/functions/guide: sends the conversation, gets back an answer and what was understood. */
 import { findPlace, type PlaceRow } from "./places";
 import type { Said } from "./chat";
+import type { PlanAsk } from "./plan";
 import type { Wishes } from "./wishes";
 
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -11,8 +12,10 @@ const at = `${URL_}/functions/v1/guide`;
 export interface Reply {
   heard?: string;
   say?: string;
-  /** What the app should do: just answer, look for routes, show others, or look one up. */
-  act?: "talk" | "find" | "more" | "about";
+  /** What the app should do: just answer, look for routes, show others, look one up, or plan several days. */
+  act?: "talk" | "find" | "more" | "about" | "plan";
+  /** For a plan: the trail by name, and what was said about the days. */
+  plan?: PlanAsk;
   about?: string;
   /** "From where I am." */
   here?: boolean;
@@ -64,6 +67,14 @@ export function readReply(j: Record<string, unknown>, places: PlaceRow[], today:
   for (const k of ["regions", "avoid"] as const) if (patch[k] && !patch[k].length) delete patch[k];
   if (typeof j.day === "string" && (j.day === "any" || (j.day >= today && !Number.isNaN(Date.parse(j.day))))) patch.day = j.day;
   const out: Reply = { patch, clear: (j.clear as (keyof Wishes)[]) ?? [], heard: j.heard as string, say: j.say as string, act: j.act as Reply["act"], about: j.about as string, here: j.here === true };
+  const plan: PlanAsk = {};
+  if (typeof j.planTrail === "string") plan.trail = j.planTrail;
+  if (typeof j.planDays === "number" && j.planDays >= 1) plan.days = j.planDays;
+  if (typeof j.planHours === "number" && j.planHours >= 1) plan.hours = j.planHours;
+  if (typeof j.planFrom === "string") plan.from = j.planFrom;
+  if (typeof j.planTo === "string") plan.to = j.planTo;
+  if (typeof j.planBack === "boolean") plan.back = j.planBack;
+  if (Object.keys(plan).length) out.plan = plan;
   if (typeof j.place === "string") {
     const p = findPlace(places, j.place, true);
     if (p) patch.place = p;
