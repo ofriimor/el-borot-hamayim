@@ -86,6 +86,7 @@ This check catches the common and dangerous inventions. It cannot verify every s
 
 | What fails | What happens |
 |---|---|
+| A model is slow or overloaded | The light model is asked first, the next after 3.5 seconds or at once on an error, and the first answer wins. The app tries once more before falling back. |
 | No API key, or Gemini is down | `local.ts` and `understand.ts` keep a typed conversation going in Hebrew: requests, follow-ups (yes, further, shorter, another day), refusals (`not.ts`: "not near Jerusalem", "anywhere but the Negev", "not on Saturday", "I've been there"), and questions about the routes on the screen, answered from their records. A refused region or town never gives way, and holds until the person asks for it by name. The same choice and weather check apply. The microphone is hidden when there is no key. |
 | The second call fails | The routes are shown with a plain sentence from the app. |
 | A recording cannot be sent | Naomi says so and offers to type. |

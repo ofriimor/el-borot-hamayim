@@ -81,7 +81,7 @@ export function understand(text: string, places: PlaceRow[], today: string, ask:
   else if (has(rest, /יום שלם|כל היום/)) Object.assign(w, { minMin: 240, maxMin: 600 });
   else if (ask === "time" && has(s, /לא משנה|לא אכפת/)) w.maxMin = 0;
   // "טיול מעגלי קצר", "משהו נחמד וקצר", "לא ארוך"; a short drive is not a short walk.
-  else if (has(rest, /(מסלול|טיול|הליכה|משהו)( [א-ת]+){0,3} ו?קצר(ה|ים)?(?=$|[\s,.!?])(?! (יותר|מדי))|קצרצר|לא (כזה |מאוד |ממש |יותר מדי )?ארוך|^\s*קצר(ה)?\s*$/)) w.maxMin = 120;
+  else if (has(rest, /(מסלול|טיול|הליכה|משהו)( [א-ת]+){0,3} ו?קצר(ה|ים)?(?=$|[\s,.!?])(?! (יותר|מדי))|קצרצר|לא (כזה |מאוד |ממש |יותר מדי )?ארוך|^\s*קצר(ה)?\s*$|(רציתי|רוצה|רוצים|רצינו|ביקשתי|ביקשנו|צריך להיות|שיהיה) (משהו )?קצר(?=$|[\s,.!?])(?! (יותר|מדי))/)) w.maxMin = 120;
   else if (has(rest, /(מסלול|טיול|משהו)( [א-ת]+){0,3} ו?ארוך(?=$|[\s,.!?])(?! (יותר|מדי))/)) w.minMin = 180;
 
   const regions = REGIONS.filter(([re]) => re.test(place ? s.replace(place.name, " ") : s)).flatMap(([, r]) => r);

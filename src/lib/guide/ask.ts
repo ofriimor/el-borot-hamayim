@@ -43,12 +43,15 @@ export function guideOn(): Promise<boolean> {
 /** One request: what was said so far, and (the second time) what the app found. */
 export async function askGuide(said: Said, places: PlaceRow[], today: string): Promise<Reply> {
   if (!URL_ || !KEY) throw new GuideError("off");
-  const r = await fetch(at, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", apikey: KEY },
-    body: JSON.stringify(said),
-    signal: AbortSignal.timeout(35_000),
-  }).catch(() => null);
+  const key = KEY;
+  const send = () => fetch(at, { method: "POST", headers: { "Content-Type": "application/json", apikey: key }, body: JSON.stringify(said), signal: AbortSignal.timeout(35_000) }).catch(() => null);
+  const t0 = Date.now();
+  let r = await send();
+  // The models are sometimes overloaded for a moment: one more try, unless it already took long.
+  if (r?.status === 502 && Date.now() - t0 < 8000) {
+    await new Promise((go) => setTimeout(go, 900));
+    r = await send();
+  }
   if (!r?.ok) throw new GuideError(r?.status === 503 ? "off" : r?.status === 429 ? "rate" : "failed");
   return readReply(await r.json(), places, today);
 }
@@ -56,6 +59,8 @@ export async function askGuide(said: Said, places: PlaceRow[], today: string): P
 export function readReply(j: Record<string, unknown>, places: PlaceRow[], today: string): Reply {
   const patch: Partial<Wishes> = {};
   for (const k of ["driveMin", "regions", "avoid", "level", "minMin", "maxMin", "likes", "loop", "kids", "dogs", "noHeights"] as const) if (j[k] != null) Object.assign(patch, { [k]: j[k] });
+  // Every region is the same as none.
+  if ((patch.regions?.length ?? 0) > 7) delete patch.regions;
   for (const k of ["regions", "avoid"] as const) if (patch[k] && !patch[k].length) delete patch[k];
   if (typeof j.day === "string" && (j.day === "any" || (j.day >= today && !Number.isNaN(Date.parse(j.day))))) patch.day = j.day;
   const out: Reply = { patch, clear: (j.clear as (keyof Wishes)[]) ?? [], heard: j.heard as string, say: j.say as string, act: j.act as Reply["act"], about: j.about as string, here: j.here === true };
