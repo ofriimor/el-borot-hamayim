@@ -128,6 +128,8 @@ export function notesFor(w: Wishes, m: Matches, s: { f: Forecast | null; w: Warn
 export function madeUp(say: string, given: string): boolean {
   const nums = new Set(given.match(/\d+(?:[.:]\d+)?/g) ?? []);
   for (const m of say.matchAll(/(\d+(?:[.:]\d+)?)\s*[־-]?\s*(ק["״]מ|קילומטר|מטר|מ['׳]|שעות|שעה|דק|מעלות|°)/g)) if (!nums.has(m[1])) return true;
+  // Fine weather is a fact too: only a forecast can say it.
+  if (/יום שמש|שמשי|מזג ה?אוויר (נעים|נהדר|מושלם|טוב|מצוין|יפה)/.test(say) && !given.includes("°")) return true;
   const flat = (s: string) => s.replace(/["״'׳־-]/g, " ").replace(/\s+/g, " ");
   const known = flat(given);
   const COMMON = /^(מים|זורם|זורמים|יבש|קטן|קטנה|גדול|גדולה|יפה|אחד|אחר|אחרת|או|עם|לא|בלי|טבע|לאומי|שמורת|הנחל|מדברי|שופע|קריר|נעים|של|ליד|באזור|קרוב|קצר|קל)$/;
@@ -147,7 +149,7 @@ function recap(w: Wishes): string {
     w.avoid?.length && w.avoid.length < 4 ? `בלי ${w.avoid.map((r) => REGION_SHORT[r]).join(", ")}` : null,
     w.away?.length ? w.away.filter((p) => p.name !== "ירושלים").map((p) => `לא ליד ${p.name}`).join(", ") : null,
     w.maxMin ? `עד ${minutesText(w.maxMin)} הליכה` : w.minMin ? `לפחות ${minutesText(w.minMin)} הליכה` : null,
-    from && w.driveMin ? `עד ${minutesText(w.driveMin)} נסיעה ${from}` : null,
+    from && w.driveMin ? `עד ${minutesText(w.driveMin)} נסיעה ${from}` : from && w.place!.name !== HERE ? `יוצאים ${from}` : null,
   ];
   return parts.filter(Boolean).join(", ");
 }
@@ -234,7 +236,31 @@ export async function turn(said: { text: string } | { audio: string }, chat: Cha
   let further = false;
   const ai = !!r;
 
+  const no = refused(words, places);
+  const plainWords = no.any ? no.rest : tidy(words);
+  // Routes they turned down, or have already walked. "The first one" is then a route, not a Sunday.
+  const been = last.length > 0 && BEEN.test(tidy(words)) ? turnedDown(tidy(words), last, byId) : [];
+  const said1 = (ask: Ask | null) => {
+    const u = understand(plainWords, places, today, ask);
+    if (been.length && !/יום/.test(plainWords)) delete u.day;
+    return u;
+  };
+
   if (r) {
+    if (been.length) r.patch.skip = [...new Set([...(w.skip ?? []), ...been.map((x) => x.id)])];
+    if (no.regions.length) r.patch.avoid = [...new Set([...(r.patch.avoid ?? []), ...no.regions])];
+    if (no.places.length) r.patch.away = [...(w.away ?? []).filter((p) => !no.places.some((q) => q.name === p.name)), ...no.places];
+    // A change of wishes needs a new search: what waits for "more" was chosen before it, and talk alone shows nothing.
+    const now = mergeWishes(w, r.patch, r.clear);
+    const changed = (Object.keys({ ...now, ...w }) as (keyof Wishes)[]).some((k) => JSON.stringify(now[k]) !== JSON.stringify(w[k]));
+    if (changed && last.length && (act === "more" || (act === "talk" && !/\?/.test(words)))) act = "find";
+    if (changed) chat = { ...chat, queue: [] };
+    if (act === "find") {
+      // What was plainly said counts even when she missed it.
+      const u = said1(null);
+      for (const k of ["day", "driveMin", "loop", "level", "anyLevel", "kids", "dogs", "noHeights"] as const) if (u[k] != null && r.patch[k] == null && !r.clear.includes(k)) Object.assign(r.patch, { [k]: u[k] });
+      if (r.patch.maxMin == null && r.patch.minMin == null && !r.clear.includes("maxMin")) Object.assign(r.patch, u.maxMin != null && { maxMin: u.maxMin }, u.minMin != null && { minMin: u.minMin });
+    }
     w = mergeWishes(w, r.patch, r.clear);
     if (r.here) {
       const here = await world.locate();
@@ -246,30 +272,26 @@ export async function turn(said: { text: string } | { audio: string }, chat: Cha
     }
   } else {
     // No AI: the app's own parser and questions keep the conversation going.
-    const no_ = refused(words, places);
-    const plainWords = no_.any ? no_.rest : tidy(words);
     const open = nextAsk(w, asked);
     const before = chat.log.findLast((m) => !m.me)?.text ?? "";
     /** The question she has just asked, if she asked one. */
     const waiting = open && before.endsWith(QUESTION[open]) ? open : null;
     const shown = last.flatMap((c) => trailMinutes(byId.get(c.id) ?? ({} as Trail)) ?? []);
     if (sos.length) return answer({}, { text: "קודם כול מתקשרים לעזרה. אם אתם לא בטוחים איפה אתם, אל תמשיכו ללכת." });
-    if (!no_.any && MORE.test(words) && last.length) {
+    if (!no.any && MORE.test(words) && last.length) {
       if (!chat.queue.length) return answer({}, { text: "אלה כל המסלולים שמתאימים לזה. אפשר להתרחק, או לשנות את האורך או היום." });
       act = "more";
     } else {
-      const yes = !no_.any && YES.test(words),
-        no = NO.test(words);
-      if (no && !waiting) return answer({}, { text: "אין בעיה. מה לשנות? המרחק, האורך, הרמה או היום?" });
+      const yes = !no.any && YES.test(words),
+        nope = NO.test(words);
+      if (nope && !waiting) return answer({}, { text: "אין בעיה. מה לשנות? המרחק, האורך, הרמה או היום?" });
       if (yes && !chat.offer && !waiting) {
         if (chat.queue.length) act = "more";
         else return answer({}, { text: last.length ? "על איזה מהם לספר לכם? אפשר גם לבקש משהו רחוק יותר, או יום אחר." : QUESTION[open ?? "place"] });
       } else if (yes && waiting) return answer({}, { text: QUESTION[waiting] });
       else {
         const c = yes && chat.offer ? { patch: {}, clear: "clear" in chat.offer ? chat.offer.clear : (["driveMin"] as (keyof Wishes)[]), bare: false } : change(plainWords, w, shown, last.flatMap((x) => x.driveMin ?? []));
-        // Routes they turned down, or have already walked.
-        const been = last.length > 0 && BEEN.test(tidy(words)) ? turnedDown(tidy(words), last, byId) : [];
-        if (been.length || no_.any) c.bare = false;
+        if (been.length || no.any) c.bare = false;
         if (c.bare && SKY.test(words) && !/מסלול|טיול/.test(words)) {
           const day = understand(words, places, today, null).day ?? (w.day && w.day !== "any" ? w.day : today);
           if (!w.place || w.place.name === HERE) return answer({}, { text: "כדי לבדוק תחזית אני צריכה לדעת ליד איזה יישוב." });
@@ -279,7 +301,7 @@ export async function turn(said: { text: string } | { audio: string }, chat: Cha
             notes: weather.warnings ? weather.warnings.map((x) => `אזהרה מהשירות המטאורולוגי: ${x}`) : ["לא הצלחנו לבדוק אם יש אזהרות שיטפון. בדקו לפני היציאה."],
           });
         }
-        if (c.bare && !no) {
+        if (c.bare && !nope) {
           const facts1 = last.flatMap((x) => (byId.has(x.id) ? [{ ...factOf(byId.get(x.id)!, x, traits, w, done), ...(x.drive ? { "נסיעה": x.drive } : {}) }] : []));
           const a = aboutShown(words, last, facts1, byId);
           if (a) return answer({}, { text: a.say, ...(a.cards ? { cards: a.cards } : {}), more: false });
@@ -293,7 +315,7 @@ export async function turn(said: { text: string } | { audio: string }, chat: Cha
         }
         const here = /(מהמיקום|מאיפה שאני|מכאן|ממני)/.test(words) ? await world.locate() : null;
         if (/מהמיקום|מאיפה שאני/.test(words) && !here) return answer({}, { text: "אין לי גישה למיקום שלכם. מאיזה יישוב יוצאים?" });
-        const patch: Partial<Wishes> = { ...understand(plainWords, places, today, open), ...(here ? { place: here } : {}) };
+        const patch: Partial<Wishes> = { ...said1(open), ...(here ? { place: here } : {}) };
         if (patch.place && patch.place.name === w.place?.name) {
           // The same town again, "still in Eilat", says nothing new about how far.
           delete patch.place;
@@ -308,19 +330,19 @@ export async function turn(said: { text: string } | { audio: string }, chat: Cha
         // Somewhere named on purpose is worth the drive, however long.
         if (patch.near || (patch.regions && patch.driveMin == null)) patch.driveMin = 0;
         if (been.length) patch.skip = [...new Set([...(w.skip ?? []), ...been.map((x) => x.id)])];
-        if (no_.regions.length) patch.avoid = no_.regions;
-        if (no_.places.length) patch.away = [...(w.away ?? []).filter((p) => !no_.places.some((q) => q.name === p.name)), ...no_.places];
+        if (no.regions.length) patch.avoid = no.regions;
+        if (no.places.length) patch.away = [...(w.away ?? []).filter((p) => !no.places.some((q) => q.name === p.name)), ...no.places];
         // Asked for by name after all.
         if (patch.near && w.away && !patch.away) patch.away = w.away.filter((p) => p.name !== patch.near!.name);
         if (patch.near?.name === "ירושלים" && w.avoid) patch.regions = ["jerusalem"];
-        const dropped = [...no_.places, ...no_.notFrom].map((p) => p.name);
+        const dropped = [...no.places, ...no.notFrom].map((p) => p.name);
         if (w.near && dropped.includes(w.near.name)) c.clear.push("near");
-        if (w.place && no_.notFrom.some((p) => p.name === w.place!.name) && !patch.place) c.clear.push("place");
-        if (no_.likes.length && w.likes && !patch.likes) patch.likes = w.likes.filter((l) => !no_.likes.includes(l));
-        if (!patch.day && no_.days.some((d) => !w.day || w.day === "any" || (d.in != null ? addDays(today, d.in) === w.day : weekday(w.day) === d.wd))) c.clear.push("day");
+        if (w.place && no.notFrom.some((p) => p.name === w.place!.name) && !patch.place) c.clear.push("place");
+        if (no.likes.length && w.likes && !patch.likes) patch.likes = w.likes.filter((l) => !no.likes.includes(l));
+        if (!patch.day && no.days.some((d) => !w.day || w.day === "any" || (d.in != null ? addDays(today, d.in) === w.day : weekday(w.day) === d.wd))) c.clear.push("day");
         // "Other areas", when none was named: not the ones on the screen.
         const other = ELSEWHERE.test(plainWords) && !patch.regions && !patch.near;
-        if (other && !no_.any && !w.regions && !w.near) patch.avoid = [...new Set(last.flatMap((x) => byId.get(x.id)?.region ?? []))];
+        if (other && !no.any && !w.regions && !w.near) patch.avoid = [...new Set(last.flatMap((x) => byId.get(x.id)?.region ?? []))];
         const elsewhere = patch.near ? (["regions"] as const) : patch.regions || patch.place ? (["near", ...(patch.regions ? [] : (["regions"] as const))] as const) : [];
         const named = c.bare && !waiting ? namedTrail(plainWords, trails, !Object.keys(patch).length) : null;
         if (named) {
@@ -331,12 +353,12 @@ export async function turn(said: { text: string } | { audio: string }, chat: Cha
           for (const k of c.clear) delete patch[k];
           const understood = Object.keys(patch).some((k) => !["avoid", "away", "skip"].includes(k));
           const anything = ANYTHING.test(words);
-          const skip = anything || (!!waiting && (no || ANY.test(words)));
+          const skip = anything || (!!waiting && (nope || ANY.test(words)));
           if (!Object.keys(patch).length && c.bare && !skip) return answer({}, { text: waiting ? `${lost(chat)} ${QUESTION[waiting]}` : lost(chat) });
           w = mergeWishes(w, patch, [...c.clear, ...elsewhere]);
           if (c.clear.includes("day") && !patch.day) return answer({ w, asked: asked.filter((x) => x !== "day") }, { text: QUESTION.day });
           if (c.clear.includes("regions") && !patch.avoid?.length && !patch.regions && !patch.near && patch.driveMin == null) return answer({ w, asked }, { text: "לאיזה אזור? למשל הגולן, ירושלים או הנגב." });
-          if (open && chat.log.length && !(no_.any && waiting && !understood)) asked = [...asked, open];
+          if (open && chat.log.length && !(no.any && waiting && !understood)) asked = [...asked, open];
           const next = nextAsk(w, asked);
           if (next && LOCAL.includes(next)) return answer({ w, asked }, { text: QUESTION[next] });
           // Asking again for the same thing means "show me others".

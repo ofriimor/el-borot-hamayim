@@ -171,6 +171,26 @@ describe("the chat", () => {
     expect(seen[0].shown).toEqual([]);
     expect(seen[1].found!.routes.map((r) => r["שם"])).toEqual(a.cards!.map((x) => trails.find((t) => t.id === x.id)!.nameHe));
   });
+  it("keeps what was plainly said even if the AI missed it", async () => {
+    const all = ["golan", "galilee", "valleys", "coast", "jerusalem", "shfela", "deadsea", "negev", "arava"] as const;
+    expect(readReply({ regions: [...all] }, places, today).patch.regions).toBeUndefined();
+    const c = await turn({ text: "משהו עם מים מחר, לא באזור ירושלים" }, { ...NEW_CHAT, w: { place: home, driveMin: 60 } }, at([{ act: "find", say: "", patch: { likes: ["water"] } }, { say: "הנה." }]));
+    expect(c.w).toMatchObject({ day: "2026-12-24", avoid: ["jerusalem"] });
+    const d = await turn({ text: "כבר היינו בראשון, משהו אחר" }, c, at(["down"]));
+    expect(d.w).toMatchObject({ day: "2026-12-24", skip: [c.log.at(-1)!.cards![0].id] });
+  });
+  it("searches again when the wishes change, instead of showing what was waiting", async () => {
+    const w = { place: { name: "כפר סבא", lat: 32.175, lon: 34.907 }, driveMin: 60 };
+    for (const act of ["more", "talk"] as const) {
+      const one = await turn({ text: "תמצאי לי" }, { ...NEW_CHAT, w }, at([{ act: "find", say: "" }, { say: "הנה." }]));
+      const two = await turn({ text: "אזורים אחרים" }, one, at([{ act, say: "", patch: { avoid: ["jerusalem"] } }, { say: "הנה." }]));
+      const shown = two.log.at(-1)!.cards!.concat(two.queue).map((x) => trails.find((t) => t.id === x.id)!.region);
+      expect(shown.length).toBeGreaterThan(0);
+      expect(shown).not.toContain("jerusalem");
+    }
+    expect(madeUp("מתאים ליום שמש נעים", "סובב תל גזר")).toBe(true);
+    expect(madeUp("יהיה יום שמשי", "18° עד 22°, בהיר")).toBe(false);
+  });
   it("remembers the routes it showed, for questions about them", async () => {
     const w = at([{ act: "find", say: "", patch: { regions: ["golan"] } }, { say: "הנה." }, { act: "talk", say: "הראשון." }]);
     const one = await turn({ text: "גולן" }, NEW_CHAT, w);
@@ -273,6 +293,7 @@ describe("the chat", () => {
       });
       it("owns up to a wrong answer, and says what she understood", async () => {
         expect((await talk(...kfarSaba, "זה לא מה שביקשתי")).a.text).toMatch(/סליחה.*כפר סבא/);
+        expect((await talk(...kfarSaba.slice(0, 1), "בינוני", "זה לא מה שביקשתי, רציתי קצר")).c.w.maxMin).toBe(120);
       });
     });
     it("answers what to take, and never repeats the same shrug", async () => {
