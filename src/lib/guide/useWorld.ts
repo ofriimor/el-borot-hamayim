@@ -2,11 +2,13 @@
 import { useEffect, useState } from "react";
 import type { Traits } from "./match";
 import type { PlaceRow } from "./places";
+import type { Nights } from "./plan";
 import type { Forecast, Warnings } from "./weather";
 
 export interface GuideData {
   traits: Traits;
   places: PlaceRow[];
+  nights?: Nights;
 }
 let data: GuideData | null = null;
 /** Forecast and warnings; null when they could not be had. */

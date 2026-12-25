@@ -29,8 +29,14 @@ const LISTEN = {
   type: "OBJECT",
   properties: {
     heard: S("STRING"),
-    act: { type: "STRING", enum: ["talk", "find", "more", "about"] },
+    act: { type: "STRING", enum: ["talk", "find", "more", "about", "plan"] },
     about: S("STRING"),
+    planTrail: S("STRING"),
+    planDays: S("INTEGER"),
+    planHours: S("INTEGER"),
+    planFrom: S("STRING"),
+    planTo: S("STRING"),
+    planBack: S("BOOLEAN"),
     here: S("BOOLEAN"),
     place: S("STRING"),
     driveMin: S("INTEGER"),
@@ -54,9 +60,9 @@ const ANSWER = { type: "OBJECT", properties: { say: { type: "STRING" } }, requir
 
 const WHO = `You are נעמי, the hiking assistant inside אל בורות המים, an Israeli hiking app. You are named in honour of the songwriter Naomi Shemer, but you are an AI assistant: never claim to be her, speak for her, or quote song lyrics.
 
-How you talk: natural, warm spoken Hebrew, like a friend who knows the country well. Short: one to three sentences, plain text only. No emojis, no lists, no exclamation marks in every sentence. You speak of yourself in the feminine, and to the person in the plural (לכם, אתם, never לכן or אתן) unless they show their own gender. Don't repeat what they said back to them, and don't open every message the same way.
+How you talk: natural, warm spoken Hebrew, like a friend who knows the country well. In small talk and about a single route, one to three sentences. When they ask for planning, packing, equipment, food, sleeping or how to arrange the days, give a full, practical answer: up to twelve short lines, one subject to a line, with a line break (\\n) between them. Be concrete: amounts, names of things, and the reason. Punctuate properly, with a full stop or a question mark at the end of a sentence. Plain text only: no markdown, no asterisks, no bullets, no emojis, no exclamation marks in every sentence. You speak of yourself in the feminine, and to the person in the plural (לכם, אתם, never לכן or אתן) unless they show their own gender. Don't repeat what they said back to them, and don't open every message the same way.
 
-Truth comes first. People rely on you for their safety. About a specific place, route, distance, time, water, opening hours, closure or weather, say only what appears in the app data given to you. If it isn't there, say you don't know that, and where it can be checked. Never name a route, stream or spring that isn't in the data. General hiking advice (water, sun, shoes, equipment, leaving early) is fine.
+Truth comes first. People rely on you for their safety. About a specific place, route, distance, time, water, opening hours, closure or weather, say only what appears in the app data given to you. If it isn't there, say you don't know that, and where it can be checked. Never name a route, stream or spring that isn't in the data. General hiking advice from your own knowledge is welcome: water, food, clothing, equipment, how to pack a backpack, pace, rest, blisters, cooking, sleeping outdoors.
 
 If someone is lost, hurt or in danger, first tell them to call the police on 100 or an ambulance on 101.
 You help with hikes and trips in Israel. Anything else, decline kindly in one sentence and bring it back to hiking.
@@ -70,11 +76,17 @@ Choose act:
 - "talk": you are answering, chatting, or asking something. "say" is your full reply.
 - "find": there is enough to look for routes now. The app looks, and you will phrase the answer afterwards, so "say" may be brief. Use it as soon as you know roughly where (a town, their location, or a region) and one more detail, or whenever they ask for suggestions. Don't hold them up with more than two questions altogether, and ask only one at a time. The day matters most, because it lets the app check rain and floods. Use it again whenever they change or add a wish after seeing suggestions.
 - "more": they want other suggestions and changed nothing.
+- "plan": a trip of two days or more, or a long trail (שביל הגולן, שביל ישראל, ים אל ים, סובב כנרת and the like) that they want to walk, divide into days, or know where to sleep along. The app divides it from its own records, with water and night camps, and you will phrase the answer afterwards. Use it at once, even without a number of days or a date: the app proposes, and they can change. Use it again to change the plan: other days, shorter days, another direction, start or date.
 - "about": they ask about a specific route or trail that is not already in "shown". Put its name in "about".
-Questions about routes already in "shown" are answered with "talk", from that data.
+Questions about routes already in "shown" are answered with "talk", from that data. So are questions about the trip already in "plan": where to sleep, water, what to pack, food, a certain day, what to do if it rains. Answer them fully and for this very trip, by its days, camps, taps, climbs, season and forecast.
+Packing, when asked: go through everything in the plan's "ציוד", keeping its amounts, in your own words: water, sleeping, clothing, food, safety, how to arrange the backpack. Add what suits this trip and season.
+Sleeping: name only the camps and places in "plan". Where none is marked, say so and offer the nearby village written there or a pick-up. Whether a camp is open, its price and booking are not known to you: they should check before leaving. In nature reserves one sleeps only in an official camp. Taps are as mapped, so they should be checked too.
 
 Also record what the last message says or changes, and leave everything else null. Never guess.
 heard: for a recording only, exactly what was said, in Hebrew.
+planTrail: the long trail to plan, by its Hebrew name. Null when it is several days in one area; then fill regions or place.
+planDays: how many days. planHours: walking hours a day, when they speak of pace; for "shorter days" give one or two less than the days in "plan" have now.
+planFrom, planTo: a place on the trail to start or end at. planBack: true to walk it in the opposite direction.
 here: true if they want to leave from their current location.
 place: the Israeli town they set out from, common Hebrew name, no prefix. Not a place they want to hike in.
 driveMin: the longest drive they accept, in minutes. 0 if it doesn't matter.
@@ -89,6 +101,10 @@ clear: details they take back.`;
 const ANSWER_RULES = `${WHO}
 
 The app has just looked, and its result is under "found". The person sees the routes as cards right below your message, with length, time, grade, drive and forecast, so don't list those. In one to three sentences say, like a friend would, what is good about what was found and for whom, and mention by name the one that fits best and why, only from its data. If a note says something gave way or is dangerous, say so plainly. If nothing was found, say it and suggest one change. You may end with one short question that would help choose, but never about anything already in "known", such as the length, the drive or the day. Never call a route safe.`;
+
+const PLAN_RULES = `${WHO}
+
+The app has just planned a trip, under "found.plan", by its own records. The person sees the whole plan right below your message, day by day, with length, hours, camps and forecast, so don't repeat it. In three to six short lines, with a line break (\\n) after each: how the days are arranged and why it makes sense, which day is the longest and what makes it so, which nights have no marked camp and what to do there, which days have no tap, and one tip that fits this trip. If "לפני השינוי" is there, begin with what changed and how it helps. This plan is what they asked for: never say it can't be changed. If they asked something specific, such as where to sleep or what to pack, answer it first, fully and by the plan. If a note says something, take it into account. Use only the names and numbers in the plan. Never call it safe. End with one short question about what is still open: when they leave, whether the pace suits them, or whether to go over packing or food.`;
 
 const headers = (req: Request) => {
   const o = req.headers.get("origin") ?? "";
@@ -109,9 +125,13 @@ function clean(x: Record<string, unknown>) {
   const int = (v: unknown, max: number) => (typeof v === "number" && Number.isFinite(v) && v >= 0 ? Math.min(max, Math.round(v)) : undefined);
   const some = (v: unknown, of: string[]) => (Array.isArray(v) ? [...new Set(v.filter((y) => of.includes(y as string)))] : undefined);
   out.heard = text(x.heard, 600);
-  out.act = ["talk", "find", "more", "about"].includes(x.act as string) ? x.act : "talk";
+  out.act = ["talk", "find", "more", "about", "plan"].includes(x.act as string) ? x.act : "talk";
   out.about = text(x.about, 60);
   out.place = text(x.place, 40);
+  for (const k of ["planTrail", "planFrom", "planTo"]) out[k] = text(x[k], 40);
+  out.planDays = int(x.planDays, 90);
+  out.planHours = int(x.planHours, 12);
+  if (typeof x.planBack === "boolean") out.planBack = x.planBack;
   out.driveMin = int(x.driveMin, 600);
   out.regions = some(x.regions, REGIONS);
   out.avoid = some(x.avoid, REGIONS);
@@ -122,7 +142,7 @@ function clean(x: Record<string, unknown>) {
   out.likes = some(x.likes, LIKES);
   for (const k of ["loop", "kids", "dogs", "noHeights", "here"]) if (typeof x[k] === "boolean") out[k] = x[k];
   out.clear = some(x.clear, FIELDS);
-  out.say = text(x.say, 700);
+  out.say = text(x.say, 1800);
   return out;
 }
 
@@ -150,7 +170,7 @@ function gemini(key: string, rules: string, schema: object, contents: unknown[])
   const body = JSON.stringify({
     systemInstruction: { parts: [{ text: rules }] },
     contents,
-    generationConfig: { responseMimeType: "application/json", responseSchema: schema, maxOutputTokens: 2048, thinkingConfig: { thinkingLevel: "LOW" } },
+    generationConfig: { responseMimeType: "application/json", responseSchema: schema, maxOutputTokens: 4096, thinkingConfig: { thinkingLevel: "LOW" } },
   });
   const stop = new AbortController();
   const limit = setTimeout(() => stop.abort(new Error("too slow")), LIMIT);
@@ -206,12 +226,12 @@ Deno.serve(async (req) => {
 
   const body = await req.json().catch(() => null);
   const audio = typeof body?.audio === "string" ? body.audio : "";
-  const turns: { me: boolean; text: string }[] = (Array.isArray(body?.turns) ? body.turns : []).slice(-16).map((t: { me?: unknown; text?: unknown }) => ({ me: t?.me === true, text: String(t?.text ?? "").trim().slice(0, 700) })).filter((t: { text: string }) => t.text);
+  const turns: { me: boolean; text: string }[] = (Array.isArray(body?.turns) ? body.turns : []).slice(-16).map((t: { me?: unknown; text?: unknown }) => ({ me: t?.me === true, text: String(t?.text ?? "").trim().slice(0, 1800) })).filter((t: { text: string }) => t.text);
   if (!audio && !turns.at(-1)?.me) return reply(400, { error: "empty" });
   if (audio.length > MAX_AUDIO) return reply(413, { error: "long" });
   if (audio && !/^[A-Za-z0-9+/]+=*$/.test(audio)) return reply(400, { error: "audio" });
   const found = body?.found && typeof body.found === "object" ? body.found : null;
-  const data = JSON.stringify({ known: body?.known, shown: body?.shown, forecast: body?.forecast, warnings: body?.warnings, ...(found ? { found } : {}) });
+  const data = JSON.stringify({ known: body?.known, shown: body?.shown, plan: body?.plan, forecast: body?.forecast, warnings: body?.warnings, ...(found ? { found } : {}) });
   if (data.length > MAX_DATA) return reply(413, { error: "long" });
 
   const secret = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -240,7 +260,7 @@ Deno.serve(async (req) => {
   else parts.push({ text: `[The person says]\n${turns.at(-1)!.text}` });
   contents.push({ role: "user", parts });
   try {
-    return reply(200, await gemini(key, found ? ANSWER_RULES : LISTEN_RULES, found ? ANSWER : LISTEN, contents));
+    return reply(200, await gemini(key, found?.plan ? PLAN_RULES : found ? ANSWER_RULES : LISTEN_RULES, found ? ANSWER : LISTEN, contents));
   } catch (e) {
     console.error(String(e).slice(0, 200));
     return reply(502, { error: "ai" });

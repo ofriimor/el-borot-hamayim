@@ -313,3 +313,67 @@ describe("the chat", () => {
     expect(c.log.at(-1)!.notes!.join()).toContain("לא הצלחנו לקבל תחזית");
   });
 });
+
+describe("a trip of several days", () => {
+  const nights = read("data/compiled/nights.json");
+  const off = { trails, traits, places, nights, today, done: new Set<string>(), loved: new Set<string>(), sky: async () => ({ f: null, w: null }), locate: async () => null, story: async () => null, ask: async () => { throw new GuideError("off"); } } as unknown as World;
+  const talk = async (lines: string[], w = off) => {
+    let c = NEW_CHAT;
+    for (const q of lines) c = await turn({ text: q }, c, w);
+    return c;
+  };
+  const golan = trails.find((t) => t.id === "golan-trail")!;
+
+  it("divides the whole Golan Trail into the days asked for, in order", async () => {
+    const p = (await talk(["לתכנן את שביל הגולן ב־6 ימים"])).plan!;
+    expect(p.days).toHaveLength(6);
+    expect(p.km).toBe(Math.round(golan.segments.reduce((a, s) => a + s.computedKm!, 0)));
+    p.days.slice(1).forEach((d, i) => expect(d.title.startsWith(p.days[i].title.split(" – ")[1])).toBe(true));
+  });
+  it("names only camps that are mapped", async () => {
+    const known = JSON.stringify([golan.segments.map((s) => s.way), nights]);
+    for (const d of (await talk(["שביל הגולן ב-6 ימים"])).plan!.days) for (const c of d.camps) expect(known).toContain(c.split(",")[0].replace(/"/g, '\\"'));
+  });
+  it("answers about sleeping and packing for this very trip", async () => {
+    const c = await talk(["שביל הגולן 6 ימים, יוצאים ב-10 בינואר", "איפה ישנים?", "מה לארוז?"]);
+    expect(c.plan!.days[0].date).toBe("2027-01-10");
+    expect(c.log[3].text).toMatch(/לילה 1: .*פלס/);
+    expect(c.log[5].text).toMatch(/3 ליטר[\s\S]*שק שינה חם[\s\S]*אריזה/);
+  });
+  it("makes shorter days, the other direction, and only as much as fits", async () => {
+    const c = await talk(["שביל הגולן ב-6 ימים", "ימים קצרים יותר"]);
+    const longest = (p: { days: { min: number }[] }) => Math.max(...p.days.map((d) => d.min));
+    expect(longest(c.log[3].plan!)).toBeLessThan(longest(c.log[1].plan!));
+    const back = (await talk(["שביל הגולן ב-6 ימים", "הפוך"])).plan!;
+    expect(back.days[0].title).toMatch(/^עין עקב/);
+    const three = (await talk(["שביל הגולן ב-3 ימים"])).plan!;
+    expect(three.days).toHaveLength(3);
+    expect(three.km).toBeLessThan(80);
+    expect(three.notes[0]).toMatch(/לא נכנס/);
+  });
+  it("starts where asked, and strings day routes together when there is no long trail", async () => {
+    const south = (await talk(["שביל ישראל בנגב, שבוע"])).plan!;
+    expect(south.days[0].href).not.toBe("/trails/israel-national-trail/1");
+    const eilat = (await talk(["טיול של 3 ימים באילת"])).plan!;
+    expect(eilat.days).toHaveLength(3);
+    expect(new Set(eilat.days.map((d) => d.href)).size).toBe(3);
+  });
+  it("follows the AI, and drops only the lines it made up", async () => {
+    let n = 0;
+    const ai = { ...off, ask: async () => (n++ ? { patch: {}, clear: [], say: "שורה אחת.\nשורה שנייה.\nישנים בחניון דמיוני.\nשורה רביעית." } : { act: "plan", plan: { trail: "שביל הגולן", days: 5 }, patch: {}, clear: [], say: "" }) } as unknown as World;
+    const c = await talk(["בא לנו משהו ארוך בגולן"], ai);
+    expect(c.plan!.days).toHaveLength(5);
+    expect(c.log[1].text).toBe("שורה אחת.\nשורה שנייה.\nשורה רביעית.");
+  });
+  it("never passes on advice to camp just anywhere, and keeps the date that was said", async () => {
+    let n = 0;
+    const ai = { ...off, ask: async () => (n++ ? { patch: {}, clear: [], say: "בלילה השלישי כדאי להקים אוהל בשטח באישור." } : { act: "plan", plan: { trail: "שביל הגולן" }, patch: {}, clear: [], say: "" }) } as unknown as World;
+    const c = await talk(["שביל הגולן, יוצאים ב-10 בינואר"], ai);
+    expect(c.log[1].text).not.toMatch(/בשטח/);
+    expect(c.plan!.days[0].date).toBe("2027-01-10");
+  });
+  it("keeps finding day hikes afterwards", async () => {
+    const c = await talk(["שביל הגולן ב-6 ימים", "אני מכפר יונה, טיול בשבת עד שעה נסיעה, קל"]);
+    expect(c.log[3].plan).toBeUndefined();
+  });
+});

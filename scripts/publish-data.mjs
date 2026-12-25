@@ -7,6 +7,7 @@
  * data/compiled/geo.json      the line of every day route and trail segment, by id
  * data/anecdotes.json         short stories about places, with where each is told and what it rests on
  * data/compiled/traits.json   what each day route offers (water, views, history, shade) and its stream beds
+ * data/compiled/nights.json   camps and guest houses mapped near the ends of long-trail segments
  * data/places.json            towns and villages with coordinates, for "how far is it from home"
  * data/covers.json            the empty journal's photos
  */
@@ -32,5 +33,5 @@ for (const s of segs) {
 }
 const told = anecdotesFile(read("data/anecdotes.json"), data, geo);
 fs.writeFileSync(out + "anecdotes.json", JSON.stringify(told));
-fs.writeFileSync(out + "guide.json", JSON.stringify({ traits: read("data/compiled/traits.json"), places: read("data/places.json") }));
+fs.writeFileSync(out + "guide.json", JSON.stringify({ traits: read("data/compiled/traits.json"), nights: read("data/compiled/nights.json"), places: read("data/places.json") }));
 console.log(`[data] ${data.trails.length} long trails, ${segs.length} segments, ${data.local.length} day routes`);

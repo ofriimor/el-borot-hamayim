@@ -53,6 +53,9 @@ function minutes(s: string): number {
   return n.includes(":") ? Number(n.split(":")[0]) * 60 + Number(n.split(":")[1]) : Number(n) * 60;
 }
 
+const MONTHS = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"];
+/** "ב־10 בינואר" */
+const MONTH = new RegExp(`(?:^|[^\\d])(\\d{1,2}) ?[בל]?(${MONTHS.join("|")})`);
 export function understand(text: string, places: PlaceRow[], today: string, ask: Ask | null): Partial<Wishes> {
   const s = ` ${text.replace(/\s+/g, " ").trim()} `;
   const w: Partial<Wishes> = {};
@@ -93,6 +96,12 @@ export function understand(text: string, places: PlaceRow[], today: string, ask:
     const y = Number(today.slice(0, 4));
     const d = of(y) < today ? of(y + 1) : of(y);
     if (new Date(`${d}T12:00:00Z`).toISOString().slice(0, 10) === d) w.day = d;
+  } else if (MONTH.test(s)) {
+    const [, d, m] = s.match(MONTH)!;
+    const of = (y: number) => `${y}-${String(MONTHS.indexOf(m) + 1).padStart(2, "0")}-${d.padStart(2, "0")}`;
+    const y = Number(today.slice(0, 4));
+    const day = of(y) < today ? of(y + 1) : of(y);
+    if (!Number.isNaN(Date.parse(`${day}T12:00:00Z`)) && new Date(`${day}T12:00:00Z`).toISOString().slice(0, 10) === day) w.day = day;
   } else if (has(s, word("מחרתיים"))) w.day = addDays(today, 2);
   else if (has(s, word("מחר"))) w.day = addDays(today, 1);
   else if (has(s, /(^|\s)(היום|עכשיו)($|[\s,.!?])/) && !has(s, /כל היום/)) w.day = today;
