@@ -86,7 +86,7 @@ This check catches the common and dangerous inventions. It cannot verify every s
 
 | What fails | What happens |
 |---|---|
-| No API key, or Gemini is down | `local.ts` and `understand.ts` keep a typed conversation going in Hebrew: requests, follow-ups (yes, further, shorter, another day), and questions about the routes on the screen, answered from their records. The same choice and weather check apply. The microphone is hidden when there is no key. |
+| No API key, or Gemini is down | `local.ts` and `understand.ts` keep a typed conversation going in Hebrew: requests, follow-ups (yes, further, shorter, another day), refusals (`not.ts`: "not near Jerusalem", "anywhere but the Negev", "not on Saturday", "I've been there"), and questions about the routes on the screen, answered from their records. A refused region or town never gives way, and holds until the person asks for it by name. The same choice and weather check apply. The microphone is hidden when there is no key. |
 | The second call fails | The routes are shown with a plain sentence from the app. |
 | A recording cannot be sent | Naomi says so and offers to type. |
 | Forecast or warnings unavailable | Routes are shown with a clear note that the weather was not checked. |

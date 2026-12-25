@@ -55,8 +55,8 @@ export async function askGuide(said: Said, places: PlaceRow[], today: string): P
 
 export function readReply(j: Record<string, unknown>, places: PlaceRow[], today: string): Reply {
   const patch: Partial<Wishes> = {};
-  for (const k of ["driveMin", "regions", "level", "minMin", "maxMin", "likes", "loop", "kids", "dogs", "noHeights"] as const) if (j[k] != null) Object.assign(patch, { [k]: j[k] });
-  if (patch.regions && !patch.regions.length) delete patch.regions;
+  for (const k of ["driveMin", "regions", "avoid", "level", "minMin", "maxMin", "likes", "loop", "kids", "dogs", "noHeights"] as const) if (j[k] != null) Object.assign(patch, { [k]: j[k] });
+  for (const k of ["regions", "avoid"] as const) if (patch[k] && !patch[k].length) delete patch[k];
   if (typeof j.day === "string" && (j.day === "any" || (j.day >= today && !Number.isNaN(Date.parse(j.day))))) patch.day = j.day;
   const out: Reply = { patch, clear: (j.clear as (keyof Wishes)[]) ?? [], heard: j.heard as string, say: j.say as string, act: j.act as Reply["act"], about: j.about as string, here: j.here === true };
   if (typeof j.place === "string") {
@@ -76,5 +76,16 @@ export function mergeWishes(w: Wishes, patch: Partial<Wishes>, clear: (keyof Wis
     delete out.maxMin;
     delete out.minMin;
   }
-  return Object.assign(out, patch);
+  Object.assign(out, patch);
+  if (patch.level && patch.anyLevel == null) delete out.anyLevel;
+  // Refusals add up, until the same place is asked for by name.
+  const had = clear.includes("avoid") ? [] : (w.avoid ?? []);
+  const avoid = [...new Set([...had, ...(patch.avoid ?? [])])].filter((r) => patch.avoid?.includes(r) || !patch.regions?.includes(r));
+  if (avoid.length) out.avoid = avoid;
+  else delete out.avoid;
+  if (patch.avoid && out.regions) {
+    out.regions = out.regions.filter((r) => !patch.avoid!.includes(r));
+    if (!out.regions.length) delete out.regions;
+  }
+  return out;
 }

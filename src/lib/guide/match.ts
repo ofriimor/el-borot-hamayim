@@ -97,7 +97,7 @@ export function match(w: Wishes, world: World): Matches {
     ["likes", { ...w, likes: [] }],
     ["time", { ...w, likes: [], maxMin: w.maxMin ? Math.round(w.maxMin * 1.5) : w.maxMin, minMin: undefined }],
     ["drive", { ...w, likes: [], driveMin: w.driveMin ? Math.round(w.driveMin * 1.5) : w.driveMin }],
-    // Better the nearest thing that fits than nothing at all. Level, children, a dog, heights and a named region never give way.
+    // Better the nearest thing that fits than nothing at all. Level, children, a dog, heights, a named region and a refused one never give way.
     ...(w.driveMin ? [["drive", { ...w, likes: [], driveMin: 0 }] as [Matches["relaxed"], Wishes]] : []),
     [w.driveMin ? "both" : "time", { ...w, likes: [], driveMin: 0, maxMin: w.maxMin ? w.maxMin * 2 : w.maxMin, minMin: undefined }],
   ];
@@ -132,6 +132,7 @@ function rank(w: Wishes, world: World): { picks: Pick[]; heldBack: number } {
     let score = 0;
 
     if (w.regions?.length && !w.regions.includes(t.region!)) continue;
+    if (w.avoid?.includes(t.region!) || w.skip?.includes(t.id) || w.away?.some((p) => driveMinutes(p, c) <= 30)) continue;
     if (w.near && driveMinutes(w.near, c) > 40) continue;
     const drive = w.place ? driveMinutes(w.place, c) : null;
     if (drive != null && w.driveMin && drive > w.driveMin) continue;
@@ -140,8 +141,8 @@ function rank(w: Wishes, world: World): { picks: Pick[]; heldBack: number } {
       if (grade !== "easy" || HARD_GROUND.test(safety) || /תלול/.test(safety) || minutes > (w.maxMin || 150)) continue;
     } else if (w.level) {
       const gap = levelOf(w.level) - levelOf(grade);
-      if (gap < 0 || gap > 1) continue;
-      score += gap === 0 ? 3 : 0.5;
+      if (gap < (w.anyLevel ? -1 : 0) || gap > 1) continue;
+      score += gap === 0 ? 3 : w.anyLevel ? 1.5 : 0.5;
     }
     if (w.noHeights && HARD_GROUND.test(safety)) continue;
     if (w.dogs && !t.dogs) continue;

@@ -15,9 +15,16 @@ export interface Wishes {
   /** How long they are ready to drive, in minutes; 0 means it doesn't matter. */
   driveMin?: number;
   regions?: Region[];
+  /** Where they don't want to hike: this never gives way. */
+  avoid?: Region[];
+  away?: Place[];
+  /** Routes on the screen they turned down, or have already walked. */
+  skip?: string[];
   /** YYYY-MM-DD; "any" when they haven't decided. */
   day?: string;
   level?: Difficulty;
+  /** The level is a direction, not a condition: one step harder may be offered too. */
+  anyLevel?: boolean;
   /** Walking time, in minutes. */
   maxMin?: number;
   minMin?: number;

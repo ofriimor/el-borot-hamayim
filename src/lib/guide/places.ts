@@ -50,7 +50,7 @@ export function findPlace(rows: PlaceRow[], name: string, loose = false): Place 
 }
 
 /** Towns that are safe to read after a bare "ב": most small places share their name with a common word. */
-const TOWNS = new Set("אילת חיפה ירושלים ערד צפת טבריה נתניה עכו חדרה נצרת כרמיאל דימונה אשקלון אשדוד רמלה לוד מודיעין עפולה רחובות הרצליה רעננה נהריה שדרות ירוחם קצרין מטולה נתיבות אופקים".split(" "));
+export const TOWNS = new Set("אילת חיפה ירושלים ערד צפת טבריה נתניה עכו חדרה נצרת כרמיאל דימונה אשקלון אשדוד רמלה לוד מודיעין עפולה רחובות הרצליה רעננה נהריה שדרות ירוחם קצרין מטולה נתיבות אופקים".split(" "));
 
 /** A town inside a sentence: "אני גרה בכפר יונה", "יוצאים מחיפה". Only after words that speak of where one is. */
 const FROM = /(?:^|\s)(?:אני|אנחנו|גר|גרה|גרים|גרות|מתגורר|מתגוררת|מתגוררים|יוצא|יוצאת|יוצאים|יוצאות|לצאת|נצא|נוסע|נוסעת|נוסעים|נמצא|נמצאת|נמצאים|מגיע|מגיעה|מגיעים|ליד|מאזור|באזור|נסיעה|שעה|שעתיים|דקות)(?=\s)/g;

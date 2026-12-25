@@ -19,6 +19,13 @@ export const NO = /^\s*(לא|ממש לא|לא תודה|עזבי|לא בא לי|�
 export const ANY = /לא משנה|לא אכפת|לא יודעת?|לא יודעים|לא בטוח|מה שבא|מה שתגידי|תבחרי|תחליטי|תפתיעי|הכל טוב|הכול טוב|זורמת?|גמיש/;
 export const MORE = /^\s*(יש |אפשר |תני |תראי )?(לי )?(עוד|משהו אחר|אחרים|אחרות|הצעות אחרות|עוד הצעות|אופציות|אפשרויות)( (עוד|כמה|אפשרויות|אופציות|מסלולים|הצעות|אחד|אחרות|אחרים))*\s*[?.!]*\s*$|^\s*(משהו אחר|לא אהבתי|תראי עוד)/;
 
+export const ELSEWHERE = /אזור(ים)? אחר(ים)?|מקום אחר|מקומות אחרים|איפשהו אחר/;
+/** "I've already been there", "not the first one". */
+export const BEEN = /(כבר )?(הייתי|היינו|עשיתי|עשינו|הלכתי|הלכנו) (שם|בו|בזה|בהם|אותו|אותם|את זה|בכולם|כבר|ב)|כבר (הייתי|היינו|עשיתי|עשינו|הלכתי|הלכנו)|לא (רוצה |אהבתי |בא לי )?(את )?ה(ראשון|שני|שלישי|אחרון)($|[\s,.!?])/;
+
+/** "That's not what I asked for." */
+export const WRONG = /לא (מה ש|זה מה ש)?(ביקשתי|ביקשנו|התכוונתי|התכוונו|אמרתי|אמרנו|רציתי)|לא הבנת|לא מבינה|לא הקשבת|טעית|זה לא נכון|לא קשור/;
+
 const LEVELS: Difficulty[] = ["easy", "moderate", "difficult", "very-difficult"];
 const wider = (n: number) => Math.min(300, Math.max(n + 30, Math.round((n * 1.5) / 10) * 10));
 
@@ -43,9 +50,9 @@ export function change(text: string, w: Wishes, min: number[], drives: number[])
   if (/(בלי|ללא|לא עם|אין) (ה)?ילדים/.test(s)) clear.push("kids");
   if (/(בלי|ללא|לא עם|אין) (ה)?כלב/.test(s)) clear.push("dogs");
   if (/(לא|בלי) (חייב |חייבים |צריך |צריכים )?(להיות )?מעגלי|קווי/.test(s)) clear.push("loop");
-  if (/בכל הארץ|בכל מקום|אזור אחר|מקום אחר/.test(s)) clear.push("regions", "near");
+  if (/בכל הארץ|בכל מקום/.test(s)) clear.push("avoid", "away");
+  if (ELSEWHERE.test(s) || /בכל הארץ|בכל מקום/.test(s)) clear.push("regions", "near");
   if (/בכל הארץ|בכל מקום/.test(s)) patch.driveMin = 0;
-  if (/ (בלי|ללא|לא) (מים|נוף|צל|מערות|מדבר|ים|יער|היסטוריה) /.test(s)) clear.push("likes");
   if (/יום אחר|תאריך אחר/.test(s)) clear.push("day");
   if (patch.driveMin === undefined) delete patch.driveMin;
   return { patch, clear, bare: !Object.keys(patch).length && !clear.length };
@@ -59,6 +66,18 @@ export function pointed(text: string, cards: Card[], byId: Map<string, Trail>): 
   const q = norm(text);
   const named = cards.filter((c) => q.includes(norm(byId.get(c.id)?.nameHe ?? "\0")));
   return named.length ? named : cards;
+}
+
+/** Which routes someone doesn't want again: by order, by any two words of the name ("Ramat Hanadiv"), or all of them. */
+export function turnedDown(text: string, cards: Card[], byId: Map<string, Trail>): Card[] {
+  const said = ` ${norm(text)} `;
+  const named = cards.filter((c) => {
+    const n = norm(byId.get(c.id)?.nameHe ?? "").split(" ").filter(Boolean);
+    return n.some((x, i) => n[i + 1] && x.length > 1 && new RegExp(` [בלמ]?${x} ${n[i + 1]} `).test(said));
+  });
+  if (named.length) return named;
+  // "I've been to Caesarea": a place that is not on the screen turns nothing down.
+  return /(שם|בכולם|בהם|אותם|בו|אותו|בזה|את זה|ראשון|שני|שלישי|אחרון)([\s,.!?]|$)/.test(text) ? pointed(text, cards, byId) : [];
 }
 
 const ASKED: [RegExp, string][] = [
