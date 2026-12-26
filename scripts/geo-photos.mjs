@@ -54,13 +54,13 @@ const stats = { queries: 0, found: 0, none: 0, rejected: {} };
 const rej = (w) => ((stats.rejected[w] = (stats.rejected[w] || 0) + 1), null);
 
 async function get(url) {
-  for (let i = 0; i < 5; i++) {
-    await sleep(1500);
+  for (let i = 0; i < 8; i++) {
+    await sleep(4000);
     try {
       const r = await fetch(url, { headers: { "User-Agent": UA } });
       if (r.status === 429 || r.status >= 500) {
         // Asked to slow down: wait as long as the server says.
-        await sleep(1000 * Math.min(120, Number(r.headers.get("retry-after")) || 30));
+        await sleep(1000 * Math.min(120, 1 + (Number(r.headers.get("retry-after")) || 30)));
         continue;
       }
       return await r.json();
@@ -70,10 +70,22 @@ async function get(url) {
   return null;
 }
 
-async function around([lon, lat], radius) {
+/** Everything photographed around a walk, nearest to its line first: one request, however long the walk is. */
+async function around(pts) {
   stats.queries++;
-  const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=geosearch&ggscoord=${lat}|${lon}&ggsradius=${radius}&ggsnamespace=6&ggslimit=50&prop=imageinfo|coordinates&iiprop=size|mime|extmetadata&iiextmetadatafilter=LicenseShortName|ImageDescription|ObjectName|Categories|Artist`;
-  const j = await get(u);
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  const mid = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
+  const r = Math.min(10000, Math.round(Math.max(...pts.map((p) => km(mid, p))) * 1000 + 4000));
+  const j = await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&list=geosearch&gscoord=${mid[1]}|${mid[0]}&gsradius=${r}&gsnamespace=6&gslimit=500`);
+  return (j?.query?.geosearch ?? [])
+    .filter((p) => /\.jpe?g$/i.test(p.title) && !badName(p.title))
+    .map((p) => ({ title: p.title, d: Math.min(...pts.map((q) => km(q, [p.lon, p.lat]))) }))
+    .sort((x, y) => x.d - y.d);
+}
+
+async function details(titles) {
+  stats.queries++;
+  const j = await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&titles=${encodeURIComponent(titles.join("|"))}&prop=imageinfo|coordinates&colimit=50&iiprop=size|mime|extmetadata&iiextmetadatafilter=LicenseShortName|ImageDescription|ObjectName|Categories|Artist`);
   return Object.values(j?.query?.pages ?? {});
 }
 
@@ -124,58 +136,45 @@ const read = async (f) => JSON.parse(await fs.readFile(ROOT + "data/compiled/" +
 const { trails: long, local } = await read("trails.json");
 const geo = await read("geo.json");
 const items = [];
-for (const r of local) items.push({ key: String(r.id), points: sample(geo[r.id]?.lines) });
+for (const r of local) items.push({ key: String(r.id), points: sample(geo[r.id]?.lines, 40) });
 for (const t of long) {
   items.push({ key: "trail:" + t.id, points: sample(t.lines, t.segments.length < 3 ? 5 : 3) });
   for (const s of t.segments) if (s.lines?.length) items.push({ key: "seg:" + s.id, points: sample(s.lines) });
 }
 const out = JSON.parse(await fs.readFile(outFile, "utf8").catch(() => "{}"));
 const used = new Map(Object.values(out).filter(Boolean).map((p) => [p.url, 1]));
-// Older entries used Special:FilePath redirects; rewrite them to CDN thumbnails.
-for (const v of Object.values(out)) if (v && v.page) {
-  const n = decodeURIComponent(v.page.split("File:")[1]);
-  v.url = thumb(n, 960);
-  v.small = thumb(n, 500);
+// Two passes, because Commons allows only a few requests a minute: what was photographed around each walk (one request
+// a walk), then the details of the nearest photos of all walks together, fifty to a request.
+// A photo that is already there was looked at by a person: it stays.
+const todo = items.filter((it) => process.env.FORCE || !(it.key in out));
+for (const [n, it] of todo.entries()) {
+  it.near = await around(it.points);
+  if (failed) console.log("no answer", it.key);
+  it.skip = failed; // not answered is not "no photo": the next run asks again
+  failed = false;
+  if (n % 20 === 19) console.log(`${n + 1}/${todo.length} searched`);
 }
-let n = 0;
-for (const it of items) {
-  n++;
-  const prev = out[it.key];
-  if (it.key in out && !process.env.FORCE && !(prev && badName(decodeURIComponent(prev.page.split("File:")[1] || "")))) continue;
-  let best = null;
-  for (const radius of [1500, 4000]) {
-    const seen = new Set();
-    const cands = [];
-    for (const pt of it.points) {
-      for (const p of await around(pt, radius)) {
-        if (seen.has(p.title)) continue;
-        seen.add(p.title);
-        const v = vet(p, it.points);
-        if (v) cands.push(v);
-      }
-    }
+const known = new Map();
+for (const [from, to] of [[0, 14], [14, 50], [50, 120]]) {
+  const open = todo.filter((it) => !it.skip && !out[it.key]);
+  const titles = [...new Set(open.flatMap((it) => it.near.slice(from, to).map((p) => p.title)))].filter((t) => !known.has(t));
+  for (let i = 0; i < titles.length; i += 50) for (const p of await details(titles.slice(i, i + 50))) known.set(p.title, p);
+  if (failed) break;
+  for (const it of open) {
+    const cands = it.near.slice(from, to).flatMap(({ title }) => (known.has(title) ? [vet(known.get(title), it.points)].filter(Boolean) : []));
     for (const c of cands) if (used.has(c.photo.url)) c.score -= 3; // prefer a photo no other route uses
     cands.sort((a, b) => b.score - a.score);
-    if (cands[0]) {
-      best = cands[0];
-      break;
-    }
-  }
-  if (failed) {
-    failed = false; // not answered is not "no photo": the next run asks again
-    console.log("no answer", it.key);
-    continue;
-  }
-  out[it.key] = best ? best.photo : null;
-  await fs.writeFile(outFile, JSON.stringify(out, null, 1));
-  if (best) {
+    if (!cands[0]) continue;
+    out[it.key] = cands[0].photo;
+    used.set(cands[0].photo.url, 1);
     stats.found++;
-    used.set(best.photo.url, 1);
-  } else stats.none++;
-  if (n % 20 === 0) {
-    await fs.writeFile(outFile, JSON.stringify(out, null, 1));
-    console.log(`${n}/${items.length} found=${stats.found} none=${stats.none}`);
   }
+  await fs.writeFile(outFile, JSON.stringify(out, null, 1));
+  console.log(`nearest ${to}: ${stats.found} found`);
+}
+for (const it of failed ? [] : todo.filter((x) => !x.skip && !out[x.key])) {
+  out[it.key] = null;
+  stats.none++;
 }
 await fs.writeFile(outFile, JSON.stringify(out, null, 1));
 console.log("DONE", JSON.stringify(stats));

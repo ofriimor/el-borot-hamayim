@@ -1344,6 +1344,1080 @@
    "checkedAgainst": "https://www.nakeb.co.il/hike/403",
    "publishedKm": 3.4,
    "measuredKm": 3.15
+  },
+  "7127257": {
+   "name": "ואדי אל ג'ורם",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/7127257",
+   "publishedKm": 7.5,
+   "measuredKm": 7.97
+  },
+  "r_karkom": {
+   "name": "הר כרכום",
+   "checkedAgainst": "https://www.openstreetmap.org/",
+   "publishedKm": null,
+   "measuredKm": 6.91
+  },
+  "r_vardit": {
+   "name": "קניון ורדית",
+   "checkedAgainst": "https://www.openstreetmap.org/",
+   "publishedKm": null,
+   "measuredKm": 2.38
+  },
+  "r_bokek": {
+   "name": "נחל בוקק ועין נואית",
+   "checkedAgainst": "https://www.openstreetmap.org/",
+   "publishedKm": null,
+   "measuredKm": 1.85
+  },
+  "r_ofir": {
+   "name": "מצפה אופיר ומצפה בני דויטש",
+   "checkedAgainst": "https://www.openstreetmap.org/",
+   "publishedKm": null,
+   "measuredKm": 3.39
+  },
+  "r_dunes": {
+   "name": "חולות ניצנים",
+   "checkedAgainst": "https://www.openstreetmap.org/",
+   "publishedKm": null,
+   "measuredKm": 3.16
+  },
+  "r_havarim": {
+   "name": "חווארי מצדה",
+   "checkedAgainst": "https://www.openstreetmap.org/",
+   "publishedKm": 2.5,
+   "measuredKm": 2.3
+  },
+  "r_elazar": {
+   "name": "סביב מצדה, בדרך המצור",
+   "checkedAgainst": "https://www.openstreetmap.org/",
+   "publishedKm": null,
+   "measuredKm": 6.68
+  },
+  "r_saul": {
+   "name": "הר שאול וכתף שאול",
+   "checkedAgainst": "https://www.openstreetmap.org/",
+   "publishedKm": null,
+   "measuredKm": 4.18
+  },
+  "r_yizrael": {
+   "name": "תל יזרעאל ועין יזרעאל",
+   "checkedAgainst": "https://www.openstreetmap.org/",
+   "publishedKm": null,
+   "measuredKm": 3.37
+  },
+  "r_cliff": {
+   "name": "שמורת חוף השרון",
+   "checkedAgainst": "https://www.openstreetmap.org/",
+   "publishedKm": null,
+   "measuredKm": 2.84
+  },
+  "r_pura": {
+   "name": "שמורת פורה",
+   "checkedAgainst": "https://www.openstreetmap.org/",
+   "publishedKm": null,
+   "measuredKm": 4.27
+  },
+  "r_kamon": {
+   "name": "הר כמון, מסלול מעגלי",
+   "checkedAgainst": "https://www.openstreetmap.org/",
+   "publishedKm": null,
+   "measuredKm": 5.95
+  },
+  "r_rosh": {
+   "name": "מאכזיב לראש הנקרה",
+   "checkedAgainst": "https://www.openstreetmap.org/",
+   "publishedKm": null,
+   "measuredKm": 5.82
+  },
+  "r_mamsh": {
+   "name": "סובב ממשית",
+   "checkedAgainst": "https://www.openstreetmap.org/",
+   "publishedKm": 2.5,
+   "measuredKm": 2.19
+  },
+  "r_nahash": {
+   "name": "שביל הנחש למצדה",
+   "checkedAgainst": "https://www.openstreetmap.org/way/97602598",
+   "publishedKm": null,
+   "measuredKm": 1.78
+  },
+  "h16": {
+   "name": "קרן עין גב",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/16",
+   "publishedKm": 5.5,
+   "measuredKm": 5.92
+  },
+  "h246": {
+   "name": "חוצה פלגי דן",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/246",
+   "publishedKm": 3.5,
+   "measuredKm": 3.56
+  },
+  "h108": {
+   "name": "נחל גלים",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/108",
+   "publishedKm": 5.9,
+   "measuredKm": 5.86
+  },
+  "h276": {
+   "name": "מנחל שלף לבת שלמה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/276",
+   "publishedKm": 11.9,
+   "measuredKm": 12.18
+  },
+  "h319": {
+   "name": "מעלה צרויה, מעלה איסיים ונחל ערוגות",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/319",
+   "publishedKm": 10.4,
+   "measuredKm": 10.91
+  },
+  "h176": {
+   "name": "נחל צפית, מסלול קצר",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/176",
+   "publishedKm": 2.9,
+   "measuredKm": 3.04
+  },
+  "h218": {
+   "name": "נחל דימונה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/218",
+   "publishedKm": 3.7,
+   "measuredKm": 3.82
+  },
+  "h261": {
+   "name": "נחל פרס, מסלול קצר",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/261",
+   "publishedKm": 4.5,
+   "measuredKm": 4.58
+  },
+  "h170": {
+   "name": "עין סהרונים ופרסת נקרות",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/170",
+   "publishedKm": 4.7,
+   "measuredKm": 4.77
+  },
+  "h178": {
+   "name": "גב ימין",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/178",
+   "publishedKm": 2.9,
+   "measuredKm": 2.77
+  },
+  "h222": {
+   "name": "הר אמיר ועמודי עמרם",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/222",
+   "publishedKm": 5.1,
+   "measuredKm": 5.43
+  },
+  "h200": {
+   "name": "הר רמון",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/200",
+   "publishedKm": 8.8,
+   "measuredKm": 9.09
+  },
+  "h202": {
+   "name": "משפת המכתש למנסרה",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/202",
+   "publishedKm": 7.2,
+   "measuredKm": 7.56
+  },
+  "h213": {
+   "name": "נחל חצץ וההר הקטום",
+   "checkedAgainst": "https://www.nakeb.co.il/hike/213",
+   "publishedKm": 14.1,
+   "measuredKm": 14.47
+  },
+  "k9040": {
+   "name": "נחל נטוף ביער בן שמן",
+   "checkedAgainst": "https://www.kkl.org.il/travel/trips/2083/",
+   "publishedKm": 10.0,
+   "measuredKm": 8.64
+  },
+  "k9055": {
+   "name": "מצפור בר יהודה בכרמל",
+   "checkedAgainst": "https://www.kkl.org.il/travel/trips/2328/",
+   "publishedKm": 7.0,
+   "measuredKm": 6.29
+  },
+  "13934586": {
+   "name": "הר הקוץ",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/13934586",
+   "publishedKm": null,
+   "measuredKm": 1.64
+  },
+  "5872781": {
+   "name": "מצפה המפרץ",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/5872781",
+   "publishedKm": null,
+   "measuredKm": 1.73
+  },
+  "6146697": {
+   "name": "מעין אשחר לעינות אט",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/6146697",
+   "publishedKm": null,
+   "measuredKm": 1.79
+  },
+  "6575044": {
+   "name": "נחל שעל",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/6575044",
+   "publishedKm": null,
+   "measuredKm": 1.86
+  },
+  "3445562": {
+   "name": "מצפור שמורת נחל שורק",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3445562",
+   "publishedKm": null,
+   "measuredKm": 1.89
+  },
+  "7067574": {
+   "name": "עין אוד ועין אל בעידה",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/7067574",
+   "publishedKm": null,
+   "measuredKm": 1.9
+  },
+  "6343571": {
+   "name": "נחל צפית ונחל תמר",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/6343571",
+   "publishedKm": null,
+   "measuredKm": 1.94
+  },
+  "1297740": {
+   "name": "מצפור קרן נפתלי",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1297740",
+   "publishedKm": null,
+   "measuredKm": 1.96
+  },
+  "1345277": {
+   "name": "נחל אורן",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1345277",
+   "publishedKm": null,
+   "measuredKm": 1.97
+  },
+  "3811889": {
+   "name": "גבעת ארנון",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3811889",
+   "publishedKm": null,
+   "measuredKm": 1.99
+  },
+  "2207783": {
+   "name": "ממצפה אורי לעין גבר",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/2207783",
+   "publishedKm": null,
+   "measuredKm": 2.05
+  },
+  "4097676": {
+   "name": "מערת שכווי",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/4097676",
+   "publishedKm": null,
+   "measuredKm": 2.08
+  },
+  "3855754": {
+   "name": "מצפור הבתרונות",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3855754",
+   "publishedKm": null,
+   "measuredKm": 2.12
+  },
+  "6495861": {
+   "name": "נחל עשרון",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/6495861",
+   "publishedKm": null,
+   "measuredKm": 2.16
+  },
+  "1298951": {
+   "name": "עין ששון",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1298951",
+   "publishedKm": null,
+   "measuredKm": 2.16
+  },
+  "4139027": {
+   "name": "מצפה שירי",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/4139027",
+   "publishedKm": null,
+   "measuredKm": 2.23
+  },
+  "6575155": {
+   "name": "עין שעל",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/6575155",
+   "publishedKm": null,
+   "measuredKm": 2.3
+  },
+  "9144570": {
+   "name": "גבעת בורג",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/9144570",
+   "publishedKm": null,
+   "measuredKm": 2.35
+  },
+  "6574591": {
+   "name": "הר בטח",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/6574591",
+   "publishedKm": null,
+   "measuredKm": 2.39
+  },
+  "12614281": {
+   "name": "נחל עורבים",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/12614281",
+   "publishedKm": null,
+   "measuredKm": 2.4
+  },
+  "4013436": {
+   "name": "נחל חדרה",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/4013436",
+   "publishedKm": null,
+   "measuredKm": 2.48
+  },
+  "2434721": {
+   "name": "מערת ספונים",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/2434721",
+   "publishedKm": null,
+   "measuredKm": 2.52
+  },
+  "5275320": {
+   "name": "נחל חווארים עליון",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/5275320",
+   "publishedKm": null,
+   "measuredKm": 2.57
+  },
+  "6416925": {
+   "name": "נחל חרמון",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/6416925",
+   "publishedKm": null,
+   "measuredKm": 2.62
+  },
+  "6146696": {
+   "name": "עין מירב ועינות אט",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/6146696",
+   "publishedKm": null,
+   "measuredKm": 2.62
+  },
+  "3723280": {
+   "name": "נחל נשר, מחניון לילה הר אלון לחניון לילה יער היערנים",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3723280",
+   "publishedKm": null,
+   "measuredKm": 2.63
+  },
+  "3929986": {
+   "name": "הר האחים",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3929986",
+   "publishedKm": null,
+   "measuredKm": 2.63
+  },
+  "6529489": {
+   "name": "מצפור מושקו רום",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/6529489",
+   "publishedKm": null,
+   "measuredKm": 2.68
+  },
+  "6343492": {
+   "name": "מצפור גמלא ומצפור הנשרים",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/6343492",
+   "publishedKm": null,
+   "measuredKm": 2.79
+  },
+  "4470653": {
+   "name": "נחל גוונים",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/4470653",
+   "publishedKm": null,
+   "measuredKm": 2.81
+  },
+  "4647946": {
+   "name": "הר אלעזר",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/4647946",
+   "publishedKm": null,
+   "measuredKm": 2.85
+  },
+  "7129827": {
+   "name": "מצפה נדב",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/7129827",
+   "publishedKm": null,
+   "measuredKm": 2.94
+  },
+  "6166724": {
+   "name": "נחל עציונה",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/6166724",
+   "publishedKm": null,
+   "measuredKm": 2.96
+  },
+  "10743074": {
+   "name": "נחל ינוח",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/10743074",
+   "publishedKm": null,
+   "measuredKm": 2.97
+  },
+  "4590526": {
+   "name": "עין בניאס ותצפית לברכות הבניאס",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/4590526",
+   "publishedKm": null,
+   "measuredKm": 2.99
+  },
+  "1401958": {
+   "name": "נחל דומיה",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1401958",
+   "publishedKm": null,
+   "measuredKm": 3.01
+  },
+  "5792799": {
+   "name": "מצפור רפנאל",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/5792799",
+   "publishedKm": null,
+   "measuredKm": 3.02
+  },
+  "1328730": {
+   "name": "מצפה עופר גורני",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1328730",
+   "publishedKm": null,
+   "measuredKm": 3.05
+  },
+  "2189168": {
+   "name": "הרוג׳ום",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/2189168",
+   "publishedKm": null,
+   "measuredKm": 3.1
+  },
+  "14212018": {
+   "name": "מצפה הוד",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/14212018",
+   "publishedKm": null,
+   "measuredKm": 3.11
+  },
+  "4189074": {
+   "name": "מצפה דור ומצפה אורי",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/4189074",
+   "publishedKm": null,
+   "measuredKm": 3.13
+  },
+  "2437004": {
+   "name": "תצפית הכפתור בהר סדום",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/2437004",
+   "publishedKm": null,
+   "measuredKm": 3.17
+  },
+  "6173545": {
+   "name": "הר אדיר",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/6173545",
+   "publishedKm": null,
+   "measuredKm": 3.17
+  },
+  "2180504": {
+   "name": "תצפית על המונפור ועין מצוד",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/2180504",
+   "publishedKm": null,
+   "measuredKm": 3.17
+  },
+  "1521783": {
+   "name": "ממצפה יוסי למערת שמשון",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1521783",
+   "publishedKm": null,
+   "measuredKm": 3.19
+  },
+  "3109728": {
+   "name": "מעין אלון להר שוקף",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3109728",
+   "publishedKm": null,
+   "measuredKm": 3.2
+  },
+  "3871390": {
+   "name": "נחל אבוב",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3871390",
+   "publishedKm": null,
+   "measuredKm": 3.23
+  },
+  "6173546": {
+   "name": "נחל פער",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/6173546",
+   "publishedKm": null,
+   "measuredKm": 3.28
+  },
+  "14634462": {
+   "name": "גבעת המורה",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/14634462",
+   "publishedKm": null,
+   "measuredKm": 3.4
+  },
+  "10736399": {
+   "name": "עין אדמון",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/10736399",
+   "publishedKm": null,
+   "measuredKm": 3.41
+  },
+  "3916771": {
+   "name": "מצפה הקרב וקרני חיטין",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3916771",
+   "publishedKm": null,
+   "measuredKm": 3.42
+  },
+  "2207786": {
+   "name": "מתצפית נחל דלתון לעין גוזי",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/2207786",
+   "publishedKm": null,
+   "measuredKm": 3.44
+  },
+  "7636157": {
+   "name": "נחל צין, עד מרפסת נחל צין",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/7636157",
+   "publishedKm": null,
+   "measuredKm": 3.45
+  },
+  "3745741": {
+   "name": "הר הנמלה והר ארבל",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3745741",
+   "publishedKm": null,
+   "measuredKm": 3.46
+  },
+  "16159412": {
+   "name": "מצפה שי",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/16159412",
+   "publishedKm": null,
+   "measuredKm": 3.47
+  },
+  "4738529": {
+   "name": "נחל צין, עד מפל עין מעריף",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/4738529",
+   "publishedKm": null,
+   "measuredKm": 3.55
+  },
+  "8194260": {
+   "name": "עין זעטוטה ועין זלף",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/8194260",
+   "publishedKm": null,
+   "measuredKm": 3.58
+  },
+  "8197906": {
+   "name": "מערת ניצנה",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/8197906",
+   "publishedKm": null,
+   "measuredKm": 3.59
+  },
+  "7074905": {
+   "name": "הר קנה",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/7074905",
+   "publishedKm": null,
+   "measuredKm": 3.66
+  },
+  "1282505": {
+   "name": "נחל פראים",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1282505",
+   "publishedKm": null,
+   "measuredKm": 3.78
+  },
+  "5500380": {
+   "name": "מפל שחרות",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/5500380",
+   "publishedKm": null,
+   "measuredKm": 3.87
+  },
+  "3911751": {
+   "name": "נחל חרוד",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3911751",
+   "publishedKm": null,
+   "measuredKm": 3.93
+  },
+  "3687131": {
+   "name": "נחל כפירה",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3687131",
+   "publishedKm": null,
+   "measuredKm": 3.98
+  },
+  "3579467": {
+   "name": "נחל צין וחניון לילה סרפנטינות",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3579467",
+   "publishedKm": null,
+   "measuredKm": 4.02
+  },
+  "4141239": {
+   "name": "הר המקויה",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/4141239",
+   "publishedKm": null,
+   "measuredKm": 4.03
+  },
+  "2717716": {
+   "name": "עין יואל ועין עפרה",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/2717716",
+   "publishedKm": null,
+   "measuredKm": 4.07
+  },
+  "8025115": {
+   "name": "נחל תחמסון",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/8025115",
+   "publishedKm": null,
+   "measuredKm": 4.07
+  },
+  "5500167": {
+   "name": "מערת הכתובת היוונית",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/5500167",
+   "publishedKm": null,
+   "measuredKm": 4.13
+  },
+  "4738528": {
+   "name": "מחניון לילה המחצבה לחניון לילה נחל חווארים עליון",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/4738528",
+   "publishedKm": null,
+   "measuredKm": 4.28
+  },
+  "3390046": {
+   "name": "גבעת גורני ומצפור איתמר אליה",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3390046",
+   "publishedKm": null,
+   "measuredKm": 4.3
+  },
+  "5997094": {
+   "name": "נחל גדור",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/5997094",
+   "publishedKm": null,
+   "measuredKm": 4.34
+  },
+  "5501602": {
+   "name": "רגל הפיל",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/5501602",
+   "publishedKm": null,
+   "measuredKm": 4.42
+  },
+  "3935024": {
+   "name": "נחל גמזו",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3935024",
+   "publishedKm": null,
+   "measuredKm": 4.55
+  },
+  "1371113": {
+   "name": "עין רימון",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1371113",
+   "publishedKm": null,
+   "measuredKm": 4.58
+  },
+  "3911856": {
+   "name": "עין גבול",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3911856",
+   "publishedKm": null,
+   "measuredKm": 4.69
+  },
+  "4017611": {
+   "name": "נחל דומה",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/4017611",
+   "publishedKm": null,
+   "measuredKm": 4.7
+  },
+  "1292482": {
+   "name": "מצפור קרן הכרמל",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1292482",
+   "publishedKm": null,
+   "measuredKm": 4.74
+  },
+  "12164392": {
+   "name": "הר תורען",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/12164392",
+   "publishedKm": null,
+   "measuredKm": 4.76
+  },
+  "1356552": {
+   "name": "מצפה אלות",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1356552",
+   "publishedKm": null,
+   "measuredKm": 4.78
+  },
+  "2810498": {
+   "name": "מצפור חליל רוח",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/2810498",
+   "publishedKm": null,
+   "measuredKm": 4.94
+  },
+  "2451243": {
+   "name": "קרני צאלים",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/2451243",
+   "publishedKm": null,
+   "measuredKm": 4.98
+  },
+  "5752621": {
+   "name": "נחל קציון",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/5752621",
+   "publishedKm": null,
+   "measuredKm": 5.07
+  },
+  "7067575": {
+   "name": "תל אדמי ועין אדמי",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/7067575",
+   "publishedKm": null,
+   "measuredKm": 5.15
+  },
+  "1371474": {
+   "name": "ראש זוהר",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1371474",
+   "publishedKm": null,
+   "measuredKm": 5.15
+  },
+  "2162417": {
+   "name": "תל צובה ועין צובה",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/2162417",
+   "publishedKm": null,
+   "measuredKm": 5.17
+  },
+  "2854298": {
+   "name": "הר גוונים",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/2854298",
+   "publishedKm": null,
+   "measuredKm": 5.17
+  },
+  "1371547": {
+   "name": "עין נואית ותצפית עין בוקק",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1371547",
+   "publishedKm": null,
+   "measuredKm": 5.2
+  },
+  "2434718": {
+   "name": "נחל ספונים",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/2434718",
+   "publishedKm": null,
+   "measuredKm": 5.22
+  },
+  "2939851": {
+   "name": "עין נורית",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/2939851",
+   "publishedKm": null,
+   "measuredKm": 5.27
+  },
+  "7892850": {
+   "name": "נחל בטמים",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/7892850",
+   "publishedKm": null,
+   "measuredKm": 5.29
+  },
+  "5969121": {
+   "name": "עין חרת",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/5969121",
+   "publishedKm": null,
+   "measuredKm": 5.3
+  },
+  "1289500": {
+   "name": "נחל חיק",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1289500",
+   "publishedKm": null,
+   "measuredKm": 5.35
+  },
+  "10736319": {
+   "name": "מצפה עשהאל",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/10736319",
+   "publishedKm": null,
+   "measuredKm": 5.35
+  },
+  "1297838": {
+   "name": "מעיין מפל הטחנה ועין השניים",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1297838",
+   "publishedKm": null,
+   "measuredKm": 5.39
+  },
+  "4475334": {
+   "name": "נחל צין",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/4475334",
+   "publishedKm": null,
+   "measuredKm": 5.56
+  },
+  "3640189": {
+   "name": "הר הילה",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3640189",
+   "publishedKm": null,
+   "measuredKm": 5.58
+  },
+  "1410601": {
+   "name": "עין חילה ומצפה שער הגיא",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1410601",
+   "publishedKm": null,
+   "measuredKm": 5.6
+  },
+  "10025281": {
+   "name": "ממערת הקולונל לתצפית הר סדום",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/10025281",
+   "publishedKm": null,
+   "measuredKm": 5.7
+  },
+  "2459024": {
+   "name": "הר ערקוב",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/2459024",
+   "publishedKm": null,
+   "measuredKm": 6.06
+  },
+  "2796148": {
+   "name": "תצפית ענר שפירא",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/2796148",
+   "publishedKm": null,
+   "measuredKm": 6.08
+  },
+  "2192084": {
+   "name": "נחל דישון, עד בריכת שונדי",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/2192084",
+   "publishedKm": null,
+   "measuredKm": 6.26
+  },
+  "12163929": {
+   "name": "עין יפעם ומערת התבודדות",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/12163929",
+   "publishedKm": null,
+   "measuredKm": 6.31
+  },
+  "1401962": {
+   "name": "עין ענבה",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1401962",
+   "publishedKm": null,
+   "measuredKm": 6.33
+  },
+  "12605944": {
+   "name": "נחל ציפורי",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/12605944",
+   "publishedKm": null,
+   "measuredKm": 6.36
+  },
+  "4138996": {
+   "name": "אמפיתיאטרון נוף איילון ועין ירד",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/4138996",
+   "publishedKm": null,
+   "measuredKm": 6.58
+  },
+  "4136557": {
+   "name": "הר עמשא",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/4136557",
+   "publishedKm": null,
+   "measuredKm": 6.78
+  },
+  "1534126": {
+   "name": "נחל פארן",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1534126",
+   "publishedKm": null,
+   "measuredKm": 6.8
+  },
+  "2162504": {
+   "name": "מעין עוזי התחתון למערת קולומבריום",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/2162504",
+   "publishedKm": null,
+   "measuredKm": 6.92
+  },
+  "10025280": {
+   "name": "מצפור מפעלי ים המלח",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/10025280",
+   "publishedKm": null,
+   "measuredKm": 7.0
+  },
+  "3670610": {
+   "name": "עין קטורה",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3670610",
+   "publishedKm": null,
+   "measuredKm": 7.06
+  },
+  "5953491": {
+   "name": "נחל עשן",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/5953491",
+   "publishedKm": null,
+   "measuredKm": 7.13
+  },
+  "3640192": {
+   "name": "מעין סרטבה לבריכת חורף הר מירון",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3640192",
+   "publishedKm": null,
+   "measuredKm": 7.14
+  },
+  "5500483": {
+   "name": "נחל גילבון, עד עין גילבון",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/5500483",
+   "publishedKm": null,
+   "measuredKm": 7.23
+  },
+  "2718229": {
+   "name": "מעין קובי לחניון לילה בר גיורא",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/2718229",
+   "publishedKm": null,
+   "measuredKm": 7.33
+  },
+  "3085422": {
+   "name": "עין איילה",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3085422",
+   "publishedKm": null,
+   "measuredKm": 7.39
+  },
+  "4250949": {
+   "name": "מחאן עין גדי לחניון לילה רמת חבר",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/4250949",
+   "publishedKm": null,
+   "measuredKm": 7.56
+  },
+  "4138802": {
+   "name": "עין ניתאי",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/4138802",
+   "publishedKm": null,
+   "measuredKm": 7.58
+  },
+  "3861323": {
+   "name": "נחל שלמה",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3861323",
+   "publishedKm": null,
+   "measuredKm": 7.6
+  },
+  "1282532": {
+   "name": "גבעת האירוסים",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1282532",
+   "publishedKm": null,
+   "measuredKm": 7.8
+  },
+  "6147344": {
+   "name": "מעין אשחר למערת נטיפים",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/6147344",
+   "publishedKm": null,
+   "measuredKm": 7.81
+  },
+  "3613091": {
+   "name": "מצפור מנחמיה ומצפה אודי",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3613091",
+   "publishedKm": null,
+   "measuredKm": 7.83
+  },
+  "5230992": {
+   "name": "בריכות מפגש הנחלים",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/5230992",
+   "publishedKm": null,
+   "measuredKm": 8.28
+  },
+  "5603801": {
+   "name": "נחל בצת, עד בריכת נחל בצת",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/5603801",
+   "publishedKm": null,
+   "measuredKm": 8.36
+  },
+  "1282469": {
+   "name": "נחל שורק, ממצפה לילי לעין לציון",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1282469",
+   "publishedKm": null,
+   "measuredKm": 8.39
+  },
+  "1371546": {
+   "name": "תצפית נחל בוקק ומפל בוקק",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1371546",
+   "publishedKm": null,
+   "measuredKm": 8.48
+  },
+  "1331967": {
+   "name": "נחל פרצים",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1331967",
+   "publishedKm": null,
+   "measuredKm": 8.75
+  },
+  "15821565": {
+   "name": "מעיין החמישה",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/15821565",
+   "publishedKm": null,
+   "measuredKm": 8.96
+  },
+  "4012724": {
+   "name": "תצפית הר נמרון",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/4012724",
+   "publishedKm": null,
+   "measuredKm": 8.97
+  },
+  "3930016": {
+   "name": "עין נטופה",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3930016",
+   "publishedKm": null,
+   "measuredKm": 9.12
+  },
+  "4655774": {
+   "name": "ממערת אבינדב לתל שוכה",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/4655774",
+   "publishedKm": null,
+   "measuredKm": 9.15
+  },
+  "1297041": {
+   "name": "עין קובי",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1297041",
+   "publishedKm": null,
+   "measuredKm": 9.16
+  },
+  "5231080": {
+   "name": "מעין קשתות לעין כנף",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/5231080",
+   "publishedKm": null,
+   "measuredKm": 9.33
+  },
+  "1326461": {
+   "name": "עין שלף ועין דמומית",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1326461",
+   "publishedKm": null,
+   "measuredKm": 10.24
+  },
+  "3263315": {
+   "name": "נחל אלכסנדר, ממצפור ויקר למפלון",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3263315",
+   "publishedKm": null,
+   "measuredKm": 10.37
+  },
+  "2665667": {
+   "name": "מצפה ארתור רובינשטיין ועין סעדים",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/2665667",
+   "publishedKm": null,
+   "measuredKm": 10.76
+  },
+  "6412851": {
+   "name": "ממצפה גדות למעיינות רובשייה",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/6412851",
+   "publishedKm": null,
+   "measuredKm": 10.79
+  },
+  "3730172": {
+   "name": "מצפה צורים",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3730172",
+   "publishedKm": null,
+   "measuredKm": 10.93
+  },
+  "2498578": {
+   "name": "נחל שורק",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/2498578",
+   "publishedKm": null,
+   "measuredKm": 12.87
+  },
+  "1371553": {
+   "name": "מערת נחל חמר",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1371553",
+   "publishedKm": null,
+   "measuredKm": 12.9
+  },
+  "1283259": {
+   "name": "הר כיפון והר יהל",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1283259",
+   "publishedKm": null,
+   "measuredKm": 14.66
+  },
+  "3931019": {
+   "name": "נחל צלמון",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3931019",
+   "publishedKm": null,
+   "measuredKm": 15.01
+  },
+  "3640209": {
+   "name": "מעין חותם לבריכת מפשטה",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/3640209",
+   "publishedKm": null,
+   "measuredKm": 15.17
+  },
+  "1371545": {
+   "name": "מחניון לילה מורג לראש מעלה יאיר",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1371545",
+   "publishedKm": null,
+   "measuredKm": 15.63
+  },
+  "2411857": {
+   "name": "נחל תנינים",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/2411857",
+   "publishedKm": null,
+   "measuredKm": 16.01
+  },
+  "6412849": {
+   "name": "סכר ירדינון ועין שמיר",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/6412849",
+   "publishedKm": null,
+   "measuredKm": 16.31
+  },
+  "1326546": {
+   "name": "הר חורשן",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1326546",
+   "publishedKm": null,
+   "measuredKm": 19.12
+  },
+  "1331968": {
+   "name": "נחל חמר",
+   "checkedAgainst": "https://www.openstreetmap.org/relation/1331968",
+   "publishedKm": null,
+   "measuredKm": 19.78
   }
  },
  "removed": [

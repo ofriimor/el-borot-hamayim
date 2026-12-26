@@ -3,6 +3,7 @@
 | Data | Source | Licence / terms | Use |
 |---|---|---|---|
 | Route lines, names, marks (`osmc:symbol`), places on the way | OpenStreetMap | ODbL 1.0, "© OpenStreetMap contributors" | lines, lengths, order of marks, springs, peaks, camps, water |
+| Names of streams, springs, peaks, caves, viewpoints; army training areas; roads | Overture Maps, release 2026-12-16.0 (base and transportation themes, made from OpenStreetMap) | ODbL 1.0, covered by the OpenStreetMap credit | naming marked trails that have no name, notes about training areas, checking that a start can be reached |
 | Which walk is a route, its name, loop or linear, grade, division into segments | published descriptions by the trails' own bodies and hiking sites | facts only, no copied text | checked against the mapped line; listed per route in `data/compiled/checked.json` |
 | Heights | SRTM 30 m | public domain | climb, descent and the height graph |
 | Photos | Wikimedia Commons | CC BY / BY-SA / CC0 / PD; author and licence on the photo itself (a tap), on the share image and on `/credits` | routes, segments, the empty journal |
@@ -16,6 +17,8 @@
 - A route needs about half an hour of walking or more. Shorter ones were removed.
 - No route lies in Judea and Samaria or Gaza (`tests/data.test.ts`, `tests/segments.test.ts`). The one exception is the official Israel Trail, which crosses the Green Line for about 0.5 km near Latrun, up to 170 m beyond it, and runs along it before Meitar. The pages of those segments say so (`scripts/compile/border.py`).
 - What is not known is left out, not guessed.
+- A marked trail without a name of its own is called after what it passes. `checkedAgainst` in `checked.json` then points to its OpenStreetMap relation: such a route was checked against the map only, and has no published grade or season.
+- A training area on the map is a reason to check, not proof that a trail is closed, and no note is not proof that it is open.
 
 ## Segments of the long trails
 - **Israel Trail**: the 56 segments published by the Society for the Protection of Nature in Israel.

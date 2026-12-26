@@ -62,7 +62,7 @@ Gemini reads the whole conversation and fills a fixed JSON schema: a reply, an a
 The edge function rebuilds the object field by field. Regions, grades and preferences come from closed lists, numbers are clamped, dates must be dates, and unknown fields are dropped. The town is looked up in a local list of 1,263 localities, and if it is not there Naomi asks again instead of guessing.
 
 ### 2. Choosing
-`match()` in `match.ts` is a plain function over the 403 day routes.
+`match()` in `match.ts` is a plain function over the 581 day routes.
 
 - **Hard conditions**: grade, region, children, dogs, fear of heights, loop, and season. Army ground is never suggested: entering it needs coordination on any day.
 - **Score**: how well the route answers the preferences, how close the grade and the length are, the drive, and whether it was already walked.
