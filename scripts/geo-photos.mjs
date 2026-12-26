@@ -79,13 +79,13 @@ async function around(pts) {
   const j = await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&list=geosearch&gscoord=${mid[1]}|${mid[0]}&gsradius=${r}&gsnamespace=6&gslimit=500`);
   return (j?.query?.geosearch ?? [])
     .filter((p) => /\.jpe?g$/i.test(p.title) && !badName(p.title))
-    .map((p) => ({ title: p.title, d: Math.min(...pts.map((q) => km(q, [p.lon, p.lat]))) }))
+    .map((p) => ({ id: p.pageid, title: p.title, d: Math.min(...pts.map((q) => km(q, [p.lon, p.lat]))) }))
     .sort((x, y) => x.d - y.d);
 }
 
-async function details(titles) {
+async function details(ids) {
   stats.queries++;
-  const j = await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&titles=${encodeURIComponent(titles.join("|"))}&prop=imageinfo|coordinates&colimit=50&iiprop=size|mime|extmetadata&iiextmetadatafilter=LicenseShortName|ImageDescription|ObjectName|Categories|Artist`);
+  const j = await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&pageids=${ids.join("|")}&prop=imageinfo|coordinates&colimit=50&iiprop=size|mime|extmetadata&iiextmetadatafilter=LicenseShortName|ImageDescription|ObjectName|Categories|Artist`);
   return Object.values(j?.query?.pages ?? {});
 }
 
@@ -147,9 +147,15 @@ const used = new Map(Object.values(out).filter(Boolean).map((p) => [p.url, 1]));
 // a walk), then the details of the nearest photos of all walks together, fifty to a request.
 // A photo that is already there was looked at by a person: it stays.
 const todo = items.filter((it) => process.env.FORCE || !(it.key in out));
+// CACHE=<file> keeps what the first pass found, for a run that has to be repeated.
+const found = process.env.CACHE ? JSON.parse(await fs.readFile(process.env.CACHE, "utf8").catch(() => "{}")) : {};
 for (const [n, it] of todo.entries()) {
-  it.near = await around(it.points);
+  it.near = found[it.key] ?? (await around(it.points));
   if (failed) console.log("no answer", it.key);
+  else if (!found[it.key]) {
+    found[it.key] = it.near.slice(0, 120);
+    if (process.env.CACHE) await fs.writeFile(process.env.CACHE, JSON.stringify(found));
+  }
   it.skip = failed; // not answered is not "no photo": the next run asks again
   failed = false;
   if (n % 20 === 19) console.log(`${n + 1}/${todo.length} searched`);
@@ -157,11 +163,10 @@ for (const [n, it] of todo.entries()) {
 const known = new Map();
 for (const [from, to] of [[0, 14], [14, 50], [50, 120]]) {
   const open = todo.filter((it) => !it.skip && !out[it.key]);
-  const titles = [...new Set(open.flatMap((it) => it.near.slice(from, to).map((p) => p.title)))].filter((t) => !known.has(t));
-  for (let i = 0; i < titles.length; i += 50) for (const p of await details(titles.slice(i, i + 50))) known.set(p.title, p);
-  if (failed) break;
+  const ids = [...new Set(open.flatMap((it) => it.near.slice(from, to).map((p) => p.id)))].filter((i) => !known.has(i));
+  for (let i = 0; i < ids.length; i += 50) for (const p of await details(ids.slice(i, i + 50))) known.set(p.pageid, p);
   for (const it of open) {
-    const cands = it.near.slice(from, to).flatMap(({ title }) => (known.has(title) ? [vet(known.get(title), it.points)].filter(Boolean) : []));
+    const cands = it.near.slice(from, to).flatMap(({ id }) => (known.has(id) ? [vet(known.get(id), it.points)].filter(Boolean) : []));
     for (const c of cands) if (used.has(c.photo.url)) c.score -= 3; // prefer a photo no other route uses
     cands.sort((a, b) => b.score - a.score);
     if (!cands[0]) continue;
