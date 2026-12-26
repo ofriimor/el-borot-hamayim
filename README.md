@@ -22,7 +22,7 @@ Planning a hike in Israel means jumping between a map, a few trail sites, a weat
 
 | | |
 |---|---|
-| **403** day routes | length, climb, walking time, grade, height graph and the order of trail marks |
+| **581** day routes | length, climb, walking time, grade, height graph and the order of trail marks |
 | **18** long trails | the Israel Trail among them, divided into **142** segments that each have a full page |
 | **Naomi** | an assistant to talk with, who finds routes that fit you, the drive and the weather |
 | **Passport** | a stamp for every route walked, achievements, and a map of Israel that lights up as you go |
@@ -47,7 +47,7 @@ flowchart LR
   U([Voice or text]) --> G1[Gemini<br/>understands]
   G1 -->|conversation| O([Reply])
   G1 -->|structured wishes| M[App<br/>filter · score · rank]
-  R[(403 checked routes)] --> M
+  R[(581 checked routes)] --> M
   W[(Israel Meteorological<br/>Service)] --> M
   M -->|chosen routes only| G2[Gemini<br/>phrases the answer]
   G2 --> C{Facts match<br/>the data?}

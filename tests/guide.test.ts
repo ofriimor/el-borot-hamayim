@@ -73,9 +73,10 @@ describe("choosing a route", () => {
   });
   it("never says army ground may be entered without coordination", () => {
     const army = trails.filter((t) => /שטח(י)? (אש|אימונים)/.test(t.safety ?? ""));
-    expect(army.map((t) => t.nameHe).sort()).toEqual(["חורבת סומק", "נחל חדב", "נקודת גובה 400"]);
+    const known = ["חורבת סומק", "נחל חדב", "נקודת גובה 400"];
+    expect(army.map((t) => t.nameHe)).toEqual(expect.arrayContaining(known));
     for (const t of army) {
-      expect(t.safety).toContain("צריך תיאום מראש ואישור מצה״ל בכל יום, גם בשבת ובחג");
+      expect(t.safety, t.nameHe).toContain(known.includes(t.nameHe) ? "צריך תיאום מראש ואישור מצה״ל בכל יום, גם בשבת ובחג" : "לא נכנסים לשטח אש בלי תיאום ואישור מראש, גם בשבת ובחג");
       expect(t.safety).not.toMatch(/רק ב|בימי חול|או בתיאום/);
     }
   });

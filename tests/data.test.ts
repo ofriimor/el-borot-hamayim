@@ -67,3 +67,12 @@ describe("published trail data", () => {
     }
   });
 });
+
+describe("the wadi a friend could not find", () => {
+  it("is a circle that starts and ends in Menahemia", () => {
+    const l = local.find((x) => x.id === 7127257)!;
+    expect(l.rt).toBe(1);
+    expect(l.km).toBeGreaterThan(7);
+    expect(haversineKm(l.c, [35.55, 32.664])).toBeLessThan(0.1);
+  });
+});
